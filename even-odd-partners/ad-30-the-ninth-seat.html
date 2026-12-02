@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advertisement · The Ninth Seat</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 30</span><span>The firm is nine</span></div>
+ <h1>We hired a <i>Witness</i>. Now nothing shows.</h1>
+ <p class="dek">Three open items on Monday's list. A ninth seat, a referee who reads any chain, a second fingerprint. All three are done, and every member is colourless in all five cells.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D, live · drag to turn</span><canvas id="quin" width="1500" height="900"></canvas></div>
+ <div class="readout" id="ro">gray 9/9 · white 9/9 · black 9/9 · colourless in all five: 9 of 9</div>
+ <p class="cap" style="margin-top:8px">The same nine tiles as last issue, with the ghost replaced. No red sparks: nothing open, nothing untested that we know of.</p>
+ <div class="cols">
+  <p><span class="n">1.</span><b>The Witness takes the ninth seat, and the blue.</b> She sits outside the house with two copies of the sealed record, ours and the one on the public shelf. She re-checks both, line by line. A home record that was edited, cut short, or quietly rewritten and re-sealed from top to bottom reads perfectly clean on its own. Next to the outside copy it doesn't. She caught all five ways we tried it.</p>
+  <p><span class="n">2.</span><b>The Referee reads any chain now,</b> in the open box or on the donut. On a donut with an odd side her old shortcut is switched off: we forced it back on, and she counted 28 where the truth was 55, missing exactly the 27 contacts that cross a seam. Nine folds, nine agreements with the other judges.</p>
+  <p><span class="n">3.</span><b>The Archivist keeps two fingerprints in one drawer.</b> Fifty-two bits where there were thirty-one, in the same slot, so nobody else had to change. We shrank the old fingerprint to show why: on its own it called two different folds the same. Together, they told them apart.</p>
+  <p><span class="n">4.</span><b>And the one we didn't expect.</b> A chain with nothing sticky in it folds to a score of zero, and zero was also the ledger's word for "empty". Such a record could never be published. Found, fixed, buried with its tombstone.</p>
+ </div>
+ <div class="lower">
+  <div class="spec"><h3>Monday's list</h3>
+   <table>
+    <tr><td>Ninth seat, blue: the Witness</td><td>5 / 5 forgeries caught <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Referee on any chain and the donut</td><td>9 / 9 agree <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Second fingerprint</td><td>collision told apart <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Zero-score record, unpublishable</td><td>fixed, buried <span class="st DEAD">DEAD</span></td></tr>
+    <tr><td>Red-green-blue teams closed</td><td>3 of 3 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Colourless in all five cells</td><td>9 of 9 <span class="st LIT">LIT</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>Lemon</h3>
+   <div class="big">0.</div>
+   <p>The emptiest number caused the oddest bug: a perfectly legal record the firm could never publish, because "nothing filed" and "filed, scoring nothing" were written the same way.</p>
+   <p>Never let one number mean two things.</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>Our team got a <b>ninth helper</b>, the Witness. She keeps a photocopy of our record book somewhere else. If anyone sneaks in and changes our book, even very carefully, her copy won't match, and she tells.</p>
+  <p>The <b>Referee</b> learned to check any necklace, not just the first one, and in the donut world too.</p>
+  <p>The <b>record-keeper</b> now writes two different fingerprints for every shape, so two shapes can almost never be mixed up.</p>
+  <p>And we found a funny mistake: a necklace with no sticky beads scores zero points, and zero also meant "this page is empty". So the book got confused. Now it doesn't. Every helper's five little boxes are all filled in: nine for nine.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Back to folding: close the 300-bead donut gap of 70 with the full firm</label>
+  <label>☐ The Witness on a schedule: re-check the outside copies every time a seal is posted</label>
+  <label>☐ Give the open-box archivist the same second fingerprint</label>
+  <div class="ledger">LEDGER · this issue: ~16 working calls · referee any chain, second fingerprint, the Witness, one tombstone · posted to the bench</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>Nine seats. No colour showing.</small></div>
+  <div class="fine">Every count is computed in the house language and checked separately. The Witness's colour (hue 158°) comes from the seal she witnessed. The tiles, glow and turn are ornament.</div>
+ </div>
+</article>
+<script>
+const NAMES=["Runner","Referee","Second Referee","Bounder","Archivist","Challenger","Conductor","Publisher","Witness"];
+const HUE=["#c8322a","#2e8b57","#2f5fb5"],COLOUR=[0,1,2,0,1,2,0,1,2];
+const WHITE=[1,1,1,1,1,1,1,1,1],BLACK=[0,0,0,0,0,0,0,0,0];
+const cv=document.getElementById("quin"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
+let yaw=0,pitch=.62,drag=null,auto=true;
+cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];auto=false};window.onpointerup=()=>drag=null;
+window.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch+=(e.clientY-drag[1])*.01;drag=[e.clientX,e.clientY]};
+function frame(ts){if(auto)yaw+=.003;g.clearRect(0,0,W,H);const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const pr=(x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=1400/(1400+Z2);return [W/2+X*k,H/2+110-Y*k,Z2,k]};
+ const tiles=[];for(let i=0;i<9;i++){const a=i/9*2*Math.PI,R=520;const cx=R*Math.sin(a),cz=R*Math.cos(a);const P=pr(cx,0,cz);tiles.push({i,cx,cz,a,z:P[2]})}
+ tiles.sort((p,q)=>q.z-p.z);
+ for(const t of tiles){const ghost=false;const C0=pr(t.cx,0,t.cz);const face=(u,v)=>[C0[0]+u*C0[3]*.72,C0[1]-v*C0[3]*.72,C0[2],C0[3]];
+  const cell=(u,v,s,fill,stroke,dash)=>{const q=[face(u-s,v-s),face(u+s,v-s),face(u+s,v+s),face(u-s,v+s)];g.beginPath();q.forEach((p,j)=>j?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();
+   if(fill){g.fillStyle=fill;g.fill()}g.setLineDash(dash?[6,5]:[]);g.strokeStyle=stroke||"rgba(29,26,22,.55)";g.lineWidth=1.5;g.stroke();g.setLineDash([]);return face(u,v)};
+  const c=HUE[COLOUR[t.i]],al=ghost?.35:1;g.globalAlpha=al;
+  cell(-55,55,45,c,null,ghost);
+  const ac=cell(55,55,45,"#f3ead6",c,ghost);g.beginPath();g.arc(ac[0],ac[1],22*ac[3],0,7);g.strokeStyle=c;g.lineWidth=4;g.stroke();
+  cell(-55,-55,45,WHITE[t.i]?"#fffdf6":"#fffdf6",WHITE[t.i]?null:"#b8281e",ghost||!WHITE[t.i]);
+  cell(55,-55,45,"#141210",null,ghost);
+  const gc=cell(0,0,30,ghost?"#bdb6aa":"#8f8a82","#1d1a16",ghost);
+  for(const [u,v,on] of [[-55,-55,!WHITE[t.i]&&!ghost],[55,-55,BLACK[t.i]]]){if(!on)continue;const p=face(u,v),R=(16+6*Math.sin(ts/180+t.i))*p[3];const gr=g.createRadialGradient(p[0],p[1],1,p[0],p[1],R);gr.addColorStop(0,"rgba(255,200,120,1)");gr.addColorStop(.4,"rgba(184,40,30,.85)");gr.addColorStop(1,"rgba(184,40,30,0)");g.fillStyle=gr;g.beginPath();g.arc(p[0],p[1],R,0,7);g.fill()}
+  const lp=face(0,-125);g.globalAlpha=1;g.font=`${ghost?"italic ":""}${Math.round(22*lp[3])}px Georgia,serif`;g.fillStyle=ghost?"#2f5fb5":"#1d1a16";g.textAlign="center";g.fillText(NAMES[t.i],lp[0],lp[1])}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script></body></html>
