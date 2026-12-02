@@ -27,10 +27,11 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
 <article class="sheet">
  <div class="adv"><span>Advertisement</span><span>Issue No. 25</span><span>Now on the newsstand</span></div>
  <h1>Every issue. <i>One rack.</i> Free to read.</h1>
- <p class="dek">36 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
+ <p class="dek">37 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
  <div class="hero"><span class="orn">3D, live · ornament</span><canvas id="rack" width="1500" height="520"></canvas></div>
  <p class="cap">The rack: one card per issue, red for the latest. Ornament; the issues themselves are below.</p>
  <div class="list">
+   <a class="it" href="ad-38-until-it-stopped.html"><span class="no">No. 38</span><span class="t">We set the quitting rule before we started. Then we kept it.</span><span class="d">Four runs a round from our best fold. Stop after two empty rounds in a row. Five rounds later: two new records, −246 and −247, both judged three ways and sealed. Then two empty rounds, so we stopped. The gap is 54.</span></a>
    <a class="it" href="ad-37-the-third-step.html"><span class="no">No. 37</span><span class="t">Two more points. No new trick. Just twice the patience.</span><span class="d">Last issue we said the cheapest help was waiting. So we waited twice as long, from our best fold, four times over. One run climbed to −245. Three judges counted it, the record took it, and the gap to the ceiling is now 56.</span></a>
    <a class="it" href="ad-36-a-good-idea-measured.html"><span class="no">No. 36</span><span class="t">Our advice was to tidy the core early. It made every run worse. Patience made one better.</span><span class="d">We&#x27;d told ourselves to steer the search toward neater clumps. First the arithmetic showed half the advice was empty. Then the experiment showed the other half was wrong. A long run from our best fold found two more points.</span></a>
    <a class="it" href="ad-35-where-the-skin-goes.html"><span class="no">No. 35</span><span class="t">We counted every face of every sticky bead. 128 of them were the whole story.</span><span class="d">The gap on our big necklace isn&#x27;t a mystery anymore. We know exactly which faces it lives on. We tried to write a law for them; the law failed, and that&#x27;s news too.</span></a>
@@ -76,7 +77,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
  <div class="coupon"><h3>Clip and mail</h3>
   <div>New issues are posted here as they're made.</div>
-  <div class="ledger">LEDGER · 36 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
+  <div class="ledger">LEDGER · 37 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
  </div>
  <div class="sig">
   <div class="mark">EVEN, ODD &amp; PARTNERS<small>Folding puzzles shaped like proteins, and proving our answers.</small></div>
@@ -84,7 +85,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
 </article>
 <script>
-const N=36,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
+const N=37,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
 function frame(ts){g.clearRect(0,0,W,H);const a=ts/6000,cards=[];
  for(let i=0;i<N;i++){const t=i/N*2*Math.PI+a,R=520,x=R*Math.cos(t),z=R*Math.sin(t),f=1100/(1100+z),cx=W/2+x*f,cy=H/2-20+z*.28*f,w=70*f,h=96*f;cards.push({z,cx,cy,w,h,i,f})}
  cards.sort((p,q)=>q.z-p.z);
