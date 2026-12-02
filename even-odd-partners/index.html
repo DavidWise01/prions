@@ -27,10 +27,11 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
 <article class="sheet">
  <div class="adv"><span>Advertisement</span><span>Issue No. 25</span><span>Now on the newsstand</span></div>
  <h1>Every issue. <i>One rack.</i> Free to read.</h1>
- <p class="dek">31 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
+ <p class="dek">32 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
  <div class="hero"><span class="orn">3D, live · ornament</span><canvas id="rack" width="1500" height="520"></canvas></div>
  <p class="cap">The rack: one card per issue, red for the latest. Ornament; the issues themselves are below.</p>
  <div class="list">
+   <a class="it" href="ad-33-measuring-the-ceiling.html"><span class="no">No. 33</span><span class="t">Our ceiling promised a third more than any fold delivers. We measured it.</span><span class="d">Last issue we guessed the gap was mostly the ceiling&#x27;s fault. Then we noticed our evidence was from the wrong size of necklace. So we went and got the right evidence.</span></a>
    <a class="it" href="ad-32-all-nine-at-work.html"><span class="no">No. 32</span><span class="t">Nine pairs of hands. Ten points closer. And a stop sign we believe.</span><span class="d">We put the entire firm on one hard necklace: three hundred beads, folded on a donut. The gap to the ceiling went from 70 to 60.</span></a>
    <a class="it" href="ad-31-two-fingerprints.html"><span class="no">No. 31</span><span class="t">Two different folds. One fingerprint said &quot;same.&quot; The second said no.</span><span class="d">The open-box Archivist now takes two fingerprints of every fold, the same as her colleague on the donut. Both fit in the drawer the first one used.</span></a>
    <a class="it" href="ad-30-the-ninth-seat.html"><span class="no">No. 30</span><span class="t">We hired a Witness. Now nothing shows.</span><span class="d">Three open items on Monday&#x27;s list. A ninth seat, a referee who reads any chain, a second fingerprint. All three are done, and every member is colourless in all five cells.</span></a>
@@ -71,7 +72,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
  <div class="coupon"><h3>Clip and mail</h3>
   <div>New issues are posted here as they're made.</div>
-  <div class="ledger">LEDGER · 31 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
+  <div class="ledger">LEDGER · 32 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
  </div>
  <div class="sig">
   <div class="mark">EVEN, ODD &amp; PARTNERS<small>Folding puzzles shaped like proteins, and proving our answers.</small></div>
@@ -79,7 +80,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
 </article>
 <script>
-const N=31,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
+const N=32,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
 function frame(ts){g.clearRect(0,0,W,H);const a=ts/6000,cards=[];
  for(let i=0;i<N;i++){const t=i/N*2*Math.PI+a,R=520,x=R*Math.cos(t),z=R*Math.sin(t),f=1100/(1100+z),cx=W/2+x*f,cy=H/2-20+z*.28*f,w=70*f,h=96*f;cards.push({z,cx,cy,w,h,i,f})}
  cards.sort((p,q)=>q.z-p.z);
