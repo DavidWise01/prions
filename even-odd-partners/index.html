@@ -27,10 +27,11 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
 <article class="sheet">
  <div class="adv"><span>Advertisement</span><span>Issue No. 25</span><span>Now on the newsstand</span></div>
  <h1>Every issue. <i>One rack.</i> Free to read.</h1>
- <p class="dek">40 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
+ <p class="dek">41 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
  <div class="hero"><span class="orn">3D, live · ornament</span><canvas id="rack" width="1500" height="520"></canvas></div>
  <p class="cap">The rack: one card per issue, red for the latest. Ornament; the issues themselves are below.</p>
  <div class="list">
+   <a class="it" href="ad-42-the-centre-lays-the-arrows.html"><span class="no">No. 42</span><span class="t">The one in the middle turns, and every partner finds its seat.</span><span class="d">Last issue the partners pointed in at the centre. Now the centre does the pointing. It holds one thing, a quarter turn, the number whose square is minus one. Turn four times and you&#x27;re home. Turn from a corner four times and the corners are laid. Eight arrows, two sweeps, not one seat typed by hand.</span></a>
    <a class="it" href="ad-41-everything-points-here.html"><span class="no">No. 41</span><span class="t">Eight partners. One point. Every arrow balanced by the one across from it.</span><span class="d">Put the work in the middle, the cubit, where the fold sits. Seat eight partners around it, each one explicit, each one pointing in. Then hold every partner to the one sitting opposite: what one claims, the other must have sealed. All four pairs balance on our best fold today.</span></a>
    <a class="it" href="ad-40-three-axes-eight-partners.html"><span class="no">No. 40</span><span class="t">Eight partners. Three directions. And the first step off the shelf in sixteen tries.</span><span class="d">Every worker&#x27;s book now speaks in squares: two letters carry the meaning, four times four, and one letter wobbles. Set each worker in the middle of the other eight and the firm becomes one symmetric table. Turn that table to its own natural axes and the eight fall onto exactly three. Meanwhile the runner, re-taught, climbed from −247 to −252.</span></a>
    <a class="it" href="ad-39-sixty-four-words-each.html"><span class="no">No. 39</span><span class="t">Sixty-four words for every partner. Nature uses sixty-four for everything.</span><span class="d">A codon is three letters from U, C, A, G: four times four times four, sixty-four words. Life spells every protein with one such book. Now each of our eight workers has a book of its own, measured against nature&#x27;s, letter by letter.</span></a>
@@ -80,7 +81,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
  <div class="coupon"><h3>Clip and mail</h3>
   <div>New issues are posted here as they're made.</div>
-  <div class="ledger">LEDGER · 40 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
+  <div class="ledger">LEDGER · 41 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
  </div>
  <div class="sig">
   <div class="mark">EVEN, ODD &amp; PARTNERS<small>Folding puzzles shaped like proteins, and proving our answers.</small></div>
@@ -88,7 +89,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
 </article>
 <script>
-const N=40,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
+const N=41,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
 function frame(ts){g.clearRect(0,0,W,H);const a=ts/6000,cards=[];
  for(let i=0;i<N;i++){const t=i/N*2*Math.PI+a,R=520,x=R*Math.cos(t),z=R*Math.sin(t),f=1100/(1100+z),cx=W/2+x*f,cy=H/2-20+z*.28*f,w=70*f,h=96*f;cards.push({z,cx,cy,w,h,i,f})}
  cards.sort((p,q)=>q.z-p.z);
