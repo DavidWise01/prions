@@ -27,10 +27,11 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
 <article class="sheet">
  <div class="adv"><span>Advertisement</span><span>Issue No. 25</span><span>Now on the newsstand</span></div>
  <h1>Every issue. <i>One rack.</i> Free to read.</h1>
- <p class="dek">Twenty-four advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
+ <p class="dek">Twenty-five advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
  <div class="hero"><span class="orn">3D, live · ornament</span><canvas id="rack" width="1500" height="520"></canvas></div>
  <p class="cap">The rack: one card per issue, red for the latest. Ornament; the issues themselves are below.</p>
  <div class="list">
+   <a class="it" href="ad-26-the-whole-firm-on-the-donut.html"><span class="no">No. 26</span><span class="t">She forged twelve ways. Then we taught her to aim.</span><span class="d">The Challenger has moved onto the donut. All eight of the firm now work where the edges wrap.</span></a>
    <a class="it" href="ad-24-the-conductor-takes-the-donut.html"><span class="no">No. 24</span><span class="t">Five runs. Five different reasons to stop. He knew every one.</span><span class="d">The Conductor now runs the show on the donut. We didn&#x27;t change his mind, only his hands.</span></a>
    <a class="it" href="ad-23-filed-and-sealed.html"><span class="no">No. 23</span><span class="t">Three folds walked in. We filed one.</span><span class="d">Moved round the donut, or turned on its side, it&#x27;s the same fold. The Archivist knows it, and the Publisher seals the record.</span></a>
    <a class="it" href="ad-22-two-judges-on-the-donut.html"><span class="no">No. 22</span><span class="t">On the donut, two judges sign every fold.</span><span class="d">The Second Referee moved in. She checks the same things by a different method, and nothing is signed unless both judges say the same.</span></a>
@@ -64,7 +65,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
  <div class="coupon"><h3>Clip and mail</h3>
   <div>New issues are posted here as they're made.</div>
-  <div class="ledger">LEDGER · 24 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
+  <div class="ledger">LEDGER · 25 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
  </div>
  <div class="sig">
   <div class="mark">EVEN, ODD &amp; PARTNERS<small>Folding puzzles shaped like proteins, and proving our answers.</small></div>
@@ -72,7 +73,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
 </article>
 <script>
-const N=24,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
+const N=25,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
 function frame(ts){g.clearRect(0,0,W,H);const a=ts/6000,cards=[];
  for(let i=0;i<N;i++){const t=i/N*2*Math.PI+a,R=520,x=R*Math.cos(t),z=R*Math.sin(t),f=1100/(1100+z),cx=W/2+x*f,cy=H/2-20+z*.28*f,w=70*f,h=96*f;cards.push({z,cx,cy,w,h,i,f})}
  cards.sort((p,q)=>q.z-p.z);
