@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advertisement · The Archivist</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>No. 8 · Tuesday, December 1</span></div>
+ <h1>She remembers every fold. <i>She believes none of them.</i></h1>
+ <p class="dek">Meet the Archivist: a ledger written by hand in the house language, that re-checks everything it files and seals everything it decides.</p>
+ <div class="hero"><span class="orn">illustration · four real volumes; shading is ornament</span><canvas id="fold" width="1240" height="620"></canvas>
+ <div class="cap">The archive as filed. Each volume holds one fold. The red thread is the seal that runs through all of them. Drag to turn.</div></div>
+ <div class="cols">
+  <p>Any clerk can keep a list. Ours keeps a list you can't lie to.</p>
+  <p><span class="n">1.</span><b>She re-referees every entry.</b> Range, bonds, collisions, and her own count of every contact, which must match the claim. The runner's word counts for nothing.</p>
+  <p><span class="n">2.</span><b>She spots a copy in any disguise.</b> We turned the −591 fold ninety degrees, flipped it in a mirror, and slid it across the grid. She filed it as a duplicate, because its contact map, the list of which bead touches which, is identical. All 48 ways of turning a cube collapse into one, with no geometry at all.</p>
+  <p><span class="n">3.</span><b>She refuses forgeries.</b> The same fold claimed at −600 was rejected on the spot.</p>
+  <p><span class="n">4.</span><b>She seals every decision into a chain.</b> We filed the same four entries in a different order and the final seal came out different. History can't be quietly rewritten.</p>
+  <p><span class="n">5.</span><b>She was written by hand,</b> in the house language, about 170 lines. A profile showed 96% of her first draft's effort was spent crawling backward bead by bead. Now she leaps: a bead D steps away lets her skip D−1 beads. Same answer to the last digit, a third less work.</p>
+  <p><span class="n">6.</span><b>And she knows her limits.</b> One fold costs about four million of her eight-million-step allowance, so each volume holds one fold, and each volume begins where the last one ended.</p>
+ </div>
+ <div class="lower">
+  <div class="spec"><h3>The archive, as filed</h3>
+   <table>
+    <tr><td>Vol. 1 · the −591 fold</td><td>accepted <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Vol. 2 · same fold, turned and mirrored</td><td>duplicate <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Vol. 3 · same fold, claimed −600</td><td>rejected <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Vol. 4 · the old −365 fold</td><td>accepted <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Best on file</td><td>−591 · entry 1 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Closing seal</td><td>1300460638 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Two different maps, one signature</td><td>possible <span class="st AMB">AMBER</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>Also retired this issue</h3>
+   <div class="big">Python.</div>
+   <p>The runner now writes its own entries, ready to file. Fold data goes from the runner straight to the Archivist with nothing in between, and only the house language decides what's true.</p>
+   <p>The runner itself stays fast and foreign: at thirteen million tries a second, it would spend her whole eight-million-step allowance in under a second.</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>The Archivist is our librarian. When someone brings her a folded necklace, she doesn't just put it on the shelf. She <b>checks it herself</b> first, every bead.</p>
+  <p>If you bring the same necklace again but turned upside-down, she says "I already have that one." If you lie about its score, she says "no." Every time she decides something, she adds a link to a long chain, so if anybody sneaks in and changes the old books, the chain won't match any more.</p>
+  <p>Her shelves are small, so each book holds one necklace. When a book is full, the next book starts exactly where the last one stopped.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Hire the Challenger: a red team that tries to forge entries past the Archivist on a schedule</label>
+  <label>☐ Hire the Conductor: runs the runner, files every result, stops when the money's spent</label>
+  <label>☐ Cut the Archivist under four million steps so a volume holds two folds</label>
+  <div class="ledger">LEDGER · this issue: ~11 working calls (2 rewrites driven by measurement) + 3 for the ad · posted to the bench</div>
+ </div>
+ <div class="sig">
+  <div class="mark">THE BENCH<small>We file everything. We believe nothing.</small></div>
+  <div class="fine">The duplicate test uses a 31-bit sum over the contact map; two different folds could share one, and the ledger can't tell them apart. The volume header carries state between runs by copying printed values, so a careless copy would break the chain, and the closing seal would show it. Shading and paper texture are ornament.</div>
+ </div>
+</article>
+<script>
+const V=[["VOL. 1","accepted · −591","#b8281e"],["VOL. 2","duplicate","#c9b894"],["VOL. 3","rejected · fraud","#5b5246"],["VOL. 4","accepted · −365","#d9a35b"]];
+const cv=document.getElementById("fold"),g=cv.getContext("2d"),W=cv.width,H=cv.height;let a=0,T0=0,drag=null;
+cv.addEventListener("pointerdown",e=>{drag=e.clientX;cv.setPointerCapture(e.pointerId)});cv.addEventListener("pointermove",e=>{if(drag!=null){a+=(e.clientX-drag)*.01;drag=e.clientX}});cv.addEventListener("pointerup",()=>drag=null);
+function P(x,y,z){const X=x*Math.cos(a)-z*Math.sin(a),Z=x*Math.sin(a)+z*Math.cos(a),t=.4,Y=y*Math.cos(t)-Z*Math.sin(t),Z2=y*Math.sin(t)+Z*Math.cos(t),f=2400/(2400+Z2);return [W/2+X*f,H-120-Y*f,Z2]}
+function book(x,col){const w=120,h=300,d=210,c=[[x,0,0],[x+w,0,0],[x+w,0,d],[x,0,d],[x,h,0],[x+w,h,0],[x+w,h,d],[x,h,d]].map(v=>P(v[0]-w/2,v[1],v[2]-d/2));
+ const F=[[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7],[4,5,6,7]],sh=[1,.78,.62,.85,1.12];
+ F.map((f,i)=>({f,i,z:f.reduce((s,k)=>s+c[k][2],0)})).sort((p,q)=>q.z-p.z).forEach(({f,i})=>{g.beginPath();f.forEach((k,j)=>j?g.lineTo(c[k][0],c[k][1]):g.moveTo(c[k][0],c[k][1]));g.closePath();g.fillStyle=col;g.fill();if(sh[i]<1){g.fillStyle=`rgba(0,0,0,${(1-sh[i])*.55})`;g.fill()}g.strokeStyle="#1d1a16";g.lineWidth=2.4;g.stroke()});return c}
+function frame(){if(drag==null){T0+=.01;a=.35*Math.sin(T0)}g.clearRect(0,0,W,H);g.fillStyle="rgba(60,40,20,.10)";g.beginPath();g.ellipse(W/2,H-110,470,44,0,0,7);g.fill();
+ const tops=[];V.forEach(([n,s,col],i)=>{const x=(i-1.5)*175;book(x,col);const f=P(x,150,-105);tops.push(P(x,240,-105));g.fillStyle=i==2?"#f3ead6":"#1d1a16";g.font="bold 22px Georgia";g.textAlign="center";g.fillText(n,f[0],f[1]-10);g.font="italic 17px Georgia";g.fillText(s,f[0],f[1]+18)});
+ g.strokeStyle="#b8281e";g.lineWidth=5;g.beginPath();tops.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();
+ tops.forEach(p=>{g.fillStyle="#b8281e";g.beginPath();g.arc(p[0],p[1],8,0,7);g.fill()});
+ const e=tops[3];g.fillStyle="#b8281e";g.font="italic 18px Georgia";g.textAlign="left";g.fillText("seal 1300460638",e[0]+16,e[1]+6);requestAnimationFrame(frame)}
+frame();
+</script></body></html>

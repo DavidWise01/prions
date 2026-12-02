@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advertisement · We Try Harder</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>No. 3 · Tuesday, December 1</span></div>
+ <h1>The house language is seven times slower. <i>So it checks harder.</i></h1>
+ <p class="dek">You asked whether it runs as well as everyone else's. It doesn't. Here's exactly where it stands, and why that's the right trade.</p>
+ <div class="hero"><span class="orn">illustration · bar heights are measured, shading is ornament</span><canvas id="fold" width="1240" height="640"></canvas>
+ <div class="cap">The same search, the same 14 beads, the same 9,340 nodes, the same answer (−6). Milliseconds per run, measured 20 times each.</div></div>
+ <div class="cols">
+  <p>When you're not the fastest, you have to be something else. The house language is something else: <b>bounded</b>. Every run has a ceiling of 8,000,000 steps, every array read is bounds-checked, and every run either finishes or says plainly that it stopped.</p>
+  <p><span class="n">1.</span><b>Correct?</b> Yes, node for node. It visits exactly the 9,340 nodes the reference visits and lands on exactly −6. Not close. Identical.</p>
+  <p><span class="n">2.</span><b>Fast?</b> No. 93 ms a run, against 13.4 ms for the same search in plain Python. And Python is itself a slow language.</p>
+  <p><span class="n">3.</span><b>Far?</b> Not yet. It proves folds up to 14 beads. The reference copy proves 20 and 24. Specialist lattice solvers go further still.</p>
+  <p><span class="n">4.</span><b>Comparable to the famous protein predictor?</b> No, and it shouldn't try to be. That tool predicts real proteins. This one proves toy ones. Different contests.</p>
+  <p><span class="n">5.</span><b>Then why buy it?</b> Because what it says can be checked. Every answer comes with its own count, its own known-bad inputs, and a hard stop it can't run past. When it says −6, it can show the arithmetic.</p>
+  <p><span class="n">6.</span><b>Is that OK?</b> For what the house language is for, yes. Its job is to be a judge you can audit, not a race car. The step ceiling is a rule it keeps, not a defect it hides.</p>
+ </div>
+ <div class="lower">
+  <div class="spec"><h3>Specifications</h3>
+   <table>
+    <tr><td>Same answer as the reference</td><td>−6, 9,340 nodes <span class="st LIT">LIT</span></td></tr>
+    <tr><td>House VM, per run</td><td>93 ms <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Plain Python, per run</td><td>13.4 ms <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Slower by</td><td>≈ 7× <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Longest chain proven inside the VM</td><td>14 beads <span class="st LIT">LIT</span></td></tr>
+    <tr><td>"As good as everyone else's"</td><td>no <span class="st DEAD">DEAD</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>Where the 7× goes</h3>
+   <div class="big">Honest overhead.</div>
+   <p>The house time includes compiling and validating the program before it runs, a check on every array read, and a fresh copy of the array on every write. No two names can ever share the same memory.</p>
+   <p>Those are its safety features, and they cost time. A tighter bound would cut the work itself. Those are the levers, in that order.</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>Two kids do the same maths homework and both get every answer right. One finishes in about one minute. The other takes seven, because she <b>checks every step</b> and writes down how she got each answer.</p>
+  <p>Our house language is the careful kid. She's slower, and she can't do the biggest problems yet because her teacher only gives her so much paper. But when she says an answer is right, you can see exactly why.</p>
+  <p>That's OK, as long as we don't pretend she's the fastest kid in class.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ A tighter bound: fewer nodes means faster runs and longer chains, with the rules untouched</label>
+  <label>☐ Compile once, run many: take the compile-and-validate cost out of repeated runs</label>
+  <label>☐ Raise the bench step ceiling <i>(the house's decision)</i></label>
+  <div class="ledger">LEDGER · this issue: 1 timing run + 3 for the ad · wasted: 0 · nothing pushed</div>
+ </div>
+ <div class="sig">
+  <div class="mark">THE BENCH<small>We're slower. We show our work.</small></div>
+  <div class="fine">Timings are from one Linux container, 20 runs each. House time includes compile and validate; Python time is the search only. "Specialist lattice solvers go further" is a general statement, not a measured comparison. Shading and paper texture are ornament.</div>
+ </div>
+</article>
+<script>
+const cv=document.getElementById("fold"),g=cv.getContext("2d"),W=cv.width,H=cv.height;let a=.5,drag=null;
+cv.addEventListener("pointerdown",e=>{drag=e.clientX;cv.setPointerCapture(e.pointerId)});cv.addEventListener("pointermove",e=>{if(drag!=null){a+=(e.clientX-drag)*.01;drag=e.clientX}});cv.addEventListener("pointerup",()=>drag=null);
+const B=[["Plain Python",13.4,"#c9b894"],["House language",93,"#b8281e"]];
+function P(x,y,z){const X=x*Math.cos(a)-z*Math.sin(a),Z=x*Math.sin(a)+z*Math.cos(a),t=.42,Y=y*Math.cos(t)-Z*Math.sin(t),Z2=y*Math.sin(t)+Z*Math.cos(t),f=900/(900+Z2);return [W/2+X*f,H-110-Y*f]}
+function box(x,h,col){const w=90,d=90,c=[[x,0,0],[x+w,0,0],[x+w,0,d],[x,0,d],[x,h,0],[x+w,h,0],[x+w,h,d],[x,h,d]].map(v=>P(v[0]-w/2,v[1],v[2]-d/2));
+ const F=[[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7],[4,5,6,7]];const sh=[1,.8,.65,.85,1.15];
+ F.map((f,i)=>({f,i,z:f.reduce((s,k)=>s+c[k][1],0)})).sort((p,q)=>q.z-p.z).forEach(({f,i})=>{g.beginPath();f.forEach((k,j)=>j?g.lineTo(...c[k]):g.moveTo(...c[k]));g.closePath();
+  g.fillStyle=col;g.globalAlpha=1;g.fill();g.fillStyle=`rgba(0,0,0,${(1-sh[i])*0.6})`;if(sh[i]<1)g.fill();g.strokeStyle="#1d1a16";g.lineWidth=2.5;g.stroke()});return c}
+function frame(){if(drag==null)a+=.004;g.clearRect(0,0,W,H);g.fillStyle="rgba(60,40,20,.10)";g.beginPath();g.ellipse(W/2,H-100,380,46,0,0,7);g.fill();
+ const s=4.6;B.forEach(([n,v,col],i)=>{const c=box((i-.5)*230,v*s,col);const top=P((i-.5)*230-45,v*s+16,0);g.fillStyle="#1d1a16";g.font="italic 30px Georgia";g.textAlign="center";g.fillText(v+" ms",top[0]+45,top[1]-8);
+  const base=P((i-.5)*230,-38,0);g.font="22px Georgia";g.fillText(n,base[0],base[1]+30)});requestAnimationFrame(frame)}
+frame();
+</script></body></html>

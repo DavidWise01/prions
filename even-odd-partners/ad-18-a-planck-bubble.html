@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advertisement · A Planck Bubble</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 18</span><span>We were asked to measure a bubble</span></div>
+ <h1>We'd love to measure <i>a Planck bubble.</i> So would everyone.</h1>
+ <p class="dek">We can tell you exactly how big it is. Nobody can show you one. And the protein's bill was never down there anyway.</p>
+ <div class="hero" style="max-width:760px"><span class="orn">3D, live · one step = one power of ten</span><canvas id="stair" width="1400" height="980"></canvas></div>
+ <p class="cap">A staircase of sizes, one step per power of ten, from the Planck length to the edge of the observable universe. The dark steps at the bottom are the stretch nobody has ever looked at.</p>
+ <div class="cols">
+  <p>Take three numbers anyone can look up: how hard it is to move quantum things (ħ), how strongly things pull (G), and the speed of light (c). Combine them and one length falls out: <b>1.6 × 10<sup>−35</sup> metres</b>. That is the Planck length, and a "bubble" of the foam people imagine is about that size.</p>
+  <p><span class="n">1.</span><b>It is far below chemistry.</b> One bond between two carbon atoms is about 10<sup>25</sup> Planck lengths long. Every electron we priced last issue lives up at the bond's scale.</p>
+  <p><span class="n">2.</span><b>Looking costs energy.</b> To see something that small you need a probe with about 10<sup>19</sup> GeV. The biggest machine on Earth gives 13.6 thousand. That leaves us short by a factor of about 10<sup>15</sup>.</p>
+  <p><span class="n">3.</span><b>So nobody has measured one.</b> The foam is an idea about what space is made of, not a finding. No accepted theory describes it.</p>
+  <p><span class="n">4.</span><b>But we can count them.</b> Trp-cage holds a 78-digit number of Planck cells. The whole observable universe holds a 185-digit number.</p>
+  <p><span class="n">5.</span><b>And here is the surprise.</b> Last issue's bill, the exact electron state of that one small protein, is a 525-digit number. It is 340 digits bigger than every Planck cell in the universe. The wall in front of real folding isn't the smallest thing there is. It's the number of ways things can be arranged.</p>
+ </div>
+ <div class="lower">
+  <div class="spec"><h3>Measured, counted, and not</h3>
+   <table>
+    <tr><td>Planck length</td><td>1.616 × 10<sup>−35</sup> m <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Planck time</td><td>5.391 × 10<sup>−44</sup> s <span class="st LIT">LIT</span></td></tr>
+    <tr><td>A bond, in Planck lengths</td><td>~10<sup>25</sup> <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Energy to look, over the best collider</td><td>~10<sup>15</sup> × <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Planck cells: protein / universe</td><td>78 / 185 digits <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Protein's electron bill</td><td>525 digits <span class="st LIT">LIT</span></td></tr>
+    <tr><td>A Planck bubble, observed</td><td>never <span class="st AMB">AMBER</span></td></tr>
+    <tr><td>"The bill is Planck scale"</td><td>no <span class="st DEAD">DEAD</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>Lemon</h3>
+   <div class="big">10<sup>15</sup>.</div>
+   <p>That's how far short the best machine we've ever built falls of seeing one Planck bubble.</p>
+   <p>We could have sold you a picture of foam. We're selling you a size, a count, and the word "never".</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>Some scientists think that if you could zoom in far enough, empty space would look bubbly, like the foam on top of a milkshake. Each bubble would be about the size of the <b>Planck length</b>, which is <i>very</i> tiny.</p>
+  <p>How tiny? If one bubble were as big as a marble, one atom would be bigger than the whole galaxy. Nobody has ever seen a bubble. To look that close you'd need a machine about a thousand million million times stronger than the biggest one we have.</p>
+  <p>But we can still <b>count</b> them, the way you can count how many marbles fit in a jar without opening it. A protein holds about a number with 78 digits. The whole universe holds a number with 185 digits.</p>
+  <p>And here's the funny part: the number we'd need to describe all the electrons in one tiny protein exactly has <b>525</b> digits. That's way more than all the bubbles in the universe. The hard part isn't how small things are. It's how many ways they can be arranged.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Ask for the experiments: the bounds people have put on Planck-scale effects, held until you ask</label>
+  <label>☐ Back to the bench: a real-geometry referee, where the arranging problem actually lives</label>
+  <label>☐ The cubit question, counted: qubits an honest Trp-cage run would need</label>
+  <div class="ledger">LEDGER · this issue: ~5 working calls, 0 wasted · planck_count, README v0+13 · posted to the bench</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>We count what we can't see, and say so.</small></div>
+  <div class="fine">Every figure is built in the house language from ħ, G and c and checked separately. Atom-scale reference sizes on the staircase are rounded textbook values. The staircase, its colours and its turn are ornament; the step positions are not (one per power of ten).</div>
+ </div>
+</article>
+<script>
+const cv=document.getElementById("stair"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
+const LO=-35,HI=27;
+const M=[[-35,"Planck length",1],[-18,"smallest ever probed (LHC)",0],[-15,"a proton",0],[-10,"a carbon bond",0],[-9,"Trp-cage",1],[0,"you",0],[7,"Earth",0],[21,"the galaxy",0],[27,"observable universe",1]];
+function frame(ts){const a=ts/5200;g.clearRect(0,0,W,H);const items=[];
+ const pr=(x,y,z)=>{const X=x*Math.cos(a)-z*Math.sin(a),Z=x*Math.sin(a)+z*Math.cos(a);const Y=y*.95-Z*.3,Z2=y*.3+Z*.95,f=1100/(1100+Z2);return [W/2+X*f,H-80-Y*f,Z2,f]};
+ for(let k=LO;k<=HI;k++){const t=(k-LO)/(HI-LO),ang=t*Math.PI*2.5,r=360,y=t*800;
+  const x=r*Math.cos(ang),z=r*Math.sin(ang),dark=k<-18;
+  const hue=dark?"rgba(29,26,22,.92)":`hsl(${349-(t*160)|0},45%,${46+t*10}%)`;
+  const w=34,d=16,c=[[-w,-d],[w,-d],[w,d],[-w,d]].map(q=>{const cx=q[0]*Math.cos(ang+Math.PI/2)-q[1]*Math.sin(ang+Math.PI/2),cz=q[0]*Math.sin(ang+Math.PI/2)+q[1]*Math.cos(ang+Math.PI/2);return [x+cx*1.4,z+cz]});
+  const top=c.map(q=>pr(q[0],y,q[1])),bot=c.map(q=>pr(q[0],y-12,q[1]));
+  items.push({z:top.reduce((s,p)=>s+p[2],0)/4,top,bot,hue,k,ctr:pr(x,y,z)})}
+ items.sort((p,q)=>q.z-p.z);
+ for(const it of items){g.beginPath();it.top.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fillStyle=it.hue;g.fill();g.strokeStyle="rgba(29,26,22,.45)";g.lineWidth=1;g.stroke();
+  g.beginPath();g.moveTo(it.top[0][0],it.top[0][1]);g.lineTo(it.top[1][0],it.top[1][1]);g.lineTo(it.bot[1][0],it.bot[1][1]);g.lineTo(it.bot[0][0],it.bot[0][1]);g.closePath();g.fillStyle="rgba(29,26,22,.35)";g.fill();
+}
+ for(const it of items){const m=M.find(q=>q[0]==it.k);if(!m)continue;const p=it.ctr,lx=p[0]>W/2?p[0]+70:p[0]-70;
+  g.strokeStyle="rgba(29,26,22,.55)";g.lineWidth=1.2;g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(lx,p[1]-18);g.stroke();
+  g.font=`${m[2]?"italic ":""}25px Georgia,serif`;g.textAlign=p[0]>W/2?"left":"right";const txt=`${m[1]}  10^${m[0]}`;
+  const tw=g.measureText(txt).width,bx=p[0]>W/2?lx+4:lx-4-tw;g.fillStyle="rgba(243,234,214,.85)";g.fillRect(bx-4,p[1]-42,tw+8,30);
+  g.fillStyle=m[2]?"#b8281e":"#1d1a16";g.fillText(txt,p[0]>W/2?lx+4:lx-4,p[1]-20)}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script></body></html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advertisement · The Second Opinion</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>No. 12 · Tuesday, December 1</span></div>
+ <h1>We hired a second referee who never went to the same school. <i>Twenty-two cases. Not one disagreement.</i></h1>
+ <p class="dek">Same rulebook, different method. When one of them is wrong, the other one says so, and we proved it by sabotaging each of them in turn.</p>
+ <div class="hero"><span class="orn">illustration · real scores from both referees · shading is ornament</span><canvas id="fold" width="1240" height="620"></canvas>
+ <div class="cap">Each cream bead is a legal fold, placed by the first referee's score across and the second referee's score up. Agreement sits on the diagonal. The red beads are the planted bugs, knocked off the line. Drag to turn.</div></div>
+ <div class="cols">
+  <p>One referee is a rule. Two referees who learned the rules separately are a safeguard. If one of them carries a mistake, the other carries a different one, or none, and the difference shows.</p>
+  <p><span class="n">1.</span><b>Same rulebook.</b> Both agree on what a legal fold is and which beads hate water. The second one retyped the sequence rule rather than copying it.</p>
+  <p><span class="n">2.</span><b>A different school.</b> The first referee scans backward through the chain, skipping by checkerboard colour and leaping ahead. The second <b>sorts</b> every bead by where it sits and then <b>looks things up</b>: two beads in one cell sort next to each other, and every neighbour is found by halving the list. She even checks that every coordinate encodes back to the number it came from.</p>
+  <p><span class="n">3.</span><b>Twenty-two cases, twenty-two agreements:</b> sixteen honest folds and six forgeries, including a new one where every bond is legal but two beads share a cell.</p>
+  <p><span class="n">4.</span><b>Then we sabotaged them.</b> We made the first referee blind along one axis, and the second disagreed. We made the second skip a neighbour, and the first disagreed. We switched off the second's clash check, and the first disagreed. Three plants, three catches.</p>
+  <p><span class="n">5.</span><b>The surprise:</b> the second opinion is <b>cheaper</b>, at 1.78 million steps a fold against 4.04 million. Her first draft checked every pair and ran out of room on every fold. The ceiling forced a smarter method, and the smarter method was also the more independent one.</p>
+ </div>
+ <div class="lower">
+  <div class="spec"><h3>The record</h3>
+   <table>
+    <tr><td>Folds judged by both</td><td>22 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Agreements</td><td>22 of 22 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Planted bugs caught by the other</td><td>3 of 3 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Steps per fold, first referee</td><td>4,040,000 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Steps per fold, second referee</td><td>1,780,000 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Second referee's first draft</td><td>over the ceiling <span class="st DEAD">DEAD</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>The trade name</h3>
+   <div class="big">N-version.</div>
+   <p>Independent implementations of the same check, written separately and compared on every input. It only works if they really are different. Two copies of one method share one blind spot.</p>
+   <p>Both written by the same hand is still a risk. Different methods shrink it; a different author would shrink it further.</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>We have two referees now. The first one checks the necklace by walking along it bead by bead. The second one dumps all the beads in a line sorted by where they sit, and checks it that way.</p>
+  <p>They used <b>different ways</b> on purpose. If one of them has a mistake in her head, the other one probably doesn't have the same mistake, so they'd disagree and we'd know.</p>
+  <p>We tested that by secretly giving each one a mistake. Every time, the other referee said "that's not right!" And the new referee turned out to be faster too.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Seat the second referee in the Conductor: every filing judged twice, any disagreement stops the firm</label>
+  <label>☐ Hire the Bounder: shrink the 797 ceiling so "done" means something</label>
+  <label>☐ Hire the Publisher: post every closing seal outside the archive</label>
+  <div class="ledger">LEDGER · this issue: ~8 working calls (1 draft killed by the ceiling) + 3 for the ad · posted to the bench</div>
+ </div>
+ <div class="sig">
+  <div class="mark">THE BENCH<small>Two schools. One verdict.</small></div>
+  <div class="fine">Both referees were written by the same hand, so their independence is in method, not authorship. Energies of illegal folds aren't compared, because the two count bad geometry differently and those numbers mean nothing. Shading and paper texture are ornament.</div>
+ </div>
+</article>
+<script>
+const ok=[591,591,547,548,559,559,572,572,572,553,557,554,554,554,560,365];
+const bad=[[386,591,"bug in the first"],[591,485,"bug in the second"]];
+const cv=document.getElementById("fold"),g=cv.getContext("2d"),W=cv.width,H=cv.height;let a=0,T0=0,drag=null;
+cv.addEventListener("pointerdown",e=>{drag=e.clientX;cv.setPointerCapture(e.pointerId)});cv.addEventListener("pointermove",e=>{if(drag!=null){a+=(e.clientX-drag)*.01;drag=e.clientX}});cv.addEventListener("pointerup",()=>drag=null);
+const m=v=>(v-350)*1.55;
+function P(x,y,z){x-=200;y-=180;const X=x*Math.cos(a)-z*Math.sin(a),Z=x*Math.sin(a)+z*Math.cos(a),t=.25,Y=y*Math.cos(t)-Z*Math.sin(t),Z2=y*Math.sin(t)+Z*Math.cos(t),f=1800/(1800+Z2);return [W/2+X*f*1.4,H/2+40-Y*f*1.4,Z2]}
+function ball(p,r,c1,c2){const gr=g.createRadialGradient(p[0]-r*.35,p[1]-r*.4,r*.1,p[0],p[1],r);gr.addColorStop(0,c1);gr.addColorStop(1,c2);g.fillStyle=gr;g.beginPath();g.arc(p[0],p[1],r,0,7);g.fill();g.strokeStyle="#1d1a16";g.lineWidth=1.5;g.stroke()}
+function frame(){if(drag==null){T0+=.008;a=.4*Math.sin(T0)}g.clearRect(0,0,W,H);
+ const o=P(0,0,0),xe=P(420,0,0),ye=P(0,400,0);g.strokeStyle="#1d1a16";g.lineWidth=2;g.beginPath();g.moveTo(xe[0],xe[1]);g.lineTo(o[0],o[1]);g.lineTo(ye[0],ye[1]);g.stroke();
+ const d0=P(m(360),m(360),0),d1=P(m(600),m(600),0);g.setLineDash([8,7]);g.strokeStyle="#b8281e";g.beginPath();g.moveTo(d0[0],d0[1]);g.lineTo(d1[0],d1[1]);g.stroke();g.setLineDash([]);
+ g.fillStyle="#1d1a16";g.font="italic 17px Georgia";g.textAlign="center";g.fillText("first referee's contacts →",(o[0]+xe[0])/2,o[1]+34);g.save();g.translate(o[0]-30,(o[1]+ye[1])/2);g.rotate(-Math.PI/2);g.fillText("second referee's contacts →",0,0);g.restore();
+ g.font="italic 15px Georgia";g.fillStyle="#b8281e";g.fillText("agreement",d1[0]+10,d1[1]-12);
+ ok.forEach((v,i)=>{const p=P(m(v),m(v),(i-8)*14);ball(p,9,"#fffaf0","#bfae88")});
+ bad.forEach(([x,y,n])=>{const p=P(m(x),m(y),0);ball(p,11,"#f06a5a","#7a160f");g.fillStyle="#b8281e";g.font="italic 15px Georgia";g.textAlign="left";g.fillText(n,p[0]+16,p[1]+5)});
+ requestAnimationFrame(frame)}
+frame();
+</script></body></html>

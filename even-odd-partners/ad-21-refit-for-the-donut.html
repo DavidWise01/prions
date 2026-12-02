@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advertisement · Refit for the Donut</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 21</span><span>The firm, refit</span></div>
+ <h1>Same firm. <i>No edges.</i> Three of us retrained.</h1>
+ <p class="dek">The Runner learned to wrap. The Bounder dropped the rule that needed an outside. The pipeline sends every donut fold to the donut referee.</p>
+ <div class="hero" style="max-width:780px"><span class="orn">3D, live · drag to turn</span><canvas id="box" width="1400" height="980"></canvas></div>
+ <div class="readout" id="ro"></div>
+ <p class="cap" style="margin-top:8px">A real 300-bead fold inside an 8×8×8 torus, signed by the torus referee. Red stubs are bonds that leave through one face and come back through the opposite one. Dark beads are H, pale ones P.</p>
+ <div class="cols">
+  <p>Last issue we glued the edges of our world. This issue the firm moved in.</p>
+  <p><span class="n">1.</span><b>The Runner learned to wrap.</b> Step off the right face and you arrive on the left. Ask it to fold a chain longer than the donut has room for and it says no. On eight small chains whose true best we found by trying every fold, it hit the best all eight times.</p>
+  <p><span class="n">2.</span><b>The Bounder kept what still holds.</b> Counting faces, always. The checkerboard, only when the side is even. The surface rule, never: a donut has no outside.</p>
+  <p><span class="n">3.</span><b>And learned something new.</b> On an odd donut, two same-colour beads can touch only if the chain between them goes all the way round. So they must be at least a side's length apart along the chain. Counting the pairs that are allowed to touch gives a new ceiling. It held on 38 chains out of 38. When we planted an error in it, it fell below the true best twice.</p>
+  <p><span class="n">4.</span><b>A plain surprise.</b> The same 300-bead chain scored 231 in open space and 234, 230 and 228 on donuts of three sizes. For a mixed chain the wrap hardly matters. Its own letters decide the score, not the walls.</p>
+  <p><span class="n">5.</span><b>Five of us haven't moved yet.</b> The second referee, the archivist, the publisher, the conductor and the challenger all still live in the open box. We print that too.</p>
+ </div>
+ <div class="lower">
+  <div class="spec"><h3>Who's refit</h3>
+   <table>
+    <tr><td>Runner (wraps, refuses overfill)</td><td>8 / 8 exact <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Torus referee</td><td>signs every fold <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Bounder (faces · parity · pairs)</td><td>38 / 38 sound <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Planted Bounder error</td><td>caught <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Open-space N1 run, unchanged</td><td>re-checked <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Second referee, archivist, publisher, conductor, challenger</td><td>not yet <span class="st AMB">AMBER</span></td></tr>
+    <tr><td>Odd-side ceiling on sticky-rich chains</td><td>loose <span class="st AMB">AMBER</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>Lemon</h3>
+   <div class="big">234 vs 231.</div>
+   <p>We expected the donut to change everything for a real chain. It changed three points.</p>
+   <p>Glue the edges and a full necklace of sticky beads doubles its score. A mixed one barely notices. Now we know which one we're folding.</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>Last time we turned our game board into a <b>donut world</b>, where going off one edge brings you back on the other side. This time we taught the team to play there.</p>
+  <p>The <b>Runner</b>, who scrunches up the necklace, learned to step off one side and come back on the other. We gave it eight little puzzles where we already knew the best answer, and it got every one.</p>
+  <p>The <b>Bounder</b>, who says "you can't possibly get more points than this", threw away the rule that needed an outside, since a donut doesn't have one. Then it learned a new trick: in a donut world with an odd number of squares, two beads of the same colour can only touch if the necklace between them goes all the way around.</p>
+  <p>Surprise: for a mixed necklace, the donut world barely changed the score. What's in the necklace matters more than the shape of the world. Five helpers still have to move in, and we're not hiding that.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Move the second referee onto the donut, so torus folds get two judges again</label>
+  <label>☐ Teach the archivist and publisher the donut's packing, then the conductor</label>
+  <label>☐ Find a chain the donut really helps: sticky-rich, or a tight squeeze</label>
+  <div class="ledger">LEDGER · this issue: ~9 working calls, 0 wasted · runner --torus, torus bounder v0 + v0+1, fold_torus.sh · posted to the bench</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>Three of eight on the donut. Five on the way.</small></div>
+  <div class="fine">The fold, scores and ceilings are real runs, signed and bounded in the house language. Wrapped bonds are drawn as stubs at the faces; on the torus each is a single step. Shading and the turn are ornament.</div>
+ </div>
+</article>
+<script>
+const C=[[6,6,6],[7,6,6],[0,6,6],[0,6,5],[0,5,5],[7,5,5],[6,5,5],[6,5,4],[6,4,4],[7,4,4],[0,4,4],[0,4,3],[0,4,2],[0,5,2],[7,5,2],[7,5,1],[7,6,1],[7,6,0],[7,7,0],[7,7,1],[0,7,1],[0,7,0],[0,0,0],[0,0,1],[7,0,1],[7,0,0],[6,0,0],[6,0,1],[6,7,1],[6,7,0],[5,7,0],[4,7,0],[4,7,1],[5,7,1],[5,7,2],[5,6,2],[6,6,2],[6,6,1],[6,6,0],[6,6,7],[5,6,7],[5,6,6],[5,7,6],[5,7,7],[4,7,7],[3,7,7],[3,6,7],[3,6,0],[2,6,0],[1,6,0],[0,6,0],[0,5,0],[0,4,0],[1,4,0],[1,3,0],[0,3,0],[0,3,7],[7,3,7],[7,4,7],[7,4,6],[7,4,5],[6,4,5],[5,4,5],[5,4,6],[4,4,6],[4,4,7],[5,4,7],[5,4,0],[5,5,0],[6,5,0],[7,5,0],[7,4,0],[7,3,0],[7,2,0],[7,2,7],[7,2,6],[7,1,6],[6,1,6],[6,0,6],[5,0,6],[5,0,7],[6,0,7],[6,7,7],[6,7,6],[7,7,6],[7,0,6],[7,0,5],[7,1,5],[6,1,5],[6,1,4],[6,0,4],[6,7,4],[6,7,5],[6,6,5],[7,6,5],[7,6,4],[7,7,4],[7,7,5],[0,7,5],[0,7,6],[0,7,7],[7,7,7],[7,6,7],[7,5,7],[6,5,7],[6,5,6],[7,5,6],[0,5,6],[0,5,7],[0,4,7],[0,4,6],[0,3,6],[0,2,6],[0,2,5],[0,1,5],[0,1,6],[0,1,7],[0,2,7],[0,2,0],[1,2,0],[2,2,0],[2,3,0],[2,3,1],[2,2,1],[2,2,2],[2,1,2],[2,1,1],[3,1,1],[3,1,2],[3,1,3],[3,2,3],[3,2,2],[3,2,1],[3,3,1],[3,3,2],[3,4,2],[2,4,2],[2,3,2],[2,3,3],[2,2,3],[2,2,4],[2,2,5],[2,1,5],[2,1,6],[1,1,6],[1,1,7],[1,2,7],[1,3,7],[1,4,7],[2,4,7],[2,5,7],[3,5,7],[3,5,0],[4,5,0],[4,5,7],[5,5,7],[5,5,6],[5,5,5],[5,5,4],[5,5,3],[5,4,3],[5,4,4],[5,3,4],[4,3,4],[4,4,4],[3,4,4],[3,4,3],[3,5,3],[3,5,2],[2,5,2],[1,5,2],[1,4,2],[1,4,3],[2,4,3],[2,4,4],[1,4,4],[1,3,4],[1,2,4],[1,2,5],[1,2,6],[1,3,6],[1,3,5],[2,3,5],[2,3,4],[3,3,4],[3,3,3],[4,3,3],[4,3,2],[4,4,2],[4,4,3],[4,5,3],[4,5,2],[4,6,2],[4,7,2],[4,0,2],[4,0,3],[5,0,3],[5,0,2],[5,0,1],[4,0,1],[4,0,0],[5,0,0],[5,1,0],[6,1,0],[7,1,0],[0,1,0],[0,1,1],[7,1,1],[7,2,1],[7,3,1],[7,4,1],[6,4,1],[6,5,1],[6,5,2],[6,4,2],[6,3,2],[6,2,2],[6,2,1],[6,3,1],[5,3,1],[5,3,0],[5,2,0],[6,2,0],[6,3,0],[6,4,0],[6,4,7],[6,4,6],[6,3,6],[6,3,7],[5,3,7],[5,2,7],[4,2,7],[4,3,7],[4,3,0],[4,3,1],[4,2,1],[4,2,2],[5,2,2],[5,2,3],[5,3,3],[5,3,2],[5,4,2],[5,4,1],[5,5,1],[5,6,1],[5,6,0],[4,6,0],[4,6,1],[4,5,1],[4,4,1],[3,4,1],[2,4,1],[2,4,0],[2,5,0],[1,5,0],[1,5,1],[1,4,1],[1,3,1],[0,3,1],[0,4,1],[0,5,1],[0,6,1],[1,6,1],[1,7,1],[1,0,1],[1,1,1],[1,1,0],[1,0,0],[1,0,7],[1,7,7],[1,7,6],[2,7,6],[2,0,6],[1,0,6],[0,0,6],[0,0,7],[7,0,7],[7,1,7],[6,1,7],[6,2,7],[6,2,6],[6,2,5],[7,2,5],[7,2,4],[7,3,4],[6,3,4],[6,3,3],[6,4,3],[7,4,3],[7,4,2],[7,3,2],[7,2,2],[0,2,2],[0,3,2],[1,3,2],[1,2,2],[1,2,3],[1,3,3],[0,3,3],[7,3,3]],S="HHPHPPHPHHPPHPPHPHPPPPHPPHHHPHHPPHPPPPHHHPPHPPPPPHPPHHHHPHHPHHPHPPHHHHPHHPHPHPHPPHHHHHHPPPPPHHHPPHHHPHHPHHPPPHPPHPPHHHPHPPHPHPPPPPHHPPHHHHHHHPPPHHHPHPPPPHPHHPHPHPHPPHHPHPPHPHHPHPPHPPPHPHPHHHPHPPPPPPHPPHPPPHPPPHHHHPHHPPHHHPPHHHHPHHPPPPHPHPPHHHHHPHPPHHPHPPHPHHHHHPHPPPHPHPHPPHHHHHPHPPPPHHHHHHHPPHHPPHPH",L=8;
+const cv=document.getElementById("box"),g=cv.getContext("2d"),W=cv.width,H=cv.height;document.getElementById("ro").textContent="300 beads · 8×8×8 torus · −230 · 41 contacts across seams · torus ceiling −301";
+let yaw=.55,pitch=.45,drag=null,auto=true;
+cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];auto=false};window.onpointerup=()=>drag=null;
+window.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch+=(e.clientY-drag[1])*.01;drag=[e.clientX,e.clientY]};
+function frame(){if(auto)yaw+=.003;g.clearRect(0,0,W,H);const s=60,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const pr=(x,y,z)=>{x=(x-3.5)*s;y=(y-3.5)*s;z=(z-3.5)*s;const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=1400/(1400+Z2);return [W/2+X*k,H/2-Y*k,Z2,k]};
+ const it=[];const E=[-.5,7.5];
+ for(const a of E)for(const b of E){it.push({z:1e9,k:"e",p:[pr(-.5,a,b),pr(7.5,a,b)]},{z:1e9,k:"e",p:[pr(a,-.5,b),pr(a,7.5,b)]},{z:1e9,k:"e",p:[pr(a,b,-.5),pr(a,b,7.5)]})}
+ for(let i=1;i<C.length;i++){const a=C[i-1],b=C[i];const d=[0,1,2].map(k=>b[k]-a[k]);const wrap=d.some(v=>Math.abs(v)>1);
+  if(!wrap){const A=pr(...a),B=pr(...b);it.push({z:(A[2]+B[2])/2,k:"b",p:[A,B]})}
+  else{const u=d.map(v=>Math.abs(v)>1?-Math.sign(v)*.5:0);const A=pr(...a),A2=pr(a[0]+u[0],a[1]+u[1],a[2]+u[2]),B=pr(...b),B2=pr(b[0]-u[0],b[1]-u[1],b[2]-u[2]);
+   it.push({z:(A[2]+A2[2])/2,k:"w",p:[A,A2]},{z:(B[2]+B2[2])/2,k:"w",p:[B,B2]})}}
+ C.forEach((p,i)=>{const P=pr(...p);it.push({z:P[2]-.5,k:"o",p:[P],h:S[i]=="H"})});
+ it.sort((p,q)=>q.z-p.z);
+ for(const o of it){if(o.k=="o"){const [x,y,,k]=o.p[0],R=17*k,gr=g.createRadialGradient(x-R*.4,y-R*.4,R*.1,x,y,R);if(o.h){gr.addColorStop(0,"#6a5a52");gr.addColorStop(1,"#1d1a16")}else{gr.addColorStop(0,"#fffaf0");gr.addColorStop(1,"#cdbf9f")}g.beginPath();g.arc(x,y,R,0,7);g.fillStyle=gr;g.fill();g.strokeStyle="rgba(29,26,22,.35)";g.lineWidth=.8;g.stroke();continue}
+  g.beginPath();g.moveTo(o.p[0][0],o.p[0][1]);g.lineTo(o.p[1][0],o.p[1][1]);
+  g.strokeStyle=o.k=="e"?"rgba(29,26,22,.18)":o.k=="w"?"#b8281e":"#1d1a16";g.lineWidth=o.k=="e"?1.2:o.k=="w"?6*o.p[0][3]:6*o.p[0][3];g.stroke()}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script></body></html>

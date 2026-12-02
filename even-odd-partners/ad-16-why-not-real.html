@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advertisement · Why Not Real</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 16</span><span>A frank word from the firm</span></div>
+ <h1>Why we don't fold <i>real</i> proteins.</h1>
+ <p class="dek">Three real sequences. Three signed folds. None of them is the real shape, and here is exactly why.</p>
+ <div class="hero" style="max-width:760px"><span class="orn">3D, live · drag to turn</span><canvas id="fold" width="1400" height="900"></canvas></div>
+ <div class="pick"><button data-k="trp" class="on">Trp-cage · 20</button><button data-k="ins">Insulin B · 30</button><button data-k="vil">Villin · 35</button></div>
+ <div class="readout" id="ro"></div>
+ <p class="cap" style="margin-top:8px">Real sequences, turned into H and P by one rule, folded and signed. These are true answers to the toy, and wrong answers to biology.</p>
+ <div class="cols">
+  <p>We were asked why not. The honest answer has three parts, and the firm beats none of them yet.</p>
+  <p><span class="n">1.</span><b>Our judge is perfect. Nature's isn't written down.</b> In our model the score <i>is</i> the rules: count the touching sticky pairs, done. Patricia can check it exactly. In a real protein the score is physics. Thousands of small pushes and pulls, plus water, nearly cancel, and what's left over decides the shape. Nobody has that score exactly. A referee is only as good as the rulebook she holds.</p>
+  <p><span class="n">2.</span><b>Twenty letters, not two.</b> To fold the real Trp-cage we had to call each letter sticky or plain. The rule calls tryptophan plain, yet the real protein wraps its whole core around one tryptophan. The shape was lost before the search began.</p>
+  <p><span class="n">3.</span><b>No grid in nature.</b> The real Trp-cage starts with a helix, a spiral that turns every 3.6 beads. A cube grid only bends at right angles. It can't make that spiral at all.</p>
+  <p><span class="n">4.</span><b>No ceiling, no proof.</b> Our proofs come from counting on a grid. In smooth space with a fuzzy score there's nothing to count, so nobody can prove a real fold is the best. The ground truth is an experiment, not a theorem.</p>
+  <p><span class="n">5.</span><b>And a lesson we paid for.</b> Our first translator turned histidine's letter, H, back into "plain." Every protein came out all-plain, and the firm signed and "proved" all three. Every check passed. The firm checks folds, not inputs.</p>
+ </div>
+ <div class="lower">
+  <div class="spec"><h3>The record</h3>
+   <table>
+    <tr><td>Trp-cage: −2, best possible in the toy</td><td>by hand <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Insulin B: −13 against −17</td><td>gap 4 <span class="st AMB">AMBER</span></td></tr>
+    <tr><td>Villin HP35: −13 against −18</td><td>gap 5 <span class="st AMB">AMBER</span></td></tr>
+    <tr><td>Any of these is the real shape</td><td>no <span class="st DEAD">DEAD</span></td></tr>
+    <tr><td>Translator v0, histidine bug</td><td>buried <span class="st DEAD">DEAD</span></td></tr>
+    <tr><td>Exact judge for real physics</td><td>nobody has one <span class="st AMB">AMBER</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>Lemon</h3>
+   <div class="big">All P.</div>
+   <p>Three real proteins came out as nothing but plain beads, scored zero, and were "proven best." Every check in the building passed.</p>
+   <p>We buried that translator and kept the tombstone. The checks were right about what they were handed. Nobody checked what they were handed.</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>Our game has <b>two</b> kinds of beads and a <b>grid</b> like graph paper. The rule is simple: sticky beads touching = points. Because the rule is simple, we can check every answer perfectly, and sometimes prove nobody can ever do better.</p>
+  <p>A real protein has <b>twenty</b> kinds of beads. They can bend any way, not just at right angles, and they float in water that pushes and pulls on everything. The real rule is a giant pile of tiny pushes and pulls that almost cancel out, and nobody knows the pile exactly.</p>
+  <p>So when we put a real protein into our game, we have to squash its twenty kinds into two and pin it to graph paper. The game folds it perfectly. It just isn't the real protein anymore. It's a drawing of it.</p>
+  <p>And we learned something: our helper that squashed the letters made a mistake, and every checker still said "looks great!" Checkers only check what they're given.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ A checker for the input: does the H/P chain match the sequence it came from?</label>
+  <label>☐ Twenty letters on the grid: a full contact table instead of sticky/plain</label>
+  <label>☐ Off the grid: smooth angles, so a helix becomes possible</label>
+  <div class="ledger">LEDGER · this issue: ~6 working calls, 1 bug buried · real_to_hp.sh, README v0+11 · posted to the bench</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>We fold puzzles shaped like proteins, and prove our answers.</small></div>
+  <div class="fine">The folds and scores are real runs, signed in the house language. The sequences are real proteins; their H/P versions are a deliberately lossy translation. Bead shading and the slow turn are ornament. An HP lattice model is a logic benchmark, not a physical model of a protein.</div>
+ </div>
+</article>
+<script>
+const F={"trp":{"c":[[64,16,62],[63,16,62],[63,16,61],[63,17,61],[62,17,61],[62,17,62],[63,17,62],[63,17,63],[64,17,63],[65,17,63],[65,17,64],[65,17,65],[65,16,65],[66,16,65],[66,15,65],[65,15,65],[65,14,65],[65,14,64],[66,14,64],[66,14,65]],"e":-2,"s":"PHPHPPHPPPPPPPPPPPPP","t":"Trp-cage \u00b7 20 \u00b7 \u22122 \u00b7 best by hand (only 2 H pairs can ever touch)"},"ins":{"c":[[68,110,96],[68,110,95],[68,111,95],[68,111,96],[67,111,96],[67,110,96],[67,110,95],[67,110,94],[68,110,94],[69,110,94],[69,110,95],[69,109,95],[69,109,96],[68,109,96],[68,108,96],[69,108,96],[69,108,95],[68,108,95],[68,109,95],[68,109,94],[68,108,94],[67,108,94],[67,109,94],[67,109,95],[67,109,96],[66,109,96],[66,108,96],[66,108,95],[66,107,95],[66,107,96]],"e":-13,"s":"HHPPPHHPPPHHPHHPHHHPPPPHHPPPPP","t":"Insulin B chain \u00b7 30 \u00b7 \u221213 \u00b7 ceiling \u221217"},"vil":{"c":[[15,5,56],[15,5,55],[15,6,55],[14,6,55],[14,6,56],[15,6,56],[16,6,56],[16,5,56],[16,4,56],[17,4,56],[17,4,55],[17,5,55],[17,5,54],[17,6,54],[17,6,55],[17,6,56],[17,5,56],[17,5,57],[17,4,57],[16,4,57],[15,4,57],[15,4,56],[15,4,55],[14,4,55],[14,3,55],[14,3,56],[14,4,56],[14,5,56],[14,5,57],[14,5,58],[14,4,58],[15,4,58],[15,5,58],[15,5,57],[16,5,57]],"e":-13,"s":"HPPPPHPHHHPHPPPHHHPHPHPPPPPHPPPPPHH","t":"Villin headpiece \u00b7 35 \u00b7 \u221213 \u00b7 ceiling \u221218"}};
+const cv=document.getElementById("fold"),g=cv.getContext("2d"),W=cv.width,H=cv.height,ro=document.getElementById("ro");
+let cur="trp",yaw=.6,pitch=.45,drag=null,auto=true;
+document.querySelectorAll(".pick button").forEach(b=>b.onclick=()=>{cur=b.dataset.k;document.querySelectorAll(".pick button").forEach(x=>x.classList.toggle("on",x==b))});
+cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];auto=false};window.onpointerup=()=>drag=null;
+window.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch+=(e.clientY-drag[1])*.01;drag=[e.clientX,e.clientY]};
+function frame(){const f=F[cur],c=f.c,n=c.length;if(auto)yaw+=.004;
+ const m=[0,1,2].map(k=>c.reduce((s,p)=>s+p[k],0)/n);let r=0;c.forEach(p=>{r=Math.max(r,Math.hypot(p[0]-m[0],p[1]-m[1],p[2]-m[2]))});
+ const u=Math.min(W,H)*.36/Math.max(r,1.5),cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const P=c.map(p=>{const x=p[0]-m[0],y=p[1]-m[1],z=p[2]-m[2];const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=8/(8+Z2/Math.max(r,1.5)*2.2);return [W/2+X*u*k,H/2-Y*u*k,Z2,k]});
+ g.clearRect(0,0,W,H);const key=q=>q.join(","),at={};c.forEach((p,i)=>at[key(p)]=i);
+ const items=[];for(let i=1;i<n;i++)items.push([(P[i][2]+P[i-1][2])/2,"b",i-1,i]);
+ for(let i=0;i<n;i++){if(f.s[i]!="H")continue;for(const d of [[1,0,0],[0,1,0],[0,0,1]]){const j=at[key([c[i][0]+d[0],c[i][1]+d[1],c[i][2]+d[2]])];if(j!==undefined&&Math.abs(j-i)>1&&f.s[j]=="H")items.push([(P[i][2]+P[j][2])/2,"c",i,j])}}
+ for(let i=0;i<n;i++)items.push([P[i][2]-.01,"o",i]);items.sort((a,b)=>b[0]-a[0]);
+ for(const it of items){if(it[1]=="o"){const [x,y,,k]=P[it[2]],R=u*.27*k,h=f.s[it[2]]=="H";const gr=g.createRadialGradient(x-R*.4,y-R*.4,R*.1,x,y,R);
+   if(h){gr.addColorStop(0,"#6a5a52");gr.addColorStop(1,"#1d1a16")}else{gr.addColorStop(0,"#fffaf0");gr.addColorStop(1,"#cdbf9f")}
+   g.beginPath();g.arc(x,y,R,0,7);g.fillStyle=gr;g.fill();g.strokeStyle="rgba(29,26,22,.6)";g.lineWidth=1.2;g.stroke()}
+  else{const a=P[it[2]],b=P[it[3]];g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);
+   if(it[1]=="b"){g.strokeStyle="#1d1a16";g.lineWidth=u*.12*a[3];g.setLineDash([])}else{g.strokeStyle="rgba(184,40,30,.85)";g.lineWidth=u*.05*a[3];g.setLineDash([u*.08,u*.06])}g.stroke();g.setLineDash([])}}
+ ro.textContent=f.t;requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script></body></html>

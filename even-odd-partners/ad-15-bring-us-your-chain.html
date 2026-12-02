@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advertisement · Bring Us Your Chain</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 15</span><span>Now taking any chain</span></div>
+ <h1>Bring us <i>your</i> chain.</h1>
+ <p class="dek">Until today we folded one necklace. Now we fold any you write down, and when we've done the best that can ever be done, we can prove it.</p>
+ <div class="hero" style="max-width:760px"><span class="orn">3D, live · drag to turn</span><canvas id="fold" width="1400" height="900"></canvas></div>
+ <div class="pick"><button data-k="cube27" class="on">27 · proven</button><button data-k="cube64">64 · proven</button><button data-k="rand100">100 · random</button></div>
+ <div class="readout" id="ro"></div>
+ <p class="cap" style="margin-top:8px">Dark beads are H, the ones that hate water; pale beads are P. Red threads are the contacts the score counts. These are the actual folds, as signed by the second referee.</p>
+ <div class="cols">
+  <p>Yesterday the firm folded exactly one chain, the 731-bead N1, because the Runner had it built in. Today you hand it a string of <b>H</b>s and <b>P</b>s, any length up to a thousand, and the whole line goes to work.</p>
+  <p><span class="n">1.</span><b>The Runner proposes.</b> Same engine, same pull moves, now with a <i>--seq</i> option. Without one, it still runs N1 exactly as before.</p>
+  <p><span class="n">2.</span><b>The Second Referee signs or refuses.</b> Hand-written in the house language and unchanged. Only the chain's length and letters are swapped in. A claim inflated by one, a bead nudged, two beads on one cell: three forgeries, three refusals.</p>
+  <p><span class="n">3.</span><b>The Bounder names the ceiling.</b> When the signed score meets it, the argument is over. The 27-bead all-H chain folded into a 3×3×3 cube, and the 64-bead one into a 4×4×4 cube. Both are <b>proven best</b>.</p>
+  <p><span class="n">4.</span><b>We sat it for an exam first.</b> Twelve small chains whose true best is known exactly. Half a second each. Twelve hits.</p>
+  <p><span class="n">5.</span><b>Where it isn't finished.</b> On a random 100-bead chain the best signed score is −57 against a ceiling of −66. Either the search is short or the ceiling is loose, and nothing on the bench can yet say which. Longer runs still help: 30 seconds beat 6.</p>
+ </div>
+ <div class="lower">
+  <div class="spec"><h3>The record</h3>
+   <table>
+    <tr><td>Small chains, exact best known</td><td>12 of 12 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>All-H 27 → 3×3×3 cube</td><td>−28 = ceiling <span class="st LIT">PROVEN</span></td></tr>
+    <tr><td>All-H 64 → 4×4×4 cube</td><td>−81 = ceiling <span class="st LIT">PROVEN</span></td></tr>
+    <tr><td>Forgeries refused by the second referee</td><td>3 of 3 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Random 100</td><td>−57 vs −66 <span class="st AMB">AMBER</span></td></tr>
+    <tr><td>Random 300</td><td>−235 vs −299 <span class="st AMB">AMBER</span></td></tr>
+    <tr><td>Real proteins</td><td>not this model <span class="st DEAD">DEAD</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>Lemon</h3>
+   <div class="big">Two letters.</div>
+   <p>A real protein has twenty kinds of bead, bends at any angle, and lives in water. Ours has two kinds, sits on a grid, and lives in arithmetic.</p>
+   <p>We fold <i>puzzles shaped like</i> proteins, and we prove our answers. Nobody who folds the real thing can say that second part.</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>Before today, our team could only fold <b>one</b> necklace. Now you can make your own necklace out of two kinds of beads, sticky ones (H) and plain ones (P), and the team will fold it into a tight little ball on a grid.</p>
+  <p>The sticky beads want to touch each other. Every time two sticky beads touch, that's a point. The Runner tries lots of ways to scrunch it up, and the Second Referee counts the points to make sure nobody cheated.</p>
+  <p>Then the Bounder says "you can't possibly get more than <i>this</i> many points." When the team gets exactly that many, we <b>know</b> it's the best ball anybody could ever make. That happened with the all-sticky necklaces: they made perfect cubes, like a Rubik's cube.</p>
+  <p>With mixed necklaces we get close but can't prove it's the best yet. And these are toy necklaces, not real body proteins. Real ones have twenty kinds of beads and aren't stuck to a grid.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Send us your chain: any string of H and P, up to 1,000 beads</label>
+  <label>☐ Close a gap: a shape-aware Bounder, or a longer Runner leg, on the random 100</label>
+  <label>☐ Make Patricia, the archivist and the publisher take any chain too</label>
+  <div class="ledger">LEDGER · this issue: ~11 working calls, 0 wasted · runner --seq, fold_any.sh · posted to the bench</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>Folding any chain. Proving what we can.</small></div>
+  <div class="fine">The folds, scores and ceilings are real runs, signed and bounded in the house language. Bead shading, the slow turn and the paper are ornament. An HP lattice model is a logic benchmark, not a physical model of a protein.</div>
+ </div>
+</article>
+<script>
+const F={"cube27":{"c":[[112,27,107],[112,27,108],[113,27,108],[114,27,108],[114,26,108],[113,26,108],[112,26,108],[112,26,107],[113,26,107],[113,26,106],[112,26,106],[112,27,106],[112,28,106],[112,28,107],[112,28,108],[113,28,108],[114,28,108],[114,28,107],[114,28,106],[114,27,106],[114,26,106],[114,26,107],[114,27,107],[113,27,107],[113,27,106],[113,28,106],[113,28,107]],"e":-28,"s":"HHHHHHHHHHHHHHHHHHHHHHHHHHH","t":"All-H \u00b7 27 beads \u00b7 \u221228 \u00b7 ceiling \u221228 \u00b7 PROVEN BEST"},"cube64":{"c":[[47,49,28],[47,50,28],[48,50,28],[48,49,28],[49,49,28],[49,50,28],[49,50,27],[49,49,27],[49,49,26],[49,49,25],[48,49,25],[48,50,25],[48,51,25],[49,51,25],[49,50,25],[49,50,26],[49,51,26],[48,51,26],[48,51,27],[49,51,27],[49,51,28],[48,51,28],[47,51,28],[46,51,28],[46,51,27],[47,51,27],[47,50,27],[46,50,27],[46,50,28],[46,49,28],[46,48,28],[47,48,28],[47,48,27],[47,49,27],[47,49,26],[47,49,25],[47,50,25],[46,50,25],[46,51,25],[47,51,25],[47,51,26],[46,51,26],[46,50,26],[47,50,26],[48,50,26],[48,50,27],[48,49,27],[48,48,27],[48,48,28],[49,48,28],[49,48,27],[49,48,26],[49,48,25],[48,48,25],[47,48,25],[46,48,25],[46,49,25],[46,49,26],[46,49,27],[46,48,27],[46,48,26],[47,48,26],[48,48,26],[48,49,26]],"e":-81,"s":"HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH","t":"All-H \u00b7 64 beads \u00b7 \u221281 \u00b7 ceiling \u221281 \u00b7 PROVEN BEST"},"rand100":{"c":[[106,33,29],[106,34,29],[106,34,28],[106,33,28],[107,33,28],[107,33,29],[107,32,29],[106,32,29],[105,32,29],[105,32,30],[105,32,31],[104,32,31],[104,32,30],[104,33,30],[105,33,30],[105,33,31],[106,33,31],[106,33,30],[106,34,30],[106,35,30],[105,35,30],[105,35,29],[105,34,29],[105,33,29],[104,33,29],[104,32,29],[103,32,29],[103,32,30],[103,31,30],[104,31,30],[104,31,31],[105,31,31],[105,30,31],[105,30,32],[106,30,32],[106,30,31],[106,31,31],[106,31,32],[106,32,32],[106,32,31],[107,32,31],[107,32,32],[107,33,32],[107,33,31],[107,33,30],[107,32,30],[106,32,30],[106,31,30],[105,31,30],[105,31,29],[104,31,29],[103,31,29],[103,30,29],[104,30,29],[104,30,30],[105,30,30],[106,30,30],[107,30,30],[108,30,30],[108,30,31],[108,29,31],[107,29,31],[107,29,30],[106,29,30],[106,29,29],[106,30,29],[107,30,29],[107,31,29],[106,31,29],[106,31,28],[105,31,28],[105,31,27],[106,31,27],[106,32,27],[106,32,28],[107,32,28],[107,31,28],[108,31,28],[108,30,28],[107,30,28],[106,30,28],[106,30,27],[105,30,27],[105,30,28],[105,30,29],[105,29,29],[105,29,28],[104,29,28],[104,30,28],[103,30,28],[103,31,28],[104,31,28],[104,31,27],[104,32,27],[105,32,27],[105,32,28],[105,33,28],[104,33,28],[104,32,28],[103,32,28]],"e":-57,"s":"HPHHPPPHHHHPHPHPPHPPPPPHPHPPPHPHPPPPHPPHPPPPPPHHHHHPPHPHHPPPPPPPPHPPHHHPPPHPPPPPHPPPHPPPHPPHPPPHHPHP","t":"Random \u00b7 100 beads \u00b7 \u221257 \u00b7 ceiling \u221266 \u00b7 gap 9"}};
+const cv=document.getElementById("fold"),g=cv.getContext("2d"),W=cv.width,H=cv.height,ro=document.getElementById("ro");
+let cur="cube27",yaw=.6,pitch=.45,drag=null,auto=true;
+document.querySelectorAll(".pick button").forEach(b=>b.onclick=()=>{cur=b.dataset.k;document.querySelectorAll(".pick button").forEach(x=>x.classList.toggle("on",x==b))});
+cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];auto=false};window.onpointerup=()=>drag=null;
+window.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch+=(e.clientY-drag[1])*.01;drag=[e.clientX,e.clientY]};
+function frame(){const f=F[cur],c=f.c,n=c.length;if(auto)yaw+=.004;
+ const m=[0,1,2].map(k=>c.reduce((s,p)=>s+p[k],0)/n);let r=0;c.forEach(p=>{r=Math.max(r,Math.hypot(p[0]-m[0],p[1]-m[1],p[2]-m[2]))});
+ const u=Math.min(W,H)*.36/Math.max(r,1.5),cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const P=c.map(p=>{const x=p[0]-m[0],y=p[1]-m[1],z=p[2]-m[2];const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=8/(8+Z2/Math.max(r,1.5)*2.2);return [W/2+X*u*k,H/2-Y*u*k,Z2,k]});
+ g.clearRect(0,0,W,H);const key=q=>q.join(","),at={};c.forEach((p,i)=>at[key(p)]=i);
+ const items=[];for(let i=1;i<n;i++)items.push([(P[i][2]+P[i-1][2])/2,"b",i-1,i]);
+ for(let i=0;i<n;i++){if(f.s[i]!="H")continue;for(const d of [[1,0,0],[0,1,0],[0,0,1]]){const j=at[key([c[i][0]+d[0],c[i][1]+d[1],c[i][2]+d[2]])];if(j!==undefined&&Math.abs(j-i)>1&&f.s[j]=="H")items.push([(P[i][2]+P[j][2])/2,"c",i,j])}}
+ for(let i=0;i<n;i++)items.push([P[i][2]-.01,"o",i]);items.sort((a,b)=>b[0]-a[0]);
+ for(const it of items){if(it[1]=="o"){const [x,y,,k]=P[it[2]],R=u*.27*k,h=f.s[it[2]]=="H";const gr=g.createRadialGradient(x-R*.4,y-R*.4,R*.1,x,y,R);
+   if(h){gr.addColorStop(0,"#6a5a52");gr.addColorStop(1,"#1d1a16")}else{gr.addColorStop(0,"#fffaf0");gr.addColorStop(1,"#cdbf9f")}
+   g.beginPath();g.arc(x,y,R,0,7);g.fillStyle=gr;g.fill();g.strokeStyle="rgba(29,26,22,.6)";g.lineWidth=1.2;g.stroke()}
+  else{const a=P[it[2]],b=P[it[3]];g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);
+   if(it[1]=="b"){g.strokeStyle="#1d1a16";g.lineWidth=u*.12*a[3];g.setLineDash([])}else{g.strokeStyle="rgba(184,40,30,.85)";g.lineWidth=u*.05*a[3];g.setLineDash([u*.08,u*.06])}g.stroke();g.setLineDash([])}}
+ ro.textContent=f.t;requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script></body></html>
