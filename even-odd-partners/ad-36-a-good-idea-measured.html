@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advertisement · A Good Idea, Measured</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 36</span><span>We tested our own advice</span></div>
+ <h1>Our advice was to tidy the core early. <i>It made every run worse.</i> Patience made one better.</h1>
+ <p class="dek">We'd told ourselves to steer the search toward neater clumps. First the arithmetic showed half the advice was empty. Then the experiment showed the other half was wrong. A long run from our best fold found two more points.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D, live · drag to turn</span><canvas id="exp" width="1500" height="900"></canvas></div>
+ <p class="cap" style="margin-top:8px">Sixteen runs of 15 seconds: four strengths of the tidiness nudge, the same four starting seeds each. Height is contacts found, measured up from 220. The gold row at the back is four 60-second runs continued from our −241 fold.</p>
+ <div class="cols">
+  <p><span class="n">1.</span><b>Half the advice was a no-op.</b> Counting faces, the score is fixed by how much skin the sticky clump has. So "punish untidy skin" just means "score more points", which is what the Runner already does. We caught that on paper, before building anything.</p>
+  <p><span class="n">2.</span><b>The other half was a real idea:</b> early in each run, discourage sticky beads from facing empty space, so plain beads get pulled in to wrap the clump, then let the nudge fade to nothing. We built it and checked its bookkeeping against a full recount every time.</p>
+  <p><span class="n">3.</span><b>It lost, at every strength.</b> No nudge averaged 232.75. The nudges averaged 226.75, 229.75 and 223.75. Wrapping the clump early crowds it, and the run spends its time undoing the crowd.</p>
+  <p><span class="n">4.</span><b>What worked was patience.</b> Four one-minute runs, each starting from our best fold. One of them found −243. Three judges counted it the same way, the record took it, and the gap is now 58.</p>
+  <p><span class="n">5.</span><b>And the new fold explains itself.</b> It has less empty skin (61 → 44) and more crowded skin (67 → 80). It got better by letting plain beads fill the holes late, the opposite of what we tried to force early.</p>
+ </div>
+ <div class="lower">
+  <div class="spec"><h3>The experiment</h3>
+   <table>
+    <tr><td>"Punish untidy skin"</td><td>a no-op, by arithmetic <span class="st DEAD">DEAD</span></td></tr>
+    <tr><td>Empty-face nudge, 3 strengths</td><td>worse every time <span class="st DEAD">DEAD</span></td></tr>
+    <tr><td>Bookkeeping vs full recount</td><td>exact, every thread <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Long runs from −241</td><td>−243 on 1 of 4 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>−243: three judges, sealed</td><td>243, 243, 243 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Gap to the ceiling</td><td>60 → 58 <span class="st AMB">AMBER</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>Lemon</h3>
+   <div class="big">223.75.</div>
+   <p>The average of our best-sounding idea at full strength. Nine points worse than doing nothing.</p>
+   <p>We wrote the idea down last issue with real confidence. Confidence isn't a measurement. We buried it with its numbers on the stone.</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>We had an idea: tell the scruncher, early on, "don't leave sticky beads out in the open", so the plain beads would wrap around them like a blanket.</p>
+  <p>We tried it lots of times. It made things <b>worse</b> every time. Wrapping the blanket too early got everything tangled, and the scruncher spent its time untangling.</p>
+  <p>Then we tried something simpler: start from our best shape and just keep trying for longer. That found a better shape, 243 points! And when we looked at it, the plain beads <i>had</i> filled in the holes, just later, by themselves.</p>
+  <p>Sometimes the best help is to wait.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ More patience: longer runs from −243, with more seeds</label>
+  <label>☐ The skin audit on the 731-bead necklace in the open box</label>
+  <label>☐ A late nudge instead of an early one: fill holes only near the end</label>
+  <div class="ledger">LEDGER · this issue: ~9 working calls · one idea checked on paper, one built and measured, −243 found, judged and sealed · posted to the bench</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>We test our own advice. Some of it loses.</small></div>
+  <div class="fine">Every height is a real run's best, copied from its output; −243 was judged three ways in the house language and sealed. Bars, the gold row's colour and the turn are ornament.</div>
+ </div>
+</article>
+<script>
+const D={"weights": ["none", "0.25", "0.5", "1.0"], "rows": [[234, 233, 232, 232], [231, 226, 227, 223], [230, 229, 229, 231], [225, 221, 221, 228]], "long": [243, 241, 241, 241]};const cv=document.getElementById("exp"),g=cv.getContext("2d"),W=cv.width,H=cv.height;let yaw=-.25,pitch=.28,drag=null,auto=true;
+cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];auto=false};window.onpointerup=()=>drag=null;
+window.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch+=(e.clientY-drag[1])*.01;drag=[e.clientX,e.clientY]};
+function frame(ts){if(auto)yaw=-.25+.15*Math.sin(ts/3400);g.clearRect(0,0,W,H);const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const pr=(x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=1500/(1500+Z2);return [W/2+60+X*k,H/2+170-Y*k,Z2,k]};
+ const faces=[],labels=[];const rows=D.rows.concat([D.long]);
+ rows.forEach((row,r)=>{row.forEach((v,c)=>{const x=(r-2)*270+(c-1.5)*56,z=0,h=(v-220)*11,w=24;const q=(a,b,cc)=>pr(x+a*w,b*h,z+cc*w);
+  const col=r==4?"#d9a335":(r==0?"#2a241f":"#8f8a82");const best=r==4&&v==243;
+  const fs=[[[q(-1,0,1),q(1,0,1),q(1,1,1),q(-1,1,1)],.9],[[q(1,0,-1),q(1,0,1),q(1,1,1),q(1,1,-1)],.7],[[q(-1,1,-1),q(1,1,-1),q(1,1,1),q(-1,1,1)],1.15]];
+  faces.push({bar:fs,col:best?"#b8281e":col,z:pr(x,0,z)[2]});
+  const tp=pr(x,h+18,z);labels.push({p:tp,t:"−"+v})});
+  const lp=pr((r-2)*270,-34,0);labels.push({p:lp,t:r==4?"60 s from −241":"nudge "+D.weights[r],row:1})});
+ faces.sort((a,b)=>b.z-a.z);for(const B of faces){for(const [qq,f] of B.bar){g.beginPath();qq.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fillStyle=B.col;g.globalAlpha=Math.min(1,.5+.45*f);g.fill();g.globalAlpha=1;g.strokeStyle="rgba(243,234,214,.35)";g.stroke()}}
+ for(const l of labels){g.font=l.row?"italic 22px Georgia,serif":"16px Georgia,serif";g.fillStyle="#1d1a16";g.textAlign="center";g.fillText(l.t,l.p[0],l.p[1])}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script></body></html>
