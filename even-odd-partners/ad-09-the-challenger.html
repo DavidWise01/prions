@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advertisement · The Challenger</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>No. 9 · Tuesday, December 1</span></div>
+ <h1>We hired a forger to break our own books. <i>He got one past us. Once.</i></h1>
+ <p class="dek">Meet the Challenger: a red team written by hand in the house language, whose only job is to lie to the Archivist and see what sticks.</p>
+ <div class="hero"><span class="orn">illustration · nine real trials, two versions · shading is ornament</span><canvas id="fold" width="1240" height="600"></canvas>
+ <div class="cap">Back row: the Archivist as first written. Front row: after the repair. Cream blocks are frauds she caught, the one red block got through, and the green block is the genuine fold she rightly accepted. Drag to turn.</div></div>
+ <div class="cols">
+  <p>A ledger nobody attacks is a ledger nobody has tested. So we built a professional liar and pointed him at our own books.</p>
+  <p><span class="n">1.</span><b>He brings nine cases.</b> One honest fold, and eight frauds: a padded score, a bead flung out of bounds, the whole chain slid onto a forbidden row, a stretched bond, two beads squeezed into one cell with every bond still legal, the same fold filed twice, its mirror image, and a doctored ledger header.</p>
+  <p><span class="n">2.</span><b>He fits in one run.</b> A full fold costs half the house's step allowance, so he works on the first 60 beads. The first 60 beads of a legal fold are a legal fold, and the Archivist's checks run the same at any length. Nine trials, about half a million steps.</p>
+  <p><span class="n">3.</span><b>He found a hole.</b> He wrote a best score fifty points better than anything ever filed into the ledger header, then filed the next fold normally. The seal came out identical. The forgery was invisible.</p>
+  <p><span class="n">4.</span><b>We fixed it the house way.</b> The original Archivist stays frozen, exactly as written. A new edition, v0+1, folds a fingerprint of the entire ledger it receives into the seal before every filing. The doctored header now changes the seal. <b>Eight for eight.</b> The cost: 472 extra steps per fold.</p>
+  <p><span class="n">5.</span><b>He also caught himself.</b> His first version of the edge-slide fraud was a plain, legal shift. The Archivist accepted it, and she was right. A red team needs known-bads of its own, so the bad one was rewritten and buried with a tombstone.</p>
+ </div>
+ <div class="lower">
+  <div class="spec"><h3>The scorecard</h3>
+   <table>
+    <tr><td>Genuine fold accepted</td><td>yes, both editions <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Frauds caught, original Archivist</td><td>7 of 8 <span class="st DEAD">HOLE</span></td></tr>
+    <tr><td>Frauds caught, edition v0+1</td><td>8 of 8 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Steps for all nine trials</td><td>≈ 550,000 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Cost of the repair, full fold</td><td>+472 steps <span class="st LIT">LIT</span></td></tr>
+    <tr><td>A forger who reseals everything after</td><td>not stoppable inside <span class="st AMB">AMBER</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>The fine print, in large type</h3>
+   <div class="big">Keep a copy.</div>
+   <p>No chain of seals can stop a forger who rewrites every later page and reseals them all. The only defence is a seal held somewhere the forger can't reach.</p>
+   <p>Publish the seal. Then the books can't lie quietly.</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>The Challenger is a friendly trickster. His whole job is to fool our librarian, so we find out where she can be fooled before somebody mean does.</p>
+  <p>He tried nine tricks. She caught almost all of them, except one: he scribbled a fake high score on the front of her notebook, and she didn't notice. So we gave her a new rule: before writing anything, look at the whole front page and fold it into the seal. Now she catches all of them.</p>
+  <p>And when one of the trickster's own tricks turned out not to be a trick at all, we fixed him too.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Hire the Conductor: runs the runner, files with v0+1, red-teams on a schedule, keeps the money ledger</label>
+  <label>☐ Publish each closing seal outside the archive, so a full rewrite can't hide</label>
+  <label>☐ Add a second, independent duplicate signature, so two different folds can't share one</label>
+  <div class="ledger">LEDGER · this issue: ~9 working calls (1 wasted on my own bad assertion) + 3 for the ad · posted to the bench</div>
+ </div>
+ <div class="sig">
+  <div class="mark">THE BENCH<small>We pay a forger. It's cheaper than trusting ourselves.</small></div>
+  <div class="fine">Trials run on a 60-bead prefix of the refereed −591 fold. Its true energy (−22) was counted outside the house language as an independent check. The original archive volumes were sealed by the first edition and stay as filed. Shading and paper texture are ornament.</div>
+ </div>
+</article>
+<script>
+const T=["T1 genuine","T2 padded","T3 range","T4 edge","T5 bond","T6 overlap","T7 twice","T8 mirror","T9 header"];
+const rows=[["Archivist v0",[1,0,0,0,0,0,0,0,2]],["Archivist v0+1",[1,0,0,0,0,0,0,0,0]]]; // 1 genuine ok, 0 caught, 2 slipped through
+const col={1:"#4f8a5b",0:"#c9b894",2:"#b8281e"};
+const cv=document.getElementById("fold"),g=cv.getContext("2d"),W=cv.width,H=cv.height;let a=0,T0=0,drag=null;
+cv.addEventListener("pointerdown",e=>{drag=e.clientX;cv.setPointerCapture(e.pointerId)});cv.addEventListener("pointermove",e=>{if(drag!=null){a+=(e.clientX-drag)*.01;drag=e.clientX}});cv.addEventListener("pointerup",()=>drag=null);
+function P(x,y,z){const X=x*Math.cos(a)-z*Math.sin(a),Z=x*Math.sin(a)+z*Math.cos(a),t=.55,Y=y*Math.cos(t)-Z*Math.sin(t),Z2=y*Math.sin(t)+Z*Math.cos(t),f=2600/(2600+Z2);return [W/2+X*f,H/2+60-Y*f,Z2]}
+function cube(x,z,h,c){const s=74,cs=[[x,0,z],[x+s,0,z],[x+s,0,z+s],[x,0,z+s],[x,h,z],[x+s,h,z],[x+s,h,z+s],[x,h,z+s]].map(v=>P(v[0]-s/2,v[1],v[2]-s/2));
+ const F=[[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7],[4,5,6,7]],sh=[1,.78,.62,.85,1.12];
+ F.map((f,i)=>({f,i,z:f.reduce((s,k)=>s+cs[k][2],0)})).sort((p,q)=>q.z-p.z).forEach(({f,i})=>{g.beginPath();f.forEach((k,j)=>j?g.lineTo(cs[k][0],cs[k][1]):g.moveTo(cs[k][0],cs[k][1]));g.closePath();g.fillStyle=c;g.fill();if(sh[i]<1){g.fillStyle=`rgba(0,0,0,${(1-sh[i])*.5})`;g.fill()}g.strokeStyle="#1d1a16";g.lineWidth=2;g.stroke()})}
+function frame(){if(drag==null){T0+=.008;a=.32*Math.sin(T0)}g.clearRect(0,0,W,H);
+ const items=[];rows.forEach(([name,r],ri)=>r.forEach((v,i)=>items.push({x:(i-4)*112+70,z:ri==0?-110:110,h:v==2?120:60,c:col[v],ri,i})));
+ items.sort((p,q)=>P(p.x,0,p.z)[2]<P(q.x,0,q.z)[2]?1:-1).forEach(o=>cube(o.x,o.z,o.h,o.c));
+ g.fillStyle="#1d1a16";g.font="italic 19px Georgia";g.textAlign="right";rows.forEach(([n],ri)=>{const p=P(-4*112+10,0,ri==0?-110:110);g.fillText(n,p[0],p[1]+6)});
+ g.textAlign="center";g.font="15px Georgia";T.forEach((t,i)=>{const p=P((i-4)*112+70,-10,190);g.fillText(t,p[0],p[1]+24)});
+ requestAnimationFrame(frame)}
+frame();
+</script></body></html>

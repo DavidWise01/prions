@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advertisement · The Fold Everyone Tests On</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>No. 2 · Tuesday, December 1</span></div>
+
+ <h1>Every folding machine is tested on the same twenty beads. <i>Ours proved the answer in half a second.</i></h1>
+ <p class="dek">You asked for the go-to fold. Here it is, with the arithmetic that settles it.</p>
+
+ <div class="hero"><span class="orn">illustration · shading is ornament</span><canvas id="fold" width="1240" height="760"></canvas>
+ <div class="cap">The 20-bead test chain at its proven floor: nine red dashes, nine contacts, energy −9. Drag to turn it.</div></div>
+
+ <div class="cols">
+  <p>Ask a folding man what he tests on and he'll name it without looking up: <b>HPHPPHHPHPPHPHHPPHPH</b>. Twenty beads. It's the first rung on the standard ladder, and the one every new method has to clear.</p>
+  <p><span class="n">1.</span>Our search doesn't guess at it. It <b>proves</b> the floor is −9. It visits 300,931 partial folds, abandons every one that can't win, and is done in half a second.</p>
+  <p><span class="n">2.</span>The next rung, a 24-bead chain built like a ladder, also bottoms out at <b>−9</b>. That took 4,613,858 nodes and 9.3 seconds. Still exact. Still proof.</p>
+  <p><span class="n">3.</span>A confession, in plain type. The 14-bead chain on last issue's bench is the first fourteen beads of this very twenty. It was the go-to fold all along, cut short.</p>
+  <p><span class="n">4.</span>For <b>real</b> proteins, the go-to is a different animal: a learned predictor that reads the sequence and draws the 3D shape. It learned from structures people solved by experiment, not from first principles, and it shows how confident it is in each part of the shape it draws.</p>
+  <p><span class="n">5.</span>Our bench lives at the other end. It has one force, hydrophobic contact, and the answer is proven exactly, not predicted. A different promise, kept differently.</p>
+  <p><span class="n">6.</span>And where we fall short, we say so. The 20-bead proof runs today in the reference copy. Inside your house VM it needs about thirty times more room than the 8,000,000-step ceiling allows. The search is ready. The room isn't.</p>
+ </div>
+
+ <div class="lower">
+  <div class="spec"><h3>Specifications</h3>
+   <table>
+    <tr><td>The go-to test fold, 20 beads</td><td>−9 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Nodes to prove it</td><td>300,931 · 0.5 s <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Next rung, 24 beads</td><td>−9 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Nodes to prove it</td><td>4,613,858 · 9.3 s <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Contacts in the drawn fold, recounted</td><td>9 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>20 beads inside the house VM</td><td>not yet <span class="st AMB">AMBER</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>A word on the competition</h3>
+   <div class="big">Two promises.</div>
+   <p>The learned predictor promises a good shape for any real protein, fast, with a confidence score on every part. It can't promise that shape is the lowest-energy one.</p>
+   <p>Our search promises the lowest energy, exactly, for its toy world only. It can't promise anything about a real protein. Know which promise you're buying.</p>
+  </div>
+ </div>
+
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>When grown-ups build a machine that folds necklaces, they all test it on the <b>same</b> 20-bead necklace, the way every new race car runs the same track.</p>
+  <p>Our machine folded that necklace and <b>proved</b> nine red-bead hugs is the most anyone can ever get. It didn't just find a good one. It showed there's no better one, in half a second.</p>
+  <p>Real proteins are much harder, so for those, scientists use a computer that learned by looking at thousands of proteins people already figured out. It's very good at guessing. Our machine is very good at proving, but only for toy necklaces.</p>
+ </div>
+
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ A tighter bound, so the 20-bead proof fits inside the house VM unchanged</label>
+  <label>☐ Raise the bench step ceiling <i>(the house's decision)</i></label>
+  <label>☐ Score the −374 fold with the old bench's own code <i>(still owed from No. 1)</i></label>
+  <div class="ledger">LEDGER · this issue: 1 web search + 2 runs + 3 for the ad · wasted: 0 · nothing pushed</div>
+ </div>
+
+ <div class="sig">
+  <div class="mark">THE BENCH<small>Proven, not predicted.</small></div>
+  <div class="fine">The HP lattice model has one force. Its exact minima say nothing about any real protein's structure. The reference runs are Python; the house-VM run is pending. The description of the learned predictor is a summary, not an endorsement. Shading and paper texture are ornament.</div>
+ </div>
+</article>
+<script>
+// the real ground-state fold from the exhaustive search (energy -6), chain order
+const P=[[0, 0], [1, 0], [1, 1], [1, 2], [0, 2], [0, 1], [-1, 1], [-1, 2], [-2, 2], [-2, 3], [-3, 3], [-3, 2], [-3, 1], [-2, 1], [-2, 0], [-3, 0], [-3, -1], [-2, -1], [-1, -1], [-1, 0]];
+const SEQ="HPHPPHHPHPPHPHHPPHPH";
+const C=[[0, 5], [0, 19], [2, 5], [6, 13], [6, 19], [8, 11], [8, 13], [14, 17], [14, 19]];
+const cv=document.getElementById("fold"),g=cv.getContext("2d"),W=cv.width,Hh=cv.height;
+let a=-.5,drag=null;
+cv.addEventListener("pointerdown",e=>{drag=e.clientX;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener("pointermove",e=>{if(drag!=null){a+=(e.clientX-drag)*.01;drag=e.clientX}});
+cv.addEventListener("pointerup",()=>drag=null);
+function proj(x,y){const cx=x+1.0,cy=y-1.0;let X=cx*Math.cos(a),Z=cx*Math.sin(a),Y=cy;
+ const t=.55,Y2=Y*Math.cos(t)-Z*Math.sin(t),Z2=Y*Math.sin(t)+Z*Math.cos(t);const f=6/(6+Z2);
+ return [W/2+X*125*f,Hh/2+30-Y2*125*f,f,Z2]}
+function frame(){if(drag==null)a+=.004;g.clearRect(0,0,W,Hh);
+ const Q=P.map(p=>proj(p[0],p[1]));
+ // floor shadow (ornament)
+ g.fillStyle="rgba(60,40,20,.10)";g.beginPath();g.ellipse(W/2,Hh-70,330,40,0,0,7);g.fill();
+ g.setLineDash([10,9]);g.strokeStyle="#b8281e";g.lineWidth=4;
+ for(const [i,j] of C){g.beginPath();g.moveTo(Q[i][0],Q[i][1]);g.lineTo(Q[j][0],Q[j][1]);g.stroke()}
+ g.setLineDash([]);g.strokeStyle="#1d1a16";g.lineWidth=9;g.lineCap="round";g.beginPath();
+ Q.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();
+ const order=Q.map((q,i)=>i).sort((i,j)=>Q[j][3]-Q[i][3]);
+ for(const i of order){const [x,y,f]=Q[i],r=30*f,h=SEQ[i]==="H";
+  const gr=g.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);
+  gr.addColorStop(0,h?"#f06a5a":"#fffaf0");gr.addColorStop(1,h?"#7a160f":"#c9b894");
+  g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.lineWidth=2.5;g.strokeStyle="#1d1a16";g.stroke();
+  g.fillStyle=h?"#fff":"#1d1a16";g.font=`${Math.round(20*f)}px Georgia`;g.textAlign="center";g.textBaseline="middle";g.fillText(i,x,y)}
+ requestAnimationFrame(frame)}
+frame();
+</script>
+</body></html>

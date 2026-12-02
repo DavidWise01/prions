@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advertisement · The Rule Is Written</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 17</span><span>A correction, with arithmetic</span></div>
+ <h1>The rule is written. <i>It just won't fit</i> in the universe.</h1>
+ <p class="dek">Last issue we said nature's rulebook wasn't written down. We were wrong. It's quantum mechanics. Here's what it costs to read it.</p>
+ <div class="hero" style="max-width:760px"><span class="orn">3D, live · one block = 10 digits</span><canvas id="tower" width="1400" height="900"></canvas></div>
+ <p class="cap">Left: atoms in the observable universe, an 81-digit number. Right: the numbers needed to hold one small protein's electrons exactly, a 525-digit number. Same scale, in digits. Counting digits squashes the gap: the real one is 10<sup>444</sup> times bigger, not six.</p>
+ <div class="cols">
+  <p>Every push and pull inside a protein comes from its electrons. Electrons obey one equation, and it has been known for a hundred years. So the rule <i>is</i> written. The trouble is the bill.</p>
+  <p><span class="n">1.</span><b>Take the smallest real protein we folded,</b> Trp-cage: twenty residues, 303 atoms, 1,158 electrons. Leave out the water. Give it the smallest set of electron orbitals a textbook allows: 919.</p>
+  <p><span class="n">2.</span><b>An exact answer needs one number for every way</b> to seat 1,158 electrons in 1,838 seats. Counted by hand in the house language, that is a number <b>525 digits long</b>.</p>
+  <p><span class="n">3.</span><b>The universe has about 10<sup>80</sup> atoms,</b> an 81-digit number. The bill is 444 digits longer than that. You couldn't write it down using every atom there is as ink.</p>
+  <p><span class="n">4.</span><b>So everyone cheats, carefully.</b> Real folding work works out the quantum answer for small pieces, turns those answers into a classical rulebook of springs and charges, and folds with that. The rulebook is an approximation of the true rule.</p>
+  <p><span class="n">5.</span><b>And here's where your word comes in.</b> 266 qubits already hold more numbers than there are atoms. Simulating electrons is the job quantum computers were first proposed for. The machine that could read nature's rule speaks the rule's own language.</p>
+ </div>
+ <div class="lower">
+  <div class="spec"><h3>The bill, itemised</h3>
+   <table>
+    <tr><td>Trp-cage, atoms / electrons</td><td>303 / 1,158 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Its mass: 2,169.5 Da, matches the known ~2,169</td><td>table checked <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Exact state size</td><td>525 digits <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Over the universe's atoms</td><td>444 digits <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Qubits to pass 10<sup>80</sup></td><td>266 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>"The rule isn't written down"</td><td>retracted <span class="st DEAD">DEAD</span></td></tr>
+    <tr><td>Folding as "quantum biology"</td><td>mostly not <span class="st AMB">AMBER</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>Lemon</h3>
+   <div class="big">We said it wrong.</div>
+   <p>The rule was never missing. It was too big to run. That's a different problem, and it has a different cure.</p>
+   <p>We print the correction where we printed the mistake.</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>Inside every bead of a protein are tiny buzzing things called <b>electrons</b>. They follow one rule, and scientists have known that rule for a hundred years. So we <i>do</i> have the rulebook.</p>
+  <p>But to use it exactly, you have to keep track of every way all the electrons could be arranged at once. For our littlest protein, that's a number so long it has <b>525 digits</b>. If you made every atom in the whole universe into a pencil dot, you'd only get a number with 81 digits.</p>
+  <p>So scientists use a smaller, simpler rulebook that's <i>almost</i> right, like a map instead of the whole world.</p>
+  <p>The quantum part is real, but it's hiding inside the rulebook, not out in the open. And the special computers people dream about, the quantum ones, are good at exactly this job, because they work the same way electrons do.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Price it with water: how much worse the bill gets with the protein's water around it</label>
+  <label>☐ The cheap rulebook: a tiny classical one (springs and charges) for a real-geometry referee</label>
+  <label>☐ The cubit question: how many qubits would an honest Trp-cage run need</label>
+  <div class="ledger">LEDGER · this issue: ~5 working calls, 0 wasted · quantum_wall, README v0+12 · posted to the bench</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>We print the correction where we printed the mistake.</small></div>
+  <div class="fine">Every number is computed in the house language and checked against an exact count, and the atom table against the known mass. The towers, their turn and the shading are ornament; the block counts are not (9 and 53 blocks, ten digits each, rounded up).</div>
+ </div>
+</article>
+<script>
+const cv=document.getElementById("tower"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
+const T=[{n:9,label:"universe · 81 digits",hue:"#8d8a84"},{n:53,label:"Trp-cage exact · 525 digits",hue:"hsl(349,51%,45%)"}];
+function shade(c,f){g.fillStyle=c;const v=g.fillStyle;const n=parseInt(v.slice(1),16);return `rgb(${(n>>16)*f|0},${((n>>8)&255)*f|0},${(n&255)*f|0})`}
+function frame(ts){const a=.5+.35*Math.sin(ts/2600);g.clearRect(0,0,W,H);
+ const pr=(x,y,z)=>{const X=x*Math.cos(a)-z*Math.sin(a),Z=x*Math.sin(a)+z*Math.cos(a);const Y=y*.96-Z*.28,Z2=y*.28+Z*.96,f=900/(900+Z2);return [W/2+X*f,H-140-Y*f,Z2]};
+ const s=15.5,faces=[];
+ T.forEach((t,ti)=>{const ox=ti?190:-260;for(let k=0;k<t.n;k++){const y=k*s;const c=[[0,0],[1,0],[1,1],[0,1]].map(q=>[ox+(q[0]-.5)*90,(q[1]-.5)*90]);
+  const v=(i,h)=>pr(c[i][0],y+h*(s-2),c[i][1]);
+  faces.push([[v(0,1),v(1,1),v(2,1),v(3,1)],t.hue,1.15],[[v(0,0),v(1,0),v(1,1),v(0,1)],t.hue,.95],[[v(1,0),v(2,0),v(2,1),v(1,1)],t.hue,.7],[[v(3,0),v(0,0),v(0,1),v(3,1)],t.hue,.8],[[v(2,0),v(3,0),v(3,1),v(2,1)],t.hue,.6])}});
+ faces.forEach(f=>f.z=f[0].reduce((q,p)=>q+p[2],0)/4);faces.sort((p,q)=>q.z-p.z);
+ for(const [q,c,f] of faces){g.beginPath();q.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fillStyle=shade(c,Math.min(f,1.2));g.fill();g.strokeStyle="rgba(29,26,22,.3)";g.lineWidth=.8;g.stroke()}
+ g.font='italic 30px Georgia,serif';g.fillStyle="#1d1a16";g.textAlign="center";
+ T.forEach((t,ti)=>{const p=pr(ti?190:-260,-40,0);g.fillText(t.label,p[0],p[1]+40)});requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script></body></html>

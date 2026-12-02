@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advertisement · The Spectral Wheel</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 19</span><span>Six axioms, one wheel</span></div>
+ <h1>Every bond has a <i>colour</i> now. Most of them you can't see.</h1>
+ <p class="dek">A 360-degree wheel in three bands: visible, infrared, ultraviolet. Six directions on the grid, six slices of the wheel. Square them and you're back to three.</p>
+ <div class="hero" style="max-width:780px"><span class="orn">3D, live · drag to turn</span><canvas id="fold" width="1400" height="1000"></canvas></div>
+ <div class="pick"><button data-k="snake" class="on">Where it started</button><button data-k="fold">The −591 fold</button></div>
+ <div class="readout" id="ro"></div>
+ <p class="cap" style="margin-top:8px">The 731-bead chain, every bond painted by the band its direction falls in. Gold is x, visible. Deep red is y, infrared. Violet is z′, ultraviolet. Infrared and ultraviolet have no colour; we paint them by convention.</p>
+ <div class="cols">
+  <p>Here are the six rules, as plainly as we can put them. <b>One:</b> every position is an angle from 1 to 360. <b>Two:</b> 1 to 120 is visible, 121 to 240 is infrared, 241 to 360 is ultraviolet. <b>Three:</b> each band has a first half and a second half, a plus and a minus.</p>
+  <p><b>Four:</b> visible is x, infrared is y, ultraviolet is z′. <b>Five:</b> that gives six slices, ±x, ±y and ±z′, exactly the six steps our grid allows. <b>Six:</b> square a step and its sign disappears, so the six slices fold back into three bands.</p>
+  <p><span class="n">1.</span><b>Checked at every degree.</b> All 360 angles land in exactly one band and one direction. Squaring agrees with the bands every time.</p>
+  <p><span class="n">2.</span><b>Where the chain started:</b> a neat snake, 649 bonds along x, 72 along y, 9 along z′. That's 89% in the visible band, nearly a single colour.</p>
+  <p><span class="n">3.</span><b>Where the search took it:</b> 241, 250, 239. One third each. Nobody told the runner about colours. A tight ball simply can't favour a direction, so the best fold ended up evenly split across all three bands.</p>
+  <p><span class="n">4.</span><b>The firm, on the wheel.</b> One member is visible: the Bounder. Five are infrared, and two are ultraviolet. Most of the people who check your work, you'll never see.</p>
+ </div>
+ <div class="lower">
+  <div class="spec"><h3>The census</h3>
+   <table>
+    <tr><td>Six axioms, all 360 angles</td><td>hold <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Start snake, x / y / z′</td><td>649 / 72 / 9 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>−591 fold, x / y / z′</td><td>241 / 250 / 239 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>4×4×4 cube, x / y / z′</td><td>23 / 20 / 20 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Teleported bead (known-bad)</td><td>2 broken bonds <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Equal 120° per band</td><td>a choice <span class="st AMB">AMBER</span></td></tr>
+    <tr><td>Light is a circle</td><td>it's a line <span class="st DEAD">DEAD</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>Lemon</h3>
+   <div class="big">0.30 · 3.13 · 1.58</div>
+   <p>Real light doesn't share the wheel fairly. Measured in powers of ten of wavelength, visible covers 0.30, infrared 3.13, ultraviolet 1.58. Infrared is ten times wider than what we see.</p>
+   <p>The wheel gives each band 120°. That's a choice of the map, and we print it.</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>Imagine a pizza cut into <b>three big slices</b>. One slice is the colours you can see. One is <b>infrared</b>, the warm glow a TV remote uses, which your eyes can't see. One is <b>ultraviolet</b>, the light that gives you a sunburn, which your eyes can't see either.</p>
+  <p>Now cut each big slice in half: that's <b>six</b> pieces. Our folding game only lets the necklace step six ways: left, right, up, down, forward, back. So each piece of pizza gets one direction, and every step of the necklace gets a colour.</p>
+  <p>When the necklace started, it was laid out like a snake, and almost every step was the same colour. After the team folded it into a tight ball, it was one-third each colour, all mixed up. A tight ball has to use every direction.</p>
+  <p>Fun part: only one of our eight helpers picked a colour you can see. The rest are invisible ones.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Fair shares: give each band its true width (0.30 / 3.13 / 1.58) and redraw the wheel</label>
+  <label>☐ Watch it whiten: the band mix at every step of a runner leg, not just start and end</label>
+  <label>☐ Use it: a "band balance" signal, to see if it tells good folds from bad early</label>
+  <div class="ledger">LEDGER · this issue: ~6 working calls, 0 wasted · spectral_wheel, README v0+14 · posted to the bench</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>Six steps. Three bands. One wheel.</small></div>
+  <div class="fine">Counts and axiom checks are computed in the house language and checked separately. Paint for the infrared and ultraviolet bands is a convention, since neither has a visible colour; the wheel's glow, the shading and the turn are ornament.</div>
+ </div>
+</article>
+<script>
+const F={snake:[[0,0,0],[1,0,0],[2,0,0],[3,0,0],[4,0,0],[5,0,0],[6,0,0],[7,0,0],[8,0,0],[8,1,0],[7,1,0],[6,1,0],[5,1,0],[4,1,0],[3,1,0],[2,1,0],[1,1,0],[0,1,0],[0,2,0],[1,2,0],[2,2,0],[3,2,0],[4,2,0],[5,2,0],[6,2,0],[7,2,0],[8,2,0],[8,3,0],[7,3,0],[6,3,0],[5,3,0],[4,3,0],[3,3,0],[2,3,0],[1,3,0],[0,3,0],[0,4,0],[1,4,0],[2,4,0],[3,4,0],[4,4,0],[5,4,0],[6,4,0],[7,4,0],[8,4,0],[8,5,0],[7,5,0],[6,5,0],[5,5,0],[4,5,0],[3,5,0],[2,5,0],[1,5,0],[0,5,0],[0,6,0],[1,6,0],[2,6,0],[3,6,0],[4,6,0],[5,6,0],[6,6,0],[7,6,0],[8,6,0],[8,7,0],[7,7,0],[6,7,0],[5,7,0],[4,7,0],[3,7,0],[2,7,0],[1,7,0],[0,7,0],[0,8,0],[1,8,0],[2,8,0],[3,8,0],[4,8,0],[5,8,0],[6,8,0],[7,8,0],[8,8,0],[8,8,1],[7,8,1],[6,8,1],[5,8,1],[4,8,1],[3,8,1],[2,8,1],[1,8,1],[0,8,1],[0,7,1],[1,7,1],[2,7,1],[3,7,1],[4,7,1],[5,7,1],[6,7,1],[7,7,1],[8,7,1],[8,6,1],[7,6,1],[6,6,1],[5,6,1],[4,6,1],[3,6,1],[2,6,1],[1,6,1],[0,6,1],[0,5,1],[1,5,1],[2,5,1],[3,5,1],[4,5,1],[5,5,1],[6,5,1],[7,5,1],[8,5,1],[8,4,1],[7,4,1],[6,4,1],[5,4,1],[4,4,1],[3,4,1],[2,4,1],[1,4,1],[0,4,1],[0,3,1],[1,3,1],[2,3,1],[3,3,1],[4,3,1],[5,3,1],[6,3,1],[7,3,1],[8,3,1],[8,2,1],[7,2,1],[6,2,1],[5,2,1],[4,2,1],[3,2,1],[2,2,1],[1,2,1],[0,2,1],[0,1,1],[1,1,1],[2,1,1],[3,1,1],[4,1,1],[5,1,1],[6,1,1],[7,1,1],[8,1,1],[8,0,1],[7,0,1],[6,0,1],[5,0,1],[4,0,1],[3,0,1],[2,0,1],[1,0,1],[0,0,1],[0,0,2],[1,0,2],[2,0,2],[3,0,2],[4,0,2],[5,0,2],[6,0,2],[7,0,2],[8,0,2],[8,1,2],[7,1,2],[6,1,2],[5,1,2],[4,1,2],[3,1,2],[2,1,2],[1,1,2],[0,1,2],[0,2,2],[1,2,2],[2,2,2],[3,2,2],[4,2,2],[5,2,2],[6,2,2],[7,2,2],[8,2,2],[8,3,2],[7,3,2],[6,3,2],[5,3,2],[4,3,2],[3,3,2],[2,3,2],[1,3,2],[0,3,2],[0,4,2],[1,4,2],[2,4,2],[3,4,2],[4,4,2],[5,4,2],[6,4,2],[7,4,2],[8,4,2],[8,5,2],[7,5,2],[6,5,2],[5,5,2],[4,5,2],[3,5,2],[2,5,2],[1,5,2],[0,5,2],[0,6,2],[1,6,2],[2,6,2],[3,6,2],[4,6,2],[5,6,2],[6,6,2],[7,6,2],[8,6,2],[8,7,2],[7,7,2],[6,7,2],[5,7,2],[4,7,2],[3,7,2],[2,7,2],[1,7,2],[0,7,2],[0,8,2],[1,8,2],[2,8,2],[3,8,2],[4,8,2],[5,8,2],[6,8,2],[7,8,2],[8,8,2],[8,8,3],[7,8,3],[6,8,3],[5,8,3],[4,8,3],[3,8,3],[2,8,3],[1,8,3],[0,8,3],[0,7,3],[1,7,3],[2,7,3],[3,7,3],[4,7,3],[5,7,3],[6,7,3],[7,7,3],[8,7,3],[8,6,3],[7,6,3],[6,6,3],[5,6,3],[4,6,3],[3,6,3],[2,6,3],[1,6,3],[0,6,3],[0,5,3],[1,5,3],[2,5,3],[3,5,3],[4,5,3],[5,5,3],[6,5,3],[7,5,3],[8,5,3],[8,4,3],[7,4,3],[6,4,3],[5,4,3],[4,4,3],[3,4,3],[2,4,3],[1,4,3],[0,4,3],[0,3,3],[1,3,3],[2,3,3],[3,3,3],[4,3,3],[5,3,3],[6,3,3],[7,3,3],[8,3,3],[8,2,3],[7,2,3],[6,2,3],[5,2,3],[4,2,3],[3,2,3],[2,2,3],[1,2,3],[0,2,3],[0,1,3],[1,1,3],[2,1,3],[3,1,3],[4,1,3],[5,1,3],[6,1,3],[7,1,3],[8,1,3],[8,0,3],[7,0,3],[6,0,3],[5,0,3],[4,0,3],[3,0,3],[2,0,3],[1,0,3],[0,0,3],[0,0,4],[1,0,4],[2,0,4],[3,0,4],[4,0,4],[5,0,4],[6,0,4],[7,0,4],[8,0,4],[8,1,4],[7,1,4],[6,1,4],[5,1,4],[4,1,4],[3,1,4],[2,1,4],[1,1,4],[0,1,4],[0,2,4],[1,2,4],[2,2,4],[3,2,4],[4,2,4],[5,2,4],[6,2,4],[7,2,4],[8,2,4],[8,3,4],[7,3,4],[6,3,4],[5,3,4],[4,3,4],[3,3,4],[2,3,4],[1,3,4],[0,3,4],[0,4,4],[1,4,4],[2,4,4],[3,4,4],[4,4,4],[5,4,4],[6,4,4],[7,4,4],[8,4,4],[8,5,4],[7,5,4],[6,5,4],[5,5,4],[4,5,4],[3,5,4],[2,5,4],[1,5,4],[0,5,4],[0,6,4],[1,6,4],[2,6,4],[3,6,4],[4,6,4],[5,6,4],[6,6,4],[7,6,4],[8,6,4],[8,7,4],[7,7,4],[6,7,4],[5,7,4],[4,7,4],[3,7,4],[2,7,4],[1,7,4],[0,7,4],[0,8,4],[1,8,4],[2,8,4],[3,8,4],[4,8,4],[5,8,4],[6,8,4],[7,8,4],[8,8,4],[8,8,5],[7,8,5],[6,8,5],[5,8,5],[4,8,5],[3,8,5],[2,8,5],[1,8,5],[0,8,5],[0,7,5],[1,7,5],[2,7,5],[3,7,5],[4,7,5],[5,7,5],[6,7,5],[7,7,5],[8,7,5],[8,6,5],[7,6,5],[6,6,5],[5,6,5],[4,6,5],[3,6,5],[2,6,5],[1,6,5],[0,6,5],[0,5,5],[1,5,5],[2,5,5],[3,5,5],[4,5,5],[5,5,5],[6,5,5],[7,5,5],[8,5,5],[8,4,5],[7,4,5],[6,4,5],[5,4,5],[4,4,5],[3,4,5],[2,4,5],[1,4,5],[0,4,5],[0,3,5],[1,3,5],[2,3,5],[3,3,5],[4,3,5],[5,3,5],[6,3,5],[7,3,5],[8,3,5],[8,2,5],[7,2,5],[6,2,5],[5,2,5],[4,2,5],[3,2,5],[2,2,5],[1,2,5],[0,2,5],[0,1,5],[1,1,5],[2,1,5],[3,1,5],[4,1,5],[5,1,5],[6,1,5],[7,1,5],[8,1,5],[8,0,5],[7,0,5],[6,0,5],[5,0,5],[4,0,5],[3,0,5],[2,0,5],[1,0,5],[0,0,5],[0,0,6],[1,0,6],[2,0,6],[3,0,6],[4,0,6],[5,0,6],[6,0,6],[7,0,6],[8,0,6],[8,1,6],[7,1,6],[6,1,6],[5,1,6],[4,1,6],[3,1,6],[2,1,6],[1,1,6],[0,1,6],[0,2,6],[1,2,6],[2,2,6],[3,2,6],[4,2,6],[5,2,6],[6,2,6],[7,2,6],[8,2,6],[8,3,6],[7,3,6],[6,3,6],[5,3,6],[4,3,6],[3,3,6],[2,3,6],[1,3,6],[0,3,6],[0,4,6],[1,4,6],[2,4,6],[3,4,6],[4,4,6],[5,4,6],[6,4,6],[7,4,6],[8,4,6],[8,5,6],[7,5,6],[6,5,6],[5,5,6],[4,5,6],[3,5,6],[2,5,6],[1,5,6],[0,5,6],[0,6,6],[1,6,6],[2,6,6],[3,6,6],[4,6,6],[5,6,6],[6,6,6],[7,6,6],[8,6,6],[8,7,6],[7,7,6],[6,7,6],[5,7,6],[4,7,6],[3,7,6],[2,7,6],[1,7,6],[0,7,6],[0,8,6],[1,8,6],[2,8,6],[3,8,6],[4,8,6],[5,8,6],[6,8,6],[7,8,6],[8,8,6],[8,8,7],[7,8,7],[6,8,7],[5,8,7],[4,8,7],[3,8,7],[2,8,7],[1,8,7],[0,8,7],[0,7,7],[1,7,7],[2,7,7],[3,7,7],[4,7,7],[5,7,7],[6,7,7],[7,7,7],[8,7,7],[8,6,7],[7,6,7],[6,6,7],[5,6,7],[4,6,7],[3,6,7],[2,6,7],[1,6,7],[0,6,7],[0,5,7],[1,5,7],[2,5,7],[3,5,7],[4,5,7],[5,5,7],[6,5,7],[7,5,7],[8,5,7],[8,4,7],[7,4,7],[6,4,7],[5,4,7],[4,4,7],[3,4,7],[2,4,7],[1,4,7],[0,4,7],[0,3,7],[1,3,7],[2,3,7],[3,3,7],[4,3,7],[5,3,7],[6,3,7],[7,3,7],[8,3,7],[8,2,7],[7,2,7],[6,2,7],[5,2,7],[4,2,7],[3,2,7],[2,2,7],[1,2,7],[0,2,7],[0,1,7],[1,1,7],[2,1,7],[3,1,7],[4,1,7],[5,1,7],[6,1,7],[7,1,7],[8,1,7],[8,0,7],[7,0,7],[6,0,7],[5,0,7],[4,0,7],[3,0,7],[2,0,7],[1,0,7],[0,0,7],[0,0,8],[1,0,8],[2,0,8],[3,0,8],[4,0,8],[5,0,8],[6,0,8],[7,0,8],[8,0,8],[8,1,8],[7,1,8],[6,1,8],[5,1,8],[4,1,8],[3,1,8],[2,1,8],[1,1,8],[0,1,8],[0,2,8],[1,2,8],[2,2,8],[3,2,8],[4,2,8],[5,2,8],[6,2,8],[7,2,8],[8,2,8],[8,3,8],[7,3,8],[6,3,8],[5,3,8],[4,3,8],[3,3,8],[2,3,8],[1,3,8],[0,3,8],[0,4,8],[1,4,8],[2,4,8],[3,4,8],[4,4,8],[5,4,8],[6,4,8],[7,4,8],[8,4,8],[8,5,8],[7,5,8],[6,5,8],[5,5,8],[4,5,8],[3,5,8],[2,5,8],[1,5,8],[0,5,8],[0,6,8],[1,6,8],[2,6,8],[3,6,8],[4,6,8],[5,6,8],[6,6,8],[7,6,8],[8,6,8],[8,7,8],[7,7,8],[6,7,8],[5,7,8],[4,7,8],[3,7,8],[2,7,8],[1,7,8],[0,7,8],[0,8,8],[1,8,8],[2,8,8],[3,8,8],[4,8,8],[5,8,8],[6,8,8],[7,8,8],[8,8,8],[8,8,9],[7,8,9]],fold:[[89,71,82],[89,72,82],[89,72,83],[89,71,83],[88,71,83],[88,71,82],[88,71,81],[89,71,81],[89,70,81],[89,70,82],[90,70,82],[90,70,83],[89,70,83],[88,70,83],[87,70,83],[86,70,83],[86,71,83],[87,71,83],[87,72,83],[88,72,83],[88,73,83],[88,73,82],[88,72,82],[87,72,82],[87,71,82],[86,71,82],[86,70,82],[87,70,82],[88,70,82],[88,70,81],[87,70,81],[87,71,81],[86,71,81],[86,71,80],[87,71,80],[88,71,80],[88,70,80],[88,70,79],[88,69,79],[87,69,79],[87,70,79],[87,71,79],[88,71,79],[88,71,78],[89,71,78],[89,71,77],[89,71,76],[89,72,76],[89,72,77],[89,73,77],[88,73,77],[88,74,77],[88,74,78],[89,74,78],[89,74,79],[89,73,79],[88,73,79],[88,73,78],[89,73,78],[89,72,78],[88,72,78],[88,72,79],[89,72,79],[89,71,79],[90,71,79],[90,71,78],[90,72,78],[90,72,79],[90,73,79],[91,73,79],[91,73,80],[91,72,80],[91,72,81],[90,72,81],[90,71,81],[91,71,81],[91,71,80],[92,71,80],[92,71,79],[93,71,79],[93,72,79],[92,72,79],[92,72,78],[92,71,78],[93,71,78],[93,71,77],[94,71,77],[94,70,77],[93,70,77],[93,70,78],[92,70,78],[92,69,78],[92,69,79],[92,70,79],[93,70,79],[93,69,79],[93,69,78],[93,68,78],[94,68,78],[94,67,78],[93,67,78],[93,67,77],[93,66,77],[93,66,76],[93,65,76],[92,65,76],[91,65,76],[91,65,75],[91,66,75],[91,67,75],[91,68,75],[91,68,76],[91,68,77],[91,67,77],[91,67,76],[92,67,76],[92,67,77],[92,68,77],[92,68,76],[93,68,76],[93,68,77],[93,69,77],[93,69,76],[92,69,76],[92,69,77],[92,70,77],[92,70,76],[92,71,76],[92,71,77],[92,72,77],[91,72,77],[91,72,78],[91,72,79],[91,71,79],[91,71,78],[91,70,78],[91,69,78],[90,69,78],[90,69,77],[90,69,76],[90,68,76],[90,68,77],[90,67,77],[89,67,77],[89,67,76],[89,66,76],[88,66,76],[87,66,76],[87,65,76],[88,65,76],[88,64,76],[88,64,77],[88,64,78],[88,65,78],[88,65,77],[87,65,77],[87,66,77],[87,66,78],[87,67,78],[88,67,78],[89,67,78],[89,66,78],[88,66,78],[88,66,77],[89,66,77],[89,65,77],[89,65,78],[89,65,79],[90,65,79],[90,65,78],[90,66,78],[90,66,77],[91,66,77],[91,65,77],[91,65,78],[91,66,78],[91,67,78],[90,67,78],[90,67,79],[90,68,79],[90,68,80],[90,68,81],[90,68,82],[91,68,82],[91,67,82],[92,67,82],[93,67,82],[93,67,81],[94,67,81],[94,67,80],[94,68,80],[93,68,80],[92,68,80],[92,69,80],[92,69,81],[92,69,82],[91,69,82],[91,69,83],[90,69,83],[90,68,83],[89,68,83],[89,69,83],[89,69,82],[90,69,82],[90,69,81],[90,70,81],[90,70,80],[90,69,80],[90,69,79],[91,69,79],[91,70,79],[91,70,80],[91,70,81],[91,69,81],[91,69,80],[91,68,80],[91,68,81],[92,68,81],[92,68,82],[93,68,82],[93,68,81],[94,68,81],[94,69,81],[94,69,80],[93,69,80],[93,69,81],[93,70,81],[92,70,81],[92,70,82],[91,70,82],[91,71,82],[90,71,82],[90,71,83],[90,72,83],[90,72,82],[90,73,82],[90,73,81],[89,73,81],[89,72,81],[89,72,80],[88,72,80],[87,72,80],[87,72,79],[86,72,79],[86,72,78],[86,73,78],[85,73,78],[85,74,78],[86,74,78],[86,74,77],[86,73,77],[86,72,77],[86,72,76],[87,72,76],[87,71,76],[87,71,77],[87,72,77],[88,72,77],[88,71,77],[88,70,77],[87,70,77],[87,69,77],[88,69,77],[88,68,77],[88,67,77],[88,67,76],[87,67,76],[87,67,77],[87,68,77],[86,68,77],[86,69,77],[86,70,77],[86,70,78],[86,70,79],[86,71,79],[86,71,78],[87,71,78],[87,72,78],[87,73,78],[87,73,77],[87,74,77],[87,74,78],[87,75,78],[86,75,78],[86,76,78],[86,76,79],[86,75,79],[85,75,79],[85,74,79],[84,74,79],[84,73,79],[83,73,79],[83,73,78],[84,73,78],[84,74,78],[84,74,77],[85,74,77],[85,73,77],[85,73,76],[85,72,76],[85,72,75],[84,72,75],[84,72,76],[84,71,76],[84,70,76],[84,70,77],[84,71,77],[84,72,77],[83,72,77],[83,72,76],[83,71,76],[83,70,76],[83,70,77],[82,70,77],[82,69,77],[82,69,76],[83,69,76],[83,68,76],[83,68,77],[83,69,77],[83,69,78],[83,70,78],[83,71,78],[84,71,78],[84,70,78],[84,70,79],[83,70,79],[83,71,79],[84,71,79],[85,71,79],[85,71,80],[85,72,80],[85,72,81],[85,71,81],[85,70,81],[85,70,80],[84,70,80],[84,71,80],[84,71,81],[84,72,81],[84,72,80],[83,72,80],[83,72,79],[83,72,78],[84,72,78],[84,72,79],[85,72,79],[85,73,79],[85,73,80],[84,73,80],[84,74,80],[85,74,80],[86,74,80],[86,73,80],[86,72,80],[86,72,81],[87,72,81],[88,72,81],[88,73,81],[87,73,81],[87,74,81],[87,74,80],[87,74,79],[86,74,79],[86,73,79],[87,73,79],[87,73,80],[88,73,80],[89,73,80],[90,73,80],[90,72,80],[90,71,80],[89,71,80],[89,70,80],[89,69,80],[89,69,79],[89,70,79],[90,70,79],[90,70,78],[90,70,77],[90,70,76],[90,71,76],[90,72,76],[90,73,76],[90,73,77],[90,72,77],[90,71,77],[91,71,77],[91,71,76],[91,70,76],[91,70,77],[91,69,77],[91,69,76],[91,69,75],[90,69,75],[90,68,75],[89,68,75],[89,67,75],[90,67,75],[90,67,76],[90,66,76],[91,66,76],[92,66,76],[92,66,77],[92,65,77],[92,65,78],[92,66,78],[92,66,79],[92,66,80],[93,66,80],[93,67,80],[93,67,79],[93,66,79],[93,66,78],[93,65,78],[93,65,77],[94,65,77],[94,66,77],[94,66,78],[94,66,79],[94,67,79],[94,68,79],[93,68,79],[92,68,79],[92,68,78],[92,67,78],[92,67,79],[92,67,80],[91,67,80],[91,66,80],[90,66,80],[90,67,80],[89,67,80],[89,67,79],[88,67,79],[88,66,79],[88,66,80],[88,67,80],[88,68,80],[88,68,81],[89,68,81],[89,67,81],[90,67,81],[91,67,81],[92,67,81],[92,66,81],[91,66,81],[91,65,81],[91,65,80],[92,65,80],[92,65,79],[91,65,79],[91,64,79],[90,64,79],[90,64,78],[90,64,77],[90,65,77],[90,65,76],[89,65,76],[89,64,76],[89,64,77],[89,64,78],[89,64,79],[88,64,79],[88,64,80],[88,65,80],[88,65,81],[88,66,81],[87,66,81],[87,66,80],[87,67,80],[87,68,80],[86,68,80],[86,67,80],[86,67,79],[85,67,79],[85,68,79],[85,68,78],[85,67,78],[86,67,78],[86,66,78],[86,66,79],[85,66,79],[85,66,80],[86,66,80],[86,65,80],[87,65,80],[87,65,79],[87,66,79],[87,67,79],[87,68,79],[87,68,78],[87,69,78],[87,70,78],[88,70,78],[88,69,78],[88,68,78],[89,68,78],[90,68,78],[91,68,78],[91,68,79],[91,67,79],[91,66,79],[90,66,79],[89,66,79],[89,66,80],[89,65,80],[90,65,80],[90,65,81],[90,66,81],[89,66,81],[89,65,81],[89,65,82],[88,65,82],[88,66,82],[87,66,82],[87,66,83],[88,66,83],[89,66,83],[89,66,82],[90,66,82],[90,67,82],[90,67,83],[89,67,83],[89,67,82],[89,68,82],[88,68,82],[88,69,82],[87,69,82],[86,69,82],[86,69,83],[87,69,83],[88,69,83],[88,68,83],[88,67,83],[88,67,82],[88,67,81],[87,67,81],[87,67,82],[86,67,82],[86,68,82],[86,68,83],[87,68,83],[87,68,82],[87,68,81],[86,68,81],[85,68,81],[85,68,80],[84,68,80],[84,69,80],[85,69,80],[85,69,81],[86,69,81],[87,69,81],[88,69,81],[88,69,80],[87,69,80],[87,70,80],[86,70,80],[86,69,80],[86,69,79],[86,68,79],[86,68,78],[86,69,78],[85,69,78],[85,69,77],[85,70,77],[85,71,77],[85,72,77],[85,72,78],[85,71,78],[85,70,78],[85,70,79],[85,69,79],[84,69,79],[84,69,78],[84,69,77],[84,68,77],[85,68,77],[85,67,77],[86,67,77],[86,66,77],[86,66,76],[86,67,76],[85,67,76],[85,68,76],[84,68,76],[84,69,76],[85,69,76],[86,69,76],[86,68,76],[87,68,76],[87,68,75],[87,69,75],[87,69,74],[87,68,74],[88,68,74],[88,68,75],[88,68,76],[89,68,76],[89,68,77],[89,69,77],[89,69,78],[89,70,78],[89,70,77],[89,70,76],[89,69,76],[88,69,76],[88,69,75],[89,69,75],[89,70,75],[90,70,75],[90,71,75],[90,72,75],[90,73,75],[89,73,75],[89,72,75],[89,71,75],[88,71,75],[88,71,76],[88,72,76],[88,72,75],[88,73,75],[88,73,76],[87,73,76],[86,73,76],[86,74,76],[85,74,76],[85,74,75],[84,74,75],[84,74,76],[83,74,76],[83,73,76],[83,73,77],[84,73,77],[84,73,76],[84,73,75],[85,73,75],[85,73,74],[85,72,74],[86,72,74],[86,72,75],[86,73,75],[87,73,75],[87,72,75],[87,72,74],[88,72,74],[88,72,73],[89,72,73],[89,72,74],[89,71,74],[88,71,74],[87,71,74],[87,71,75],[86,71,75],[86,71,74],[85,71,74],[85,71,73],[84,71,73],[84,72,73],[84,72,74],[84,71,74],[84,70,74],[84,70,75],[84,71,75],[85,71,75],[85,71,76],[85,70,76],[85,70,75],[85,70,74],[85,70,73],[86,70,73],[86,69,73],[86,69,72],[86,68,72],[86,68,73],[85,68,73],[85,69,73],[84,69,73],[84,69,74],[83,69,74],[83,70,74],[83,70,75],[83,69,75],[84,69,75],[84,68,75],[85,68,75],[85,69,75],[86,69,75],[86,68,75],[86,67,75],[87,67,75],[87,66,75],[88,66,75],[88,67,75],[88,67,74],[87,67,74],[86,67,74],[86,68,74],[85,68,74],[85,69,74],[86,69,74],[86,70,74],[86,70,75],[86,70,76],[87,70,76],[88,70,76],[88,70,75],[87,70,75],[87,70,74],[88,70,74],[89,70,74],[89,70,73],[89,70,72],[88,70,72],[88,70,73],[87,70,73],[87,69,73],[87,69,72],[87,68,72],[87,68,73],[88,68,73],[89,68,73],[89,68,72],[89,69,72],[88,69,72],[88,69,73],[88,69,74],[89,69,74],[89,69,73],[90,69,73]]};const T={snake:"start snake · x 649 · y 72 · z′ 9 · 89% visible",fold:"−591 fold · x 241 · y 250 · z′ 239 · one third each"};
+const COL=["#d9a335","#7a1712","#6a3bb5"];
+const cv=document.getElementById("fold"),g=cv.getContext("2d"),W=cv.width,H=cv.height,ro=document.getElementById("ro");
+let cur="snake",yaw=.5,pitch=.42,drag=null,auto=true;
+document.querySelectorAll(".pick button").forEach(b=>b.onclick=()=>{cur=b.dataset.k;document.querySelectorAll(".pick button").forEach(x=>x.classList.toggle("on",x==b))});
+cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];auto=false};window.onpointerup=()=>drag=null;
+window.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch+=(e.clientY-drag[1])*.01;drag=[e.clientX,e.clientY]};
+function wheelColor(t){if(t<=120)return `hsl(${270-(t-1)/119*270},80%,55%)`;if(t<=240){const f=(t-120)/120;return `rgb(${150-90*f|0},${20*(1-f)|0},${20*(1-f)|0})`}const f=(t-240)/120;return `rgb(${40+70*f|0},${10+20*f|0},${70+110*f|0})`}
+function frame(){if(auto)yaw+=.003;const c=F[cur],n=c.length;g.clearRect(0,0,W,H);
+ const m=[0,1,2].map(k=>c.reduce((s,p)=>s+p[k],0)/n);let r=0;c.forEach(p=>{r=Math.max(r,Math.hypot(p[0]-m[0],p[1]-m[1],p[2]-m[2]))});
+ const u=280/r,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const pr=(x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=1200/(1200+Z2);return [W/2+X*k,H/2+20-Y*k,Z2,k]};
+ const segs=[];
+ for(let t=1;t<=360;t++){const a0=(t-1)/360*2*Math.PI,a1=t/360*2*Math.PI,R=410;const p0=pr(R*Math.cos(a0),0,R*Math.sin(a0)),p1=pr(R*Math.cos(a1),0,R*Math.sin(a1));segs.push({z:(p0[2]+p1[2])/2,w:t,p0,p1})}
+ for(let i=1;i<n;i++){const a=c[i-1],b=c[i],ax=a[0]!=b[0]?0:a[1]!=b[1]?1:2;const p0=pr((a[0]-m[0])*u,(a[1]-m[1])*u,(a[2]-m[2])*u),p1=pr((b[0]-m[0])*u,(b[1]-m[1])*u,(b[2]-m[2])*u);segs.push({z:(p0[2]+p1[2])/2,ax,p0,p1})}
+ segs.sort((p,q)=>q.z-p.z);
+ for(const s of segs){g.beginPath();g.moveTo(s.p0[0],s.p0[1]);g.lineTo(s.p1[0],s.p1[1]);
+  if(s.w){g.strokeStyle=wheelColor(s.w);g.lineWidth=26*s.p0[3];g.lineCap="butt";g.stroke()}else{g.strokeStyle=COL[s.ax];g.lineWidth=Math.max(1.5,u*.28*s.p0[3]);g.lineCap="round";g.stroke()}}
+ g.font="italic 26px Georgia,serif";g.textAlign="center";g.fillStyle="#1d1a16";
+ ["+x","−x","+y","−y","+z′","−z′"].forEach((lb,i)=>{const a=((i*60+30)/360)*2*Math.PI,p=pr(470*Math.cos(a),0,470*Math.sin(a));g.fillText(lb,p[0],p[1]+8)});
+ ["visible","infrared","ultraviolet"].forEach((lb,i)=>{const a=((i*120+60)/360)*2*Math.PI,p=pr(530*Math.cos(a),-30,530*Math.sin(a));g.font="700 18px Futura,Avenir,sans-serif";g.fillStyle="#b8281e";g.fillText(lb.toUpperCase(),p[0],p[1]);g.font="italic 26px Georgia,serif";g.fillStyle="#1d1a16"});
+ ro.textContent=T[cur];requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script></body></html>

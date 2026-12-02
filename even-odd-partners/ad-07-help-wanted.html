@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advertisement · Help Wanted</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.ads{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--rule);margin-top:20px}
+@media(max-width:760px){.ads{grid-template-columns:1fr}}
+.ad{padding:14px 16px;border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);font-size:13.5px;line-height:1.48}
+.ad h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;margin:0 0 2px;font-weight:700;letter-spacing:.02em}
+.ad .who{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.ad.filled{background:rgba(29,26,22,.06)}.ad.filled h4:after{content:"  · POSITION FILLED";font:700 10px "Futura",sans-serif;letter-spacing:.2em;color:#2f6b3f}
+.ad p{margin:0 0 6px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Classified Advertisements</span><span>No. 7 · Tuesday, December 1</span></div>
+ <h1>Growing firm seeks four specialists. <i>Must answer to the referee.</i></h1>
+ <p class="dek">Two positions are already filled with distinction. Our folding concern now opens four more, staffed in order of how much honesty each one buys.</p>
+ <div class="hero"><span class="orn">illustration · the firm's chart; shading is ornament</span><canvas id="fold" width="1240" height="560"></canvas>
+ <div class="cap">Every fold passes through the referee before anyone else sees it. Filled seats are solid; open seats are outlined. Drag to turn.</div></div>
+ <div class="ads"><div class="ad filled"><h4>RUNNER</h4><div class="who">Proposer · fast, unaccountable</div><p>Hunts folds, claims a score, proves nothing. Currently held by a Rust annealer at about 13 million tries a second per core. Best so far, refereed: −591.</p></div><div class="ad filled"><h4>REFEREE</h4><div class="who">Verifier · slow, trusts nobody</div><p>Recomputes the sequence, checks range, bonds and overlaps, counts every contact herself. Caught 5 of 5 frauds in her audition. Held by Patricia, in the house language.</p></div><div class="ad"><h4>ARCHIVIST</h4><div class="who">Your “sorter” · ranker + ledger</div><p>Keeps only refereed folds. Ranks them. Throws out duplicates that are the same fold turned or mirrored (48 ways). Seals every entry with a hash. Must never accept a fold the referee hasn't signed. House language preferred.</p></div><div class="ad"><h4>BOUNDER</h4><div class="who">Knows the ceiling</div><p>Works out the best score that's even possible, so the firm knows how big the gap is. Today the ceiling is 797 and the floor is 591, so up to 206 contacts may be missing. Tighter ceilings preferred. House language preferred.</p></div><div class="ad"><h4>CHALLENGER</h4><div class="who">Red team · professional fraud</div><p>Feeds the referee forgeries on a schedule. Any change to the referee must still catch every one. Our standing rule that silence needs a known-bad, made into a job. House language preferred.</p></div><div class="ad"><h4>CONDUCTOR</h4><div class="who">Holds the budget</div><p>Launches runners, spots a plateau, switches tactics, stops when the gap is small or the money's spent. Keeps the ledger. Must count work, not hours. Any language.</p></div><div class="ad"><h4>SECOND RUNNER</h4><div class="who">Optional · different temperament</div><p>A searcher of a different kind, so the firm's failures don't all look alike: copies at several temperatures that trade places, or a chain grown bead by bead. Apply after the conductor is hired.</p></div><div class="ad"><h4>NOT HIRING</h4><div class="who">Separate notary</div><p>The archivist seals her own ledger. One honest clerk beats two who vouch for each other.</p></div><div class="ad"><h4>NOT HIRING</h4><div class="who">Anyone who skips the referee</div><p>Every role above takes its folds from the referee and nobody else. Applicants who disagree need not apply.</p></div></div>
+ <div class="lower">
+  <div class="spec"><h3>Order of hiring</h3>
+   <table>
+    <tr><td>1. Archivist</td><td>cheapest; makes results permanent <span class="st AMB">PROPOSED</span></td></tr>
+    <tr><td>2. Challenger</td><td>frauds already exist; automate them <span class="st AMB">PROPOSED</span></td></tr>
+    <tr><td>3. Conductor</td><td>puts the money rule in the machine <span class="st AMB">PROPOSED</span></td></tr>
+    <tr><td>4. Bounder</td><td>hardest to make tight <span class="st AMB">PROPOSED</span></td></tr>
+    <tr><td>Gap today</td><td>591 found · 797 ceiling <span class="st LIT">LIT</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>The name of the arrangement</h3>
+   <div class="big">Propose. Verify.</div>
+   <p>The trade calls this a generate-and-verify pipeline. Many hands propose; one exact hand verifies; everything downstream trusts only the verifier. Your "judge" is the trade's <b>verifier</b>, your "searcher" its <b>proposer</b>, and your "sorter" its <b>ranker</b>.</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>Our folding shop has two workers: a speedy <b>runner</b> who finds necklace shapes, and a careful <b>referee</b> who checks them.</p>
+  <p>We need four more. A <b>librarian</b> who keeps the best checked shapes in order and throws out copies. A <b>ceiling-finder</b> who works out the best score anyone could ever get, so we know when to stop. A <b>trickster</b> who tries to fool the referee every day, to keep her sharp. And a <b>boss with a piggy bank</b> who decides how much running we can afford.</p>
+  <p>One rule for everyone: nobody believes a shape until the referee says yes.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail to hire</h3>
+  <label>☐ Hire the Archivist next <i>(≈3 calls)</i></label>
+  <label>☐ Hire the Challenger <i>(≈2 calls)</i></label>
+  <label>☐ Hire all four in order</label>
+  <div class="ledger">LEDGER · this issue: answer + 3 calls for the ad · nothing built, nothing pushed</div>
+ </div>
+ <div class="sig">
+  <div class="mark">THE BENCH<small>Everyone answers to the referee.</small></div>
+  <div class="fine">The roster and the hiring order are recommendations, not measurements. "48 ways" is the count of rotations and mirror images of a cube grid. The gap figures are LIT from this session's runs. Shading and paper texture are ornament.</div>
+ </div>
+</article>
+<script>
+const R=[["RUNNER",1],["REFEREE",1],["ARCHIVIST",0],["BOUNDER",0],["CHALLENGER",0],["CONDUCTOR",0]];
+const E=[[0,1],[4,1],[1,2],[3,2],[5,0],[2,5]];
+const cv=document.getElementById("fold"),g=cv.getContext("2d"),W=cv.width,H=cv.height;let a=0,drag=null;
+cv.addEventListener("pointerdown",e=>{drag=e.clientX;cv.setPointerCapture(e.pointerId)});cv.addEventListener("pointermove",e=>{if(drag!=null){a+=(e.clientX-drag)*.01;drag=e.clientX}});cv.addEventListener("pointerup",()=>drag=null);
+const pos=R.map((r,i)=>i==1?[0,0,0]:[Math.cos((i-(i>1))/5*2*Math.PI)*4.2,((i%2)?.6:-.6),Math.sin((i-(i>1))/5*2*Math.PI)*4.2]);
+function P(v){const X=v[0]*Math.cos(a)-v[2]*Math.sin(a),Z=v[0]*Math.sin(a)+v[2]*Math.cos(a),t=.35,Y=v[1]*Math.cos(t)-Z*Math.sin(t),Z2=v[1]*Math.sin(t)+Z*Math.cos(t),f=14/(14+Z2);return [W/2+X*110*f,H/2-Y*110*f,f,Z2]}
+function frame(){if(drag==null)a+=.004;g.clearRect(0,0,W,H);const Q=pos.map(P);
+ g.strokeStyle="#b8281e";g.lineWidth=3;for(const [i,j] of E){const A=Q[i],B=Q[j];g.beginPath();g.moveTo(A[0],A[1]);g.lineTo(B[0],B[1]);g.stroke();const mx=(A[0]*.35+B[0]*.65),my=(A[1]*.35+B[1]*.65),ang=Math.atan2(B[1]-A[1],B[0]-A[0]);g.beginPath();g.moveTo(mx,my);g.lineTo(mx-14*Math.cos(ang-.4),my-14*Math.sin(ang-.4));g.lineTo(mx-14*Math.cos(ang+.4),my-14*Math.sin(ang+.4));g.closePath();g.fillStyle="#b8281e";g.fill()}
+ Q.map((q,i)=>i).sort((i,j)=>Q[j][3]-Q[i][3]).forEach(i=>{const [x,y,f]=Q[i],r=(i==1?62:48)*f,fill=R[i][1];g.beginPath();g.arc(x,y,r,0,7);
+  if(fill){const gr=g.createRadialGradient(x-r*.3,y-r*.35,r*.1,x,y,r);gr.addColorStop(0,i==1?"#f06a5a":"#fffaf0");gr.addColorStop(1,i==1?"#7a160f":"#bfae88");g.fillStyle=gr;g.fill()}else{g.fillStyle="rgba(243,234,214,.92)";g.fill();g.setLineDash([6,5])}
+  g.lineWidth=2.5;g.strokeStyle="#1d1a16";g.stroke();g.setLineDash([]);g.fillStyle=(fill&&i==1)?"#fff":"#1d1a16";g.font=`${Math.round(17*f)}px Georgia`;g.textAlign="center";g.textBaseline="middle";g.fillText(R[i][0],x,y)});
+ requestAnimationFrame(frame)}
+frame();
+</script></body></html>

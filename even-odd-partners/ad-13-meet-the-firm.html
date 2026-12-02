@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advertisement · Meet the Firm</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>No. 13 · Tuesday, December 1</span></div>
+ <h1>Meet the firm. They picked their own colours. <i>Four of them picked blue.</i></h1>
+ <p class="dek">Seven specialists and one empty chair. Each chose a colour the only fair way: from a number its own work produced this session. Nobody coordinated. Nobody was asked.</p>
+ <div class="cast"><div class="m"><canvas id="sp_runner" width="300" height="300"></canvas><h4>Runner</h4><div class="role">proposer · rust</div><p><span class="chip" style="background:hsl(231,31%,48%)"></span>chose hue 231°, saturation 31% from <b>591</b>, the best fold it found that the referee signed</p></div><div class="m"><canvas id="sp_referee" width="300" height="300"></canvas><h4>Patricia</h4><div class="role">referee · verifier</div><p><span class="chip" style="background:hsl(159,66%,48%)"></span>chose hue 159°, saturation 66% from <b>1,200,886,719</b>, the contact signature of that fold</p></div><div class="m"><canvas id="sp_archivist" width="300" height="300"></canvas><h4>Archivist</h4><div class="role">ranker · ledger</div><p><span class="chip" style="background:hsl(238,33%,48%)"></span>chose hue 238°, saturation 33% from <b>1,300,460,638</b>, the closing seal of the archive</p></div><div class="m"><canvas id="sp_challenger" width="300" height="300"></canvas><h4>Challenger</h4><div class="role">red team</div><p><span class="chip" style="background:hsl(230,40%,48%)"></span>chose hue 230°, saturation 40% from <b>549,950</b>, steps for all nine of his trials</p></div><div class="m"><canvas id="sp_conductor" width="300" height="300"></canvas><h4>Conductor</h4><div class="role">holds the budget</div><p><span class="chip" style="background:hsl(211,34%,48%)"></span>chose hue 211°, saturation 34% from <b>1,651</b>, steps for his own test battery</p></div><div class="m"><canvas id="sp_second" width="300" height="300"></canvas><h4>Second Referee</h4><div class="role">independent check</div><p><span class="chip" style="background:hsl(268,32%,48%)"></span>chose hue 268°, saturation 32% from <b>1,772,188</b>, steps to judge the −591 fold</p></div><div class="m"><canvas id="sp_bounder" width="300" height="300"></canvas><h4>Bounder</h4><div class="role">knows the ceiling</div><p><span class="chip" style="background:hsl(77,32%,48%)"></span>chose hue 77°, saturation 32% from <b>797</b>, the ceiling he computed</p></div><div class="m open"><canvas id="sp_publisher" width="300" height="300"></canvas><h4>Publisher</h4><div class="role">seat open</div><p><span class="chip" style="background:repeating-linear-gradient(45deg,#ccc 0 3px,#eee 3px 6px)"></span>the seat is open. No work yet, so no colour yet</p></div></div>
+ <div class="cols" style="margin-top:22px">
+  <p>New to the firm this issue is <b>the Bounder</b>, whose job is to say how good a fold could ever possibly be, so the others know how far they have left to go.</p>
+  <p><span class="n">1.</span><b>He measures three ways.</b> By checkerboard: every contact joins an even bead to an odd one. By faces: every side of every water-hating bead is spent on something. By surface: a cluster can't be all inside. Each gives a ceiling. The lowest wins.</p>
+  <p><span class="n">2.</span><b>His verdict on the big chain: 797.</b> The same as before. This chain alternates so often that the counting runs out of room before geometry matters. We print that he didn't move the number, because he didn't.</p>
+  <p><span class="n">3.</span><b>He's never wrong upward.</b> On twelve small chains solved exactly, every ceiling sat at or above the true best. That's twelve for twelve.</p>
+  <p><span class="n">4.</span><b>And we caught a weakness in his test.</b> A planted error in one ceiling slipped past the soundness check, because a loose ceiling hides small mistakes in its slack. So now every ceiling is also recounted independently, and the error is caught.</p>
+  <p><span class="n">5.</span><b>The colours</b> are computed in the house language from each member's own record: hue from the number, mod 360, and saturation from its size. That's why the Runner and the Challenger are a single degree apart. Their work happened to rhyme. The Second Referee missed blue by thirty degrees and landed on violet.</p>
+ </div>
+ <div class="lower">
+  <div class="spec"><h3>The Bounder's record</h3>
+   <table>
+    <tr><td>Ceiling, checkerboard</td><td>797 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Ceiling, faces</td><td>798 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Ceiling, surface</td><td>946 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Floor on file → gap</td><td>591 → 206 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Small chains, sound and recounted</td><td>12 of 12 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Planted errors caught</td><td>3 of 3 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>"Shrink 797"</td><td>not by counting <span class="st DEAD">DEAD</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>The empty chair</h3>
+   <div class="big">Publisher.</div>
+   <p>One seat left: someone to post each closing seal somewhere a forger can't reach. It has no colour yet, because it has done no work. It'll choose one the same way as everybody else, the day it's hired.</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>These are the helpers in our folding shop. Each one got to pick a favourite colour, but not by guessing: each one used a number from its <b>own work</b>, and the number decided the colour. That's why four of them came out blue. Nobody planned it.</p>
+  <p>The new helper is the <b>Bounder</b>. He's the one who says "this is the very best anybody could ever do," so the others know how close they're getting. He's careful never to say a number too small, and we checked him on twelve little necklaces to make sure.</p>
+  <p>The grey one at the end is a chair waiting for a new helper.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Hire the Publisher and give the last chair its colour</label>
+  <label>☐ A smarter Bounder: a ceiling that looks at shapes, not just counts, to shrink 797</label>
+  <label>☐ Seat the Second Referee inside the Conductor's loop</label>
+  <div class="ledger">LEDGER · this issue: ~9 working calls (1 test gap found and closed) + ~3 for the sprites and ad · posted to the bench</div>
+ </div>
+ <div class="sig">
+  <div class="mark">THE BENCH<small>Seven at work. One chair waiting.</small></div>
+  <div class="fine">Sprites are hand-drawn 12 × 16 pixel figures shown as 3D blocks; that's ornament. The colours are not: each was computed in the house language from the number shown, and checked separately. Lightness is fixed by the agency so the cast reads on newsprint. Shading and paper texture are ornament.</div>
+ </div>
+</article>
+<script>
+const S={"runner": ["....kkkk....", "...krrrrk...", "...kssssk...", "...kskksk...", "....kssk....", "..kccccccck.", ".ks.cccccc.k", "ks..cccccc..", "....cccccc..", "....kddddk..", "...kdd..kdd.", "..kdd....kdd", ".kdd......k.", "kwwk......kw", "krrk.......k", "............"], "referee": ["....kkkk....", "...kssssk.k.", "...kssssskk.", "...kskksk...", "....ksyk....", "..kcwcwcwck.", ".kscwcwcwcsk", ".ks.cwcwcw.k", "....cwcwcw..", "....kddddk..", "....kd..dk..", "....kd..dk..", "....kd..dk..", "....kd..dk..", "...kkk..kkk.", "............"], "archivist": [".....kk.....", "....kkkk....", "...kssssk...", "...kgkkgk...", "...kssssk...", "....kssk....", "..kccccccck.", ".kcyyyyyyck.", ".kcyddddyck.", ".kcyyyyyyck.", "..kccccccck.", "...kc..ck...", "...kc..ck...", "...kc..ck...", "..kkk..kkk..", "............"], "challenger": ["...kkkkkk...", "..kddddddk..", ".kkkkkkkkkk.", "...kkkkkk...", "...kssssk...", "....kssk....", "..kccccccck.", ".kscccccck.w", "ks.cccccc.kw", "...cccccc.kw", "...kddddk.k.", "...kd..dk...", "...kd..dk...", "...kd..dk...", "..kkk..kkk..", "............"], "conductor": ["....kkkk...w", "....kddk..w.", "....kddk.w..", "...kkkkkkw..", "...kssssks..", "...kskksk...", "....kssk....", "..kccccccc..", ".kscccccck..", "ks.cccccc...", "...cccccc...", "...kddddk...", "...kd..dk...", "..kdd..ddk..", "..kkk..kkk..", "............"], "second": ["....kkkk....", "...kssssk...", "...kskksk...", "....kssk....", "..kcwcwcwk..", ".kscwcwcwsk.", ".k.cwcwcw.s.", "...cwcwcwkgk", "...cwcwcwg.g", "...kddddkkgk", "...kd..dk.k.", "...kd..dk..k", "...kd..dk...", "...kd..dk...", "..kkk..kkk..", "............"], "bounder": ["yykyykyykyyk", "s..........s", "s...kkkk...s", "sk.kyyyyk.ks", ".k.kssssk.k.", ".k.kskksk.k.", "..k.kssk.k..", "...kcccck...", "...cccccc...", "...cccccc...", "...kddddk...", "...kd..dk...", "...kd..dk...", "...kd..dk...", "..kkk..kkk..", "............"], "publisher": ["............", "...kkkkkk...", "..kddddddk..", "..kkkkkkkk..", "...kssssk...", "...kskksk...", "....kssk....", "..kccccccck.", ".kscwwwwwck.", ".k.cwrrwwck.", "...cwwwwwc..", "...kddddk...", "...kd..dk...", "...kd..dk...", "..kkk..kkk..", "............"]};
+const C={"runner": [231, 31], "referee": [159, 66], "archivist": [238, 33], "challenger": [230, 40], "conductor": [211, 34], "second": [268, 32], "bounder": [77, 32]};
+function pal(k){const c=C[k];const base=c?`hsl(${c[0]},${c[1]}%,48%)`:"#9a948a",dark=c?`hsl(${c[0]},${c[1]}%,30%)`:"#6f6a62";
+ return {k:"#1d1a16",s:"#e3b58f",c:base,d:dark,w:"#f8f1df",r:"#b8281e",y:"#d9a35b",g:"#8d8a84"}}
+const shade=(hex,f)=>{const cv=document.createElement("canvas").getContext("2d");cv.fillStyle=hex;const v=cv.fillStyle;
+ if(v[0]=="#"){const n=parseInt(v.slice(1),16);return `rgb(${(n>>16)*f|0},${((n>>8)&255)*f|0},${(n&255)*f|0})`}const m=v.match(/\d+/g);return `rgb(${m[0]*f|0},${m[1]*f|0},${m[2]*f|0})`};
+const memo={};function sh(col,f){const key=col+f;return memo[key]||(memo[key]=shade(col,f))}
+const items=Object.keys(S).map((k,i)=>({k,cv:document.getElementById("sp_"+k),ph:i*0.9}));
+function draw(it,t){const g=it.cv.getContext("2d"),W=it.cv.width,H=it.cv.height,map=S[it.k],P=pal(it.k);g.clearRect(0,0,W,H);
+ const a=0.55*Math.sin(t*0.9+it.ph),tl=0.28,u=15,cx=W/2,cy=H/2+8;
+ const ca=Math.cos(a),sa=Math.sin(a),ct=Math.cos(tl),st=Math.sin(tl);
+ const pr=(x,y,z)=>{const X=x*ca-z*sa,Z=x*sa+z*ca,Y=y*ct-Z*st,Z2=y*st+Z*ct,f=60/(60+Z2);return [cx+X*u*f,cy-Y*u*f,Z2]};
+ const cubes=[];for(let r=0;r<16;r++)for(let c=0;c<12;c++){const ch=map[r][c];if(ch!=".")cubes.push([c-6,8-r,ch])}
+ g.fillStyle="rgba(60,40,20,.12)";g.beginPath();g.ellipse(cx,cy+8.6*u,4.6*u,0.9*u,0,0,7);g.fill();
+ const faces=[];for(const [x,y,ch] of cubes){const col=P[ch];const V=(dx,dy,dz)=>pr(x+dx,y+dy,dz);
+  const f0=[V(0,0,-.5),V(1,0,-.5),V(1,1,-.5),V(0,1,-.5)],top=[V(0,1,-.5),V(1,1,-.5),V(1,1,.5),V(0,1,.5)],
+  sideR=[V(1,0,-.5),V(1,0,.5),V(1,1,.5),V(1,1,-.5)],sideL=[V(0,0,-.5),V(0,0,.5),V(0,1,.5),V(0,1,-.5)];
+  faces.push([f0,col,1],[top,col,1.18],[a>0?sideL:sideR,col,0.72])}
+ faces.forEach(f=>f.z=f[0].reduce((s,p)=>s+p[2],0)/4);faces.sort((p,q)=>q.z-p.z);
+ for(const [q,col,fl] of faces){g.beginPath();q.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fillStyle=fl==1?col:sh(col,Math.min(fl,1.25));g.fill();g.strokeStyle="rgba(29,26,22,.35)";g.lineWidth=.6;g.stroke()}}
+function frame(ts){const t=ts/1000;items.forEach(it=>draw(it,t));requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script></body></html>

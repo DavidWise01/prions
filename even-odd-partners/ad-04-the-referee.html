@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advertisement · The Referee</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>No. 4 · Tuesday, December 1</span></div>
+ <h1>It won't win the race. <i>It'll tell you exactly who did, and prove it.</i></h1>
+ <p class="dek">We put the house language on the bench and tuned it until it told us what it's best at. Its answer was not the one we expected.</p>
+ <div class="hero"><span class="orn">illustration · bar heights are measured steps per node, shading is ornament</span><canvas id="fold" width="1240" height="640"></canvas>
+ <div class="cap">Steps the house VM spends per search node, from a full trace. Lower is better. The middle bar is the one we kept.</div></div>
+ <div class="cols">
+  <p>Every engine has a gait. To find the house language's gait, we didn't guess. We traced every step it took on a full search and counted where they went.</p>
+  <p><span class="n">1.</span><b>The bill:</b> sixty per cent of its steps went to looking back along the chain, and forty-three per cent of all operations were simply reading a variable. Most of those reads were arguments handed down on every call.</p>
+  <p><span class="n">2.</span><b>The tune-up:</b> pack each position into one number, test a contact with a single comparison, and skip the beads that can't touch. That's <b>305 steps per node down to 231</b>, a quarter off, with the identical tree of 9,340 nodes and the identical answer.</p>
+  <p><span class="n">3.</span><b>The idea that failed:</b> trying the best moves first saves 18% of the nodes in Python. In the house language it costs more than it saves, 292 steps a node, because every candidate has to be passed down by hand. We buried it, with a tombstone.</p>
+  <p><span class="n">4.</span><b>The verdict:</b> exact search still stops at 14 beads. But the same language <b>checks</b> a 731-bead fold in 63 milliseconds.</p>
+  <p><span class="n">5.</span><b>So here is what it's best at:</b> being the referee. Let anything you like go out and hunt for folds. Hand the result to the house language and it will prove, in a handful of steps, whether the fold is legal and what it scores.</p>
+  <p><span class="n">6.</span>A searcher that's fast but unaccountable, paired with a referee that's slow but exact. That's the right division of labour.</p>
+ </div>
+ <div class="lower">
+  <div class="spec"><h3>Specifications</h3>
+   <table>
+    <tr><td>Steps per node, as shipped</td><td>305 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Steps per node, tuned (kept)</td><td>231 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Same tree, same answer</td><td>9,340 nodes, −6 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>14 beads, per run</td><td>93 → 73 ms <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Greedy ordering in the house VM</td><td>292 <span class="st DEAD">DEAD</span></td></tr>
+    <tr><td>Sharper free-cell bound</td><td>1.0–1.1× <span class="st DEAD">DEAD</span></td></tr>
+    <tr><td>Checking a 731-bead fold</td><td>63 ms <span class="st LIT">LIT</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>Two tombstones in this issue</h3>
+   <div class="big">Lemons.</div>
+   <p><b>The sharper bound.</b> Sound, clever, and nearly useless: 1.0 to 1.1 times fewer nodes, at up to four times the work per node. It did prove the old bound is already near what this problem allows.</p>
+   <p><b>Greedy ordering.</b> It wins in Python and loses in the house language. What's fast in one language isn't fast in another. You measure it in the one you ship.</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>We timed our careful kid doing her homework and wrote down where her minutes went. Mostly she was copying numbers from one page to the next. So we gave her a shorter way to write them, and she got a quarter faster with the same right answers.</p>
+  <p>Then we tried a trick that works for other kids, doing the easy-looking problems first. For her it made things slower, because she had to copy even more. So we stopped.</p>
+  <p>And we found her real talent: she's not the fastest at <b>solving</b>, but she's brilliant at <b>checking</b>. Give her someone else's answer and she'll tell you in a blink if it's right. She's the referee, not the runner.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Put the referee to work: save the −374 fold and have the house language prove its score <i>(≈2 calls)</i></label>
+  <label>☐ Pair a fast searcher with the house referee, with every proposed fold checked before it's believed</label>
+  <label>☐ Raise the bench step ceiling for exact search past 14 beads <i>(the house's decision)</i></label>
+  <div class="ledger">LEDGER · this issue: 9 working calls + 3 for the ad · 2 ideas measured and buried · pushed to bench-n0-exact @ 91c6ace</div>
+ </div>
+ <div class="sig">
+  <div class="mark">THE BENCH<small>We don't win races. We call them.</small></div>
+  <div class="fine">Steps per node from a full trace of the 10-bead run; deeper chains cost a little more per node. "Best at checking" rests on two measured runs, N1 scoring and N0 searching, not a general benchmark. Shading and paper texture are ornament.</div>
+ </div>
+</article>
+<script>
+const cv=document.getElementById("fold"),g=cv.getContext("2d"),W=cv.width,H=cv.height;let a=0,drag=null;
+cv.addEventListener("pointerdown",e=>{drag=e.clientX;cv.setPointerCapture(e.pointerId)});cv.addEventListener("pointermove",e=>{if(drag!=null){a+=(e.clientX-drag)*.01;drag=e.clientX}});cv.addEventListener("pointerup",()=>drag=null);
+const B=[["v0 · as shipped",305,"#c9b894"],["v0+1 · kept",231,"#b8281e"],["v0+2 · greedy, buried",292,"#8a8170"]];
+function P(x,y,z){const X=x*Math.cos(a)-z*Math.sin(a),Z=x*Math.sin(a)+z*Math.cos(a),t=.42,Y=y*Math.cos(t)-Z*Math.sin(t),Z2=y*Math.sin(t)+Z*Math.cos(t),f=5000/(5000+Z2);return [W/2+X*f,H-110-Y*f]}
+function box(x,h,col){const w=90,d=90,c=[[x,0,0],[x+w,0,0],[x+w,0,d],[x,0,d],[x,h,0],[x+w,h,0],[x+w,h,d],[x,h,d]].map(v=>P(v[0]-w/2,v[1],v[2]-d/2));
+ const F=[[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7],[4,5,6,7]];const sh=[1,.8,.65,.85,1.15];
+ F.map((f,i)=>({f,i,z:f.reduce((s,k)=>s+c[k][1],0)})).sort((p,q)=>q.z-p.z).forEach(({f,i})=>{g.beginPath();f.forEach((k,j)=>j?g.lineTo(...c[k]):g.moveTo(...c[k]));g.closePath();
+  g.fillStyle=col;g.globalAlpha=1;g.fill();g.fillStyle=`rgba(0,0,0,${(1-sh[i])*0.6})`;if(sh[i]<1)g.fill();g.strokeStyle="#1d1a16";g.lineWidth=2.5;g.stroke()});return c}
+let T0=0;function frame(){if(drag==null){T0+=.01;a=.28*Math.sin(T0)};g.clearRect(0,0,W,H);g.fillStyle="rgba(60,40,20,.10)";g.beginPath();g.ellipse(W/2,H-100,380,46,0,0,7);g.fill();
+ const s=1.3;B.forEach(([n,v,col],i)=>{const c=box((i-1)*230,v*s,col);const top=P((i-1)*230-45,v*s+16,0);g.fillStyle="#1d1a16";g.font="italic 30px Georgia";g.textAlign="center";g.fillText(v+" steps",top[0]+45,top[1]-8);
+  const base=P((i-1)*230,-38,0);g.font="22px Georgia";g.fillText(n,base[0],base[1]+30)});requestAnimationFrame(frame)}
+frame();
+</script></body></html>

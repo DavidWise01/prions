@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advertisement · The Conductor</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>No. 11 · Tuesday, December 1</span></div>
+ <h1>He plays no instrument. <i>He decides who plays, and when everybody goes home.</i></h1>
+ <p class="dek">Meet the Conductor: a brain written by hand in the house language, a pair of hands that do exactly what it says, and a ledger that counts every penny of work.</p>
+ <div class="hero"><span class="orn">illustration · run A, turn by turn; heights are VM steps · shading is ornament</span><canvas id="fold" width="1240" height="600"></canvas>
+ <div class="cap">One real run. Each block is a turn, its height the house-machine steps it cost. Leg 3's block is nearly invisible: it wasn't filed, so it cost 192 steps instead of four million. Drag to turn.</div></div>
+ <div class="cols">
+  <p>Until now the firm only worked when someone stood over it giving orders. Not any more.</p>
+  <p><span class="n">1.</span><b>The brain decides.</b> Hand it the firm's state (budget, best score on file, legs without progress, the last red-team verdict) and it returns one order: keep going, start fresh, send in the red team, or stop. It's a pure function. The house language won't let it touch anything it wasn't handed, so nothing can steer it from the side.</p>
+  <p><span class="n">2.</span><b>It knows five ways to stop:</b> the money's spent, the gap is closed, progress has stalled, the red team failed, or the runner was caught lying. Alarms are checked first, always.</p>
+  <p><span class="n">3.</span><b>We tested it twelve ways,</b> including the edges: a gap of 97 against 101, the last four seconds of budget, an overspend that should never happen. Twelve for twelve. Then we sabotaged it three ways, and each broken brain failed the tests.</p>
+  <p><span class="n">4.</span><b>Then we let it run the firm.</b> It ran the runner, filed with the Archivist, sent in the red team, and stopped exactly on budget. We fed it a lying runner, and it stopped. We fed it the old Archivist with the hole, the red team failed, and it stopped. We gave it an easy target, and it stopped when the target was met.</p>
+  <p><span class="n">5.</span><b>It even found waste.</b> Legs that found nothing new were re-filing the same fold, at four million steps a time. Now a claim no better than the books isn't filed. A liar always claims to be better, so liars still get caught.</p>
+ </div>
+ <div class="lower">
+  <div class="spec"><h3>Four runs, four honest endings</h3>
+   <table>
+    <tr><td>Brain test battery</td><td>12 of 12 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Sabotaged brains caught</td><td>3 of 3 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>A · normal run</td><td>stopped: budget spent <span class="st LIT">LIT</span></td></tr>
+    <tr><td>B · lying runner</td><td>stopped: caught lying <span class="st LIT">LIT</span></td></tr>
+    <tr><td>C · weakened archivist</td><td>stopped: red team failed <span class="st LIT">LIT</span></td></tr>
+    <tr><td>D · easy target</td><td>stopped: gap closed <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Cost of a leg with nothing new</td><td>~4M → 192 steps <span class="st LIT">LIT</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>House rule, kept</h3>
+   <div class="big">Work, not hours.</div>
+   <p>The Conductor's ledger counts runner-seconds bought and machine steps spent. It never says "it's late" and never guesses at the clock. It counts what was done and what it cost, and stops when the house says the money's spent.</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>The Conductor is the <b>boss with the piggy bank</b>. Every turn he looks at how the shop is doing and says one thing: "keep going," "try something new," "send in the trickster," or "everybody stop."</p>
+  <p>He stops if the money runs out, if we've done well enough, if we're stuck, if the trickster fooled the librarian, or if the runner told a fib. We tested every one of those, and he stopped every time.</p>
+  <p>He's also thrifty. If the runner brings back something we already have, he doesn't pay the librarian to check it again.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Hire the Second Referee: the same checks, written a different way, so one hand's mistake can't fool everyone</label>
+  <label>☐ Give the Conductor a real budget and let it run the firm for a long stretch</label>
+  <label>☐ Hire the Bounder, so "gap closed" means something tighter than 797</label>
+  <div class="ledger">LEDGER · this issue: ~11 working calls (1 redesign forced by the language) + 3 for the ad · posted to the bench</div>
+ </div>
+ <div class="sig">
+  <div class="mark">THE BENCH<small>Somebody has to say "stop."</small></div>
+  <div class="fine">Runner energies differ between runs because the runner works to a time box. The stop decisions don't. The hands are a shell script because the house language can't launch programs; every decision is made in the house language. Shading and paper texture are ornament.</div>
+ </div>
+</article>
+<script>
+const T=[["leg 1 · fresh","filed −548",3276308,"#b8281e"],["leg 2 · continue","filed −559",3884640,"#b8281e"],["red team","8 of 8",550066,"#5b5246"],["leg 3","not filed",192,"#c9b894"],["STOP","budget",0,"#1d1a16"]];
+const cv=document.getElementById("fold"),g=cv.getContext("2d"),W=cv.width,H=cv.height;let a=0,T0=0,drag=null;
+cv.addEventListener("pointerdown",e=>{drag=e.clientX;cv.setPointerCapture(e.pointerId)});cv.addEventListener("pointermove",e=>{if(drag!=null){a+=(e.clientX-drag)*.01;drag=e.clientX}});cv.addEventListener("pointerup",()=>drag=null);
+function P(x,y,z){const X=x*Math.cos(a)-z*Math.sin(a),Z=x*Math.sin(a)+z*Math.cos(a),t=.4,Y=y*Math.cos(t)-Z*Math.sin(t),Z2=y*Math.sin(t)+Z*Math.cos(t),f=2600/(2600+Z2);return [W/2+X*f,H-130-Y*f,Z2]}
+function box(x,h,c){const w=120,d=120,cs=[[x,0,0],[x+w,0,0],[x+w,0,d],[x,0,d],[x,h,0],[x+w,h,0],[x+w,h,d],[x,h,d]].map(v=>P(v[0]-w/2,v[1],v[2]-d/2));
+ const F=[[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7],[4,5,6,7]],sh=[1,.78,.62,.85,1.12];
+ F.map((f,i)=>({f,i,z:f.reduce((s,k)=>s+cs[k][2],0)})).sort((p,q)=>q.z-p.z).forEach(({f,i})=>{g.beginPath();f.forEach((k,j)=>j?g.lineTo(cs[k][0],cs[k][1]):g.moveTo(cs[k][0],cs[k][1]));g.closePath();g.fillStyle=c;g.fill();if(sh[i]<1){g.fillStyle=`rgba(0,0,0,${(1-sh[i])*.5})`;g.fill()}g.strokeStyle="#1d1a16";g.lineWidth=2;g.stroke()})}
+function frame(){if(drag==null){T0+=.009;a=.33*Math.sin(T0)}g.clearRect(0,0,W,H);g.fillStyle="rgba(60,40,20,.10)";g.beginPath();g.ellipse(W/2,H-120,520,44,0,0,7);g.fill();
+ g.strokeStyle="rgba(29,26,22,.5)";g.lineWidth=2;g.setLineDash([8,8]);g.beginPath();const s0=P(-2*190-90,0,0),s1=P(2*190+90,0,0);g.moveTo(s0[0],s0[1]);g.lineTo(s1[0],s1[1]);g.stroke();g.setLineDash([]);
+ T.forEach(([n,o,steps,c],i)=>{const x=(i-2)*190,h=Math.max(2,steps/4e6*330);if(i<4)box(x,h,c);else{const p=P(x,40,0);g.fillStyle="#1d1a16";g.beginPath();g.arc(p[0],p[1]-10,34,0,7);g.fill();g.fillStyle="#f3ead6";g.font="bold 18px Georgia";g.textAlign="center";g.fillText("STOP",p[0],p[1]-4)}
+  const b=P(x,-30,0);g.fillStyle="#1d1a16";g.textAlign="center";g.font="18px Georgia";g.fillText(n,b[0],b[1]+30);g.font="italic 16px Georgia";g.fillStyle=i==3?"#b8281e":"#5b5246";g.fillText(o+(i<4?" · "+steps.toLocaleString()+" steps":""),b[0],b[1]+52)});
+ requestAnimationFrame(frame)}
+frame();
+</script></body></html>

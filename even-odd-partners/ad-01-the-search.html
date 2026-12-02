@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advertisement · The Search That Cuts Its Own Branches</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>No. 1 · Tuesday, December 1</span></div>
+
+ <h1>At 9,340 nodes, the loudest sound in this new search is <i>the branches being cut.</i></h1>
+ <p class="dek">The first bench in your repository that <b>finds</b> a fold instead of grading one handed to it.</p>
+
+ <div class="hero"><span class="orn">illustration · shading is ornament</span><canvas id="fold" width="1240" height="700"></canvas>
+ <div class="cap">The actual winning fold, as the search found it. Red beads are H, cream are P, red dashes are the six contacts that score −6.</div></div>
+
+ <div class="cols">
+  <p>What makes this the most exacting fold-finder on your bench? Eight things, all of them measured. None of them adjectives.</p>
+  <p><span class="n">1.</span>It is <b>exact</b>. For the 14-bead chain HPHPPHHPHPPHPH it proves the lowest possible energy is −6, and that only three folds reach it.</p>
+  <p><span class="n">2.</span>It does the work of 174,556 nodes in <b>9,340</b>. Any partial chain that can no longer win is abandoned the moment that becomes arithmetic.</p>
+  <p><span class="n">3.</span>It counts its own steps. If it doesn't visit exactly 9,340 nodes, matching an independent copy, it refuses to say VERDICT 1.</p>
+  <p><span class="n">4.</span>It is written in your house language and runs on your own VM, in <b>90 milliseconds</b>.</p>
+  <p><span class="n">5.</span>It saves half its labour with geometry, not luck. Beads sit on a checkerboard, so each one only checks every other earlier bead.</p>
+  <p><span class="n">6.</span>It is guarded by four known-bad inputs. A bound too tight, a bonded neighbour counted, beads allowed to overlap, a sequence swapped behind its back: each one makes it say <i>no</i>.</p>
+  <p><span class="n">7.</span>It states its own limit in print. Fifteen beads and up exceed the 8,000,000-step ceiling, and nobody pretends otherwise.</p>
+  <p><span class="n">8.</span>Then it went looking at the number everyone trusted. The old 731-bead fold scored <b>−365</b>. A search starting from that very fold found <b>−374</b>, with the chain intact and the energy recounted from scratch. The old number was never the minimum.</p>
+ </div>
+
+ <div class="lower">
+  <div class="spec"><h3>Specifications</h3>
+   <table>
+    <tr><td>Minimum energy, 14 beads</td><td>−6 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Nodes searched vs. brute force</td><td>9,340 / 174,556 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Run time, reference VM</td><td>90 ms <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Known-bad inputs that must fail</td><td>4 of 4 fail <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Exact search ceiling</td><td>14 beads <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Old 731-bead fold as "the minimum"</td><td>−365 <span class="st DEAD">DEAD</span></td></tr>
+    <tr><td>New floor, 240-second search</td><td>−374 <span class="st AMB">AMBER</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>Also in this issue</h3>
+   <div class="big">Lemon.</div>
+   <p>This known-bad missed the line. It used to catch diagonal contacts. Then the checkerboard speed-up made diagonals impossible to reach, and it went quiet. A guard that can't fire is no guard.</p>
+   <p>We rejected it, wrote its tombstone, and installed a live one in its place. That's why the guards get rechecked after every speed-up.</p>
+  </div>
+ </div>
+
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>A protein is like a <b>necklace of beads</b>. Some beads hate water (the red ones). They want to huddle together in the middle, away from the wet.</p>
+  <p>Folding means finding the scrunched-up shape where the most red beads are touching. For a 14-bead necklace there are more than a hundred thousand shapes. Our searcher is clever: the moment it can tell a shape can't win, it stops trying it, so it only checks about nine thousand and still proves it found the best.</p>
+  <p>Then we looked at a giant 731-bead necklace that everyone thought was folded as well as it could be. We wiggled it, and it folded even better. Grown-ups were wrong, and a robot showed it with arithmetic.</p>
+ </div>
+
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Save the −374 fold and score it with the old bench's own code, so the beat is reproducible <i>(about 2 calls)</i></label>
+  <label>☐ A tighter bound, to carry the exact search past 14 beads without touching the language</label>
+  <label>☐ Raise the step ceiling for benches <i>(the house's decision, not the agency's)</i></label>
+  <div class="ledger">LEDGER · this campaign: 9 working calls + 2 for this ad · wasted: 2 (a sign error, a stray line) · branch bench-n0-exact, commit 90bbdfd</div>
+ </div>
+
+ <div class="sig">
+  <div class="mark">THE BENCH<small>We don't grade folds. We find them.</small></div>
+  <div class="fine">A logic benchmark on the HP lattice model, not a physical protein model. It models one force, hydrophobic contact. −374 is a floor from a time-boxed run, not the true minimum, and that run is not byte-reproducible. LIT = run and checked. AMBER = constructed or unrepeated. DEAD = disproven. Illustration shading and paper texture are ornament.</div>
+ </div>
+</article>
+<script>
+// the real ground-state fold from the exhaustive search (energy -6), chain order
+const P=[[0,0],[1,0],[1,1],[2,1],[2,2],[1,2],[0,2],[0,3],[-1,3],[-2,3],[-2,2],[-1,2],[-1,1],[0,1]];
+const SEQ="HPHPPHHPHPPHPH";
+const C=[[0,13],[2,5],[2,13],[6,11],[6,13],[8,11]];
+const cv=document.getElementById("fold"),g=cv.getContext("2d"),W=cv.width,Hh=cv.height;
+let a=-.5,drag=null;
+cv.addEventListener("pointerdown",e=>{drag=e.clientX;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener("pointermove",e=>{if(drag!=null){a+=(e.clientX-drag)*.01;drag=e.clientX}});
+cv.addEventListener("pointerup",()=>drag=null);
+function proj(x,y){const cx=x-0,cy=y-1.5;let X=cx*Math.cos(a),Z=cx*Math.sin(a),Y=cy;
+ const t=.55,Y2=Y*Math.cos(t)-Z*Math.sin(t),Z2=Y*Math.sin(t)+Z*Math.cos(t);const f=6/(6+Z2);
+ return [W/2+X*150*f,Hh/2+30-Y2*150*f,f,Z2]}
+function frame(){if(drag==null)a+=.004;g.clearRect(0,0,W,Hh);
+ const Q=P.map(p=>proj(p[0],p[1]));
+ // floor shadow (ornament)
+ g.fillStyle="rgba(60,40,20,.10)";g.beginPath();g.ellipse(W/2,Hh-70,330,40,0,0,7);g.fill();
+ g.setLineDash([10,9]);g.strokeStyle="#b8281e";g.lineWidth=4;
+ for(const [i,j] of C){g.beginPath();g.moveTo(Q[i][0],Q[i][1]);g.lineTo(Q[j][0],Q[j][1]);g.stroke()}
+ g.setLineDash([]);g.strokeStyle="#1d1a16";g.lineWidth=9;g.lineCap="round";g.beginPath();
+ Q.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();
+ const order=Q.map((q,i)=>i).sort((i,j)=>Q[j][3]-Q[i][3]);
+ for(const i of order){const [x,y,f]=Q[i],r=34*f,h=SEQ[i]==="H";
+  const gr=g.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);
+  gr.addColorStop(0,h?"#f06a5a":"#fffaf0");gr.addColorStop(1,h?"#7a160f":"#c9b894");
+  g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.lineWidth=2.5;g.strokeStyle="#1d1a16";g.stroke();
+  g.fillStyle=h?"#fff":"#1d1a16";g.font=`${Math.round(20*f)}px Georgia`;g.textAlign="center";g.textBaseline="middle";g.fillText(i,x,y)}
+ requestAnimationFrame(frame)}
+frame();
+</script>
+</body></html>

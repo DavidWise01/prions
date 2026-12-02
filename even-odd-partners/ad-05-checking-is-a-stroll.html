@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advertisement · Checking Is a Stroll</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>No. 5 · Tuesday, December 1</span></div>
+ <h1>Checking a 731-bead fold takes 2,924 looks. <i>Finding the best one takes a number 185 digits long.</i></h1>
+ <p class="dek">You asked why she's slow to solve when anyone can check. She isn't slow. The puzzle is built that way, for everybody.</p>
+ <div class="hero"><span class="orn">illustration · heights are measured or extrapolated (log scale) · shading is ornament</span><canvas id="fold" width="1240" height="660"></canvas>
+ <div class="cap">Cream: looks needed to <b>check</b> a fold. Red: nodes needed to <b>find</b> the best one, even with pruning. Each step up is ten times more. Bars marked ↑ run off the top of the page.</div></div>
+ <div class="cols">
+  <p>Here's a puzzle every folding man knows, though few say it plainly: <b>checking an answer and finding an answer are not the same size of job.</b> Not for her. Not for anyone.</p>
+  <p><span class="n">1.</span><b>To check a fold,</b> each bead glances at its four neighbours. Add a bead and you add four glances. That's a straight line. 731 beads: 2,924 glances, done.</p>
+  <p><span class="n">2.</span><b>To find the best fold,</b> you're choosing among all the legal shapes, and we counted them. Each added bead multiplies them by <b>2.69</b>.</p>
+  <p><span class="n">3.</span>Pruning helps enormously. It still leaves a multiplier of <b>1.78</b> per bead, measured on the go-to chain from 14 to 20 beads. A multiplier compounds. A straight line doesn't.</p>
+  <p><span class="n">4.</span>So what is she really short of? Her 7× slowness costs about <b>3.4 beads</b> of reach, and nothing more. A machine a <b>million times</b> faster would buy just <b>24</b> more beads. Speed barely dents a multiplier.</p>
+  <p><span class="n">5.</span>Which is why the referee's job and the runner's job are different jobs. Checking grows like a line, so anyone does it fast. Searching grows like interest on a loan, so everyone does it slowly, and the only real cure is a cleverer search, not a faster engine.</p>
+ </div>
+ <div class="lower">
+  <div class="spec"><h3>Specifications</h3>
+   <table>
+    <tr><td>Legal folds, growth per bead</td><td>×2.69 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Pruned search, growth per bead</td><td>×1.78 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Checking, growth per bead</td><td>+4 looks <span class="st LIT">LIT</span></td></tr>
+    <tr><td>What 7× slowness costs</td><td>≈3.4 beads <span class="st LIT">LIT</span></td></tr>
+    <tr><td>What 1,000,000× speed buys</td><td>≈24 beads <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Exact search, 731 beads</td><td>≈10^184 nodes <span class="st AMB">AMBER</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>The name for it</h3>
+   <div class="big">Easy to check, hard to find.</div>
+   <p>Computing has a whole field built on exactly this gap. Problems whose answers can be checked quickly but apparently can't be found quickly, and folding on this grid is one of them. The write-up exists; we'll fetch it on request.</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>Hide a toy somewhere in a huge house. If I point to a box and say "it's in there," you can check in one second: open the box.</p>
+  <p>But if I don't tell you, you have to open boxes until you find it, and every time the house gets one room bigger, the number of boxes nearly <b>doubles</b>.</p>
+  <p>That's why checking is quick for everyone and finding is slow for everyone. Our careful kid isn't bad at finding. Finding is just a giant house.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Let a fast searcher roam and the referee check every fold it brings back <i>(the right division of labour)</i></label>
+  <label>☐ Prove the −374 fold in the house language <i>(≈2 calls, still owed)</i></label>
+  <label>☐ Fetch the write-up on the "easy to check, hard to find" field <i>(on your request only)</i></label>
+  <div class="ledger">LEDGER · this issue: 1 growth measurement (+1 float overflow redone in logs) + 3 for the ad · nothing pushed</div>
+ </div>
+ <div class="sig">
+  <div class="mark">THE BENCH<small>Checking is a stroll. Finding is a maze.</small></div>
+  <div class="fine">Growth rates come from two measured pairs (14 and 18 beads for all folds; 14 and 20 beads for pruned search) and are extrapolated beyond them. Real chains vary: the 15-bead chain took 61,451 nodes. The 731-bead figure is an extrapolation, not a run. Shading and paper texture are ornament.</div>
+ </div>
+</article>
+<script>
+const cv=document.getElementById("fold"),g=cv.getContext("2d"),W=cv.width,H=cv.height;let a=0,T0=0,drag=null;
+cv.addEventListener("pointerdown",e=>{drag=e.clientX;cv.setPointerCapture(e.pointerId)});cv.addEventListener("pointermove",e=>{if(drag!=null){a+=(e.clientX-drag)*.01;drag=e.clientX}});cv.addEventListener("pointerup",()=>drag=null);
+const R=[['14 beads', 1.7481880270062005, 3.9703468762300935, 3.9703468762300935], ['20 beads', 1.9030899869919435, 5.478466928303298, 5.478466928303298], ['50 beads', 2.3010299956639813, 9.5, 13.019067188669322], ['100 beads', 2.6020599913279625, 9.5, 25.58673428927936], ['731 beads', 3.465977368285823, 9.5, 184.19069309897804]];
+function P(x,y,z){const X=x*Math.cos(a)-z*Math.sin(a),Z=x*Math.sin(a)+z*Math.cos(a),t=.38,Y=y*Math.cos(t)-Z*Math.sin(t),Z2=y*Math.sin(t)+Z*Math.cos(t),f=5000/(5000+Z2);return [W/2+X*f,H-95-Y*f]}
+function box(x,z,h,col){const w=62,d=62,c=[[x,0,z],[x+w,0,z],[x+w,0,z+d],[x,0,z+d],[x,h,z],[x+w,h,z],[x+w,h,z+d],[x,h,z+d]].map(v=>P(v[0]-w/2,v[1],v[2]-d/2));
+ const F=[[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7],[4,5,6,7]],sh=[1,.8,.65,.85,1.15];
+ F.map((f,i)=>({f,i,z:f.reduce((s,k)=>s+c[k][1],0)})).sort((p,q)=>q.z-p.z).forEach(({f,i})=>{g.beginPath();f.forEach((k,j)=>j?g.lineTo(...c[k]):g.moveTo(...c[k]));g.closePath();g.fillStyle=col;g.fill();if(sh[i]<1){g.fillStyle=`rgba(0,0,0,${(1-sh[i])*.6})`;g.fill()}g.strokeStyle="#1d1a16";g.lineWidth=2.2;g.stroke()})}
+function frame(){if(drag==null){T0+=.01;a=.3*Math.sin(T0)}g.clearRect(0,0,W,H);g.fillStyle="rgba(60,40,20,.10)";g.beginPath();g.ellipse(W/2,H-85,460,46,0,0,7);g.fill();
+ const s=48;R.forEach(([n,c,sv,raw],i)=>{const x=(i-2)*190;box(x-38,0,c*s,"#c9b894");box(x+38,0,sv*s,"#b8281e");
+  g.fillStyle="#1d1a16";g.textAlign="center";g.font="20px Georgia";const b=P(x,-40,0);g.fillText(n,b[0],b[1]+28);
+  g.font="italic 18px Georgia";const tc=P(x-38,c*s+14,0),ts=P(x+38,sv*s+14,0);g.fillText(Math.round(10**c).toLocaleString(),tc[0],tc[1]-6);g.fillStyle="#b8281e";g.fillText((raw>9.5?"↑ ":"")+"10^"+raw.toFixed(0),ts[0],ts[1]-6)});requestAnimationFrame(frame)}
+frame();
+</script></body></html>

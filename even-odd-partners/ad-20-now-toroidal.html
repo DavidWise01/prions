@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advertisement · Now Toroidal</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 20</span><span>We glued the edges</span></div>
+ <h1>Our grid has no edges now. <i>One of our ceilings</i> fell through.</h1>
+ <p class="dek">Walk off one side and you come back on the other. Three bands, three circles, one donut. We tested what still holds.</p>
+ <div class="hero" style="max-width:780px"><span class="orn">3D, live · drag to turn</span><canvas id="tor" width="1400" height="960"></canvas></div>
+ <div class="pick"><button data-k="donut" class="on">The wheel as a donut</button><button data-k="box">The box, glued (L = 3)</button></div>
+ <div class="readout" id="ro"></div>
+ <p class="cap" style="margin-top:8px">Left: the spectral wheel swept into a torus. Right: 27 beads filling a 3×3×3 box whose faces are glued. Red arcs are contacts that only exist because of the glue. The arcs are drawn outside the box so you can see them; on the torus they're single steps.</p>
+ <div class="cols">
+  <p>Last issue the wheel glued infrared back round to ultraviolet, turning a line into a circle. This issue we glued the other two axes as well. The box becomes a <b>three-torus</b>: visible × infrared × ultraviolet, three circles at once. The proper name is <b>periodic boundary conditions</b>.</p>
+  <p><span class="n">1.</span><b>A new referee, by hand.</b> She checks bonds that wrap around, beads sharing a cell, and contacts across the seams. A moved bead and a shared cell were both refused.</p>
+  <p><span class="n">2.</span><b>Fill the donut with sticky beads</b> and every bead has six neighbours. The score is 2L³ + 1 every time: 55, 129, 251, 433. In an open box the best is 28, 81, 176, 325.</p>
+  <p><span class="n">3.</span><b>Which ceilings survive.</b> Counting faces holds everywhere, exactly. The checkerboard holds only when the side is even. With an odd side the glue joins black to black, and the score beats the ceiling: 55 against 52. The surface ceiling fails on every donut, because a donut has no outside.</p>
+  <p><span class="n">4.</span><b>And the referee caught us.</b> Our test snake was copied from a 9-wide one and broke whenever the side was even. The hand-written referee refused it. The Python check built the same broken snake and agreed with it.</p>
+ </div>
+ <div class="lower">
+  <div class="spec"><h3>What survives the glue</h3>
+   <table>
+    <tr><td>Torus referee, 2 known-bads</td><td>refused <span class="st LIT">LIT</span></td></tr>
+    <tr><td>All-H fill, L = 3 / 4 / 5 / 6</td><td>55 / 129 / 251 / 433 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Face-counting ceiling</td><td>holds, tight <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Checkerboard, even side</td><td>holds, tight <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Checkerboard, odd side</td><td>55 &gt; 52 <span class="st DEAD">DEAD</span></td></tr>
+    <tr><td>Surface ceiling, any torus</td><td>no outside <span class="st DEAD">DEAD</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>Lemon</h3>
+   <div class="big">55 &gt; 52.</div>
+   <p>Our checkerboard ceiling said 52 was the most anyone could score. On a 3-sided donut, a plain snake scored 55.</p>
+   <p>The ceiling wasn't wrong in open space. It just never promised anything about a world that wraps. Now we know where its promise ends.</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>Remember the old video game where you fly off the right side of the screen and pop back on the left? That's a <b>donut world</b>. We made our folding grid like that, in all three directions at once.</p>
+  <p>In a donut world there's no outside and no edge. Every bead has neighbours on all six sides, so a necklace full of sticky beads gets way more points than it ever could in a normal box: 55 instead of 28.</p>
+  <p>Our helper the Bounder has three ways to guess the most points possible. One still works perfectly. One only works if the box has an even number of sides. One breaks completely, because it was counting the outside of the ball, and a donut world doesn't have an outside.</p>
+  <p>And our new referee caught us making a mistake in our own test. That's her job, even when it's us.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ A torus runner: fold mixed chains on a wrapped grid, not just fill it</label>
+  <label>☐ A torus Bounder: keep the face ceiling, fix the checkerboard for odd sides</label>
+  <label>☐ Shrink the donut until the chain bumps into itself around the back</label>
+  <div class="ledger">LEDGER · this issue: ~7 working calls, 1 test-data bug caught by the house-language referee · posted to the bench</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>Even holds. Odd falls through.</small></div>
+  <div class="fine">Scores and ceiling checks are computed in the house language and mirrored separately. The donut's colours follow last issue's convention (infrared and ultraviolet have no visible colour). The arcs outside the glued box, the shading and the turn are ornament.</div>
+ </div>
+</article>
+<script>
+const C=[[0, 0, 0], [1, 0, 0], [2, 0, 0], [2, 1, 0], [1, 1, 0], [0, 1, 0], [0, 2, 0], [1, 2, 0], [2, 2, 0], [2, 2, 1], [1, 2, 1], [0, 2, 1], [0, 1, 1], [1, 1, 1], [2, 1, 1], [2, 0, 1], [1, 0, 1], [0, 0, 1], [0, 0, 2], [1, 0, 2], [2, 0, 2], [2, 1, 2], [1, 1, 2], [0, 1, 2], [0, 2, 2], [1, 2, 2], [2, 2, 2]],PR=[[3, 8, 0, 0], [18, 24, 1, 1], [1, 4, 0, 0], [1, 16, 0, 0], [1, 19, 1, 1], [5, 12, 0, 0], [13, 16, 0, 0], [1, 7, 1, 1], [4, 7, 0, 0], [6, 8, 1, 1], [0, 2, 1, 1], [21, 23, 1, 1], [22, 25, 0, 0], [18, 20, 1, 1], [11, 24, 0, 0], [0, 5, 0, 0], [8, 26, 1, 1], [9, 11, 1, 1], [10, 13, 0, 0], [4, 13, 0, 0], [0, 18, 1, 1], [14, 21, 0, 0], [7, 10, 0, 0], [3, 21, 1, 1], [10, 16, 1, 1], [12, 17, 0, 0], [19, 22, 0, 0], [3, 14, 0, 0], [2, 20, 1, 1], [2, 8, 1, 1], [5, 23, 1, 1], [7, 25, 1, 1], [6, 24, 1, 1], [0, 17, 0, 0], [13, 22, 0, 0], [6, 11, 0, 0], [10, 25, 0, 0], [3, 5, 1, 1], [9, 15, 1, 1], [15, 17, 1, 1], [18, 23, 0, 0], [0, 6, 1, 1], [16, 19, 0, 0], [9, 14, 0, 0], [15, 20, 0, 0], [4, 22, 1, 1], [9, 26, 0, 0], [2, 15, 0, 0], [19, 25, 1, 1], [20, 26, 1, 1], [11, 17, 1, 1], [12, 14, 1, 1], [21, 26, 0, 0], [24, 26, 1, 1], [12, 23, 0, 0]];
+const cv=document.getElementById("tor"),g=cv.getContext("2d"),W=cv.width,H=cv.height,ro=document.getElementById("ro");
+let cur="donut",yaw=.4,pitch=.55,drag=null,auto=true;
+document.querySelectorAll(".pick button").forEach(b=>b.onclick=()=>{cur=b.dataset.k;document.querySelectorAll(".pick button").forEach(x=>x.classList.toggle("on",x==b))});
+cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];auto=false};window.onpointerup=()=>drag=null;
+window.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch+=(e.clientY-drag[1])*.01;drag=[e.clientX,e.clientY]};
+function band(t){if(t<=120)return [270-(t-1)/119*270,80,55];if(t<=240){const f=(t-120)/120;return [0,70,42-16*f]}const f=(t-240)/120;return [272,55,30+28*f]}
+function frame(){if(auto)yaw+=.004;g.clearRect(0,0,W,H);const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const pr=(x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=1300/(1300+Z2);return [W/2+X*k,H/2-Y*k,Z2,k]};
+ if(cur=="donut"){const Rm=330,rm=125,quads=[],NU=120,NV=28;
+  for(let a=0;a<NU;a++)for(b=0;b<NV;b++){const u0=a/NU*2*Math.PI,u1=(a+1)/NU*2*Math.PI,v0=b/NV*2*Math.PI,v1=(b+1)/NV*2*Math.PI;
+   const P=(u,v)=>pr((Rm+rm*Math.cos(v))*Math.cos(u),rm*Math.sin(v),(Rm+rm*Math.cos(v))*Math.sin(u));
+   const q=[P(u0,v0),P(u1,v0),P(u1,v1),P(u0,v1)];const t=Math.floor(a/NU*360)+1;const lit=.55+.45*Math.cos(v0-0.9);
+   quads.push({q,z:q.reduce((s,p)=>s+p[2],0)/4,t,lit})}
+  quads.sort((p,q)=>q.z-p.z);for(const o of quads){const [h,s,l]=band(o.t);g.beginPath();o.q.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();
+   g.fillStyle=`hsl(${h},${s}%,${Math.max(6,l*o.lit)}%)`;g.fill();g.strokeStyle="rgba(29,26,22,.12)";g.lineWidth=.6;g.stroke()}
+  ro.textContent="major circle = the wheel: visible 1–120 · infrared 121–240 · ultraviolet 241–360"}
+ else{const s=170,P=C.map(p=>pr((p[0]-1)*s,(p[1]-1)*s,(p[2]-1)*s)),it=[];
+  for(let i=1;i<C.length;i++)it.push({z:(P[i][2]+P[i-1][2])/2,k:"b",a:i-1,b:i});
+  for(const [i,j,seam,same] of PR)it.push({z:(P[i][2]+P[j][2])/2-1,k:seam?"s":"c",a:i,b:j,same});
+  for(let i=0;i<C.length;i++)it.push({z:P[i][2]-2,k:"o",a:i});it.sort((p,q)=>q.z-p.z);
+  for(const o of it){if(o.k=="o"){const [x,y,,k]=P[o.a],R=26*k,gr=g.createRadialGradient(x-R*.4,y-R*.4,R*.1,x,y,R);gr.addColorStop(0,o.a%2?"#8a7a70":"#6a5a52");gr.addColorStop(1,"#1d1a16");g.beginPath();g.arc(x,y,R,0,7);g.fillStyle=gr;g.fill();continue}
+   const A=P[o.a],B=P[o.b];g.beginPath();
+   if(o.k=="b"){g.moveTo(A[0],A[1]);g.lineTo(B[0],B[1]);g.strokeStyle="#1d1a16";g.lineWidth=12*A[3];g.setLineDash([])}
+   else if(o.k=="c"){g.moveTo(A[0],A[1]);g.lineTo(B[0],B[1]);g.strokeStyle="rgba(120,100,80,.55)";g.lineWidth=3;g.setLineDash([7,6])}
+   else{const mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2,dx=mx-W/2,dy=my-H/2,d=Math.hypot(dx,dy)||1;g.moveTo(A[0],A[1]);g.quadraticCurveTo(mx+dx/d*260,my+dy/d*260,B[0],B[1]);g.strokeStyle=o.same?"rgba(184,40,30,.9)":"rgba(184,40,30,.45)";g.lineWidth=o.same?3.5:2;g.setLineDash([])}
+   g.stroke();g.setLineDash([])}
+  ro.textContent="27 beads · 55 contacts · 27 across a seam, all joining same-parity beads · ceiling said 52"}
+ requestAnimationFrame(frame)}
+var b;requestAnimationFrame(frame);
+</script></body></html>
