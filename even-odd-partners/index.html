@@ -27,11 +27,12 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
 <article class="sheet">
  <div class="adv"><span>Advertisement</span><span>Issue No. 25</span><span>Now on the newsstand</span></div>
  <h1>Every issue. <i>One rack.</i> Free to read.</h1>
- <p class="dek">90 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
+ <p class="dek">92 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
  <div class="hero"><span class="orn">3D, live · ornament</span><canvas id="rack" width="1500" height="520"></canvas></div>
  <p class="cap">The rack: one card per issue, red for the latest. Ornament; the issues themselves are below.</p>
  <div class="list">
-   <a class="it" href="ad-92-the-half-step-opens.html"><span class="no">No. 92</span><span class="t">Turn the spoiler up from nothing. The half step opens in a straight line and closes like a square root.</span><span class="d">The 1/2 Shapiro step widens as 0.24·b; both its edges close as √ (folds), as Issue 90's rule predicts. The stretch rate had a missing −2b·cos 2φ; a direct slope control now guards every multiplier. And the 3 on the rim, derived: gap = 3/n + 1/(n√(2n)).</span></a>
+   <a class="it" href="ad-93-nine-seals-one-chain.html"><span class="no">No. 93</span><span class="t">Nine records, each counted twice and chained to the last. The tops precess, the breath is settled, and the books are sealed.</span><span class="d">Three jobs. We let the spinning tops precess, and proved that precession erases direction: all that&#x27;s left is whether neighbours spin alike, and the folds learned to pack them that way. We ran six seeds per breath, and no breath beat no breath. And we sealed all nine colour and force records in a ledger where every line is counted by two separate judges and chained to the one before it.</span></a>
+   <a class="it" href="ad-92-the-half-step-opens.html"><span class="no">No. 92</span><span class="t">Turn the spoiler up from nothing. The half step opens in a straight line and closes like a square root.</span><span class="d">The plain junction locks only at whole steps (Issue 89). A small second harmonic, the spoiler b·sin 2φ, breaks the tidy Möbius map and lets a half step in: one turn every two wobbles. We turned the spoiler up from zero and watched the half step grow. Then we walked up to both its edges to test last issue&#x27;s rule: where two cycles meet and vanish, the gap closes like a square root. It held. On the way, a quiet bug turned up, and a control we hadn&#x27;t yet built would have caught it.</span></a>
    <a class="it" href="ad-91-spinning-tops-on-a-fixed-sky.html"><span class="no">No. 91</span><span class="t">Every bead is now a spinning top whose axis is pinned to the sky. It only holds hands around its waist.</span><span class="d">Five jobs this issue. Three new breaths, and none of them helped. Forces weighted by strength, which only worked once we turned the heat up to match. And gyroscopes: every bead spins about a lattice axis held by the fabric, not the chain, and bonds only around its equator. Chance lets 44% of contacts through that gate. Our gyroscopic folds get 80%.</span></a>
    <a class="it" href="ad-90-how-fast-the-gap-closes.html"><span class="no">No. 90</span><span class="t">Walk up to the edge. Measure how the gap shuts. Some edges close like a square root. Most close in a straight line.</span><span class="d">Every lock has an edge, where the gap falls to zero. We walked up to six edges, two in the junction and four in the Mandelbrot set, cutting the distance to a quarter at each step and watching the gap. If the gap halves, it closes as a square root. If it quarters, it closes in a straight line. The house language has no logarithm, so it just divides one gap by the next. That ratio is the whole measurement.</span></a>
    <a class="it" href="ad-89-the-third-thing-at-zero.html"><span class="no">No. 89</span><span class="t">Mandelbrot, Julia, and now Josephson. Three things pinned to zero, each with a gap, all read the same way.</span><span class="d">A Josephson junction is two superconductors with a thin barrier between them. What it carries is a phase, φ, an angle. Drive it with a steady current plus a wobble, and the phase either runs free or locks to the wobble. We started φ at 0, looked once every wobble, found the loop it locks into, and carried its stretch factor round that loop. That&#x27;s the same multiplier and the same gap as the last two issues. Then the junction showed us something the Mandelbrot set never could.</span></a>
@@ -131,7 +132,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
  <div class="coupon"><h3>Clip and mail</h3>
   <div>New issues are posted here as they're made.</div>
-  <div class="ledger">LEDGER · 90 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
+  <div class="ledger">LEDGER · 92 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
  </div>
  <div class="sig">
   <div class="mark">EVEN, ODD &amp; PARTNERS<small>Folding puzzles shaped like proteins, and proving our answers.</small></div>
@@ -139,7 +140,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
 </article>
 <script>
-const N=90,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
+const N=92,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
 function frame(ts){g.clearRect(0,0,W,H);const a=ts/6000,cards=[];
  for(let i=0;i<N;i++){const t=i/N*2*Math.PI+a,R=520,x=R*Math.cos(t),z=R*Math.sin(t),f=1100/(1100+z),cx=W/2+x*f,cy=H/2-20+z*.28*f,w=70*f,h=96*f;cards.push({z,cx,cy,w,h,i,f})}
  cards.sort((p,q)=>q.z-p.z);

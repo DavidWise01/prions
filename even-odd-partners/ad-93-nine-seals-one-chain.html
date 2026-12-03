@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advertisement · Nine Seals, One Chain</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 93</span><span>Three jobs, all closed</span></div>
+ <h1>Nine records, each counted twice and chained to the last. <i>The tops precess, the breath is settled, and the books are sealed.</i></h1>
+ <p class="dek">Three jobs. We let the spinning tops precess, and proved that precession erases direction: all that's left is whether neighbours spin alike, and the folds learned to pack them that way. We ran six seeds per breath, and no breath beat no breath. And we sealed all nine colour and force records in a ledger where every line is counted by two separate judges and chained to the one before it.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D, live · drag to turn · this page re-checks the chain's hashes in your browser</span><canvas id="stair" width="1500" height="900"></canvas></div>
+ <p class="cap" style="margin-top:8px">The nine seals as a chain of tablets. Each carries its record, its score, and the first digits of its fingerprint. A gold link means your browser recomputed that link's hash from the one before and it matched. A red link would mean the chain was tampered with.</p>
+ <div class="cols">
+  <p><span class="n">1.</span><b>Precession erases direction.</b> On a cube a top's axis precesses x → y → z. Over one full turn, two tops spinning alike pass the waist gate 2 times in 3; two spinning differently pass once in 3, whichever way they touch. Checked for all 27 cases: no exceptions.</p>
+  <p><span class="n">2.</span><b>So folds pack like spins.</b> Same-spin contacts: chance 33%; the old −254 fold 28%; the weighted fold 33%; the precessing folds 52–62%. Best score 2,292.</p>
+  <p><span class="n">3.</span><b>The breath, settled.</b> Six seeds each. No breath: 604.2. Gentle: 598.0. Lopsided: 592.2. Plain only: 595.8. None of them beats no breath; whether they truly hurt is suggestive (p ≈ 0.03–0.05 one at a time), not proven.</p>
+  <p><span class="n">4.</span><b>The ledger.</b> A record seals only if the house language and a separate Python count both match its claim, the fold is legal, and it isn't already sealed. Each line carries the fingerprint of the one before. All nine sealed.</p>
+  <p><span class="n">5.</span><b>The catch.</b> The first ledger read "BONDS" inside "BROKEN_BONDS = 0" and refused every colour record. Its known-bad was refused too, but for the wrong reason. Fixed, rerun: the too-high claim is refused for the right reason now.</p>
+ </div>
+ <div class="lower">
+  <div class="spec"><h3>The ledger</h3>
+   <table><tr><td>1 · forces</td><td>613 <span class="st LIT">LIT</span></td></tr><tr><td>2 · forces weighted</td><td>1556 <span class="st LIT">LIT</span></td></tr><tr><td>3 · gyroscope</td><td>1116 <span class="st LIT">LIT</span></td></tr><tr><td>4 · precession</td><td>2292 <span class="st LIT">LIT</span></td></tr><tr><td>5 · dice rgb</td><td>216 <span class="st LIT">LIT</span></td></tr><tr><td>6 · pinwheel rgb</td><td>210 <span class="st LIT">LIT</span></td></tr><tr><td>7 · gate lopsided</td><td>180 <span class="st LIT">LIT</span></td></tr><tr><td>8 · gate fair</td><td>206 <span class="st LIT">LIT</span></td></tr><tr><td>9 · bits3</td><td>507 <span class="st LIT">LIT</span></td></tr></table>
+  </div>
+  <div class="lemon"><h3>Lemon</h3>
+   <div class="big">BROKEN_BONDS.</div>
+   <p>The word that fooled our first ledger. Every colour record "scored 0", the trap included.</p>
+   <p>A trap that springs for the wrong reason proves nothing. Ask why it refused.</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>Our spinning tops now wobble slowly in a circle, the way real tops do. When they wobble, it stops mattering which way two tops touch. All that matters is whether they spin the same way. So the necklace learned to put same-spinners next to each other!</p>
+  <p>We also tested breathing six times each way. Breathing never helped. Case closed.</p>
+  <p>And we put our nine best scores in a special book. Two different counters have to agree on each score, and every page has a secret code made from the page before. If anyone changes a page, the codes stop matching, and you can check it yourself!</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Seal the plain torus record and the colour ledger together, one book</label>
+  <label>☐ Precession with a real cone: the axis circles at an angle, not in thirds</label>
+  <label>☐ Patience from the sealed records, to beat them</label>
+  <div class="ledger">LEDGER · this issue: ~11 working calls · runner rebuilt (precession) · 15 folds · 13 judgings · 9 seals + 3 refusals · one reader bug caught by eye</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>Counted twice. Chained once. Checked by you.</small></div>
+  <div class="fine">Proofs and judged scores are from the house language; a separate Python count agrees on every sealed record. The chain is re-verified by your browser when the page opens. Tablets, glow and motion are ornament.</div>
+ </div>
+</article>
+<script>
+const LINES=["1 forces 613 53ede874d2170823 judge=613 mirror=613 cedaed2a43a7216a","2 forces_weighted 1556 b7b8cc6caf30698b judge=1556 mirror=1556 121030b3bb531a4a","3 gyroscope 1116 513b8cc079207930 judge=1116 mirror=1116 4dd230c73b816bd6","4 precession 2292 32522d04ab875245 judge=2292 mirror=2292 ac57d6393e1e7223","5 dice_rgb 216 f8b72275469b9ed5 judge=216 mirror=216 952aa44bdf8ee823","6 pinwheel_rgb 210 df2cef009cf0b41b judge=210 mirror=210 4a19ea6cf5bae901","7 gate_lopsided 180 4ef5959f77b0670d judge=180 mirror=180 32227c50ccf8ec17","8 gate_fair 206 e7c83879cd66865d judge=206 mirror=206 e9b89eb3dabf29f9","9 bits3 507 78690958b5a3d678 judge=507 mirror=507 80ddb78e7c09dba0"];let OK=LINES.map(()=>null);
+async function verify(){let prev="genesis";for(let k=0;k<LINES.length;k++){const p=LINES[k].split(" "),line=p.slice(0,-1).join(" "),want=p[p.length-1];try{const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(prev+" "+line));const hex=[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join("").slice(0,16);OK[k]=hex==want}catch(e){OK[k]="?"}prev=want}}verify();
+const cv=document.getElementById("stair"),g=cv.getContext("2d"),W=cv.width,H=cv.height;let yaw=.4,pitch=.3,drag=null,auto=true;
+cv.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY,yaw,pitch];auto=false;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener("pointermove",e=>{if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])/300;pitch=Math.max(-.8,Math.min(1.2,drag[3]+(e.clientY-drag[1])/300))});
+cv.addEventListener("pointerup",()=>drag=null);
+function frame(){if(auto)yaw+=.004;g.clearRect(0,0,W,H);const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const P=(x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=1500/(1500+Z2);return [W/2+X*k,H/2-Y*k,Z2,k]};
+ const pts=LINES.map((l,k)=>{const a=k/LINES.length*2*Math.PI*1.4;return P(Math.cos(a)*420,(k-4)*55,Math.sin(a)*420)});
+ for(let k=1;k<pts.length;k++){const ok=OK[k];g.strokeStyle=ok===true?"#d4a017":ok===false?"#c8302c":"rgba(29,26,22,.3)";g.lineWidth=7;if(ok===true){g.shadowColor="#ffd84a";g.shadowBlur=14}g.beginPath();g.moveTo(pts[k-1][0],pts[k-1][1]);g.lineTo(pts[k][0],pts[k][1]);g.stroke();g.shadowBlur=0}
+ const ord=pts.map((p,k)=>k).sort((a,b)=>pts[b][2]-pts[a][2]);for(const k of ord){const p=pts[k],s=p[3],w=200*s,h=78*s,f=LINES[k].split(" ");g.fillStyle="rgba(250,244,230,.97)";g.strokeStyle=OK[k]===false?"#c8302c":"#1d1a16";g.lineWidth=2;g.fillRect(p[0]-w/2,p[1]-h/2,w,h);g.strokeRect(p[0]-w/2,p[1]-h/2,w,h);
+  g.fillStyle="#1d1a16";g.textAlign="center";g.font=`bold ${Math.round(17*s)}px Georgia,serif`;g.fillText(f[0]+" · "+f[1].replace(/_/g," "),p[0],p[1]-12*s);g.font=`${Math.round(15*s)}px Courier New`;g.fillText(f[2]+" · "+f[3].slice(0,8),p[0],p[1]+10*s);g.fillStyle="#8a6d1a";g.fillText("⛓ "+f[f.length-1].slice(0,8),p[0],p[1]+28*s)}
+ const n=OK.filter(x=>x===true).length;g.fillStyle="#1d1a16";g.font="bold 20px Georgia,serif";g.textAlign="center";g.fillText("links re-checked in your browser: "+n+" of "+LINES.length,W/2,50);
+ requestAnimationFrame(frame)}requestAnimationFrame(frame);
+</script>
+</body></html>
