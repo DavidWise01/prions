@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advertisement · The Three Gates of the Set</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 66</span><span>Wherever you walk</span></div>
+ <h1>Stay in bounds and you're on the set. That's what the set <i>is</i>. <i>The hard part is proving you stayed.</i></h1>
+ <p class="dek">We sent 441 walkers across the plane and gave each one a verdict at three gates. Leaving can be proven in a finite walk. Staying can only be shown when the walker visibly repeats. Everyone else waits at the third gate: not out yet.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D, live · drag to turn · every pillar computed in your browser when the page opens</span><canvas id="stair" width="1500" height="900"></canvas></div>
+ <p class="cap" style="margin-top:8px">The 21 × 21 grid, from −2 to ½ across and −1.25 to 1.25 deep. Grey pillars escaped (VIOLATED), shorter the faster they left. Green pillars closed a cycle (HOLD), taller for longer cycles. Amber pillars stayed in but never repeated within 500 steps (UNDECIDABLE). Red, for both at once, never appears.</p>
+ <div class="cols">
+  <p><span class="n">1.</span><b>Your claim, proven by definition.</b> The set is the list of every c whose walk from 0 stays in bounds. So yes: in bounds means on the set, wherever you walk.</p>
+  <p><span class="n">2.</span><b>The NO gate is certain.</b> Once a walker is further than 2 from the centre (and at least as far as c), each step multiplies its distance by more than 1. It is gone for good, and we can say so after a finite walk. 334 walkers.</p>
+  <p><span class="n">3.</span><b>The YES gate needs a witness.</b> A walker that comes back to the same spot every p steps has shown it repeats. 81 walkers: 64 settle on one spot, 11 on two, 2 on three, 4 on five or more.</p>
+  <p><span class="n">4.</span><b>The third gate.</b> 26 walkers stayed in bounds for 500 steps but never repeated. They might be chaotic, still being born, or slow leavers. A finite walk cannot tell. That's UNDECIDABLE, and we keep it apart from the others.</p>
+  <p><span class="n">5.</span><b>The fourth verdict.</b> Escaped AND cycled would be a CONTRADICTION. It never fires on the grid. We fed the gate one on purpose, and it said so.</p>
+ </div>
+ <div class="lower">
+  <div class="spec"><h3>The record</h3>
+   <table>
+    <tr><td>In bounds = on the set</td><td>by definition <span class="st LIT">LIT</span></td></tr>
+    <tr><td>VIOLATED (proven out)</td><td>334 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>HOLD (cycle seen)</td><td>81 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>UNDECIDABLE (not out yet)</td><td>26 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>CONTRADICTION on the grid</td><td>0 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Fed a contradiction</td><td>caught <span class="st LIT">LIT</span></td></tr>
+    <tr><td>House judge vs outside check</td><td>every count agrees <span class="st LIT">LIT</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>Lemon</h3>
+   <div class="big">26.</div>
+   <p>Walkers we could not rule on. A three-gate system would have forced each of them into yes or no.</p>
+   <p>"Not out yet" is not "in". We print the difference.</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>We sent 441 little walkers onto a big map. Each one plays the squaring game.</p>
+  <p>If a walker runs too far away, we know for sure it's never coming back. That's a "NO".</p>
+  <p>If a walker keeps stepping on the same spots over and over, round and round, we know it's staying. That's a "YES".</p>
+  <p>But some walkers wander around inside without ever repeating. We waited 500 steps and still couldn't tell. So we say "we don't know yet", and we don't pretend.</p>
+  <p>And every walker that stays inside is standing on the Mandelbrot shape. That's what the shape is!</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Give the 26 undecided walkers more steps and see how many move gates</label>
+  <label>☐ Colour each bead by its gate and fold that necklace</label>
+  <label>☐ A colour ledger to seal 216 and 210</label>
+  <div class="ledger">LEDGER · this issue: ~5 working calls · one house-language gate (2.5M steps) · 441 points checked twice · two known-bads · no folding runs</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>No. Yes. Not yet. Never both.</small></div>
+  <div class="fine">Verdicts are from the house-language gate; an outside check agrees on every count. The pillars are recomputed in your browser by the same rule. Pillar height is a display choice; glow and motion are ornament.</div>
+ </div>
+</article>
+<script>
+const cv=document.getElementById("stair"),g=cv.getContext("2d"),W=cv.width,H=cv.height;let yaw=.6,pitch=.55,drag=null,auto=true;
+cv.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY,yaw,pitch];auto=false;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener("pointermove",e=>{if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])/300;pitch=Math.max(-.2,Math.min(1.3,drag[3]+(e.clientY-drag[1])/300))});
+cv.addEventListener("pointerup",()=>drag=null);
+const cells=[];const cnt=[0,0,0,0,0];
+for(let j=0;j<=20;j++)for(let i=0;i<=20;i++){const cx=-2+i*.125,cy=-1.25+j*.125;let x=0,y=0,e=0,n;
+ for(n=0;n<500;n++){if(x*x+y*y>4){e=n+1;break}const t=x*x-y*y+cx;y=2*x*y+cy;x=t}
+ let p=0;if(!e){for(let q=1;q<=16&&!p;q++){let a=x,b=y;for(let k=0;k<q;k++){const t=a*a-b*b+cx;b=2*a*b+cy;a=t}if(Math.abs(a-x)+Math.abs(b-y)<1e-9)p=q}}
+ const v=e&&p?4:e?2:p?1:3;cnt[v]++;cells.push({i,j,v,h:v==2?Math.min(40,4+e*2):v==1?30+p*14:70})}
+const COLV={1:[46,160,72],2:[150,142,130],3:[214,150,30],4:[200,30,30]};
+function frame(){if(auto)yaw+=.004;g.clearRect(0,0,W,H);const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),S=30;
+ const P=(x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=1500/(1500+Z2);return [W/2+X*k,H/2+120-Y*k,Z2]};
+ const order=cells.map(c=>{const p=P((c.i-10)*S,0,(c.j-10)*S);return [p[2],c]}).sort((a,b)=>b[0]-a[0]);
+ for(const [,c] of order){const x=(c.i-10)*S,z=(c.j-10)*S,b=P(x,0,z),t=P(x,c.h,z),col=COLV[c.v];
+  if(c.v==3){g.shadowColor="rgb(255,200,60)";g.shadowBlur=12}
+  g.strokeStyle=`rgb(${col})`;g.lineWidth=c.v==2?4:9;g.beginPath();g.moveTo(b[0],b[1]);g.lineTo(t[0],t[1]);g.stroke();g.shadowBlur=0;
+  g.fillStyle=`rgb(${col.map(v=>Math.min(255,v+40))})`;g.beginPath();g.arc(t[0],t[1],c.v==2?2.5:5,0,7);g.fill()}
+ g.fillStyle="#1d1a16";g.font="bold 20px Georgia,serif";g.textAlign="center";
+ g.fillText(`HOLD ${cnt[1]} · VIOLATED ${cnt[2]} · UNDECIDABLE ${cnt[3]} · CONTRADICTION ${cnt[4]}`,W/2,60);
+ requestAnimationFrame(frame)}requestAnimationFrame(frame);
+</script>
+</body></html>
