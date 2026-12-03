@@ -27,10 +27,11 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
 <article class="sheet">
  <div class="adv"><span>Advertisement</span><span>Issue No. 25</span><span>Now on the newsstand</span></div>
  <h1>Every issue. <i>One rack.</i> Free to read.</h1>
- <p class="dek">94 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
+ <p class="dek">95 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
  <div class="hero"><span class="orn">3D, live · ornament</span><canvas id="rack" width="1500" height="520"></canvas></div>
  <p class="cap">The rack: one card per issue, red for the latest. Ornament; the issues themselves are below.</p>
  <div class="list">
+   <a class="it" href="ad-96-the-whole-curve.html"><span class="no">No. 96</span><span class="t">We tilted the tops from upright to flat and drew the whole curve. It crosses chance right where the arithmetic said.</span><span class="d">Eight tilts, from 0° to 90°. Upright tops push the fold flat: 8% of contacts vertical. Lying tops stack it tall: 52%. In between, the curve climbs smoothly and crosses one third at 54.74°, the magic angle, where it read 0.317. Also this issue: our record-keeper&#x27;s witness speaks the house language again, and the old −254 record held firm against four more tries.</span></a>
    <a class="it" href="ad-95-the-magic-angle.html"><span class="no">No. 95</span><span class="t">Tilt the spinning tops and you steer the whole fold. At 54.74°, they stop caring which way is up.</span><span class="d">Each top&#x27;s axis now circles slowly on a cone. We worked out how much each contact direction pays, averaged over a turn, and found the angle where up and sideways pay the same: 54.74°, the angle between a cube&#x27;s long diagonal and its edges. Then we folded at three tilts. Lying flat, the fold stacked vertically. At 45°, it spread sideways. At the magic angle, it didn&#x27;t care.</span></a>
    <a class="it" href="ad-94-every-step-opens-alike.html"><span class="no">No. 94</span><span class="t">We predicted the third steps would open as b². They open in a straight line, just like the half step.</span><span class="d">Last issue the half step opened in proportion to the spoiler b. The natural guess was one more power of b for each extra drive cycle a lock spans: b² for the thirds. We measured the 1/3 and 2/3 steps down to b = 0.0047 with a test that can&#x27;t be fooled by slow settling. Both open in proportion to b. The guess was wrong, and the measuring took three tries to get right. We also went back over every multiplier from Issues 86–90 with last issue&#x27;s new slope control, and all 50 hold.</span></a>
    <a class="it" href="ad-93-nine-seals-one-chain.html"><span class="no">No. 93</span><span class="t">Nine records, each counted twice and chained to the last. The tops precess, the breath is settled, and the books are sealed.</span><span class="d">Three jobs. We let the spinning tops precess, and proved that precession erases direction: all that&#x27;s left is whether neighbours spin alike, and the folds learned to pack them that way. We ran six seeds per breath, and no breath beat no breath. And we sealed all nine colour and force records in a ledger where every line is counted by two separate judges and chained to the one before it.</span></a>
@@ -134,7 +135,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
  <div class="coupon"><h3>Clip and mail</h3>
   <div>New issues are posted here as they're made.</div>
-  <div class="ledger">LEDGER · 94 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
+  <div class="ledger">LEDGER · 95 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
  </div>
  <div class="sig">
   <div class="mark">EVEN, ODD &amp; PARTNERS<small>Folding puzzles shaped like proteins, and proving our answers.</small></div>
@@ -142,7 +143,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
 </article>
 <script>
-const N=94,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
+const N=95,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
 function frame(ts){g.clearRect(0,0,W,H);const a=ts/6000,cards=[];
  for(let i=0;i<N;i++){const t=i/N*2*Math.PI+a,R=520,x=R*Math.cos(t),z=R*Math.sin(t),f=1100/(1100+z),cx=W/2+x*f,cy=H/2-20+z*.28*f,w=70*f,h=96*f;cards.push({z,cx,cy,w,h,i,f})}
  cards.sort((p,q)=>q.z-p.z);
