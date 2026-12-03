@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Fast the Gap Closes</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 90</span><span>How fast the gap closes</span></div>
+ <h1>Walk up to the edge. Measure how the gap shuts. <i>Some edges close like a square root. Most close in a straight line.</i></h1>
+ <p class="dek">Every lock has an edge, where the gap falls to zero. We walked up to six edges, two in the junction and four in the Mandelbrot set, cutting the distance to a quarter at each step and watching the gap. If the gap halves, it closes as a square root. If it quarters, it closes in a straight line. The house language has no logarithm, so it just divides one gap by the next. That ratio is the whole measurement.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · every point a house-language gap; the glow is ornament</span><canvas id="ladder" width="1500" height="860"></canvas></div>
+ <p class="cap" style="margin-top:8px">Six ladders, one for each edge, walking left as the distance to the edge shrinks by four each rung. Height is the closing rate, −ln λ, on a log scale. Two slopes appear and nothing else. The <b style="color:#b8281e">red</b> ladders fall half a step per rung: square root. They are the junction's two edges and the Mandelbrot cusp. The <b style="color:#3a6ab0">blue</b> ladders fall a full step per rung: linear. They are every other Mandelbrot rim we tried.</p>
+ <div class="cols">
+  <p><span class="n">1.</span><b>The junction: square root, both edges.</b> With no drive, cut 1 − i by four and the rate halves: 2.0000 at the closest rung, matching the exact law e<sup>−2π√(1−i²)</sup> to 7 × 10⁻¹³. At the far edge of step 1, with the drive on, it's the same: 2.0000. Close up, the gap is 2π√(2ε).</p>
+  <p><span class="n">2.</span><b>The Mandelbrot set: mostly linear.</b> We approached the main rim at angle 0.3 of a turn, straight in, and at c = −¾ from either side. Cut the distance by four and the gap quarters: 4.0001, 4.0000 and 4.0001. One edge is different: the cusp at c = ¼, where the gap halves, exactly 2.0000 at every rung.</p>
+  <p><span class="n">3.</span><b>The rule.</b> A square root appears where <b>two cycles are born together out of nothing</b>. At the cusp, the two fixed points of z² + c meet and merge. At the junction's edge, the locked angle and its unstable partner meet and vanish. That's a <b>fold</b>. Everywhere else on the Mandelbrot rim, the cycle doesn't vanish. It loses its hold, or another cycle splits off from it, and those close in a straight line. Note the 2-bulb: λ reaches +1 at its root, just as at the cusp, and it still closes linearly. Reaching +1 is not enough. Two cycles have to meet and vanish.</p>
+  <p><span class="n">4.</span><b>Why the junction only ever folds.</b> Last issue we showed its λ always lies on the real line between 0 and 1. The only way out of that line is through +1, and the Möbius map's locks die there in pairs. The Mandelbrot λ moves in the complex disk, so it can cross the rim anywhere. Only one point of that rim, the cusp, is a fold.</p>
+  <p><span class="n">5.</span><b>The 0.00075 left over from Issue 86.</b> Sitting <i>exactly on</i> the rim at c = −¾ and running longer, the gap left over shrinks fourfold each time we run four times as long: 1,000 steps → 0.00299, 4,000 → 0.00075, 16,000 → 0.000188, 64,000 → 0.0000469. So the leftover goes as 1/n, and gap × steps sits near 3. It was never a real gap. It was the clock running out.</p>
+ </div>
+ <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn</span><canvas id="disk" width="1500" height="760"></canvas></div>
+ <p class="cap" style="margin-top:8px">Where each edge sits in the multiplier disk. The gold circle is |λ| = 1, the edge of every lock. Blue stalks reach the circle at the linear edges: angle 0.3, and −1 at c = −¾. Red stalks reach it at +1, where the cusp and both junction edges arrive, along the red line the junction never leaves. Height is distance from the edge: the closer the rung, the shorter the stalk.</p>
+ <div class="lower">
+  <div class="spec"><h3>The record</h3>
+   <table>
+    <tr><td><b>Edge</b></td><td><b>rate ratio at the last rung</b> · exponent</td><td></td></tr>
+    <tr><td>Mandelbrot cusp</td><td>2.0127 (the gap ratio is exactly 2.0000; the rate is still converging)</td><td>½ (square root) <span class='st LIT'>LIT</span></td></tr><tr><td>Mandelbrot rim, c = −¾ + ε</td><td>4.0004</td><td>1 (linear) <span class='st LIT'>LIT</span></td></tr><tr><td>Mandelbrot 2-bulb, c = −¾ − ε</td><td>4.0009</td><td>1 (linear) <span class='st LIT'>LIT</span></td></tr><tr><td>Mandelbrot rim, angle 0.3</td><td>4.0004</td><td>1 (linear) <span class='st LIT'>LIT</span></td></tr><tr><td>Junction, no drive</td><td>2.0000</td><td>½ (square root) <span class='st LIT'>LIT</span></td></tr><tr><td>Junction, edge of step 1</td><td>2.0001</td><td>½ (square root) <span class='st LIT'>LIT</span></td></tr>
+    <tr><td>No-drive junction vs the exact law</td><td>7 × 10⁻¹³</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>On the rim c = −¾: leftover gap vs steps</td><td>ratio 4.0008 per 4× steps: goes as 1/n</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>gap × steps → 3</td><td>2.986, 3.001, 3.003, 3.002</td><td><span class="st AMB">AMBER</span></td></tr>
+    <tr><td>Rule: square root exactly where two cycles meet and vanish (a fold)</td><td>holds on all 6 edges; argued, not proved</td><td><span class="st AMB">AMBER</span></td></tr>
+    <tr><td>Known-bad: the cusp from outside, c = 0.2501</td><td>escapes, gap refused</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>Known-bad: just past the edge of step 1</td><td>no lock, gap refused</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>First edge of step 1 (from a one-cycle drift test)</td><td>6.6 × 10⁻⁷ too far out, caught by the ratio climbing to 2.26</td><td><span class="st DEAD">DEAD</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>Lemon</h3>
+   <div class="big">2.26</div>
+   <p>The junction's ratio was supposed to settle at 2. Instead it climbed: 2.03, then 2.26. The gap wasn't misbehaving; the edge was in the wrong place. Our first test called a lock wherever the phase barely moved in one cycle. Just past the edge the phase crawls through a bottleneck and also barely moves, so it fooled the test.</p>
+   <p>We found the edge again with a stricter test that demands an exact fixed point. It moved by 6.6 × 10⁻⁷, and the ratio came down to 2.0000.</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>Think of a marble in a bowl. The deeper the bowl, the faster the marble settles: that's a big gap. Now slowly make the bowl shallower and shallower until it's flat. The question is <b>how</b> the bowl flattens as you get close to the end.</p>
+  <p>There are two ways it can happen. <b>Way one:</b> the bowl just gets gently shallower in a straight line, and the marble still has somewhere to sit at the end. Most edges of the Mandelbrot shape work like this.</p>
+  <p><b>Way two:</b> the bowl and a hump right next to it slide toward each other, squash together, and vanish, leaving a smooth slope with nowhere to sit. Close to the end, that flattens much more sharply, like a square root. The swing from last time always works this way, and so does one special point of the Mandelbrot shape, the little dent at its right-hand side.</p>
+  <p>We measured it by stepping closer and closer to the edge. Each step, we got four times closer. If the bowl got four times shallower, that's way one. If it got only twice as shallow, that's way two. The numbers came out 4 or 2 and nothing in between, every time.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Prove the 3 in "gap × steps → 3" on the rim c = −¾, or show it is not 3</label>
+  <label>☐ Hang a junction on each ( ) bracket: a ring of coupled junctions, and read its gap and its edges</label>
+  <label>☐ Turn the spoiler harmonic on slowly and watch the half step open: is its edge a fold too?</label>
+  <div class="ledger">LEDGER · this issue: ~8 working calls · one house-language program for the 4 Mandelbrot ladders (24 gaps), the known-bad and the 4 long on-rim runs (up to 64,000 steps) · 17 junction runs · two numpy edge searches (55 steps of Newton bisection) · <b>waste:</b> one regex miss, one run with starts that hadn't reached the lock, and the misplaced edge: three reruns at about 20 seconds each</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>Two cycles meeting close like a square root. Everything else closes in a straight line.</small></div>
+  <div class="fine">On terms: the meeting-and-vanishing edge is a <b>saddle-node</b> (fold) bifurcation. The Mandelbrot rim away from the cusp is where a fixed point becomes neutral with λ = e<sup>iθ</sup>, θ ≠ 0. The c = −¾ edge is a <b>period-doubling</b> bifurcation, with λ = −1 on the fixed point's side and +1 on the 2-cycle's. "Rate" here is −ln λ, the per-cycle decay exponent. Ladders, glow and rotation are ornament; ratios, gaps and stalk positions are data. CUBIT CHECKPOINT: four rungs to the cubit, and the square root takes two of them.</div>
+ </div>
+</article>
+<script>
+const C=[{"name": "Mandelbrot cusp", "kind": "fold", "eps": [0.04, 0.01, 0.0025, 0.000625, 0.00015625, 3.90625e-05], "rate": [0.5108256237659907, 0.22314355131420985, 0.1053605156578264, 0.051293294387549995, 0.025317807984289557, 0.012578782206858836], "rr": 2.0127391958884946}, {"name": "Mandelbrot rim, c = \u2212\u00be + \u03b5", "kind": "pass", "eps": [0.04, 0.01, 0.0025, 0.000625, 0.00015625, 3.90625e-05], "rate": [0.041247299296862855, 0.010075715758154425, 0.0025046985964733513, 0.0006252931417950016, 0.00015626831324938386, 3.906364445126065e-05], "rr": 4.000351617073476}, {"name": "Mandelbrot 2-bulb, c = \u2212\u00be \u2212 \u03b5", "kind": "pass", "eps": [0.04, 0.01, 0.0025, 0.000625, 0.00015625, 3.90625e-05], "rate": [0.1743533871447779, 0.040821994520255166, 0.010050335853501225, 0.002503130218118477, 0.00062519539391825, 0.00015626220830282267], "rr": 4.000937915242278}, {"name": "Mandelbrot rim, angle 0.3", "kind": "pass", "eps": [0.04, 0.01, 0.0025, 0.000625, 0.00015625, 3.90625e-05], "rate": [0.05135706318413601, 0.012476495122479793, 0.0030973508095206172, 0.0007729903987136243, 0.00019316360213862818, 4.828565394512848e-05], "rr": 4.0004346292614805}, {"name": "Junction, no drive", "kind": "fold", "eps": [0.04, 0.01, 0.0025, 0.000625, 0.00015625, 3.90625e-05, 9.765625e-06, 2.44140625e-06], "rate": [1.759291886010306, 0.8863523623970287, 0.4440105268029616, 0.22210943417301363, 0.1110677346163371, 0.0555354943802743, 0.02776795056993772, 0.01388400070706636], "rr": 1.9999963379290975}, {"name": "Junction, edge of step 1", "kind": "fold", "eps": [0.04, 0.01, 0.0025, 0.000625, 0.00015625, 3.90625e-05, 9.765625e-06, 2.44140625e-06], "rate": [1.299964894806766, 0.6618064759406558, 0.3323676723423375, 0.1663660353876645, 0.0832053008435117, 0.04160495519911447, 0.02080228544223667, 0.010400638468080488], "rr": 2.0000969657852052}];
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.4,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+const kc=k=>k=="fold"?"184,40,30":"58,106,176";
+orbit("ladder",[.5,.45],(g,W,H,st,t)=>{if(st.auto)st.yaw=.5+Math.sin(t*.0003)*.45;g.clearRect(0,0,W,H);
+ const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ const P=(x,h,y)=>{x=(x+5.8)*60;const z=(y-2.5)*80,yy=(h+4.5)*88;const X=x*cy-z*sy,Z=x*sy+z*cy,Y=yy*cp-Z*sp,Z2=yy*sp+Z*cp,k=1800/(1800+Z2);return [W/2+X*k,H/2+190-Y*k,Z2]};
+ const lg=v=>Math.log(v)/Math.log(4);const pulse=.5+.5*Math.sin(t*.004);
+ C.forEach((c,lane)=>{const pts=c.eps.map((e,k)=>P(lg(e),lg(c.rate[k]),lane));
+  g.strokeStyle=`rgba(${kc(c.kind)},.9)`;g.lineWidth=3.5;g.beginPath();pts.forEach((q,k)=>k?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();
+  pts.forEach((q,k)=>{const b=P(lg(c.eps[k]),-4.5,lane);g.strokeStyle="rgba(29,26,22,.12)";g.lineWidth=1;g.beginPath();g.moveTo(b[0],b[1]);g.lineTo(q[0],q[1]);g.stroke();g.beginPath();g.arc(q[0],q[1],5,0,6.283);g.fillStyle=`rgb(${kc(c.kind)})`;g.fill()});
+  const e=pts[pts.length-1];g.fillStyle="#1d1a16";g.font="15px Georgia,serif";g.fillText(c.name+"  ×"+c.rr.toFixed(3),e[0]-20,e[1]+22)});
+ g.fillStyle="#1d1a16";g.font="bold 24px Georgia,serif";g.textAlign="center";g.fillText("closing rate vs distance to the edge, both on log-4 scales · red slope ½ (fold) · blue slope 1",W/2,38);g.textAlign="left"});
+orbit("disk",[.3,.7],(g,W,H,st,t)=>{if(st.auto)st.yaw+=.0025;g.clearRect(0,0,W,H);
+ const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch),S=270;
+ const P=(x,h,y)=>{x*=S;const z=y*S,yy=h*260;const X=x*cy-z*sy,Z=x*sy+z*cy,Y=yy*cp-Z*sp,Z2=yy*sp+Z*cp,k=1800/(1800+Z2);return [W/2+X*k,H/2+90-Y*k,Z2]};
+ const L=(a,b,c,w)=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()};
+ g.strokeStyle="rgba(212,160,23,.95)";g.lineWidth=4;g.beginPath();for(let k=0;k<=120;k++){const a=2*Math.PI*k/120,q=P(Math.cos(a),0,Math.sin(a));k?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])}g.stroke();
+ L(P(0,0,0),P(1,0,0),"rgba(184,40,30,.9)",6);
+ const pulse=.5+.5*Math.sin(t*.004);
+ const tgt=[[1,0,"184,40,30","cusp + junction edges (λ → +1)"],[-1,0,"58,106,176","c = −¾ (λ → −1)"],[Math.cos(2*Math.PI*.3),Math.sin(2*Math.PI*.3),"58,106,176","rim, angle 0.3"]];
+ for(const [x,y,col,lab] of tgt){for(let k=0;k<6;k++){const r=1-Math.pow(.5,k+1)*.8;const b=P(x*r,0,y*r),tp=P(x*r,(1-r)*1.2,y*r);L(b,tp,`rgba(${col},.6)`,2);g.beginPath();g.arc(tp[0],tp[1],5,0,6.283);g.fillStyle=`rgb(${col})`;g.fill()}
+  const e=P(x,0,y);g.beginPath();g.arc(e[0],e[1],10,0,6.283);g.fillStyle=`rgb(${col})`;g.shadowColor="#ffd84a";g.shadowBlur=8+10*pulse;g.fill();g.shadowBlur=0;g.fillStyle="#1d1a16";g.font="16px Georgia,serif";g.fillText(lab,e[0]+14,e[1]+5)}
+ g.fillStyle="#1d1a16";g.font="bold 24px Georgia,serif";g.textAlign="center";g.fillText("where each edge meets the circle |λ| = 1 · red: fold at +1 · blue: linear elsewhere",W/2,38);g.textAlign="left"});
+</script>
+</body></html>
