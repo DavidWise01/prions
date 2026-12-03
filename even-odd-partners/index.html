@@ -27,10 +27,11 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
 <article class="sheet">
  <div class="adv"><span>Advertisement</span><span>Issue No. 25</span><span>Now on the newsstand</span></div>
  <h1>Every issue. <i>One rack.</i> Free to read.</h1>
- <p class="dek">55 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
+ <p class="dek">56 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
  <div class="hero"><span class="orn">3D, live · ornament</span><canvas id="rack" width="1500" height="520"></canvas></div>
  <p class="cap">The rack: one card per issue, red for the latest. Ornament; the issues themselves are below.</p>
  <div class="list">
+   <a class="it" href="ad-57-two-points-five-gates.html"><span class="no">No. 57</span><span class="t">We stopped melting our best work. On the first try, it grew.</span><span class="d">Last issue&#x27;s camera showed every &quot;refinement&quot; of our record had really been a fresh start. So we turned the heat down until the record stayed whole, and let four runners work on it, gently, for two minutes each. One came back at −254. It then walked through every gate our firm has built, one after another, and every gate said yes.</span></a>
    <a class="it" href="ad-56-we-were-melting-it.html"><span class="no">No. 56</span><span class="t">For ten issues we said we were polishing our best work. We were melting it.</span><span class="d">We put a camera on the runner: twenty snapshots of the fold, as it searched. Started from our sealed −252, the very first snapshot read −126. Not one bead of three hundred was still where it began. The search had melted the record in its opening moments, every time. Every &quot;continuation&quot; we ever ran was a fresh start that remembered nothing. Then we turned the heat down.</span></a>
    <a class="it" href="ad-55-the-doorman.html"><span class="no">No. 55</span><span class="t">We hired a doorman. He knows every family by name. On his first night he turned away a twin.</span><span class="d">Before a new record enters our book, the doorman asks its family name and checks the list. We sent him a ringer: our best fold, turned and slid, dressed up as a new discovery. All three judges waved it through, because it is a perfectly good fold. The doorman didn&#x27;t. Then we named every fold our runs have ever produced, and found that some &quot;results&quot; had never moved at all.</span></a>
    <a class="it" href="ad-54-one-family-one-name.html"><span class="no">No. 54</span><span class="t">Turn it, slide it, flip it in a mirror. It answers to the same name.</span><span class="d">Our best fold has 24,576 identical twins in its box, every one turned or slid. Until today our record book would have filed each as a discovery. Now every fold gets a family name: line up all its twins, take the smallest, read it bead by bead and stamp it. Twins share the stamp; strangers don&#x27;t. We checked our whole book: six records, six families, no twin filed twice.</span></a>
@@ -95,7 +96,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
  <div class="coupon"><h3>Clip and mail</h3>
   <div>New issues are posted here as they're made.</div>
-  <div class="ledger">LEDGER · 55 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
+  <div class="ledger">LEDGER · 56 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
  </div>
  <div class="sig">
   <div class="mark">EVEN, ODD &amp; PARTNERS<small>Folding puzzles shaped like proteins, and proving our answers.</small></div>
@@ -103,7 +104,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
 </article>
 <script>
-const N=55,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
+const N=56,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
 function frame(ts){g.clearRect(0,0,W,H);const a=ts/6000,cards=[];
  for(let i=0;i<N;i++){const t=i/N*2*Math.PI+a,R=520,x=R*Math.cos(t),z=R*Math.sin(t),f=1100/(1100+z),cx=W/2+x*f,cy=H/2-20+z*.28*f,w=70*f,h=96*f;cards.push({z,cx,cy,w,h,i,f})}
  cards.sort((p,q)=>q.z-p.z);
