@@ -27,10 +27,11 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
 <article class="sheet">
  <div class="adv"><span>Advertisement</span><span>Issue No. 25</span><span>Now on the newsstand</span></div>
  <h1>Every issue. <i>One rack.</i> Free to read.</h1>
- <p class="dek">72 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
+ <p class="dek">73 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
  <div class="hero"><span class="orn">3D, live · ornament</span><canvas id="rack" width="1500" height="520"></canvas></div>
  <p class="cap">The rack: one card per issue, red for the latest. Ornament; the issues themselves are below.</p>
  <div class="list">
+   <a class="it" href="ad-74-thin-threads-and-a-red-necklace.html"><span class="no">No. 74</span><span class="t">We taught the camera to see threads too thin to photograph. Then we strung the gates onto the necklace.</span><span class="d">Five inside points had Julia slices too thin for any grid. A finer grid made it worse. So we asked each pixel how close it is to the slice, not whether it sits on it. All 441 points now read right. Then we coloured the necklace by the gates (red for out, green for in, blue for undecided) and folded it: 176, against a ceiling of 212.</span></a>
    <a class="it" href="ad-73-the-bridge-says-yes.html"><span class="no">No. 73</span><span class="t">Walking can prove a point is out. It can&#x27;t prove one is in. The Julia side can witness the YES.</span><span class="d">We sent all 441 grid points across the bridge. 334 were outside, and not one of their Julia slices came out in one piece: no false alarms. And of the 26 walkers our gates couldn&#x27;t decide, 24 got a one-piece Julia slice. That&#x27;s a witness for &quot;in&quot;, from the other side of the bridge.</span></a>
    <a class="it" href="ad-72-four-numbers-one-bridge.html"><span class="no">No. 72</span><span class="t">Mandelbrot and Julia aren&#x27;t two shapes. They&#x27;re two slices of one four-number world, and they meet at a single bridge.</span><span class="d">Write z as four numbers, x, y, x, y: one point for c, one for where the walk starts. Hold the start at zero and you get the Mandelbrot set. Hold c fixed and you get a Julia set. We checked eight points: whenever c&#x27;s own walk stays home, its Julia slice comes out in one piece. Whenever it runs away, the slice shatters to dust.</span></a>
    <a class="it" href="ad-71-three-bodies-one-way-home.html"><span class="no">No. 71</span><span class="t">Three bodies, pulling each other round a doughnut. A nudge too small to see wrecks their future. Yet every step can be undone, exactly.</span><span class="d">Each body starts as two points: where it is, and where it&#x27;s headed. Positions are 8-bit on a plane that wraps. Every number is whole. We ran them 500 steps forward and 500 back, and they came home to the last digit. Move one starting point by 1/64 of a cell, and by step 64 the three bodies are, between them, about 100 cells off course.</span></a>
@@ -112,7 +113,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
  <div class="coupon"><h3>Clip and mail</h3>
   <div>New issues are posted here as they're made.</div>
-  <div class="ledger">LEDGER · 72 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
+  <div class="ledger">LEDGER · 73 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
  </div>
  <div class="sig">
   <div class="mark">EVEN, ODD &amp; PARTNERS<small>Folding puzzles shaped like proteins, and proving our answers.</small></div>
@@ -120,7 +121,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
 </article>
 <script>
-const N=72,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
+const N=73,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
 function frame(ts){g.clearRect(0,0,W,H);const a=ts/6000,cards=[];
  for(let i=0;i<N;i++){const t=i/N*2*Math.PI+a,R=520,x=R*Math.cos(t),z=R*Math.sin(t),f=1100/(1100+z),cx=W/2+x*f,cy=H/2-20+z*.28*f,w=70*f,h=96*f;cards.push({z,cx,cy,w,h,i,f})}
  cards.sort((p,q)=>q.z-p.z);
