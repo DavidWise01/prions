@@ -27,10 +27,11 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
 <article class="sheet">
  <div class="adv"><span>Advertisement</span><span>Issue No. 25</span><span>Now on the newsstand</span></div>
  <h1>Every issue. <i>One rack.</i> Free to read.</h1>
- <p class="dek">57 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
+ <p class="dek">58 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
  <div class="hero"><span class="orn">3D, live · ornament</span><canvas id="rack" width="1500" height="520"></canvas></div>
  <p class="cap">The rack: one card per issue, red for the latest. Ornament; the issues themselves are below.</p>
  <div class="list">
+   <a class="it" href="ad-59-how-high-is-the-ceiling.html"><span class="no">No. 59</span><span class="t">Our ceiling says 301. We went where we could check it.</span><span class="d">For short chains the very best fold can be found exactly: try every fold, skip the hopeless ones. So we solved twelve chains of ten to fourteen beads to the bottom, and held our ceiling up against each. It was never wrong, and never exact. Then we measured what it costs to go further, and hit a wall.</span></a>
    <a class="it" href="ad-58-twenty-four-gentle-tries.html"><span class="no">No. 58</span><span class="t">Twenty-four gentle tries. One step up. We&#x27;re printing all twenty-four.</span><span class="d">Gentle patience gave us −254 on its first round. So we asked which gentle setting is best: a steady 0.3, a steady 0.2, and a slow breath between warm and cool. Same four runners each time, two minutes each. Every one came home with exactly what it was given.</span></a>
    <a class="it" href="ad-57-two-points-five-gates.html"><span class="no">No. 57</span><span class="t">We stopped melting our best work. On the first try, it grew.</span><span class="d">Last issue&#x27;s camera showed every &quot;refinement&quot; of our record had really been a fresh start. So we turned the heat down until the record stayed whole, and let four runners work on it, gently, for two minutes each. One came back at −254. It then walked through every gate our firm has built, one after another, and every gate said yes.</span></a>
    <a class="it" href="ad-56-we-were-melting-it.html"><span class="no">No. 56</span><span class="t">For ten issues we said we were polishing our best work. We were melting it.</span><span class="d">We put a camera on the runner: twenty snapshots of the fold, as it searched. Started from our sealed −252, the very first snapshot read −126. Not one bead of three hundred was still where it began. The search had melted the record in its opening moments, every time. Every &quot;continuation&quot; we ever ran was a fresh start that remembered nothing. Then we turned the heat down.</span></a>
@@ -97,7 +98,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
  <div class="coupon"><h3>Clip and mail</h3>
   <div>New issues are posted here as they're made.</div>
-  <div class="ledger">LEDGER · 57 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
+  <div class="ledger">LEDGER · 58 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
  </div>
  <div class="sig">
   <div class="mark">EVEN, ODD &amp; PARTNERS<small>Folding puzzles shaped like proteins, and proving our answers.</small></div>
@@ -105,7 +106,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
 </article>
 <script>
-const N=57,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
+const N=58,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
 function frame(ts){g.clearRect(0,0,W,H);const a=ts/6000,cards=[];
  for(let i=0;i<N;i++){const t=i/N*2*Math.PI+a,R=520,x=R*Math.cos(t),z=R*Math.sin(t),f=1100/(1100+z),cx=W/2+x*f,cy=H/2-20+z*.28*f,w=70*f,h=96*f;cards.push({z,cx,cy,w,h,i,f})}
  cards.sort((p,q)=>q.z-p.z);
