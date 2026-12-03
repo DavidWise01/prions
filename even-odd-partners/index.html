@@ -27,10 +27,11 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
 <article class="sheet">
  <div class="adv"><span>Advertisement</span><span>Issue No. 25</span><span>Now on the newsstand</span></div>
  <h1>Every issue. <i>One rack.</i> Free to read.</h1>
- <p class="dek">62 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
+ <p class="dek">63 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
  <div class="hero"><span class="orn">3D, live · ornament</span><canvas id="rack" width="1500" height="520"></canvas></div>
  <p class="cap">The rack: one card per issue, red for the latest. Ornament; the issues themselves are below.</p>
  <div class="list">
+   <a class="it" href="ad-64-the-pinwheel-necklace.html"><span class="no">No. 64</span><span class="t">We stopped rolling dice for the colours. We let a 366-day pinwheel deal them.</span><span class="d">Three bands of 122 days: infrared, chrome, ultraviolet. The wheel turns eight times down the necklace, and each sticky bead takes the colour of the day it lands on. Every band gets exactly 100 beads. The necklace folded to 210 in the new colours, and each champion turns out to be tailored to its own deal.</span></a>
    <a class="it" href="ad-63-the-necklace-in-colour.html"><span class="no">No. 63</span><span class="t">Give every sticky bead a colour, and only unlike colours may bind. Our champion fold turned out to be colour-blind.</span><span class="d">Red, green and blue charges on the sticky beads; plain beads stay grey. A red may hold a green or a blue, never another red. Our sealed −254 fold, scored this way, managed only 164: a third of its contacts were wasted on like colours. Searched fresh with colour in mind, the necklace found 216, by giving up some contacts to mix its colours.</span></a>
    <a class="it" href="ad-62-sixteen-million.html"><span class="no">No. 62</span><span class="t">Eight bits of red, eight of green, eight of blue. 16,777,216 colours. And every shadow is a shade.</span><span class="d">A partner wrote &quot;r8! g8! b8!&quot; and we took the exclamation marks for excitement. He meant bits: eight per colour, the way every screen you own works. Two to the eighth is 256 steps of red; cubed across three colours, sixteen million. Add eight more bits for see-through, and that&#x27;s the 32-bit colour in your pocket. Then we went exploring.</span></a>
    <a class="it" href="ad-61-forty-two-counted.html"><span class="no">No. 61</span><span class="t">The answer is forty-two. We counted it.</span><span class="d">Three colours for each of our eight partners: twenty-four. The eight carriers that move colour between them: thirty-two. The ten directions of the brace: forty-two. And at the heart of it, a ring with a gap in it, which turns out to be a real instrument: the most sensitive detector of magnetism ever built.</span></a>
@@ -102,7 +103,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
  <div class="coupon"><h3>Clip and mail</h3>
   <div>New issues are posted here as they're made.</div>
-  <div class="ledger">LEDGER · 62 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
+  <div class="ledger">LEDGER · 63 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
  </div>
  <div class="sig">
   <div class="mark">EVEN, ODD &amp; PARTNERS<small>Folding puzzles shaped like proteins, and proving our answers.</small></div>
@@ -110,7 +111,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
 </article>
 <script>
-const N=62,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
+const N=63,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
 function frame(ts){g.clearRect(0,0,W,H);const a=ts/6000,cards=[];
  for(let i=0;i<N;i++){const t=i/N*2*Math.PI+a,R=520,x=R*Math.cos(t),z=R*Math.sin(t),f=1100/(1100+z),cx=W/2+x*f,cy=H/2-20+z*.28*f,w=70*f,h=96*f;cards.push({z,cx,cy,w,h,i,f})}
  cards.sort((p,q)=>q.z-p.z);
