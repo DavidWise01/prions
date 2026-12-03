@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advertisement · We Planted the Answer</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 76</span><span>We planted the answer</span></div>
+ <h1>We hid the best fold before we started. <i>Then we sent the runner to find it.</i></h1>
+ <p class="dek">Our ceiling has stood 47 above our best work for months, and nobody knew how much of that 47 was real room. So we built necklaces whose best fold is known before anyone searches. The new runner found one of them exactly, and a referee written in the house language signed it: <b>best possible, proved</b>.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D, live · drag to turn · drawn in your browser from the signed fold</span><canvas id="fold" width="1500" height="900"></canvas></div>
+ <p class="cap" style="margin-top:8px">The 300-bead fold the runner found for the planted necklace, in its 8 × 8 × 8 wrapped box. Red beads are sticky, cream ones plain. Gold beads are the 51 sticky beads on the scarce side: every one of them has all four of its free faces pressed against a sticky partner. Gold threads are the 204 contacts. When every gold bead is fully surrounded, the ceiling is reached, and nothing can beat it.</p>
+ <div class="cols">
+  <p><span class="n">1.</span><b>Why plant.</b> On our real necklace the best fold has 254 contacts and the ceiling says 301. The gap of 47 could be search falling short or the ceiling being loose. A search can't tell those two apart on a puzzle whose answer nobody knows. So we built puzzles where the answer is known first.</p>
+  <p><span class="n">2.</span><b>How to plant.</b> Take a real tight fold. Pick sticky beads on one side of the even/odd split whose four free faces all touch the chain, and make them and all their neighbours sticky. In that fold every scarce-side sticky bead is fully surrounded, so it hits the ceiling exactly. Same 300 beads, about the same stickiness (152 of 300), with the best answer fixed in advance: 204 and 212.</p>
+  <p><span class="n">3.</span><b>The referee, in the house language.</b> She reads a fold, checks every bond wraps to a neighbour, checks no two beads share a cell, counts contacts, and works out the ceiling from the necklace alone. If contacts equal the ceiling, she prints OPTIMAL. On our old champion she reproduces 254 and 301 exactly, in 0.06 seconds.</p>
+  <p><span class="n">4.</span><b>The hunt.</b> A new runner (pull moves, corner flips, pivots, slow cooling) started each necklace flat and searched. With 50 million steps it came within 2 and 5. With 500 million it found <b>204 of 204</b> on the first planted necklace, a fold she signed as optimal, and 209 of 212 on the second.</p>
+  <p><span class="n">5.</span><b>What it does and doesn't tell us.</b> On planted necklaces the runner gets to the top, or within 3. On our real necklace the same runner reaches 241, short of the old champion's 254. Planted necklaces are designed to fold, so they come out easier than ours. That means the planted result can't yet split our 47 into search and ceiling. It does show the referee can prove a best when there is one.</p>
+ </div>
+ <div class="lower">
+  <div class="spec"><h3>The record</h3>
+   <table>
+    <tr><td>Planted necklace A, best known in advance</td><td>204 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Runner on A, 500M steps, signed by the referee</td><td>204 · OPTIMAL <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Runner on B (best 212)</td><td>209, short 3 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Referee on the old champion</td><td>254 / ceiling 301 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Referee tests, five forgeries included</td><td>10 of 10 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Runner on the real necklace</td><td>241 (old record 254) <span class="st LIT">LIT</span></td></tr>
+    <tr><td>"Planted shortfall = real shortfall"</td><td>planted folds are easier <span class="st AMB">AMBER</span></td></tr>
+    <tr><td>Runner's first energy bookkeeping</td><td>claimed 194, true 163 <span class="st DEAD">DEAD</span></td></tr>
+    <tr><td>Two forgery tests, first draft</td><td>wrong expectation <span class="st DEAD">DEAD</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>Lemon</h3>
+   <div class="big">194.</div>
+   <p>What the new runner first said it had found. An outside recount said 163. When it pivoted half the chain, it was totting up the score from where the beads used to be.</p>
+   <p>A runner that keeps its own score is a runner that needs a referee.</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>Imagine a hide-and-seek game where nobody knows if there's a better hiding spot left. You can never be sure you've found the best one. That's our problem with the big necklace. Our best fold scores 254, and our rule says nobody can ever beat 301. But is 301 really possible, or is the rule just too generous? Nobody knows.</p>
+  <p>So we played a different game. First <b>we</b> hid a treasure: we made a necklace where we already knew the very best way to fold it, because we built the necklace around a perfect fold. Then we sent our searcher in without telling it where the treasure was.</p>
+  <p>On the first necklace, it found the treasure exactly! And our referee, who checks everything and trusts nobody, looked at the fold and said: "Every sticky bead on the short side is hugged on all four sides. Nothing can do better. This is the best." That's a <b>proof</b>, not a guess.</p>
+  <p>On the second necklace it got very close, 209 out of 212. On our real necklace it did worse than our old champion. That tells us the hidden-treasure necklaces are easier than the real one, so we still don't know how far away 301 really is. But now we have a referee who can say "this is the best" when it's true.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Plant a harder necklace: one whose sticky beads look as scattered as ours</label>
+  <label>☐ Teach the new runner the old firm's moves (loop re-thread, gentle heat) and race it to 254</label>
+  <label>☐ Exact answers on short necklaces, judged by the new referee, to watch the ceiling drift as chains grow</label>
+  <div class="ledger">LEDGER · this issue: ~30 working calls · runner 3.6 billion steps in 18 runs (about 25 CPU-minutes) · 12 referee runs, each under 0.1 s · <b>waste:</b> one batch of runner results discarded (score bookkeeping bug), two forgery tests rewritten (they expected the wrong verdict) · the old firm's runner wasn't in this workspace, so a new one was built from scratch</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>Hide the answer first. Then you can tell a good searcher from a lucky one.</small></div>
+  <div class="fine">Verdicts are from the referee in the house language, with an independent outside recount that agrees on every fold. Planted necklaces are built from the firm's sealed −254 fold geometry. The runner is new this issue and weaker than the old firm's. Rotation, glow and colours are ornament; bead positions, stickiness and contacts are data. CUBIT CHECKPOINT: four free faces per bead, every one accounted for, as a cubit is four joints from elbow to fingertip.</div>
+ </div>
+</article>
+<script>
+const V={"seq":"PHPHPPPPHHPPHPPHPHPPPPHPPHHHPHPHPHPPPPPHPHPHPHPHPHPHHHHHPHHHHHPHPPHHPHPPHHPPHHPHPHHHHHHPPPPPHHPHHHHHPHPPHPPPPHPHPHPHHHPHPPPHPPPPPPPHPPHHPHHHHPPPPHHPHPPHPHPHHPHHHPHPHHHHHHPHPHPPPPPPPHPHHHPHPHHHPPPHPHHHPPPPPHPHHHPHPPPHPPHHPHPHPHHHPHPPPHPPHPPHHHPHPHPHHHHHPPHPHHHHHPHPPPPHPHHPPHHHPHPHPPPPPHPHHHHHPHHHPHPH","C":[[0,2,0],[0,3,0],[1,3,0],[1,4,0],[1,4,1],[1,3,1],[1,2,1],[1,2,0],[2,2,0],[2,2,1],[2,1,1],[2,1,2],[3,1,2],[3,0,2],[2,0,2],[2,0,3],[1,0,3],[1,0,2],[1,7,2],[1,6,2],[0,6,2],[7,6,2],[7,6,1],[7,7,1],[6,7,1],[5,7,1],[4,7,1],[4,7,2],[4,0,2],[4,0,1],[3,0,1],[3,7,1],[3,6,1],[4,6,1],[4,6,2],[4,5,2],[4,5,3],[5,5,3],[5,6,3],[4,6,3],[4,7,3],[4,0,3],[4,0,4],[4,1,4],[4,1,3],[4,1,2],[5,1,2],[5,2,2],[5,2,1],[4,2,1],[4,3,1],[4,3,0],[4,3,7],[3,3,7],[3,3,6],[2,3,6],[2,4,6],[3,4,6],[3,4,7],[4,4,7],[5,4,7],[5,3,7],[5,3,0],[5,4,0],[5,4,1],[4,4,1],[4,4,0],[3,4,0],[3,5,0],[3,6,0],[2,6,0],[2,5,0],[2,4,0],[2,4,7],[2,5,7],[1,5,7],[1,4,7],[1,3,7],[0,3,7],[0,4,7],[0,5,7],[7,5,7],[7,4,7],[6,4,7],[6,4,6],[5,4,6],[5,4,5],[5,4,4],[5,3,4],[5,3,3],[4,3,3],[4,3,4],[4,3,5],[4,4,5],[4,5,5],[4,5,6],[4,4,6],[4,3,6],[5,3,6],[5,3,5],[6,3,5],[6,2,5],[6,1,5],[5,1,5],[5,2,5],[5,2,4],[6,2,4],[7,2,4],[7,2,5],[7,2,6],[7,1,6],[0,1,6],[0,1,7],[1,1,7],[1,0,7],[2,0,7],[3,0,7],[3,7,7],[3,6,7],[3,5,7],[3,5,6],[2,5,6],[2,6,6],[2,7,6],[2,7,5],[2,6,5],[3,6,5],[3,5,5],[3,5,4],[3,5,3],[3,4,3],[3,3,3],[3,3,2],[4,3,2],[4,2,2],[4,2,3],[4,2,4],[3,2,4],[3,2,3],[3,1,3],[3,1,4],[3,0,4],[3,7,4],[3,7,5],[3,7,6],[3,0,6],[2,0,6],[2,0,5],[2,1,5],[2,2,5],[2,2,4],[2,1,4],[2,1,3],[2,2,3],[2,2,2],[3,2,2],[3,2,1],[3,3,1],[3,3,0],[3,2,0],[4,2,0],[5,2,0],[5,2,7],[5,1,7],[4,1,7],[4,2,7],[3,2,7],[2,2,7],[2,3,7],[2,3,0],[2,3,1],[2,4,1],[2,4,2],[2,5,2],[2,5,3],[1,5,3],[1,5,4],[1,5,5],[0,5,5],[0,4,5],[7,4,5],[6,4,5],[6,5,5],[5,5,5],[5,5,6],[5,6,6],[4,6,6],[4,6,7],[4,6,0],[5,6,0],[6,6,0],[7,6,0],[7,6,7],[7,7,7],[7,7,0],[6,7,0],[6,7,7],[6,6,7],[6,5,7],[6,5,6],[7,5,6],[7,6,6],[0,6,6],[0,6,5],[0,7,5],[1,7,5],[1,7,6],[1,0,6],[1,1,6],[1,2,6],[1,2,5],[1,1,5],[0,1,5],[7,1,5],[7,0,5],[6,0,5],[6,0,6],[6,1,6],[6,2,6],[6,2,7],[7,2,7],[7,3,7],[7,3,0],[7,4,0],[7,4,1],[7,5,1],[7,5,0],[0,5,0],[0,5,1],[0,6,1],[0,6,0],[0,7,0],[1,7,0],[2,7,0],[2,7,1],[2,0,1],[2,0,0],[1,0,0],[1,1,0],[2,1,0],[3,1,0],[3,1,1],[4,1,1],[4,1,0],[5,1,0],[5,0,0],[5,7,0],[4,7,0],[3,7,0],[3,0,0],[4,0,0],[4,0,7],[4,0,6],[4,7,6],[4,7,7],[5,7,7],[5,6,7],[5,5,7],[4,5,7],[4,5,0],[5,5,0],[5,5,1],[5,6,1],[5,6,2],[5,7,2],[6,7,2],[6,6,2],[6,6,1],[6,5,1],[6,5,0],[6,4,0],[6,4,1],[6,3,1],[6,3,0],[6,3,7],[6,3,6],[7,3,6],[7,4,6],[0,4,6],[1,4,6],[1,4,5],[1,4,4],[2,4,4],[2,4,5],[2,3,5],[3,3,5],[3,2,5],[3,1,5],[3,1,6],[3,1,7],[2,1,7],[2,1,6],[2,2,6],[3,2,6],[4,2,6],[5,2,6],[5,1,6],[4,1,6],[4,1,5],[4,2,5]],"minp":0,"con":[[3,72],[8,159],[8,169],[9,156],[12,45],[12,155],[12,139],[22,229],[26,29],[31,26],[33,262],[33,26],[45,134],[49,134],[51,66],[52,61],[52,59],[53,58],[53,158],[54,97],[54,57],[55,168],[57,96],[58,119],[58,67],[59,258],[59,66],[60,83],[60,257],[60,63],[61,274],[63,270],[63,260],[66,63],[66,259],[69,248],[72,67],[72,171],[73,58],[76,73],[76,3],[77,168],[79,76],[81,226],[82,79],[82,223],[83,198],[83,270],[84,277],[84,199],[85,184],[85,60],[86,181],[86,183],[92,99],[92,97],[93,86],[93,96],[95,184],[95,258],[96,85],[96,59],[97,52],[98,275],[98,85],[98,61],[99,86],[101,218],[104,101],[104,99],[104,295],[111,208],[113,290],[115,290],[115,236],[116,251],[116,289],[116,249],[117,254],[117,248],[119,258],[123,146],[134,47],[138,135],[138,131],[140,43],[140,137],[140,287],[145,288],[145,116],[146,291],[146,115],[148,287],[148,291],[151,140],[151,148],[153,138],[155,134],[155,138],[156,49],[158,51],[158,67],[159,156],[160,51],[160,49],[162,219],[162,61],[164,243],[165,162],[165,52],[165,160],[166,53],[166,159],[167,8],[168,53],[168,73],[169,158],[169,72],[181,84],[184,199],[184,257],[185,256],[187,256],[187,254],[189,262],[190,195],[190,267],[191,22],[197,190],[198,81],[198,269],[207,146],[208,291],[208,113],[211,148],[211,208],[218,109],[218,275],[219,274],[221,82],[223,226],[225,22],[226,191],[233,248],[233,236],[236,249],[236,239],[239,8],[240,243],[240,159],[241,156],[241,12],[243,160],[247,250],[247,26],[248,31],[249,240],[250,245],[250,243],[250,29],[251,164],[254,251],[254,247],[256,197],[256,189],[257,198],[257,260],[258,187],[260,269],[260,189],[262,267],[262,25],[267,22],[269,226],[269,190],[270,223],[273,270],[274,221],[274,83],[275,84],[277,82],[279,76],[285,92],[285,54],[288,297],[288,293],[289,164],[289,166],[289,240],[290,167],[290,239],[291,288],[293,54],[293,166],[294,97],[294,165],[295,218],[295,98],[295,162],[297,294],[297,164],[299,104],[299,92],[299,294]]};
+const cv=document.getElementById("fold"),g=cv.getContext("2d"),W=cv.width,H=cv.height;let yaw=.7,pitch=.5,drag=null,auto=true;
+cv.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY,yaw,pitch];auto=false;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener("pointermove",e=>{if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])/300;pitch=Math.max(-1.3,Math.min(1.3,drag[3]+(e.clientY-drag[1])/300))});
+cv.addEventListener("pointerup",()=>drag=null);
+const n=V.seq.length,S=78;
+const gold=i=>V.seq[i]=="H"&&i%2==V.minp;
+function frame(t){if(auto)yaw+=.003;g.clearRect(0,0,W,H);const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const P=(x,y,z)=>{x=(x-3.5)*S;y=(y-3.5)*S;z=(z-3.5)*S;const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=1800/(1800+Z2);return [W/2+X*k,H/2+40-Y*k,Z2,k]};
+ g.strokeStyle="rgba(29,26,22,.18)";g.lineWidth=1.5;
+ const E=[[0,0,0,7,0,0],[0,7,0,7,7,0],[0,0,7,7,0,7],[0,7,7,7,7,7],[0,0,0,0,7,0],[7,0,0,7,7,0],[0,0,7,0,7,7],[7,0,7,7,7,7],[0,0,0,0,0,7],[7,0,0,7,0,7],[0,7,0,0,7,7],[7,7,0,7,7,7]];
+ for(const e of E){const a=P(e[0]-.5,e[1]-.5,e[2]-.5),b=P(e[3]+.5,e[4]+.5,e[5]+.5);}
+ const cub=[[-.5,-.5,-.5],[7.5,-.5,-.5],[7.5,7.5,-.5],[-.5,7.5,-.5],[-.5,-.5,7.5],[7.5,-.5,7.5],[7.5,7.5,7.5],[-.5,7.5,7.5]].map(p=>P(...p));
+ [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(([a,b])=>{g.beginPath();g.moveTo(cub[a][0],cub[a][1]);g.lineTo(cub[b][0],cub[b][1]);g.stroke()});
+ const Q=V.C.map(c=>P(c[0],c[1],c[2]));
+ // contacts (gold threads; skip ones that wrap the box)
+ const near=(i,j)=>Math.abs(V.C[i][0]-V.C[j][0])+Math.abs(V.C[i][1]-V.C[j][1])+Math.abs(V.C[i][2]-V.C[j][2])==1;
+ const pulse=.35+.25*Math.sin(t*.003);
+ g.strokeStyle=`rgba(212,160,23,${pulse})`;g.lineWidth=3;
+ for(const [i,j] of V.con){if(!near(i,j))continue;g.beginPath();g.moveTo(Q[i][0],Q[i][1]);g.lineTo(Q[j][0],Q[j][1]);g.stroke()}
+ // chain
+ g.strokeStyle="rgba(29,26,22,.55)";g.lineWidth=4;g.beginPath();
+ for(let i=0;i<n;i++){if(i&&near(i-1,i))g.lineTo(Q[i][0],Q[i][1]);else g.moveTo(Q[i][0],Q[i][1])}g.stroke();
+ const ord=[...Array(n).keys()].sort((a,b)=>Q[b][2]-Q[a][2]);
+ for(const i of ord){const q=Q[i],r=11*q[3];g.beginPath();g.arc(q[0],q[1],r,0,6.283);
+  if(gold(i)){g.shadowColor="#ffd84a";g.shadowBlur=16;g.fillStyle="#d4a017"}else{g.shadowBlur=0;g.fillStyle=V.seq[i]=="H"?"#b8281e":"#efe4c8"}
+  g.fill();g.shadowBlur=0;g.strokeStyle="rgba(29,26,22,.6)";g.lineWidth=1.5;g.stroke()}
+ g.fillStyle="#1d1a16";g.font="bold 24px Georgia,serif";g.textAlign="center";g.fillText("204 contacts · ceiling 204 · signed OPTIMAL by the referee",W/2,46);
+ requestAnimationFrame(frame)}requestAnimationFrame(frame);
+</script>
+</body></html>
