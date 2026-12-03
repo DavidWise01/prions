@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advertisement · The Five Turns a Crystal Allows</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 52</span><span>Ninety, one-twenty, one-eighty, three hundred, three-sixty</span></div>
+ <h1>A partner named five angles. <i>They are the only five a crystal can turn by.</i></h1>
+ <p class="dek">Turn a tiled floor and ask: does every tile land on a tile? Only for five turns: a quarter, a third, a half, a sixth, a whole. A partner listed ninety, one-twenty, one-eighty, three hundred and three-sixty, which are exactly those five. We didn't take the old theorem's word for it. We searched every small whole-number turn and found nothing else.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D, live · drag to turn</span><canvas id="stair" width="1500" height="900"></canvas></div>
+ <p class="cap" style="margin-top:8px">Five lattice patches, one per angle: square for 90°, hexagonal for 120° and 300°, either for 180° and 360°. Each clicks round by its own angle once per tick, and its dots land exactly on the dots beneath. The ghost at the back tries 72°, a five-fold turn, and never lands. The counter shows all five home together at tick 12.</p>
+ <div class="cols">
+  <p><span class="n">1.</span><b>The five influences, honestly.</b> Weak and strong are true forces of nature. "Medium" fits electromagnetism, between them in strength. Fission and fusion are what nuclei <i>do</i>, splitting and joining, not forces of their own. Gravity sits out. As a model, five is fine; as nature's list, it's three forces and two acts.</p>
+  <p><span class="n">2.</span><b>The search.</b> Every small grid of whole numbers that could be a turn, 625 of them. The turns found: orders 1, 2, 3, 4 and 6. Never 5. Never 7 or 8, or anything up to 12.</p>
+  <p><span class="n">3.</span><b>Why, at the ground.</b> A turn that keeps a lattice must be written in whole numbers, so twice its cosine is a whole number: −2, −1, 0, 1 or 2. That leaves 180°, 120°, 90°, 60° and 0°. The five-fold turn would need 0.618…</p>
+  <p><span class="n">4.</span><b>Every value, once.</b> The partner's five angles have those five values exactly: 0, −1, −2, 1, 2. Nothing missing, nothing repeated.</p>
+  <p><span class="n">5.</span><b>Together.</b> Turn all five at once, each by its own angle, and they first line up again at the twelfth tick.</p>
+ </div>
+ <div class="lower">
+  <div class="spec"><h3>The record</h3>
+   <table>
+    <tr><td>Turn orders found by search</td><td>1 · 2 · 3 · 4 · 6 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Order 5, 7, 8 … 12</td><td>none <span class="st LIT">LIT</span></td></tr>
+    <tr><td>The five angles' twice-cosines</td><td>0 · −1 · −2 · 1 · 2 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>All five home together</td><td>tick 12 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Weak, strong: forces</td><td>yes <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Fission, fusion: forces</td><td>no, processes <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Influence ↔ angle pairing</td><td>a model's choice <span class="st AMB">AMBER</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>Lemon</h3>
+   <div class="big">72°.</div>
+   <p>The turn everyone reaches for after ninety and sixty. The pentagon's turn. No tiled floor will take it.</p>
+   <p>We tried it at the back of the picture. It never lands. We left it there.</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>Imagine a floor made of square tiles. Turn it a quarter of the way round, and every tile lands exactly on another tile. Turn it halfway: same! Now try a floor of hexagons, like a honeycomb: a third of a turn works, and a sixth too.</p>
+  <p>Those are the only turns that work on any tiled floor: a quarter, a third, a half, a sixth and a whole turn. The five angles our partner picked are exactly those five!</p>
+  <p>But try a five-sided turn, like a star or a pentagon, and the tiles never line up. You can't tile a floor with that kind of turn. We checked lots and lots of them with the computer.</p>
+  <p>And when all five floors turn together, each its own way, they all line up again after 12 clicks.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Which of the five turns our folding lattice (the cube) actually has, and which it lacks</label>
+  <label>☐ The same search in three dimensions: the turns a cube can make</label>
+  <label>☐ Back to the fold: the ceiling under the gap of 49</label>
+  <div class="ledger">LEDGER · this issue: ~5 working calls · 625 turns searched, checked twice · five angles matched to the five possible · posted to the bench</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>Only the turns that land.</small></div>
+  <div class="fine">Orders, traces and the twelfth tick are from the house-language search and an outside check. Patch sizes, colours, the ghost and the motion are ornament, drawn fresh on every load.</div>
+ </div>
+</article>
+<script>
+const SQ=Math.sqrt(3)/2;
+const T=[{deg:90,lat:"sq",col:"46,96,190",nm:"90° · weak"},{deg:120,lat:"hex",col:"217,163,53",nm:"120° · medium"},{deg:180,lat:"sq",col:"184,40,30",nm:"180° · strong"},{deg:300,lat:"hex",col:"120,90,160",nm:"300° · fission"},{deg:360,lat:"sq",col:"60,130,110",nm:"360° · fusion"}];
+const pts=lat=>{const P=[];for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){let x,y;if(lat=="sq"){x=i;y=j}else{x=i+j/2;y=j*SQ}if(x*x+y*y<=6.5)P.push([x,y])}return P};
+const cv=document.getElementById("stair"),g=cv.getContext("2d"),W=cv.width,H=cv.height;let yaw=0,pitch=1.0,drag=null,auto=true;
+cv.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY,yaw,pitch];auto=false;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener("pointermove",e=>{if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])/300;pitch=Math.max(.05,Math.min(1.4,drag[3]+(e.clientY-drag[1])/300))});
+cv.addEventListener("pointerup",()=>drag=null);
+const ph=Math.random()*3;
+function frame(ts){if(auto)yaw=.2*Math.sin(ts/6000+ph);g.clearRect(0,0,W,H);
+ const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),S=33;
+ const pr=(x,y,z)=>{x*=S;y*=S;z*=S;const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=1700/(1700+Z2);return [W/2+X*k,H/2+60-Y*k,Z2,k]};
+ const cyc=ts/900,tick=Math.floor(cyc)%14,frac=Math.min(1,(cyc%1)*2.2),tk=Math.min(tick,12);
+ const draw=(cx,cz,lat,deg,col,nm,ghost)=>{const P=pts(lat);
+  for(const [x,y] of P){const p=pr(cx+x,0,cz+y);g.fillStyle="rgba(29,26,22,.25)";g.beginPath();g.arc(p[0],p[1],2.4*p[3],0,7);g.fill()}
+  const a=(tk>=12&&!ghost?0:(tk+(tick<12?frac:0)))*deg*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
+  for(const [x,y] of P){const rx=x*c-y*s,ry=x*s+y*c,p=pr(cx+rx,.02,cz+ry);g.fillStyle=`rgba(${col},${ghost?.45:.9})`;g.beginPath();g.arc(p[0],p[1],(ghost?4.5:5.5)*p[3],0,7);g.fill()}
+  const l=pr(cx,0,cz-4.2);g.font=(ghost?"italic ":"bold ")+"18px Georgia,serif";g.fillStyle=ghost?"#8a8278":"#1d1a16";g.textAlign="center";g.fillText(nm,l[0],l[1])};
+ draw(0,-10,"sq",72,"140,140,140","72° · never lands",true);
+ T.forEach((t,i)=>draw(-16+i*8,2,t.lat,t.deg,t.col,t.nm,false));
+ g.font="bold 32px Georgia,serif";g.fillStyle=tk==12?"#b8281e":"#1d1a16";g.textAlign="left";g.fillText("tick "+tk+(tk==12?": all five home":""),40,70);
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script>
+</body></html>
