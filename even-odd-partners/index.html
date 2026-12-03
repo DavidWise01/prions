@@ -27,10 +27,11 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
 <article class="sheet">
  <div class="adv"><span>Advertisement</span><span>Issue No. 25</span><span>Now on the newsstand</span></div>
  <h1>Every issue. <i>One rack.</i> Free to read.</h1>
- <p class="dek">52 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
+ <p class="dek">53 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
  <div class="hero"><span class="orn">3D, live · ornament</span><canvas id="rack" width="1500" height="520"></canvas></div>
  <p class="cap">The rack: one card per issue, red for the latest. Ornament; the issues themselves are below.</p>
  <div class="list">
+   <a class="it" href="ad-54-one-family-one-name.html"><span class="no">No. 54</span><span class="t">Turn it, slide it, flip it in a mirror. It answers to the same name.</span><span class="d">Our best fold has 24,576 identical twins in its box, every one turned or slid. Until today our record book would have filed each as a discovery. Now every fold gets a family name: line up all its twins, take the smallest, read it bead by bead and stamp it. Twins share the stamp; strangers don&#x27;t. We checked our whole book: six records, six families, no twin filed twice.</span></a>
    <a class="it" href="ad-53-four-of-five.html"><span class="no">No. 53</span><span class="t">The flat crystal takes all five turns. The cube our folds live in keeps four.</span><span class="d">Last issue&#x27;s five angles were every turn a flat lattice allows. Our folds live in a cube, so we asked the cube. We searched every arrangement of whole numbers that could turn it and found forty-eight ways to set a cube down on itself. Ninety, one-twenty, one-eighty and three-sixty are all there. Three hundred, the six-fold turn, is not, unless you hold a mirror up as you turn.</span></a>
    <a class="it" href="ad-52-the-five-turns.html"><span class="no">No. 52</span><span class="t">A partner named five angles. They are the only five a crystal can turn by.</span><span class="d">Turn a tiled floor and ask: does every tile land on a tile? Only for five turns: a quarter, a third, a half, a sixth, a whole. A partner listed ninety, one-twenty, one-eighty, three hundred and three-sixty, which are exactly those five. We didn&#x27;t take the old theorem&#x27;s word for it. We searched every small whole-number turn and found nothing else.</span></a>
    <a class="it" href="ad-51-five-planets-each-its-own-sky.html"><span class="no">No. 51</span><span class="t">We took a partner&#x27;s sketch for a claim. It was a model. As a model, it&#x27;s exactly right.</span><span class="d">Five bodies in orbit, one uncounted at the top: not a map of the sky, a way to hold eleven in the mind. Give every body its own private plane to turn in, and five orbits need ten dimensions. The one left over is the axis no orbit ever moves. Ten and one: eleven. Mathematicians have a name for it, the largest set of turns a space allows at once, and for eleven it is exactly five circles.</span></a>
@@ -92,7 +93,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
  <div class="coupon"><h3>Clip and mail</h3>
   <div>New issues are posted here as they're made.</div>
-  <div class="ledger">LEDGER · 52 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
+  <div class="ledger">LEDGER · 53 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
  </div>
  <div class="sig">
   <div class="mark">EVEN, ODD &amp; PARTNERS<small>Folding puzzles shaped like proteins, and proving our answers.</small></div>
@@ -100,7 +101,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
 </article>
 <script>
-const N=52,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
+const N=53,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
 function frame(ts){g.clearRect(0,0,W,H);const a=ts/6000,cards=[];
  for(let i=0;i<N;i++){const t=i/N*2*Math.PI+a,R=520,x=R*Math.cos(t),z=R*Math.sin(t),f=1100/(1100+z),cx=W/2+x*f,cy=H/2-20+z*.28*f,w=70*f,h=96*f;cards.push({z,cx,cy,w,h,i,f})}
  cards.sort((p,q)=>q.z-p.z);
