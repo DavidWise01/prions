@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advertisement · We Were Melting It</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 56</span><span>A confession, with photographs</span></div>
+ <h1>For ten issues we said we were polishing our best work. <i>We were melting it.</i></h1>
+ <p class="dek">We put a camera on the runner: twenty snapshots of the fold, as it searched. Started from our sealed −252, the very first snapshot read −126. Not one bead of three hundred was still where it began. The search had melted the record in its opening moments, every time. Every "continuation" we ever ran was a fresh start that remembered nothing. Then we turned the heat down.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D, live · drag to turn</span><canvas id="stair" width="1500" height="900"></canvas></div>
+ <p class="cap" style="margin-top:8px">Each ribbon is one run's snapshots, left to right; height is score, with the dashed line at our record, −252. Red: started from −252 at the usual heat, melting four times. Grey: a fresh start, the same shape. Amber, blue, green: started from −252 at lower heat, 0.5, 0.3, 0.2. Ribbon width is how many of the 300 beads are still where the record put them.</p>
+ <div class="cols">
+  <p><span class="n">1.</span><b>The camera.</b> The runner now photographs its fold as it works, and tells us plainly when it hands back the very fold it was given: "no movement".</p>
+  <p><span class="n">2.</span><b>The photographs.</b> From −252 at the usual heat: −126 at once, then a climb and a crash, four times over. Twenty snapshots, twenty different families. A run from nothing looks exactly the same.</p>
+  <p><span class="n">3.</span><b>What that unwrites.</b> Every patience round, every kick, every "continue from the best": fresh starts, with the record kept only as a number in the corner. The gains we did find came from fresh searches that got lucky, not from polishing.</p>
+  <p><span class="n">4.</span><b>Turning it down.</b> At heat 0.5 the record still melts. At 0.3 it holds: most beads stay, scores stay in the high −240s. At 0.2 it barely breathes, 274 to 282 beads in place.</p>
+  <p><span class="n">5.</span><b>What's left to prove.</b> In thirty seconds the cool runs found nothing deeper. But for the first time, a run is actually searching around our record instead of starting over. Patience from the record has never been tested. Now it can be.</p>
+ </div>
+ <div class="lower">
+  <div class="spec"><h3>The record</h3>
+   <table>
+    <tr><td>First snapshot from −252, usual heat</td><td>−126, 0 beads kept <span class="st LIT">LIT</span></td></tr>
+    <tr><td>"Continuation" vs fresh start</td><td>indistinguishable <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Heat 0.3: beads kept</td><td>181–249 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Heat 0.2: beads kept</td><td>274–282 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Polishing the record, ten issues</td><td>never happened <span class="st DEAD">DEAD</span></td></tr>
+    <tr><td>Cool runs beat −252</td><td>not yet <span class="st AMB">AMBER</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>Lemon</h3>
+   <div class="big">Ten issues.</div>
+   <p>How long we told you we were refining our best fold, when every run was quietly starting from scratch.</p>
+   <p>The record was always real. The story about how we were improving it wasn't. A camera found it in one run.</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>Imagine you made a really good sandcastle, and you want to make it even better. So you ask a helper to fix it up.</p>
+  <p>But the helper's first move was to knock the whole thing flat and start again! Every single time. We didn't know, because the helper only told us "your best castle is still the old one".</p>
+  <p>So we put a camera on the helper. Now we can see! We told the helper to be much gentler. When it's gentle, the castle stays standing and the helper just fixes little bits. It hasn't made the castle better yet, but now it's actually trying to.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ The first real patience test: long cool runs (heat 0.2–0.3) from −252, many seeds</label>
+  <label>☐ A gentle warm-up: start cool, warm a little, cool again, never melt</label>
+  <label>☐ Back to the fold: the ceiling under the gap of 49</label>
+  <div class="ledger">LEDGER · this issue: ~9 working calls · a camera and a thermostat fitted · 4 runs photographed and named · ten issues of method re-read · posted to the bench</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>We photograph our work, and we print what the pictures show.</small></div>
+  <div class="fine">Every height and width is a real snapshot's score and bead count. The ribbons' spacing, colours and motion are ornament.</div>
+ </div>
+</article>
+<script>
+const D={"hot": [[-126, 0], [-145, 0], [-200, 0], [-211, 0], [-227, 0], [-124, 1], [-146, 2], [-184, 1], [-217, 5], [-238, 4], [-122, 1], [-164, 1], [-171, 2], [-193, 3], [-227, 0], [-113, 1], [-141, 3], [-178, 0], [-201, 0], [-219, 2]], "fresh": [[-125, 1], [-150, 1], [-187, 0], [-216, 0], [-238, 2], [-130, 0], [-160, 0], [-170, 0], [-217, 5], [-226, 0], [-114, 1], [-140, 1], [-175, 1], [-210, 2], [-226, 1], [-131, 0], [-139, 0], [-165, 0], [-203, 1], [-225, 1]], "c5": [[-228, 34], [-224, 24], [-234, 17], [-217, 3], [-231, 5], [-226, 6]], "c3": [[-248, 249], [-251, 214], [-249, 221], [-249, 218], [-244, 195], [-246, 181]], "c2": [[-251, 280], [-250, 281], [-252, 277], [-251, 276], [-252, 274], [-252, 282]]};
+const RUNS=[["hot","from −252, heat 1.6","184,40,30"],["fresh","fresh start, heat 1.6","143,138,130"],["c5","from −252, heat 0.5","217,163,53"],["c3","from −252, heat 0.3","46,96,190"],["c2","from −252, heat 0.2","60,130,110"]];
+const cv=document.getElementById("stair"),g=cv.getContext("2d"),W=cv.width,H=cv.height;let yaw=-.18,pitch=.12,drag=null,auto=true;
+cv.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY,yaw,pitch];auto=false;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener("pointermove",e=>{if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])/300;pitch=Math.max(-.6,Math.min(1.2,drag[3]+(e.clientY-drag[1])/300))});
+cv.addEventListener("pointerup",()=>drag=null);
+function frame(ts){if(auto)yaw=-.18+.12*Math.sin(ts/6000);g.clearRect(0,0,W,H);
+ const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const pr=(x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=1700/(1700+Z2);return [W/2+X*k,H/2+120-Y*k,Z2,k]};
+ const yy=e=>(-e-110)*2.4;
+ // record line
+ g.strokeStyle="rgba(184,40,30,.6)";g.setLineDash([8,6]);g.lineWidth=1.5;g.beginPath();const a=pr(-520,yy(-252),-260),b=pr(520,yy(-252),-260),c=pr(520,yy(-252),260),d=pr(-520,yy(-252),260);g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.lineTo(c[0],c[1]);g.lineTo(d[0],d[1]);g.closePath();g.stroke();g.setLineDash([]);
+ g.font="italic 17px Georgia,serif";g.fillStyle="#b8281e";g.textAlign="left";g.fillText("−252, the record",b[0]+8,b[1]);
+ RUNS.forEach(([k,nm,col],r)=>{const S=D[k],n=S.length,z=-240+r*120;
+  for(let i=1;i<n;i++){const x0=-500+(i-1)/(n-1)*1000,x1=-500+i/(n-1)*1000;const w0=4+S[i-1][1]/300*40,w1=4+S[i][1]/300*40;
+   const p=[pr(x0,yy(S[i-1][0]),z-w0/2),pr(x1,yy(S[i][0]),z-w1/2),pr(x1,yy(S[i][0]),z+w1/2),pr(x0,yy(S[i-1][0]),z+w0/2)];
+   g.fillStyle=`rgba(${col},.55)`;g.beginPath();p.forEach((q,j)=>j?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fill()}
+  const head=Math.floor((ts/400)%n);const hp=pr(-500+head/(n-1)*1000,yy(S[head][0]),z);g.fillStyle=`rgba(${col},1)`;g.beginPath();g.arc(hp[0],hp[1],7,0,7);g.fill();
+  const lp=pr(-560,yy(S[0][0]),z);g.font="bold 16px Georgia,serif";g.fillStyle="#1d1a16";g.textAlign="right";g.fillText(nm,lp[0],lp[1])});
+ g.font="italic 19px Georgia,serif";g.fillStyle="#5b5246";g.textAlign="left";g.fillText("snapshots, left to right · height = score · width = beads still where the record put them",40,60);
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script>
+</body></html>
