@@ -27,10 +27,11 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
 <article class="sheet">
  <div class="adv"><span>Advertisement</span><span>Issue No. 25</span><span>Now on the newsstand</span></div>
  <h1>Every issue. <i>One rack.</i> Free to read.</h1>
- <p class="dek">66 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
+ <p class="dek">67 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
  <div class="hero"><span class="orn">3D, live · ornament</span><canvas id="rack" width="1500" height="520"></canvas></div>
  <p class="cap">The rack: one card per issue, red for the latest. Ornament; the issues themselves are below.</p>
  <div class="list">
+   <a class="it" href="ad-68-the-creep-meter.html"><span class="no">No. 68</span><span class="t">Nine walkers wouldn&#x27;t settle. Seven of them are standing on a door where a new cycle is being born.</span><span class="d">We measured how far each walker was from repeating, at step 1,000 and again at step 16,000. Seven kept closing in, each at its own steady rate, toward a loop they only reach in the limit. Two never closed in at all. Those two are the chaos.</span></a>
    <a class="it" href="ad-67-the-junction.html"><span class="no">No. 67</span><span class="t">We gave our 26 undecided walkers forty times longer. Seventeen came home. None left. Nine are still out there.</span><span class="d">Last issue, 26 walkers stayed in bounds without ever repeating. This time each walked 20,000 steps. Not one escaped: every &quot;not yet&quot; that resolved, resolved to YES. And all of them hang on a single wire, the point zero, where the Mandelbrot plane and every Julia plane meet.</span></a>
    <a class="it" href="ad-66-the-three-gates-of-the-set.html"><span class="no">No. 66</span><span class="t">Stay in bounds and you&#x27;re on the set. That&#x27;s what the set is. The hard part is proving you stayed.</span><span class="d">We sent 441 walkers across the plane and gave each one a verdict at three gates. Leaving can be proven in a finite walk. Staying can only be shown when the walker visibly repeats. Everyone else waits at the third gate: not out yet.</span></a>
    <a class="it" href="ad-65-the-walk-that-repeats.html"><span class="no">No. 65</span><span class="t">Walk right from zero and you leave town at a quarter. Walk left, and the road starts repeating itself.</span><span class="d">We walked the Mandelbrot set&#x27;s real line both ways from 0, step by step, in the house language. To the right, every orbit past ¼ runs off to infinity. To the left, orbits settle into cycles of 1, then 2, 4, 8 and 16, then chaos, with a cycle of 3 hiding in the chaos. And our 0-to-Planck ruler turned out to be a loop all along.</span></a>
@@ -106,7 +107,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
  <div class="coupon"><h3>Clip and mail</h3>
   <div>New issues are posted here as they're made.</div>
-  <div class="ledger">LEDGER · 66 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
+  <div class="ledger">LEDGER · 67 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
  </div>
  <div class="sig">
   <div class="mark">EVEN, ODD &amp; PARTNERS<small>Folding puzzles shaped like proteins, and proving our answers.</small></div>
@@ -114,7 +115,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
 </article>
 <script>
-const N=66,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
+const N=67,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
 function frame(ts){g.clearRect(0,0,W,H);const a=ts/6000,cards=[];
  for(let i=0;i<N;i++){const t=i/N*2*Math.PI+a,R=520,x=R*Math.cos(t),z=R*Math.sin(t),f=1100/(1100+z),cx=W/2+x*f,cy=H/2-20+z*.28*f,w=70*f,h=96*f;cards.push({z,cx,cy,w,h,i,f})}
  cards.sort((p,q)=>q.z-p.z);
