@@ -27,11 +27,12 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
 <article class="sheet">
  <div class="adv"><span>Advertisement</span><span>Issue No. 25</span><span>Now on the newsstand</span></div>
  <h1>Every issue. <i>One rack.</i> Free to read.</h1>
- <p class="dek">84 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
+ <p class="dek">86 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
  <div class="hero"><span class="orn">3D, live · ornament</span><canvas id="rack" width="1500" height="520"></canvas></div>
  <p class="cap">The rack: one card per issue, red for the latest. Ornament; the issues themselves are below.</p>
  <div class="list">
-   <a class="it" href="ad-86-the-primitive.html"><span class="no">No. 86</span><span class="t">One small piece the whole string is built from. Its gap is read off the Mandelbrot set.</span><span class="d">The partner&#x27;s primitive, {brace[{[(jacobi via mandel/julia)]} box(torroid)]}, built in the house language: z → z² + c settles on a cycle, the stretch 2z multiplied round it is the multiplier, the gap is 1 − |multiplier|. Planted multipliers come back from both the Mandelbrot route and the Julia route to 4 × 10⁻¹⁶. The bulb roots on the main rim are exactly the notes of our rings of beads. The house language corrected one of our labels: −1.3 is period 4.</span></a>
+   <a class="it" href="ad-87-every-bead-breathes.html"><span class="no">No. 87</span><span class="t">We taught every bead to breathe: pull on the in-breath, push on the out. Over a whole breath, it all cancels.</span><span class="d">Ten inputs per bead: the eight force carriers, plus gravity (pull, contract) and void (push, expand). Every bead breathes on its own phase, a wave running down the chain. We proved that an even breath adds exactly nothing to a resting fold, for every pair of phases. Then we let the fold breathe while it searched. A strong breath cost 25 bonds; a gentle one cost about 6. Breathing stirs; it doesn&#x27;t build.</span></a>
+   <a class="it" href="ad-86-the-primitive.html"><span class="no">No. 86</span><span class="t">One small piece the whole string is built from. Its gap is read off the Mandelbrot set.</span><span class="d">The partner named the primitive: {brace[{[(jacobi via mandel/julia)]} box(torroid)]}. We built it in the house language. Run z → z² + c, find the cycle the orbit settles into, and multiply the map&#x27;s stretch factor around that cycle. That gives one number, the multiplier, and the gap is how far it sits inside the unit circle. The unit circle itself is the torus, and every ring of beads we&#x27;ve built sounds a note on it.</span></a>
    <a class="it" href="ad-85-four-forces-in-and-out.html"><span class="no">No. 85</span><span class="t">Every bead now carries four forces, each with a way in and a way out. A bond forms only where an output meets an input.</span><span class="d">Weak, medium, strong, and the fission–fusion channel: four forces, each with an input switch and an output switch. Eight switches per bead. Two beads bond on a force when one&#x27;s output meets the other&#x27;s input. A fold that ignores them averages two bonds a contact, as chance says it must. Ours averages 2.80, for 613 bonds in all.</span></a>
    <a class="it" href="ad-84-the-string-in-spaces.html"><span class="no">No. 84</span><span class="t">Write the string in spaces, and the brackets start to mean something. A ring keeps the mirror. A box breaks it.</span><span class="d">The partner wrote the string again, this time as spaces: { [ ( [ ( [ 6 x {} x 6 ] ( [ ( [ ])])])])]) }. Eleven spaces open, as before: two braces, five boxes, four rings. At the heart sits 6 × {} × 6, a six-by-six doughnut with an empty brace as its seam. This time we gave the boxes and rings real lengths, so you can hear the difference between them.</span></a>
    <a class="it" href="ad-83-the-string.html"><span class="no">No. 83</span><span class="t">Ten numbers in a nest of brackets. Build what they count, and it sings exactly eleven notes.</span><span class="d">The partner set us straight: it&#x27;s the string, written {1[2(3[4(5[[6](7[8((9)[10])])])])])}. So we read the string and built the ten-direction cube it numbers. That cube is a doughnut too: five rings of four. Its spring matrix has exactly eleven different notes: one in the centre, five below and five above, mirrored.</span></a>
@@ -125,7 +126,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
  <div class="coupon"><h3>Clip and mail</h3>
   <div>New issues are posted here as they're made.</div>
-  <div class="ledger">LEDGER · 84 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
+  <div class="ledger">LEDGER · 86 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
  </div>
  <div class="sig">
   <div class="mark">EVEN, ODD &amp; PARTNERS<small>Folding puzzles shaped like proteins, and proving our answers.</small></div>
@@ -133,7 +134,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
 </article>
 <script>
-const N=84,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
+const N=86,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
 function frame(ts){g.clearRect(0,0,W,H);const a=ts/6000,cards=[];
  for(let i=0;i<N;i++){const t=i/N*2*Math.PI+a,R=520,x=R*Math.cos(t),z=R*Math.sin(t),f=1100/(1100+z),cx=W/2+x*f,cy=H/2-20+z*.28*f,w=70*f,h=96*f;cards.push({z,cx,cy,w,h,i,f})}
  cards.sort((p,q)=>q.z-p.z);
