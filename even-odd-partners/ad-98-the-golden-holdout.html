@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Golden Holdout</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 98</span><span>The golden holdout</span></div>
+ <h1>Two more steps down the recursion, and the power law breaks. <i>The locks shrink exponentially, and close in on the golden point by φ² every step.</i></h1>
+ <p class="dek">Last issue's four Fibonacci locks fit width ∝ q<sup>−3.2</sup>. With four points, a power law and an exponential look much the same. So we went two steps further, to 8/13 and 13/21, locks only a millionth wide. To find them without an hour of searching we bisected on <i>which side</i> of each lock we were on, since the same test that says "inside" also says "above" or "below". Six points decide it: not a power law. And the lock positions handed us a second law nobody asked for.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · every bead a measured lock; the glow is ornament</span><canvas id="decay" width="1500" height="860"></canvas></div>
+ <p class="cap" style="margin-top:8px">Log of lock width against cycle length q, for the six Fibonacci locks at spoiler b = 0.075. The <b style="color:#b8281e">red</b> dashed curve is last issue's power law, fitted to the first four. It overshoots 8/13 by a factor of 1.8 and 13/21 by a factor of 6.5. The <b style="color:#3a6ab0">blue</b> line is an exponential with the last measured slope, 0.356 per unit of q. The beads bend onto it.</p>
+ <div class="cols">
+  <p><span class="n">1.</span><b>Six widths.</b> At b = 0.075: 1/2 → 1.753e-02, 2/3 → 4.481e-03, 3/5 → 1.037e-03, 5/8 → 1.991e-04, 8/13 → 2.535e-05, 13/21 → 1.475e-06. Each lock's edges were checked from both sides. 8/13 measured again at half the spoiler shrinks by 2.12, still close to linear in the amplitude.</p>
+  <p><span class="n">2.</span><b>The power law breaks.</b> A power law would keep the log–log exponent fixed. It runs -3.36, -2.87, -3.51, -4.25, -5.93, getting steeper and steeper. The slope per unit of q runs -1.364, -0.732, -0.550, -0.412, -0.356, levelling off. That's what an <b>exponential</b> in q looks like, roughly e<sup>−0.36q</sup> so far, and still easing. This is what you'd expect when the spoiler is smooth: a smooth wave has almost nothing in its fine, high-q ripples.</p>
+  <p><span class="n">3.</span><b>The golden point holds out.</b> Along the Fibonacci recursion, q itself grows by φ each step. So the widths fall exponentially in an exponentially growing q: <b>doubly exponentially</b> in the step number. Add up every remaining lock and the total is far narrower than any one lock we measured. The golden rotation number, the end of the {1 1} recursion, stays unlocked at this amplitude. It is the hardest rhythm to catch, and it holds out.</p>
+  <p><span class="n">4.</span><b>The bonus law: φ².</b> The six lock centres zigzag along the current axis, 1/2 to 2/3 to 3/5 and on. Each gap is the previous one divided by -2.636, -2.669, -2.629, -2.624, or very nearly <b>−φ² = −2.618</b>. The minus sign is the zigzag. The φ² comes from the fractions themselves: F<sub>k</sub>/F<sub>k+1</sub> approaches 1/φ with each error φ² smaller than the last, and near the golden point the current follows the rotation number almost in a straight line. Running the zigzag forward puts the golden point at drive current <b>0.8395584</b>.</p>
+  <p><span class="n">5.</span><b>The method.</b> The range of P<sup>q</sup>(φ) − φ − 2πp has three answers, not two: all positive means the rotation is above p/q, all negative means below, and straddling zero means inside the lock. Rotation rises with current, so we can bisect straight onto a lock without a grid. 13/21 took 208 seconds, against more than an hour on a grid.</p>
+ </div>
+ <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn</span><canvas id="zig" width="1500" height="760"></canvas></div>
+ <p class="cap" style="margin-top:8px">The zigzag. Each Fibonacci lock stands at its measured current. Stalk height is the log of its width, and the next lock is joined to it by a thread. The threads cross over and close in on the gold post, the golden point at 0.839558, each gap φ² shorter than the last. The post has no width: nothing locks there.</p>
+ <div class="lower">
+  <div class="spec"><h3>The record</h3>
+   <table>
+    <tr><td>8/13 width, b = 0.075</td><td>2.5355e-05, edges checked both sides</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>13/21 width, b = 0.075</td><td>1.4748e-06, edges checked both sides</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>8/13 at half the amplitude</td><td>shrinks by 2.12: near-linear</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>Width ∝ q<sup>−3.2</sup> (Issue 97)</td><td>log–log exponent drifts to −5.93</td><td><span class="st DEAD">DEAD</span></td></tr>
+    <tr><td>Width ∝ e<sup>−κq</sup>, κ ≈ 0.36</td><td>slope levelling off; κ not yet settled</td><td><span class="st AMB">AMBER</span></td></tr>
+    <tr><td>Lock centres close in by −φ²</td><td>-2.636, -2.669, -2.629, -2.624 vs −2.618</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>Golden point at current 0.839558</td><td>extrapolated from the zigzag</td><td><span class="st AMB">AMBER</span></td></tr>
+    <tr><td>Golden point stays unlocked at b = 0.075</td><td>follows from the doubly exponential shrink; not measured directly</td><td><span class="st AMB">AMBER</span></td></tr>
+    <tr><td>Side-bisection finds a lock without a grid</td><td>3 locks found, about 2–3.5 minutes each</td><td><span class="st LIT">LIT</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>Lemon</h3>
+   <div class="big">−5.93</div>
+   <p>The last log–log exponent. Last issue we wrote q<sup>−3.2</sup> and stamped it AMBER, because four points can't tell a power law from an exponential. Two more points told them apart.</p>
+   <p>The AMBER stamp was right to hold. A fit becomes a law only once it survives a point it wasn't fitted to.</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>Remember the swing's Fibonacci rhythms: 1 turn in 2 pushes, 2 in 3, 3 in 5, 5 in 8? Today we found two more, 8 in 13 and 13 in 21. They're very hard to catch: the 13-in-21 rhythm only works in a sliver of settings a millionth wide.</p>
+  <p>Last time we guessed how fast the rhythms shrink. With the new two, the guess fell apart: they shrink faster and faster, like a snowball melting quicker the smaller it gets.</p>
+  <p>The rhythms also do a little dance. Each one sits on the opposite side of a special spot from the one before, and about 2.6 times closer to it. That 2.6 is the golden number multiplied by itself. They hop back and forth, getting closer and closer to the golden spot, but the golden spot itself never catches the swing. It's the one rhythm that always gets away.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Turn the spoiler up until the golden point <i>does</i> lock: the amplitude where the last holdout falls</label>
+  <label>☐ Pin down κ: one more step (21/34), about 6 minutes with side-bisection</label>
+  <label>☐ Which side of last issue's bracket did you mean, 1,152 or 7,776?</label>
+  <div class="ledger">LEDGER · this issue: ~8 working calls · three locks found by side-bisection (121 s, 208 s, 121 s) · a fit and an extrapolation · <b>waste:</b> one nohup launch killed and restarted as a tracked job; nothing lost. Side-bisection replaced an estimated hour of grid search with about 8 minutes</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>Six locks, one zigzag, and the golden point holding out.</small></div>
+  <div class="fine">On terms: the locks are <b>Arnold tongues</b> of the junction's circle map, here Fibonacci <b>Shapiro steps</b>. Exponential decay in q is the expected signature of an <b>analytic</b> perturbation (its Fourier coefficients decay exponentially). The golden-mean rotation number is the "most irrational" number and the last to lock. The zigzag ratio −φ² is the <b>convergence rate</b> of the golden mean's continued-fraction convergents. Beads, threads, glow and rotation are ornament; widths, centres and ratios are data. CUBIT CHECKPOINT: each hop φ² shorter, measured elbow to fingertip.</div>
+ </div>
+</article>
+<script>
+const S={"q": [2, 3, 5, 8, 13, 21], "w": [0.017525927088981486, 0.004481089507304636, 0.0010365079680821898, 0.00019913421125372643, 2.5354958570034114e-05, 1.4748259360430893e-06], "c": [0.8003777210920384, 0.8545233425777109, 0.833981161443266, 0.84167860799351, 0.8387510427240177, 0.8398667258776064], "cinf": 0.8395583586380896, "lab": ["1/2", "2/3", "3/5", "5/8", "8/13", "13/21"], "kap": 0.35555429273549355};
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.4,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+const lw=S.w.map(Math.log);
+orbit("decay",[.35,.35],(g,W,H,st,t)=>{if(st.auto)st.yaw=.35+Math.sin(t*.0003)*.35;g.clearRect(0,0,W,H);
+ const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ const P=(x,h,y)=>{x=(x-11)*45;const z=y*60,yy=(h+9)*48;const X=x*cy-z*sy,Z=x*sy+z*cy,Y=yy*cp-Z*sp,Z2=yy*sp+Z*cp,k=1800/(1800+Z2);return [W/2+X*k,H/2+40-Y*k,Z2]};
+ const L=(pts,c,w,d)=>{g.strokeStyle=c;g.lineWidth=w;g.setLineDash(d||[]);g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();g.setLineDash([])};
+ // power law fitted to first four
+ const lq=S.q.slice(0,4).map(Math.log),ly=lw.slice(0,4);const mx=lq.reduce((a,b)=>a+b)/4,my=ly.reduce((a,b)=>a+b)/4;let sxy=0,sxx=0;for(let i=0;i<4;i++){sxy+=(lq[i]-mx)*(ly[i]-my);sxx+=(lq[i]-mx)**2}const a=sxy/sxx,b0=my-a*mx;
+ const pw=[];for(let x=2;x<=22;x+=.25)pw.push(P(x,b0+a*Math.log(x),0));L(pw,"rgba(184,40,30,.75)",3,[8,7]);
+ const ex=[];for(let x=12;x<=22;x+=.25)ex.push(P(x,lw[5]-S.kap*(x-21),0));L(ex,"rgba(58,106,176,.85)",3);
+ const pts=S.q.map((q,i)=>P(q,lw[i],0));L(pts,"rgba(29,26,22,.6)",2);
+ const pulse=.5+.5*Math.sin(t*.004);
+ pts.forEach((p,i)=>{const base=P(S.q[i],-15,0);L([base,p],"rgba(29,26,22,.12)",1);g.beginPath();g.arc(p[0],p[1],9,0,6.283);g.fillStyle="#d4a017";g.shadowColor="#ffd84a";g.shadowBlur=8+10*pulse;g.fill();g.shadowBlur=0;g.fillStyle="#1d1a16";g.font="bold 17px Georgia,serif";g.fillText(S.lab[i],p[0]+12,p[1]-8)});
+ g.fillStyle="#1d1a16";g.font="bold 24px Georgia,serif";g.textAlign="center";g.fillText("ln(width) vs cycle length q · red dashes: last issue's power law · blue: exponential",W/2,38);g.textAlign="left"});
+orbit("zig",[.4,.5],(g,W,H,st,t)=>{if(st.auto)st.yaw=.4+Math.sin(t*.0003)*.4;g.clearRect(0,0,W,H);
+ const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ const P=(x,h,y)=>{x=(x-S.cinf)*9000;const z=y*80,yy=h*28;const X=x*cy-z*sy,Z=x*sy+z*cy,Y=yy*cp-Z*sp,Z2=yy*sp+Z*cp,k=1800/(1800+Z2);return [W/2+X*k,H/2+170-Y*k,Z2]};
+ const pulse=.5+.5*Math.sin(t*.004);const hh=S.w.map(x=>Math.log(x)+16);
+ const tops=S.c.map((c,i)=>P(c,hh[i],i*.4-1));
+ S.c.forEach((c,i)=>{const b=P(c,0,i*.4-1);g.strokeStyle="rgba(29,26,22,.45)";g.lineWidth=2;g.beginPath();g.moveTo(b[0],b[1]);g.lineTo(tops[i][0],tops[i][1]);g.stroke()});
+ g.strokeStyle="rgba(58,106,176,.8)";g.lineWidth=2.5;g.beginPath();tops.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();
+ tops.forEach((p,i)=>{g.beginPath();g.arc(p[0],p[1],8,0,6.283);g.fillStyle="#3a6ab0";g.fill();g.fillStyle="#1d1a16";g.font="bold 16px Georgia,serif";g.fillText(S.lab[i],p[0]+10,p[1]-6)});
+ const gb=P(S.cinf,0,1.4),gt=P(S.cinf,15,1.4);g.strokeStyle=`rgba(212,160,23,${.5+.5*pulse})`;g.lineWidth=6;g.shadowColor="#ffd84a";g.shadowBlur=12*pulse;g.beginPath();g.moveTo(gb[0],gb[1]);g.lineTo(gt[0],gt[1]);g.stroke();g.shadowBlur=0;g.fillStyle="#1d1a16";g.font="16px Georgia,serif";g.fillText("golden point "+S.cinf.toFixed(6),gt[0]+10,gt[1]);
+ g.fillStyle="#1d1a16";g.font="bold 24px Georgia,serif";g.textAlign="center";g.fillText("lock centres along the current axis · height = ln(width) · each gap −φ² times the last",W/2,38);g.textAlign="left"});
+</script>
+</body></html>
