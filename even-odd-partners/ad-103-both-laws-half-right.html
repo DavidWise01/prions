@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Both Laws, Half Right</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 103</span><span>Both laws, half right</span></div>
+ <h1>A power law failed. An exponential failed. <i>At small amplitude the answer is both at once, and it predicts the lock it never saw to 3%.</i></h1>
+ <p class="dek">Two issues ago the Fibonacci lock widths broke a power law. Last issue they broke an exponential. We suspected the amplitude, b = 0.075, where the deep locks had left the straight-line regime. So we went down to b = 0.01, confirmed every lock there is linear, and measured the ladder again from 3/5 to 21/34. The decay rate still eased, so the amplitude wasn't the culprit. But the way it eased gave the shape away: an exponential with a power law in front.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · every bead a measured lock; the glow is ornament</span><canvas id="three" width="1500" height="860"></canvas></div>
+ <p class="cap" style="margin-top:8px">Log of lock width against cycle length, at b = 0.01. Three laws, each fitted to the first four locks (3/5 to 13/21) and then asked to predict 21/34, which they never saw. <b style="color:#b8281e">Red</b>, a power law: 9 times too wide. <b style="color:#3a6ab0">Blue</b>, an exponential: 4 times too narrow. <b style="color:#d4a017">Gold</b>, a power law times an exponential: within 3%. The fifth bead is the measured 21/34.</p>
+ <div class="cols">
+  <p><span class="n">1.</span><b>Linear, confirmed.</b> Halve the spoiler from 0.01 to 0.005 and 8/13, 13/21 and 21/34 shrink by 2.003, 2.004 and 2.015. Every lock here is in the straight-line regime, the place where theory says the q-decay should be cleanest.</p>
+  <p><span class="n">2.</span><b>The rate still eases.</b> Per unit of cycle length, the widths fall at 0.550, 0.433, 0.360, 0.318. That's about what we saw at b = 0.075, so the easing isn't the nonlinear regime at work. Last issue's suspicion is DEAD.</p>
+  <p><span class="n">3.</span><b>The pattern in the easing.</b> Each change in that rate is about 0.6 of the one before: 0.116, 0.073, 0.042. That's close to 1/φ = 0.618. Along the Fibonacci recursion the cycle length grows by φ each step, so a correction that falls off as 1/q shrinks by 1/φ per step. That's the fingerprint of a <b>power-law prefactor</b> in front of an exponential.</p>
+  <p><span class="n">4.</span><b>The law.</b> width ≈ 0.0107 · q<sup>-1.93</sup> · e<sup>−0.246q</sup> at b = 0.01, missing no lock by more than 0.6%. Fitted on four locks, it predicts 21/34 at 2.894e-09 against a measured 2.803e-09, 3.2% high. Fitted on the other four, it predicts 3/5 to 1.4%. The power is close to −2 and the rate is close to ¼. Neither the pure exponential nor the pure power law survives the same test.</p>
+  <p><span class="n">5.</span><b>What it means for the golden point.</b> Nothing new: the q<sup>−2</sup> only slows the fall-off a little, and the exponential still wins. The recursion's locks shrink doubly exponentially, and the golden point holds out. What's new is that the laws from Issues 97 and 98 were each half of the right one.</p>
+ </div>
+ <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn</span><canvas id="rate" width="1500" height="760"></canvas></div>
+ <p class="cap" style="margin-top:8px">The easing decay rate, step by step down the recursion (blue columns), and the rate the mixed law predicts for each step (gold rings). The flat red line is the law's own rate, 0.246: the value the columns are easing toward as the power-law correction fades.</p>
+ <div class="lower">
+  <div class="spec"><h3>The record</h3>
+   <table>
+    <tr><td>Deep locks linear at b = 0.01</td><td>halving ratios 2.003, 2.004, 2.015</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>Five lock widths at b = 0.01, edges checked both sides</td><td>1.42e-04, 2.72e-05, 3.12e-06, 1.75e-07, 2.80e-09</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>"The easing comes from the nonlinear regime" (Issue 100)</td><td>it eases at b = 0.01 too</td><td><span class="st DEAD">DEAD</span></td></tr>
+    <tr><td>Width ≈ A·q<sup>c</sup>·e<sup>−κq</sup>, held-out lock predicted</td><td>21/34 to 3.2%; 3/5 to 1.4%</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>c ≈ −2, κ ≈ ¼</td><td>c = -1.93, κ = 0.246: exact values not derived</td><td><span class="st AMB">AMBER</span></td></tr>
+    <tr><td>Pure exponential, same held-out test</td><td>predicts 21/34 4× too narrow</td><td><span class="st DEAD">DEAD</span></td></tr>
+    <tr><td>Pure power law, same held-out test</td><td>predicts 21/34 9× too wide</td><td><span class="st DEAD">DEAD</span></td></tr>
+    <tr><td>Same law at b = 0.075</td><td>held-out miss 19%: nonlinear regime</td><td><span class="st AMB">AMBER</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>Lemon</h3>
+   <div class="big">3%</div>
+   <p>How far off the new law was on the one lock it never saw. The old laws each fitted their own points and failed on the next lock; this one was tested on the next lock before we printed it.</p>
+   <p>Three issues to get here: q<sup>−3.2</sup>, then e<sup>−0.36q</sup>, then both together. Each failure is on the record, and each was half of the answer.</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>The swing's Fibonacci rhythms get harder to catch the further down the list you go. We kept trying to write one simple rule for how much harder.</p>
+  <p>First we said: each one is harder by a "power", like squaring. Wrong. Then we said: each one is harder by a steady "times something" every step. Wrong again. Both rules worked for a while and then missed.</p>
+  <p>Today we found that the true rule is both mixed together: a steady shrink, and an extra squaring-type shrink on top. To test it we hid one rhythm, made the rule from the others, and asked it to guess the hidden one. It guessed within 3%. The old rules guessed 4 times and 9 times wrong.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Is the power exactly −2 and the rate exactly ¼? Derive them from the straightened circle, or measure 34/55 to tighten the fit</label>
+  <label>☐ Run the same ladder on the plain junction's other side, toward 1 − 1/φ (2/5, 3/8, 5/13…), and see whether the same law holds</label>
+  <label>☐ Hang a junction on each ( ) bracket: a ring of coupled junctions</label>
+  <div class="ledger">LEDGER · this issue: ~8 working calls · 8 locks by side-bisection (5 at b = 0.01, 3 at b = 0.005; about 27 minutes of compute) · three laws fitted and held out · <b>waste:</b> one script line that called a 3-parameter solve on a 4×3 system (crashed, refitted by least squares); nothing re-run</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>A power law times an exponential: both laws, half right, and together right to 3%.</small></div>
+  <div class="fine">On terms: holding out a point the fit never saw and predicting it is <b>cross-validation</b> (here, leave-one-out at each end). A power law times an exponential, A·q<sup>c</sup>e<sup>−κq</sup>, is the usual shape of the Fourier coefficients of an analytic function near the edge of its strip of analyticity. Beads, columns, glow and rotation are ornament; widths, fits and ratios are data. CUBIT CHECKPOINT: a quarter-step of decay per cycle, measured elbow to fingertip.</div>
+ </div>
+</article>
+<script>
+const L={"q": [5.0, 8.0, 13.0, 21.0, 34.0], "w": [0.00014166644186619504, 2.7245998862057696e-05, 3.124338523896597e-06, 1.7498463722454005e-07, 2.8032275389833217e-09], "lab": ["3/5", "5/8", "8/13", "13/21", "21/34"], "co": [-4.534337260021258, -1.9262431105630908, 0.24598506368105116], "co4": [-4.496759582179835, -1.9573764831092033, 0.2429804759752214], "rates": [0.5495228712832676, 0.4331368182297731, 0.3602849605787521, 0.31799436438048817]};
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.4,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+function lsq(X,y){const n=X[0].length,A=[...Array(n)].map(()=>Array(n).fill(0)),b=Array(n).fill(0);X.forEach((r,i)=>{for(let a=0;a<n;a++){b[a]+=r[a]*y[i];for(let c=0;c<n;c++)A[a][c]+=r[a]*r[c]}});
+ for(let i=0;i<n;i++){let p=i;for(let r=i+1;r<n;r++)if(Math.abs(A[r][i])>Math.abs(A[p][i]))p=r;[A[i],A[p]]=[A[p],A[i]];[b[i],b[p]]=[b[p],b[i]];for(let r=0;r<n;r++)if(r!=i){const f=A[r][i]/A[i][i];for(let c=i;c<n;c++)A[r][c]-=f*A[i][c];b[r]-=f*b[i]}}return b.map((v,i)=>v/A[i][i])}
+const y=L.w.map(Math.log),q4=L.q.slice(0,4),y4=y.slice(0,4);
+const cP=lsq(q4.map(q=>[1,Math.log(q)]),y4),cE=lsq(q4.map(q=>[1,-q]),y4),cM=lsq(q4.map(q=>[1,Math.log(q),-q]),y4);
+const fP=q=>cP[0]+cP[1]*Math.log(q),fE=q=>cE[0]-cE[1]*q,fM=q=>cM[0]+cM[1]*Math.log(q)-cM[2]*q;
+orbit("three",[.4,.35],(g,W,H,st,t)=>{if(st.auto)st.yaw=.4+Math.sin(t*.0003)*.35;g.clearRect(0,0,W,H);
+ const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ const P=(x,h,yy0)=>{const x2=(x-20)*30,z=yy0*90,yy=(h+21)*26;const X=x2*cy-z*sy,Z=x2*sy+z*cy,Y=yy*cp-Z*sp,Z2=yy*sp+Z*cp,k=1800/(1800+Z2);return [W/2+X*k,H/2+280-Y*k,Z2]};
+ const line=(f,col,lane,dash)=>{g.strokeStyle=col;g.lineWidth=3;g.setLineDash(dash||[]);g.beginPath();for(let x=4;x<=36;x+=.5){const p=P(x,f(x),lane);x==4?g.moveTo(p[0],p[1]):g.lineTo(p[0],p[1])}g.stroke();g.setLineDash([])};
+ line(fP,"rgba(184,40,30,.8)",-1,[8,6]);line(fE,"rgba(58,106,176,.85)",0,[3,5]);line(fM,"rgba(212,160,23,.95)",1);
+ const pulse=.5+.5*Math.sin(t*.004);
+ for(const lane of [-1,0,1])L.q.forEach((q,i)=>{const p=P(q,y[i],lane);g.beginPath();g.arc(p[0],p[1],i==4?10:6,0,6.283);g.fillStyle=i==4?"#1d1a16":"rgba(29,26,22,.55)";if(i==4&&lane==1){g.shadowColor="#ffd84a";g.shadowBlur=10+10*pulse}g.fill();g.shadowBlur=0});
+ const e=P(34,y[4],1);g.fillStyle="#1d1a16";g.font="bold 17px Georgia,serif";g.fillText("21/34, held out",e[0]+14,e[1]+5);
+ for(const [lane,txt,col] of [[-1,"power law: 9× too wide","#b8281e"],[0,"exponential: 4× too narrow","#3a6ab0"],[1,"power × exponential: 3%","#a87c0e"]]){const p=P(4,fM(4)+2,lane);g.fillStyle=col;g.font="bold 16px Georgia,serif";g.fillText(txt,p[0]-40,p[1]-30)}
+ g.fillStyle="#1d1a16";g.font="bold 24px Georgia,serif";g.textAlign="center";g.fillText("ln(lock width) vs cycle length at b = 0.01 · three laws fitted on four, tested on the fifth",W/2,38);g.textAlign="left"});
+orbit("rate",[.4,.45],(g,W,H,st,t)=>{if(st.auto)st.yaw=.4+Math.sin(t*.0003)*.4;g.clearRect(0,0,W,H);
+ const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ const P=(x,h,z0)=>{const x2=(x-1.5)*150,z=z0*80,yy=h*700;const X=x2*cy-z*sy,Z=x2*sy+z*cy,Y=yy*cp-Z*sp,Z2=yy*sp+Z*cp,k=1800/(1800+Z2);return [W/2+X*k,H/2+180-Y*k,Z2]};
+ const pulse=.5+.5*Math.sin(t*.004);const co=L.co,lawk=co[2];
+ L.rates.forEach((r,i)=>{const a=P(i,0,0),b=P(i,r,0);g.strokeStyle="rgba(58,106,176,.9)";g.lineWidth=30;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();
+  const q1=L.q[i],q2=L.q[i+1];const pr=lawk-co[1]*Math.log(q2/q1)/(q2-q1);const pp=P(i,pr,0);g.beginPath();g.arc(pp[0],pp[1],12,0,6.283);g.strokeStyle=`rgba(212,160,23,${.7+.3*pulse})`;g.lineWidth=4;g.stroke();
+  g.fillStyle="#1d1a16";g.font="15px Georgia,serif";g.fillText(L.lab[i]+"→"+L.lab[i+1]+"  "+r.toFixed(3),b[0]-50,b[1]-18)});
+ const a=P(-.5,lawk,0),b=P(3.5,lawk,0);g.strokeStyle="rgba(184,40,30,.8)";g.lineWidth=2.5;g.setLineDash([8,6]);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();g.setLineDash([]);g.fillStyle="#b8281e";g.font="16px Georgia,serif";g.fillText("κ = "+lawk.toFixed(3),b[0]+10,b[1]);
+ g.fillStyle="#1d1a16";g.font="bold 24px Georgia,serif";g.textAlign="center";g.fillText("decay rate per step (blue) vs the mixed law's prediction (gold rings) · easing toward κ",W/2,38);g.textAlign="left"});
+</script>
+</body></html>
