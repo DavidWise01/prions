@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two Hundred Waves Deep</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 109</span><span>Two hundred waves deep</span></div>
+ <h1>We took the push to 60 digits and followed its waves to q = 220. <i>The log reading pulls ahead at one drive and ties at the other.</i></h1>
+ <p class="dek">Last issue's question: is the power in front of the lock widths a constant −1.92, or −2 times a slowly growing logarithm? The two differ by 0.01 only out near q = 200, where the waves are 10⁻²⁸ of the first. Double precision stops at q = 87 and long double at 118. So we rebuilt the whole transform in 200-bit ball arithmetic. It checked against long double to fourteen digits, then ran on to q = 256 with no floor in sight, at 4 seconds a drive. Then we let the singularity's own κ, derived independently last issue, referee the contest.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · every bead a Fourier wave at 200-bit precision; the glow is ornament</span><canvas id="deep" width="1500" height="860"></canvas></div>
+ <p class="cap" style="margin-top:8px">log₁₀ of the waves |ĝ<sub>q</sub>| from q = 20 to 220 at both drives (blue i<sub>ac</sub> = 1.2, teal 1.0), falling across 25 orders of magnitude. The grey planes mark where double precision (q = 87) and long double (q = 118) gave out. Beyond them the beads keep falling cleanly.</p>
+ <div class="cols">
+  <p><span class="n">1.</span><b>The build.</b> python-flint's Arb ball arithmetic at 200 bits (about 60 digits), with the same 1,024-step integration, 512 points around the straightened circle, and a direct Fourier sum. Control: agreement with long double to 10⁻¹⁴ at q = 30 and to 5 × 10⁻⁵ at q = 110, where long double was nearing its floor. The waves run cleanly to q = 256 (7.7 × 10⁻³²). We stop the fits at q = 220, where the leakage from waves beyond the sampling limit is below 10⁻⁸.</p>
+  <p><span class="n">2.</span><b>The referee.</b> If both κ and the power are free, the two readings trade them off: each fit pulls κ its own way (0.247582 for the constant, 0.247438 for the log). So we fixed κ at the pinch value from Issue 106, 0.247460, which owes nothing to these waves. Each reading is then left with two parameters.</p>
+  <p><span class="n">3.</span><b>i<sub>ac</sub> = 1.2: the log reading pulls ahead.</b> Constant power: c = -1.9279, rms residual 1.47e-03. −2·(ln q)<sup>p</sup>: p = 0.3316, rms 7.53e-04, half the misfit. It stays ahead unless the pinch κ is off by 4 × 10⁻⁵, well beyond its likely error.</p>
+  <p><span class="n">4.</span><b>i<sub>ac</sub> = 1.0: a tie.</b> Constant: c = -1.9305, rms 2.68e-03. Log: p = 0.3195, rms 2.62e-03. Shifting κ by ±4 × 10⁻⁵ doesn't separate them. The residuals here carry a wiggle about 0.003 high, probably from a second, farther singularity, and that wiggle is what limits the contest at both drives.</p>
+  <p><span class="n">5.</span><b>Where that leaves the power.</b> A pure −3/2 died last issue, and a pure −2 is still dead. Between the survivors, the evidence now leans one way: −2 with a factor (ln q)<sup>p</sup>, and p keeps landing near ⅓ (0.332 and 0.319 here, 0.328 and 0.329 last issue). It leans, but it isn't settled: one drive favours the log reading and the other doesn't object. AMBER, with a tilt.</p>
+ </div>
+ <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn</span><canvas id="sens" width="1500" height="720"></canvas></div>
+ <p class="cap" style="margin-top:8px">The referee's margin. Each column is the log reading's rms divided by the constant reading's rms, with κ shifted from the pinch value by −4, −2, −1, 0, +1, +2 and +4 × 10⁻⁵. Below the gold plane (1.0) the log reading fits better. At i<sub>ac</sub> = 1.2 (blue) it wins everywhere except at the far +4 shift. At 1.0 (teal) the columns hug the plane.</p>
+ <div class="lower">
+  <div class="spec"><h3>The record</h3>
+   <table>
+    <tr><td>200-bit transform vs long double</td><td>10⁻¹⁴ at q = 30, 5 × 10⁻⁵ at q = 110</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>Waves followed to q = 220 (clean to 256)</td><td>down to ~10⁻²⁸</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>κ fixed at the independent pinch value</td><td>0.247460 and 0.281015</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>i<sub>ac</sub> = 1.2: log reading fits better</td><td>rms 7.5e-04 vs 1.5e-03; robust to κ errors below 4 × 10⁻⁵</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>i<sub>ac</sub> = 1.0: tie</td><td>rms 2.62e-03 vs 2.68e-03</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>Power = −2·(ln q)<sup>p</sup>, p ≈ ⅓</td><td>favoured at one drive, tied at the other</td><td><span class="st AMB">AMBER</span></td></tr>
+    <tr><td>Constant power −1.92</td><td>no longer preferred; not excluded</td><td><span class="st AMB">AMBER</span></td></tr>
+    <tr><td>First runs: arb not picklable; acb has no .conj()</td><td>two crashes, fixed in a line each</td><td><span class="st DEAD">DEAD</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>Lemon</h3>
+   <div class="big">4 s</div>
+   <p>How long the 60-digit transform took per drive. We'd budgeted half an hour and called it "a real build". It took longer to fix two crashes than to run.</p>
+   <p>The precision is no longer the limit. The limit now is a faint wiggle from a second, farther singularity, which shakes the fit about as much as the two readings differ.</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>We've been measuring smaller and smaller ripples, and our ruler kept running out of marks. A normal ruler stops at the 16th mark. A better one stops at the 19th. Today we used a ruler with 60 marks, so fine that we could follow the ripples all the way down to sizes like 0.0000…0001 with 28 zeros.</p>
+  <p>Two stories still fit: "the ripples shrink in a slightly odd steady way", or "they shrink in a neat steady way, plus a tiny extra bit that grows very slowly". With the fine ruler, and a fair judge we'd found before, one swing setting preferred the second story by a lot. The other setting couldn't tell them apart.</p>
+  <p>So we lean towards the second story, but we're not sure yet. A small wobble from something further away is making it hard to be sure.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Subtract the wobble: find the second singularity, fit its wave, and remove it. Then the readings separate by about 0.01, about three times the residual left</label>
+  <label>☐ Expand the pinch to second order: is (ln q)<sup>⅓</sup> what a non-generic pinch produces?</label>
+  <label>☐ Bank what's solid: predict the whole staircase to q = 100 and spot-check five locks at random</label>
+  <div class="ledger">LEDGER · this issue: ~9 working calls · a 200-bit transform at two drives (about 5 s each, on 2 cores) · a control against long double · two-reading fits with an independent κ, plus a ±4 × 10⁻⁵ sensitivity sweep · <b>waste:</b> two one-line crashes (pickling arb numbers, a conj() method under another name); the "real build" turned out to be cheap</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>Two hundred waves deep, and leaning toward −2 with a third-power log.</small></div>
+  <div class="fine">On terms: <b>ball arithmetic</b> (Arb) carries a rigorous error radius with every number. Taking the midpoint each step and checking against an independent lower-precision run is how we used it here. The leakage cutoff comes from <b>aliasing</b> at 512 samples. Reading a singularity's type from coefficient asymptotics is <b>Darboux's method</b>; a (ln q)<sup>p</sup> factor signals a logarithmic correction to the leading singularity. Beads, columns, planes, glow and rotation are ornament; waves, fits and ratios are data. CUBIT CHECKPOINT: sixty digits from elbow to fingertip.</div>
+ </div>
+</article>
+<script>
+const CV={"1.2": {"q": [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220], "y": [-3.900191119410327, -4.06144040807182, -4.181981444179422, -4.381008697577708, -4.481578949782628, -4.65901265799343, -4.786488293963632, -4.922950530918548, -5.077351066544895, -5.191846793495598, -5.34660946522087, -5.466147866625281, -5.604021390918761, -5.737753589434975, -5.861477073820151, -6.00085139465666, -6.122513255229204, -6.257049773980152, -6.384170502535015, -6.5114036774383734, -6.642688212851199, -6.766685737484722, -6.897220931904869, -7.022278264591882, -7.149395190285637, -7.276312607382084, -7.400810175593583, -7.527819415938239, -7.651714541488443, -7.7771719154625005, -7.901457708218446, -8.025190944846155, -8.149494179234015, -8.272295627603054, -8.395856072524316, -8.51840559310139, -8.640931364258892, -8.7633146688998, -8.885046681825576, -9.006997445332207, -9.12829545515983, -9.249618227809707, -9.37063725139142, -9.49136948691358, -9.612055546288204, -9.732354668399083, -9.85261396764249, -9.97259331694005, -10.092411758881683, -10.212087404727097, -10.331524214061758, -10.450865639108855, -10.569986378369608, -10.688980157671784, -10.807814315422231, -10.92648182308058, -11.045029243181455, -11.163405688476287, -11.281663623662958, -11.399774499934951, -11.517753085466078, -11.635609081709564, -11.75332792141322, -11.870933860959202, -11.988411628474045, -12.105775353516137, -12.223024457284462, -12.340158311661712, -12.457186695515137, -12.57410393436818, -12.690919140851713, -12.807630717931161, -12.924241782505899, -13.040756049426852, -13.15717272330394, -13.273496937204035, -13.389728204873178, -13.50586976235081, -13.621923265560266, -13.737889805274827, -13.853772255609634, -13.969571123076951, -14.085288919699604, -14.200926778812905, -14.316486249973318, -14.431969123332864, -14.547376399399308, -14.662709923743037, -14.777970749208938, -14.893160353104056, -15.008280045010261, -15.123330959046433, -15.238314495197459, -15.353231685291728, -15.468083803755247, -15.582871936610685, -15.697597174124159, -15.812260643039036, -15.926863324269283, -16.041406298445324, -16.155890521926768, -16.27031697958908, -16.3846866257348, -16.49900036301834, -16.613259118045466, -16.727463748726215, -16.841615127243617, -16.955714087879358, -17.069761445560772, -17.183758008308253, -17.29770454773463, -17.411601834944026, -17.52545061120788, -17.63925160663964, -17.753005535692957, -17.86671309191811, -17.980374960361164, -18.093991804749205, -18.207564278681, -18.321093019894132, -18.434578651910204, -18.548021787023522, -18.661423022000083, -18.774782943381414, -18.888102123990503, -19.001381125320602, -19.11462049762772, -19.227820779113713, -19.340982498042965, -19.4541061712078, -19.567192305573723, -19.680241397881773, -19.79325393491648, -19.906230394239742, -20.0191712437428, -20.132076942557834, -20.24494794081234, -20.357784680069333, -20.470587593574805, -20.583357106272118, -20.696093635271666, -20.808797589804232, -20.921469371579434, -21.034109374905057, -21.146717986845655, -21.25929558747717, -21.371842549956497, -21.4843592407748, -21.59684601985991, -21.709303240751247, -21.82173125076226, -21.93413039109473, -22.046500997018082, -22.158843397975158, -22.27115791773547, -22.383444874519483, -22.495704581118996, -22.607937345032223, -22.720143468569024, -22.832323248978117, -22.944476978553162, -23.056604944743654, -23.168707430264092, -23.280784713192705, -23.39283706707739, -23.504864761029715, -23.616868059822508, -23.728847223982434, -23.84080250987923, -23.952734169815553, -24.06464245211078, -24.17652760118582, -24.28838985764371, -24.400229458348733, -24.51204663650402, -24.62384162172599, -24.735614640118207, -24.847365914342276, -24.95909566368759, -25.070804104139167, -25.18249144844354, -25.2941579061735, -25.405803683790687, -25.517428984707067, -25.62903400934467, -25.740618955193884, -25.85218401687043, -25.963729386170776, -26.075255252126325, -26.186761801056136, -26.298249216618313, -26.409717679860027, -26.52116736926596, -26.63259846080518, -26.744011127975998, -26.855405541848366, -26.96678187110289, -27.078140282064957, -27.18948093873145, -27.3008040027857, -27.412109633593804]}, "1.0": {"q": [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220], "y": [-4.275050268796638, -4.365147472931983, -4.563380383147794, -4.756933215778606, -4.854423027019612, -5.094006543051352, -5.160894715918891, -5.369918697281781, -5.477832758643234, -5.628356092659971, -5.789447024247091, -5.901057727812056, -6.081395754595381, -6.1931155071489306, -6.3584877493174305, -6.495156070658271, -6.636230035967973, -6.794217784696449, -6.922871299117321, -7.083831721697071, -7.216560541816131, -7.366902117021882, -7.510465473001314, -7.649062289194662, -7.798737327420611, -7.932703075696549, -8.080226185389764, -8.216523961167574, -8.357602294191475, -8.49795650198593, -8.63389050496476, -8.77563772964981, -8.910302198147324, -9.050222487857804, -9.186355352565059, -9.323364024284235, -9.46110907507754, -9.596282390073071, -9.734193391192253, -9.869184178058724, -10.005966306486851, -10.141599310499164, -10.277011564090174, -10.413024946084624, -10.547636817999082, -10.683314825861713, -10.81776629603347, -10.95264615904488, -11.087155234222227, -11.22126542259623, -11.35564675766422, -11.489295579064912, -11.623270420153409, -11.756720902899785, -11.890172071057057, -12.023484396695139, -12.156491110555466, -12.289577534050036, -12.422293063743934, -12.555057098454695, -12.687581270974375, -12.820004426624019, -12.952345263239993, -13.0844795490675, -13.216595394546143, -13.348505937957635, -13.480364702337749, -13.612085076348682, -13.743690962046479, -13.875218882850787, -14.006601035904925, -14.137921283678892, -14.269108639122582, -14.400215570025667, -14.531222021908995, -14.662125630768422, -14.792952071952204, -14.923670045336053, -15.054314795700543, -15.184862090143008, -15.315328629621595, -15.445713102910245, -15.576010579900167, -15.706235283953003, -15.836374405265172, -15.96644209020749, -16.096431283630185, -16.226346935721025, -16.356191462464377, -16.485961879910583, -16.615665335283804, -16.745297314741986, -16.874863465865136, -17.00436252301546, -17.13379604375779, -17.263166397852775, -17.392472455920664, -17.521717782766668, -17.650901276869753, -17.78002538028385, -17.909090538773675, -18.038097500667774, -18.1670479896181, -18.295941917006616, -18.42478117307506, -18.553565900452835, -18.682297359909093, -18.810976346794078, -18.93960345503917, -19.068179876895794, -19.19670597027436, -19.3251828624027, -19.453611068036583, -19.58199140300742, -19.710324628124866, -19.838611305536148, -19.96685229287404, -20.09504809215215, -20.22319947977874, -20.351307031587012, -20.47937137777271, -20.607393172192097, -20.73537294724205, -20.86331136215378, -20.991208931642905, -21.119066256685546, -21.246883875988566, -21.374662320663635, -21.50240214377062, -21.630103834222265, -21.757767927983572, -21.885394902986125, -22.01298525753465, -22.140539470132847, -22.268058002711154, -22.395541326973607, -22.52298988214902, -22.65040412086783, -22.777784471294, -22.905131361382093, -23.03244521094776, -23.15972642616098, -23.286975414707133, -23.414192567248502, -23.54137827509864, -23.668532917658162, -23.79565686894046, -23.922750497610657, -24.04981416251948, -24.176848220078966, -24.3038530168002, -24.43082889568847, -24.557776192533492, -24.68469523724074, -24.811586355047464, -24.938449864081658, -25.06528607862756, -25.192095306364138, -25.318877850546944, -25.44563400913529, -25.57236407486532, -25.69906833617117, -25.825747076073345, -25.952400573544146, -26.079029102590265, -26.20563293296363, -26.332212330086158, -26.458767554942316, -26.585298864608266, -26.711806511817272, -26.838290745518442, -26.964751810628748, -27.09118994826699, -27.21760539584975, -27.34399838702775, -27.4703691519657, -27.596717917207744, -27.723044905914247, -27.849350337834842, -27.975634429400174, -28.10189739382492, -28.228139441097863, -28.354360778131806, -28.480561608748406, -28.6067421337903, -28.73290255115684, -28.85904305585706, -28.985163840090163, -29.111265093262578, -29.23734700208283, -29.363409750574764, -29.48945352015674, -29.615478489675702, -29.74148483546174, -29.867472731366988, -29.993442348831742, -30.119393856898995, -30.245327422276382, -30.37124320941787, -30.497141380451286, -30.623022095359133]}};
+const SN={"1.2": [0.39, 0.41, 0.45, 0.51, 0.59, 0.7, 0.99], "1.0": [0.89, 0.93, 0.95, 0.98, 1.0, 1.03, 1.09]};
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.4,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+orbit("deep",[.45,.35],(g,W,H,st,t)=>{if(st.auto)st.yaw=.45+Math.sin(t*.0003)*.35;g.clearRect(0,0,W,H);
+ const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ const P=(x,h,z0)=>{const x2=(x-120)*4.2,z=z0*110,yy=(h+16)*20;const X=x2*cy-z*sy,Z=x2*sy+z*cy,Y=yy*cp-Z*sp,Z2=yy*sp+Z*cp,k=1800/(1800+Z2);return [W/2+X*k,H/2+60-Y*k,Z2]};
+ const pulse=.5+.5*Math.sin(t*.004);
+ for(const [qq,lab] of [[87,"double stops"],[118,"long double stops"]]){const c=[P(qq,-30,-1.3),P(qq,-30,1.3),P(qq,-3,1.3),P(qq,-3,-1.3)];g.fillStyle="rgba(29,26,22,.07)";g.beginPath();c.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fill();const l=P(qq,-3,-1.3);g.fillStyle="#1d1a16";g.font="14px Georgia,serif";g.fillText(lab+" (q="+qq+")",l[0]-40,l[1]-8)}
+ for(const [key,lane,col] of [["1.2",-.6,"58,106,176"],["1.0",.6,"42,140,122"]]){const c=CV[key];c.q.forEach((q,i)=>{if(i%2)return;const p=P(q,c.y[i],lane);g.beginPath();g.arc(p[0],p[1],q>118?5.5:4,0,6.283);g.fillStyle=`rgb(${col})`;if(q>118){g.shadowColor="#ffd84a";g.shadowBlur=3+6*pulse}g.fill();g.shadowBlur=0});
+  const e=P(222,c.y[c.y.length-1],lane);g.fillStyle="#1d1a16";g.font="bold 16px Georgia,serif";g.fillText("i_ac = "+key,e[0]+10,e[1])}
+ g.fillStyle="#1d1a16";g.font="bold 24px Georgia,serif";g.textAlign="center";g.fillText("log₁₀ |ĝ_q| at 200-bit precision, q = 20 to 220 · past the double and long-double floors",W/2,38);g.textAlign="left"});
+orbit("sens",[.4,.5],(g,W,H,st,t)=>{if(st.auto)st.yaw=.4+Math.sin(t*.0003)*.4;g.clearRect(0,0,W,H);
+ const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ const P=(x,h,z0)=>{const x2=(x-3)*85,z=z0*110,yy=h*330;const X=x2*cy-z*sy,Z=x2*sy+z*cy,Y=yy*cp-Z*sp,Z2=yy*sp+Z*cp,k=1800/(1800+Z2);return [W/2+X*k,H/2+200-Y*k,Z2]};
+ const pulse=.5+.5*Math.sin(t*.004);const pl=[P(-.6,1,-1.2),P(6.6,1,-1.2),P(6.6,1,1.2),P(-.6,1,1.2)];g.fillStyle=`rgba(212,160,23,${.2+.12*pulse})`;g.beginPath();pl.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fill();
+ const dk=["−4","−2","−1","0","+1","+2","+4"];
+ for(const [key,lane,col] of [["1.2",-.6,"58,106,176"],["1.0",.6,"42,140,122"]]){SN[key].forEach((v,i)=>{const a=P(i,0,lane),b=P(i,v,lane);g.strokeStyle=`rgba(${col},.9)`;g.lineWidth=20;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();if(lane<0){g.fillStyle="#1d1a16";g.font="14px Georgia,serif";g.fillText(dk[i],a[0]-8,a[1]+20)}})}
+ const l=P(6.7,1,-1.2);g.fillStyle="#a87c0e";g.font="bold 15px Georgia,serif";g.fillText("ratio = 1",l[0]+6,l[1]);
+ g.fillStyle="#1d1a16";g.font="bold 24px Georgia,serif";g.textAlign="center";g.fillText("rms(log reading) ÷ rms(constant reading) as κ shifts (×10⁻⁵) · below 1: log fits better",W/2,38);g.textAlign="left"});
+</script>
+</body></html>
