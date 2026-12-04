@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advertisement · Necessary Is Not Sufficient</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 110</span><span>Necessary is not sufficient</span></div>
+ <h1>Thirty-five noble beads. <i>Not one contact more.</i></h1>
+ <p class="dek">A perfect fold would need at least 32 beads with nothing left to bond. So we paid the chain to close them. It closed 35, nine more than our record, and scored 240, fourteen less. Closing a bead doesn't remove skin. It just moves the skin onto somebody else.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">ornament: 3D, live, drag to turn · the 35-noble fold, drawn from its own coordinates</span><canvas id="fold" width="1500" height="900"></canvas></div>
+ <p class="cap" style="margin-top:8px">Left: the fold we paid for nobility. Gold, glowing: 35 closed-shell beads. Red tiles: its 286 faces of skin, 28 more than the record. Right: ten paired races, full heat against half heat. The early lead for half heat closes to a tie.</p>
+ <div class="cols">
+  <p><span class="n">1.</span><b>What a perfect fold must do.</b> Waste no face at all on one checkerboard colour, exactly 8 on the other, close every closable bead of the first colour, and close at least 32 overall. We built a meter in the house language that holds any fold up to all four.</p>
+  <p><span class="n">2.</span><b>Paying for nobility.</b> A bonus for every closed bead. From the record: nothing changed, still 26. From scratch: 35 closed, 18 of the 20 that count most, and 240 contacts, with 61 wasted faces where a perfect fold has none. Necessary, then, but nowhere near sufficient.</p>
+  <p><span class="n">3.</span><b>The verdict on threading.</b> Can the plain beads all sit outside a perfect skin? Our conditions can rule a fold out, never rule one in, and no fold yet passes the first. The honest gate is the third one: undecided.</p>
+  <p><span class="n">4.</span><b>The one-in-eight came in.</b> At five seeds, half heat led by 1.6 contacts. At ten, it trails by 0.3, and the odds it was ever real fell from one in eight to nearly even. Tombstoned, with thanks for the cheap lesson.</p>
+ </div>
+ <div class="lower">
+  <div class="spec"><h3>The record</h3>
+   <table>
+    <tr><td>Closed beads a 301 fold needs</td><td>≥ 32 of 40 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Fresh fold paid for nobility</td><td>35 closed, 240 contacts <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Nobility from the record</td><td>no change, 26 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Torn link (known-bad)</td><td>253 vs 254, caught <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Can 301 be threaded?</td><td>undecided <span class="st AMB">AMBER</span></td></tr>
+    <tr><td>Half heat folds better</td><td>p 0.72 at ten seeds <span class="st DEAD">DEAD</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>Lemon</h3>
+   <div class="big">0.72</div>
+   <p>The odds our half-heat lead was luck, once we doubled the races. At five it looked like one in eight.</p>
+   <p>Our first torn-link test was silent too. A second count heard it.</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>Remember our calm, noble beads, the ones squeezed so tight that every side is holding hands? A perfect ball would need lots of them, at least 32. So we gave the necklace a sticker for every calm bead it made. It made 35! But the ball didn't get any better. The calm beads stole hand-holding from their neighbours, so the other beads got lonelier.</p>
+  <p>It's like tidying your room by pushing everything into one corner: the middle looks great, but the mess is still there.</p>
+  <p>We also had a race between hot squeezing and gentle squeezing. After five races, gentle looked a little better. After ten, they were tied. That's why we always run more races before we believe something.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Pay for the first condition instead: a bonus for every binding-colour face that touches sticky</label>
+  <label>☐ Smaller boxes where the answer is known: does the perfect-fold test ever pass at 20 to 30 beads?</label>
+  <label>☐ Seal the threading meter into the book's process: every new record gets its four readings</label>
+  <div class="ledger">LEDGER · this issue: ~11 working calls · threading meter in the house language (9 runs, 137k steps each) · 14 folds of 60 s · waste: one silent known-bad, fixed with a direct count; one misprinted log line, corrected from the files</div>
+ </div>
+ <div class="sig">
+  <div class="mark">NOBLE, NECESSARY &amp; NOT ENOUGH<small>Thirty-five closed. Two hundred forty scored. Ten races, one tie.</small></div>
+  <div class="fine">Counts are from the house language and agree with an outside recount. The fold drawn is the 35-noble fold, rendered in your browser; the rotation is ornament.</div>
+ </div>
+</article>
+<script>
+const P=[[4, 5, 7], [3, 5, 7], [3, 5, 0], [4, 5, 0], [4, 6, 0], [5, 6, 0], [5, 6, 7], [5, 6, 6], [4, 6, 6], [4, 6, 7], [4, 7, 7], [4, 7, 6], [4, 7, 5], [4, 6, 5], [5, 6, 5], [5, 7, 5], [5, 7, 4], [5, 0, 4], [6, 0, 4], [6, 1, 4], [6, 1, 5], [6, 0, 5], [5, 0, 5], [5, 0, 6], [4, 0, 6], [4, 0, 5], [4, 0, 4], [4, 1, 4], [4, 1, 3], [3, 1, 3], [3, 0, 3], [4, 0, 3], [4, 7, 3], [4, 7, 4], [4, 6, 4], [5, 6, 4], [5, 5, 4], [5, 5, 5], [4, 5, 5], [4, 5, 6], [5, 5, 6], [6, 5, 6], [6, 5, 7], [5, 5, 7], [5, 5, 0], [5, 5, 1], [5, 4, 1], [5, 4, 2], [5, 4, 3], [5, 4, 4], [6, 4, 4], [6, 4, 5], [5, 4, 5], [5, 4, 6], [4, 4, 6], [3, 4, 6], [2, 4, 6], [2, 3, 6], [2, 2, 6], [2, 2, 7], [1, 2, 7], [1, 3, 7], [2, 3, 7], [3, 3, 7], [3, 3, 0], [3, 2, 0], [3, 2, 7], [3, 2, 6], [3, 3, 6], [4, 3, 6], [4, 3, 7], [4, 4, 7], [3, 4, 7], [3, 4, 0], [4, 4, 0], [5, 4, 0], [5, 4, 7], [5, 3, 7], [5, 3, 6], [6, 3, 6], [6, 3, 5], [5, 3, 5], [4, 3, 5], [4, 4, 5], [3, 4, 5], [3, 4, 4], [3, 5, 4], [2, 5, 4], [1, 5, 4], [0, 5, 4], [0, 4, 4], [1, 4, 4], [2, 4, 4], [2, 4, 3], [2, 5, 3], [1, 5, 3], [1, 5, 2], [2, 5, 2], [3, 5, 2], [3, 6, 2], [3, 6, 3], [3, 5, 3], [3, 4, 3], [4, 4, 3], [4, 4, 4], [4, 5, 4], [4, 5, 3], [5, 5, 3], [5, 5, 2], [4, 5, 2], [4, 6, 2], [4, 6, 1], [4, 5, 1], [4, 4, 1], [3, 4, 1], [3, 4, 2], [3, 3, 2], [3, 2, 2], [3, 2, 1], [2, 2, 1], [2, 3, 1], [2, 4, 1], [2, 4, 2], [1, 4, 2], [1, 4, 3], [0, 4, 3], [0, 4, 2], [0, 3, 2], [0, 2, 2], [0, 1, 2], [1, 1, 2], [1, 1, 3], [0, 1, 3], [0, 0, 3], [1, 0, 3], [2, 0, 3], [2, 1, 3], [2, 2, 3], [2, 2, 4], [2, 2, 5], [1, 2, 5], [0, 2, 5], [0, 1, 5], [0, 1, 6], [0, 2, 6], [1, 2, 6], [1, 3, 6], [1, 4, 6], [1, 4, 7], [2, 4, 7], [2, 4, 0], [1, 4, 0], [1, 5, 0], [1, 5, 7], [1, 5, 6], [2, 5, 6], [2, 5, 7], [2, 5, 0], [2, 6, 0], [1, 6, 0], [1, 6, 1], [1, 7, 1], [1, 0, 1], [0, 0, 1], [0, 1, 1], [1, 1, 1], [1, 1, 0], [2, 1, 0], [2, 1, 1], [2, 0, 1], [2, 7, 1], [2, 6, 1], [2, 5, 1], [3, 5, 1], [3, 6, 1], [3, 6, 0], [3, 6, 7], [3, 7, 7], [2, 7, 7], [2, 6, 7], [2, 6, 6], [2, 6, 5], [2, 6, 4], [3, 6, 4], [3, 6, 5], [3, 7, 5], [3, 7, 6], [3, 6, 6], [3, 5, 6], [3, 5, 5], [2, 5, 5], [2, 4, 5], [1, 4, 5], [0, 4, 5], [0, 5, 5], [0, 5, 6], [0, 5, 7], [0, 4, 7], [0, 3, 7], [0, 3, 0], [0, 2, 0], [0, 2, 7], [7, 2, 7], [7, 2, 6], [7, 3, 6], [0, 3, 6], [0, 3, 5], [0, 3, 4], [0, 3, 3], [1, 3, 3], [2, 3, 3], [2, 3, 4], [2, 3, 5], [1, 3, 5], [1, 3, 4], [1, 2, 4], [0, 2, 4], [0, 2, 3], [1, 2, 3], [1, 2, 2], [1, 2, 1], [1, 3, 1], [1, 3, 2], [2, 3, 2], [2, 2, 2], [2, 1, 2], [3, 1, 2], [3, 0, 2], [2, 0, 2], [1, 0, 2], [0, 0, 2], [0, 7, 2], [1, 7, 2], [1, 7, 3], [2, 7, 3], [2, 6, 3], [2, 6, 2], [2, 7, 2], [3, 7, 2], [3, 7, 3], [3, 7, 4], [3, 0, 4], [2, 0, 4], [2, 7, 4], [1, 7, 4], [1, 0, 4], [1, 0, 5], [2, 0, 5], [2, 1, 5], [2, 1, 6], [2, 1, 7], [1, 1, 7], [1, 0, 7], [1, 0, 6], [1, 1, 6], [1, 1, 5], [1, 1, 4], [2, 1, 4], [3, 1, 4], [3, 1, 5], [3, 0, 5], [3, 0, 6], [3, 1, 6], [3, 1, 7], [4, 1, 7], [4, 2, 7], [4, 2, 6], [4, 1, 6], [4, 1, 5], [5, 1, 5], [5, 1, 4], [5, 1, 3], [5, 2, 3], [4, 2, 3], [3, 2, 3], [3, 2, 4], [4, 2, 4], [4, 3, 4], [5, 3, 4], [5, 2, 4], [6, 2, 4], [6, 2, 5], [6, 2, 6], [5, 2, 6], [5, 2, 5], [4, 2, 5], [3, 2, 5], [3, 3, 5], [3, 3, 4], [3, 3, 3], [4, 3, 3], [5, 3, 3], [5, 3, 2], [4, 3, 2], [4, 2, 2], [5, 2, 2], [5, 1, 2], [4, 1, 2], [4, 1, 1], [3, 1, 1]],HH=[1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 1, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1],SK=[0, 1, 9, 3, 9, 9, 4, 9, 3, 2, 9, 9, 2, 9, 9, 4, 9, 3, 9, 9, 9, 9, 3, 9, 9, 1, 1, 1, 9, 1, 2, 9, 9, 3, 9, 9, 9, 9, 2, 0, 3, 9, 9, 2, 9, 9, 9, 9, 9, 4, 9, 9, 2, 1, 0, 1, 9, 2, 1, 9, 2, 2, 9, 3, 9, 9, 4, 0, 0, 1, 9, 1, 2, 9, 4, 9, 3, 9, 3, 9, 9, 2, 0, 0, 0, 0, 1, 9, 9, 9, 9, 9, 2, 0, 3, 9, 9, 2, 0, 3, 9, 2, 1, 9, 1, 3, 9, 9, 9, 4, 9, 9, 3, 9, 9, 2, 1, 1, 9, 3, 9, 9, 2, 9, 4, 9, 9, 9, 9, 9, 1, 1, 9, 9, 2, 0, 0, 0, 0, 0, 3, 9, 9, 9, 3, 0, 2, 9, 4, 9, 9, 9, 9, 4, 9, 4, 2, 9, 4, 9, 5, 9, 4, 9, 9, 1, 4, 9, 2, 9, 9, 2, 9, 3, 3, 9, 2, 9, 9, 3, 9, 9, 9, 4, 9, 3, 9, 3, 0, 2, 9, 3, 9, 9, 9, 9, 9, 9, 3, 9, 9, 3, 9, 9, 9, 3, 9, 9, 9, 2, 0, 0, 1, 9, 3, 1, 9, 9, 1, 2, 3, 9, 9, 2, 0, 0, 1, 9, 3, 2, 9, 9, 9, 9, 3, 9, 3, 9, 9, 3, 0, 0, 1, 3, 9, 3, 9, 9, 2, 2, 9, 3, 9, 9, 3, 9, 2, 0, 0, 0, 2, 9, 3, 9, 9, 9, 3, 9, 2, 9, 3, 9, 9, 2, 0, 0, 0, 1, 9, 3, 9, 9, 9, 9, 3, 0, 0, 0, 0, 0, 2, 9, 9, 3, 2, 9, 9, 4, 9, 4],FULL=[241,242,240,237,238,240,245,241,241,240],HALF=[242,244,239,241,240,237,241,240,238,240];
+const cv=document.getElementById("fold"),g=cv.getContext("2d"),W=cv.width,Hh=cv.height;
+let ry=0.6,rx=-0.3,drag=null;cv.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY,ry,rx]});addEventListener("pointerup",()=>drag=null);
+addEventListener("pointermove",e=>{if(!drag)return;ry=drag[2]+(e.clientX-drag[0])*0.01;rx=drag[3]+(e.clientY-drag[1])*0.01});
+const key=p=>p.join(","),pos={};P.forEach((p,i)=>pos[key(p)]=i);
+const D=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]],skin=[];
+P.forEach((p,i)=>{if(!HH[i])return;D.forEach(d=>{const q=[(p[0]+d[0]+8)%8,(p[1]+d[1]+8)%8,(p[2]+d[2]+8)%8];const j=pos[key(q)];if(j===undefined||!HH[j])skin.push([i,d])})});
+function proj(x,y,z){x-=3.5;y-=3.5;z-=3.5;let c=Math.cos(ry),s=Math.sin(ry);[x,z]=[x*c+z*s,-x*s+z*c];c=Math.cos(rx);s=Math.sin(rx);[y,z]=[y*c-z*s,y*s+z*c];const f=900/(z+16);return[410+x*f*0.6,440-y*f*0.6,z]}
+let t=0;function frame(){t++;if(!drag)ry+=0.004;g.clearRect(0,0,W,Hh);
+ const Q=P.map(p=>proj(p[0],p[1],p[2]));
+ g.lineWidth=2;g.strokeStyle="rgba(29,26,22,.2)";g.beginPath();for(let i=1;i<300;i++){const d=Math.abs(P[i][0]-P[i-1][0])+Math.abs(P[i][1]-P[i-1][1])+Math.abs(P[i][2]-P[i-1][2]);if(d===1){g.moveTo(Q[i-1][0],Q[i-1][1]);g.lineTo(Q[i][0],Q[i][1])}}g.stroke();
+ const pulse=0.5+0.5*Math.sin(t*0.06),items=[];P.forEach((p,i)=>items.push([Q[i][2],0,i]));skin.forEach(([i,d],k)=>{const c=proj(P[i][0]+d[0]*0.48,P[i][1]+d[1]*0.48,P[i][2]+d[2]*0.48);items.push([c[2],1,k,c])});
+ items.sort((a,b)=>b[0]-a[0]).forEach(it=>{if(it[1]===0){const i=it[2],[x,y,z]=Q[i];const r=(HH[i]?10:5)*(16/(z+16));g.beginPath();g.arc(x,y,r,0,7);
+   if(HH[i]&&SK[i]===0){g.shadowColor="#ffd84a";g.shadowBlur=10+12*pulse;g.fillStyle="#d4a017";g.fill();g.shadowBlur=0}else{g.fillStyle=HH[i]?"#1d1a16":"#cdbf9f";g.fill()}}
+  else{const[x,y,z]=it[3];const r=4.5*(16/(z+16));g.fillStyle="rgba(184,40,30,.7)";g.fillRect(x-r,y-r,2*r,2*r)}});
+ g.fillStyle="#1d1a16";g.font="bold 21px Georgia,serif";g.textAlign="center";g.fillText(SK.filter((s,i)=>HH[i]&&s===0).length+" closed · skin "+skin.length+" → "+(383-skin.length/2)+" contacts",410,860);
+ const x0=880,x1=1440,y0=640,y1=190,Y=v=>y0+(y1-y0)*(v-234)/14,X=k=>x0+30+k*(x1-x0-60)/9;
+ g.textAlign="left";g.font="bold 20px Georgia,serif";g.fillText("TEN RACES · full heat (grey) vs half heat (ink)",x0,y1-40);
+ [236,238,240,242,244,246].forEach(v=>{g.fillStyle="#5b5246";g.font="14px Courier New";g.fillText(v,x0-40,Y(v)+5);g.strokeStyle="rgba(29,26,22,.12)";g.beginPath();g.moveTo(x0,Y(v));g.lineTo(x1,Y(v));g.stroke()});
+ const shown=Math.min(10,1+Math.floor((t%700)/50));let sf=0,sh=0;
+ for(let k=0;k<shown;k++){const x=X(k);g.strokeStyle=HALF[k]>FULL[k]?"#2f6b3f":(HALF[k]<FULL[k]?"#b8281e":"#9a9080");g.lineWidth=3;g.beginPath();g.moveTo(x,Y(FULL[k]));g.lineTo(x+14,Y(HALF[k]));g.stroke();
+  g.fillStyle="#9a9080";g.beginPath();g.arc(x,Y(FULL[k]),7,0,7);g.fill();g.fillStyle="#1d1a16";g.beginPath();g.arc(x+14,Y(HALF[k]),7,0,7);g.fill();sf+=FULL[k];sh+=HALF[k]}
+ g.fillStyle="#1d1a16";g.font="bold 18px Courier New";g.fillText("after "+shown+": half − full = "+((sh-sf)/shown>=0?"+":"")+((sh-sf)/shown).toFixed(1),x0,y0+45);
+ requestAnimationFrame(frame)}requestAnimationFrame(frame);
+</script>
+</body></html>
