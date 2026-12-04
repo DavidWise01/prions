@@ -27,7 +27,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
 <article class="sheet">
  <div class="adv"><span>Advertisement</span><span>Issue No. 25</span><span>Now on the newsstand</span></div>
  <h1>Every issue. <i>One rack.</i> Free to read.</h1>
- <p class="dek">109 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
+ <p class="dek">111 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
  <div class="hero"><span class="orn">3D, live · ornament</span><canvas id="rack" width="1500" height="520"></canvas></div>
  <p class="cap">The rack: one card per issue, red for the latest. Ornament; the issues themselves are below.</p>
  <div class="list">
@@ -118,7 +118,8 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
    <a class="it" href="ad-14-even-odd-and-partners.html"><span class="no">No. 14</span><span class="t">Even, Odd &amp; Partners.</span><span class="d">Eight seats. Every one filled. The last one chose red, the colour of sealing wax.</span></a>
    <a class="it" href="ad-13-meet-the-firm.html"><span class="no">No. 13</span><span class="t">Meet the firm. They picked their own colours. Four of them picked blue.</span><span class="d">Seven specialists and one empty chair. Each chose a colour the only fair way: from a number its own work produced this session. Nobody coordinated. Nobody was asked.</span></a>
    <a class="it" href="ad-12-the-second-opinion.html"><span class="no">No. 12</span><span class="t">We hired a second referee who never went to the same school. Twenty-two cases. Not one disagreement.</span><span class="d">Same rulebook, different method. When one of them is wrong, the other one says so, and we proved it by sabotaging each of them in turn.</span></a>
-   <a class="it" href="ad-111-the-wobble-was-a-warm-up.html"><span class="no">No. 111</span><span class="t">We went hunting a second singularity to explain the wobble. There wasn't one. The wobble was the waves warming up.</span><span class="d">The 0.003 wobble was a small-q transient, not a second singularity (the search and a two-wave fit both failed). With a shared 1/q term and κ fixed, −2·(ln q)^p (p ≈ 0.33) beats a constant power 3–4× at both drives, and the "constant" drifts as the window moves.</span></a>
+   <a class="it" href="ad-112-one-perfect-fold.html"><span class="no">No. 11</span><span class="t">We searched every fold of 177 chains for perfection. We found it once, around a single bead.</span><span class="d">A perfect fold wastes nothing: every sticky face on its binding colour touches another sticky bead. We asked small chains, exhaustively, whether one exists. The answer is a proof, not a guess. And the only chain that said yes had just one bead to bury.</span></a>
+   <a class="it" href="ad-111-the-wobble-was-a-warm-up.html"><span class="no">No. 11</span><span class="t">We went hunting a second singularity to explain the wobble. There wasn&#x27;t one. The wobble was the waves warming up, and once we allowed for that, −2·(ln q)⅓ won at both drives.</span><span class="d">Last issue the power in front of the lock widths was tied between two readings, a constant −1.92 and −2 times a slow logarithm, blurred by a 0.003 wobble we blamed on a farther singularity. This issue we went looking for that singularity. The search for it failed. Fitting a second wave failed too. Then we looked at the wobble itself: it was strong at small q and gone by q = 95. It wasn&#x27;t a second singularity at all, just the waves settling in. Give both readings the same correction for that and the contest is no longer close.</span></a>
    <a class="it" href="ad-110-not-sufficient.html"><span class="no">No. 11</span><span class="t">Thirty-five noble beads. Not one contact more.</span><span class="d">A perfect fold would need at least 32 beads with nothing left to bond. So we paid the chain to close them. It closed 35, nine more than our record, and scored 240, fourteen less. Closing a bead doesn&#x27;t remove skin. It just moves the skin onto somebody else.</span></a>
    <a class="it" href="ad-11-the-conductor.html"><span class="no">No. 11</span><span class="t">He plays no instrument. He decides who plays, and when everybody goes home.</span><span class="d">Meet the Conductor: a brain written by hand in the house language, a pair of hands that do exactly what it says, and a ledger that counts every penny of work.</span></a>
    <a class="it" href="ad-109-two-hundred-waves-deep.html"><span class="no">No. 10</span><span class="t">We took the push to 60 digits and followed its waves to q = 220. The log reading pulls ahead at one drive and ties at the other.</span><span class="d">Last issue&#x27;s question: is the power in front of the lock widths a constant −1.92, or −2 times a slowly growing logarithm? The two differ by 0.01 only out near q = 200, where the waves are 10⁻²⁸ of the first. Double precision stops at q = 87 and long double at 118. So we rebuilt the whole transform in 200-bit ball arithmetic. It checked against long double to fourteen digits, then ran on to q = 256 with no floor in sight, at 4 seconds a drive. Then we let the singularity&#x27;s own κ, derived independently last issue, referee the contest.</span></a>
@@ -150,7 +151,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
  <div class="coupon"><h3>Clip and mail</h3>
   <div>New issues are posted here as they're made.</div>
-  <div class="ledger">LEDGER · 109 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
+  <div class="ledger">LEDGER · 111 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
  </div>
  <div class="sig">
   <div class="mark">EVEN, ODD &amp; PARTNERS<small>Folding puzzles shaped like proteins, and proving our answers.</small></div>
@@ -158,7 +159,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
 </article>
 <script>
-const N=109,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
+const N=111,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
 function frame(ts){g.clearRect(0,0,W,H);const a=ts/6000,cards=[];
  for(let i=0;i<N;i++){const t=i/N*2*Math.PI+a,R=520,x=R*Math.cos(t),z=R*Math.sin(t),f=1100/(1100+z),cx=W/2+x*f,cy=H/2-20+z*.28*f,w=70*f,h=96*f;cards.push({z,cx,cy,w,h,i,f})}
  cards.sort((p,q)=>q.z-p.z);
