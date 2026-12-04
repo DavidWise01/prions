@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advertisement · A Ceiling Cast in Shadow</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 121</span><span>A ceiling cast in shadow</span></div>
+ <h1>Shine a light from three sides. <i>The shadows tell you how good a fold can be.</i></h1>
+ <p class="dek">A clump of cubes can't hide its skin. Its three shadows, multiplied, are at least its size squared, and its skin is at least twice their sum. From that alone we pulled our ceiling down from 29 to 16 on a chain whose proven best is 15, without folding it once.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">ornament: 3D, live, drag to turn · the sticky cells of a proven-best fold and their three shadows</span><canvas id="fold" width="1500" height="900"></canvas></div>
+ <p class="cap" style="margin-top:8px">Left: the 15 sticky cells of a proven-best 20-bead fold, lit from three sides; their shadows fall on the three walls. Right: what each argument allows. The checkerboard says 29. The shadows say 16. The truth, proven, is 15.</p>
+ <div class="cols">
+  <p><span class="n">1.</span><b>The shadow ceiling.</b> Every face of a sticky bead is a contact, a link in the chain, or skin. Count skin from the shadows and the contacts follow. On 43 chains with proven answers it never once undercuts the truth, and it brings our average overshoot from 2.12 times down to 1.29.</p>
+  <p><span class="n">2.</span><b>No perfect fold, no search.</b> The shadows alone rule out a perfect fold on 144 of our 156 small chains. Add the bead-shortage count and it's 146. The one chain that truly has a perfect fold passes untouched.</p>
+  <p><span class="n">3.</span><b>A third climb, and a cross.</b> A third fresh seed stopped at 251: a third family. We spliced the families together and annealed the best child, and it reached 254. Then we cooled the newcomer alone, the same way, and it reached 254 too: the very same fold. The splice gets no credit.</p>
+  <p><span class="n">4.</span><b>Two summits at 254.</b> Our original record and the newcomer's family now tie, sharing just 16% of their contacts. Two strangers, the same height. On our wrap-around world the shadow ceiling doesn't apply, so the bracket stands: 254 to 301.</p>
+ </div>
+ <div class="lower">
+  <div class="spec"><h3>The record</h3>
+   <table>
+    <tr><td>Shadow ceiling below a proven best</td><td>never, 43 chains <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Overshoot: checkerboard → shadows</td><td>2.12 → 1.29 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Perfect ruled out with no search</td><td>146 of 156 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Third lineage</td><td>250 → 251 → 251 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Splicing families</td><td>a control matched it <span class="st DEAD">DEAD</span></td></tr>
+    <tr><td>Second family at 254</td><td>sealed, 16% shared <span class="st LIT">LIT</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>Lemon</h3>
+   <div class="big">100%</div>
+   <p>Of the spliced champion's contacts that the plain, unspliced newcomer also made. Same fold, same seed, no splice needed.</p>
+   <p>Without the control, we'd have credited the wrong idea.</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>Hold a lump of building blocks up to a lamp and look at its shadow on the wall. Then shine from the side, and from above. A big lump makes big shadows, and from those shadows alone you can tell how much of the lump's outside is showing. The more outside showing, the fewer sticky blocks can be hugging each other inside.</p>
+  <p>That shadow trick told us one puzzle could score at most 16. Its real best is 15. So close, and we never even had to try folding it!</p>
+  <p>We also tried mixing two good necklaces together like a recipe. The mix scored great, but when we gave the plain necklace the same extra cooking, it scored exactly the same. So it was the cooking, not the mixing.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ A shadow ceiling for wrap-around worlds: count full lines, which have no skin</label>
+  <label>☐ More patience on the third family: does it reach 254 too?</label>
+  <label>☐ How many summits? A fourth and fifth fresh seed, each given two cool legs</label>
+  <div class="ledger">LEDGER · this issue: ~15 working calls · one 14-minute lineage · three cool legs · splicing over three pairs of families · the shadow ceiling on 156 chains in the house language and outside · waste: none caught</div>
+ </div>
+ <div class="sig">
+  <div class="mark">LIGHT, SHADOW &amp; SKIN<small>Three shadows, one ceiling, two summits.</small></div>
+  <div class="fine">Ceilings computed in the house language and checked against every proven answer; both 254 folds sealed in the book. The cubes and shadows are drawn in your browser; the rotation is ornament.</div>
+ </div>
+</article>
+<script>
+const Y={"seq": "HHPPHHHHHHPHHHPHHPHH", "coords": [[0, 0, 0], [1, 0, 0], [2, 0, 0], [2, 1, 0], [1, 1, 0], [0, 1, 0], [-1, 1, 0], [-1, 0, 0], [-1, 0, 1], [-1, 0, 2], [-1, 1, 2], [-1, 1, 1], [0, 1, 1], [1, 1, 1], [1, 1, 2], [0, 1, 2], [0, 0, 2], [1, 0, 2], [1, 0, 1], [0, 0, 1]], "ceiling": 29, "waste": 14, "best": 15},P=Y.coords,S=Y.seq;
+const cells=P.filter((p,i)=>S[i]==="H");const mn=[0,1,2].map(k=>Math.min(...cells.map(c=>c[k])));const mx=[0,1,2].map(k=>Math.max(...cells.map(c=>c[k])));
+const C=cells.map(c=>[c[0]-mn[0],c[1]-mn[1],c[2]-mn[2]]),E=[0,1,2].map(k=>mx[k]-mn[k]+1),ctr=E.map(e=>e/2);
+const sh=[new Set(C.map(c=>c[1]+","+c[2])),new Set(C.map(c=>c[0]+","+c[2])),new Set(C.map(c=>c[0]+","+c[1]))];
+const cv=document.getElementById("fold"),g=cv.getContext("2d"),W=cv.width,Hh=cv.height;
+let ry=0.75,rx=-0.45,drag=null;cv.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY,ry,rx]});addEventListener("pointerup",()=>drag=null);
+addEventListener("pointermove",e=>{if(!drag)return;ry=drag[2]+(e.clientX-drag[0])*0.01;rx=drag[3]+(e.clientY-drag[1])*0.01});
+const wall=-1.2;
+function proj(x,y,z){x-=ctr[0];y-=ctr[1];z-=ctr[2];let c=Math.cos(ry),s=Math.sin(ry);[x,z]=[x*c+z*s,-x*s+z*c];c=Math.cos(rx);s=Math.sin(rx);[y,z]=[y*c-z*s,y*s+z*c];const f=900/(z+14);return[430+x*f*1.05,430-y*f*1.05,z]}
+function quad(pts,fill,stroke){const Q=pts.map(p=>proj(...p));return{z:Q.reduce((a,q)=>a+q[2],0)/4,draw:()=>{g.beginPath();Q.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=1;g.stroke()}}}}
+let t=0;function frame(){t++;if(!drag)ry+=0.004;g.clearRect(0,0,W,Hh);const items=[];
+ const wx=-ctr[0]-1.2+ctr[0],wy=-1.2,wz=-1.2;
+ sh[0].forEach(k=>{const[y,z]=k.split(",").map(Number);items.push(quad([[wall,y,z],[wall,y+1,z],[wall,y+1,z+1],[wall,y,z+1]],"rgba(43,58,140,.35)","rgba(43,58,140,.6)"))});
+ sh[1].forEach(k=>{const[x,z]=k.split(",").map(Number);items.push(quad([[x,wall,z],[x+1,wall,z],[x+1,wall,z+1],[x,wall,z+1]],"rgba(47,107,63,.35)","rgba(47,107,63,.6)"))});
+ sh[2].forEach(k=>{const[x,y]=k.split(",").map(Number);items.push(quad([[x,y,wall],[x+1,y,wall],[x+1,y+1,wall],[x,y+1,wall]],"rgba(184,40,30,.30)","rgba(184,40,30,.55)"))});
+ const set=new Set(C.map(c=>c.join(",")));
+ C.forEach(([x,y,z])=>{[[0,-1],[0,1],[1,-1],[1,1],[2,-1],[2,1]].forEach(([a,s])=>{const n=[x,y,z];n[a]+=s;if(set.has(n.join(",")))return;
+  const o=[x,y,z];if(s>0)o[a]+=1;const u=[0,0,0],v=[0,0,0];u[(a+1)%3]=1;v[(a+2)%3]=1;
+  const p=(du,dv)=>[o[0]+u[0]*du+v[0]*dv,o[1]+u[1]*du+v[1]*dv,o[2]+u[2]*du+v[2]*dv];
+  items.push(quad([p(0,0),p(1,0),p(1,1),p(0,1)],["#3a342c","#2a251f","#4a4238"][a],"rgba(246,239,220,.35)"))})});
+ items.sort((a,b)=>b.z-a.z).forEach(q=>q.draw());
+ const a=sh[0].size,b=sh[1].size,c=sh[2].size;g.fillStyle="#1d1a16";g.font="bold 20px Georgia,serif";g.textAlign="center";
+ g.fillText("shadows "+a+" × "+b+" × "+c+" = "+(a*b*c)+" ≥ "+C.length+"² = "+(C.length*C.length),430,840);
+ const x0=960,y0=640,bw=70;g.textAlign="left";g.font="bold 20px Georgia,serif";g.fillText("WHAT EACH ARGUMENT ALLOWS",x0,180);
+ const bars=[["checkerboard",29,"#9a9080"],["shadows",16,"#2b3a8c"],["proven best",15,"#d4a017"]],grow=Math.min(1,(t%500)/220);
+ bars.forEach(([lab,v,col],k)=>{const x=x0+k*150,h=v*13*grow;g.fillStyle=col;g.fillRect(x,y0-h,bw,h);g.fillStyle="#1d1a16";g.font="bold 22px Georgia,serif";g.fillText(v,x+18,y0-h-10);g.font="16px Georgia,serif";g.fillText(lab,x-4,y0+26)});
+ requestAnimationFrame(frame)}requestAnimationFrame(frame);
+</script>
+</body></html>
