@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advertisement · Five Climbers, Three Summits</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 123</span><span>Five climbers, three summits</span></div>
+ <h1>Five strangers climbed. <i>Three stopped at exactly 254.</i></h1>
+ <p class="dek">We sent five climbs up the same mountain from five unrelated starts, each sharing barely a tenth of its handholds with any other. Three reached 254 on the nose. The other two stalled at 251 and 249. Not one went higher.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">ornament: 3D, live, drag to turn · three 254 folds drawn from their own coordinates</span><canvas id="fold" width="1500" height="900"></canvas></div>
+ <p class="cap" style="margin-top:8px">Three unrelated folds, each scoring 254: the original record, the second family, and the newest. Ink beads stick, sand beads don't, red threads are contacts. Below: all five climbs, from the first ten minutes through each cool, patient leg.</p>
+ <div class="cols">
+  <p><span class="n">1.</span><b>Three summits.</b> Seed 6001 climbed 250, then 253, then 254. With the record and the second family, that makes three folds at exactly 254, sharing only 9 to 15 percent of their contacts with each other. Different routes, the same height.</p>
+  <p><span class="n">2.</span><b>Two that stopped short.</b> The third family took three more patient legs and stayed at 251 every time. Seed 5001 topped out at 249. Patience isn't always enough.</p>
+  <p><span class="n">3.</span><b>A ceiling for wrap-around worlds.</b> We rebuilt our shadow ceiling for a world that wraps: a line running all the way around carries no skin. On small worlds it works, never undercutting a proven answer and beating our old ceiling 22 times in 31. On our big world it can't help, and we said so before running it: a flat slab already has too little skin.</p>
+  <p><span class="n">4.</span><b>What 254 means.</b> Either it's the true best, or it's the wall our recipe always hits. We can't yet tell which. The bracket stands at 254 to 301, but three independent summits at the same number is the strongest hint we've had.</p>
+ </div>
+ <div class="lower">
+  <div class="spec"><h3>The record</h3>
+   <table>
+    <tr><td>Independent climbs</td><td>5 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Stopped at exactly 254</td><td>3 · none higher <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Contacts shared, any two families</td><td>8% to 15% <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Wrap-around ceiling, small worlds</td><td>beats the old one 22 of 31 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Wrap-around ceiling at 300 beads</td><td>349, no help <span class="st DEAD">DEAD</span></td></tr>
+    <tr><td>254 is the true best</td><td>strongly hinted <span class="st AMB">AMBER</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>Lemon</h3>
+   <div class="big">349.</div>
+   <p>Our wrap-around ceiling at 300 beads, looser than the 301 we already had. We predicted it before we ran it.</p>
+   <p>We also guessed it wouldn't fit in the house language. It fit.</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>Imagine five kids climbing a big jungle gym, each starting from a different side and grabbing different bars. Three of them stop at exactly the same height: 254. Two stop a little lower. Nobody gets any higher.</p>
+  <p>When lots of climbers on different paths all stop at the same spot, maybe that's the very top! Or maybe that's just as high as kids can reach. We don't know which yet, but it's a pretty good clue.</p>
+  <p>We also tried our shadow trick on a world that wraps around, like a video game where walking off one side brings you back on the other. It works great on small worlds, but on our big one it can't help.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ A different kind of climber: a new search method, to test whether 254 is the method's wall</label>
+  <label>☐ Couple the chain to the shape: where must the plain beads sit, to pull 301 down?</label>
+  <label>☐ Compare the three summits: what do the 254 folds have in common that the others lack?</label>
+  <div class="ledger">LEDGER · this issue: ~13 working calls · 34 minutes of climbing · the wrap-around ceiling in the house language, up to 6.5 million steps · waste: one patient leg shared the machine with our checks</div>
+ </div>
+ <div class="sig">
+  <div class="mark">FIVE CLIMBS, ONE NUMBER<small>Two-fifty-four, three times over.</small></div>
+  <div class="fine">Scores from the house language and an outside recount; all three 254 folds sealed in the book. The folds are drawn in your browser; the rotation is ornament.</div>
+ </div>
+</article>
+<script>
+const FS=[[[6, 1, 7], [6, 1, 0], [6, 2, 0], [6, 2, 7], [6, 3, 7], [5, 3, 7], [5, 2, 7], [4, 2, 7], [4, 1, 7], [4, 0, 7], [4, 7, 7], [4, 7, 0], [4, 0, 0], [3, 0, 0], [3, 0, 1], [4, 0, 1], [4, 7, 1], [5, 7, 1], [5, 6, 1], [5, 5, 1], [6, 5, 1], [6, 6, 1], [6, 7, 1], [6, 7, 2], [6, 0, 2], [6, 0, 1], [6, 0, 0], [5, 0, 0], [5, 7, 0], [6, 7, 0], [7, 7, 0], [0, 7, 0], [1, 7, 0], [1, 0, 0], [2, 0, 0], [2, 7, 0], [2, 7, 7], [3, 7, 7], [3, 0, 7], [3, 0, 6], [2, 0, 6], [2, 0, 7], [1, 0, 7], [1, 1, 7], [1, 2, 7], [1, 3, 7], [0, 3, 7], [0, 3, 0], [0, 3, 1], [0, 2, 1], [1, 2, 1], [1, 1, 1], [0, 1, 1], [0, 1, 0], [7, 1, 0], [7, 1, 1], [6, 1, 1], [6, 1, 2], [7, 1, 2], [7, 0, 2], [7, 0, 1], [7, 0, 0], [7, 0, 7], [6, 0, 7], [6, 7, 7], [5, 7, 7], [5, 0, 7], [5, 0, 6], [5, 1, 6], [5, 1, 7], [5, 1, 0], [5, 1, 1], [5, 0, 1], [5, 0, 2], [5, 1, 2], [4, 1, 2], [4, 1, 3], [4, 2, 3], [5, 2, 3], [5, 3, 3], [6, 3, 3], [6, 2, 3], [6, 2, 4], [6, 1, 4], [6, 1, 5], [6, 1, 6], [6, 0, 6], [6, 7, 6], [6, 6, 6], [5, 6, 6], [5, 6, 5], [5, 7, 5], [5, 0, 5], [5, 1, 5], [4, 1, 5], [4, 2, 5], [3, 2, 5], [3, 1, 5], [3, 1, 4], [3, 0, 4], [3, 7, 4], [4, 7, 4], [4, 7, 5], [3, 7, 5], [3, 0, 5], [2, 0, 5], [2, 7, 5], [2, 6, 5], [2, 5, 5], [2, 4, 5], [3, 4, 5], [3, 4, 4], [2, 4, 4], [1, 4, 4], [0, 4, 4], [0, 3, 4], [0, 3, 5], [7, 3, 5], [7, 4, 5], [0, 4, 5], [0, 5, 5], [0, 5, 6], [0, 4, 6], [1, 4, 6], [2, 4, 6], [2, 5, 6], [1, 5, 6], [1, 6, 6], [1, 7, 6], [1, 0, 6], [1, 1, 6], [0, 1, 6], [0, 0, 6], [0, 0, 5], [0, 1, 5], [0, 2, 5], [1, 2, 5], [1, 2, 4], [1, 3, 4], [1, 3, 5], [1, 4, 5], [1, 5, 5], [1, 6, 5], [1, 7, 5], [1, 0, 5], [1, 1, 5], [1, 1, 4], [1, 0, 4], [1, 0, 3], [1, 7, 3], [1, 7, 2], [0, 7, 2], [7, 7, 2], [7, 7, 1], [0, 7, 1], [0, 0, 1], [0, 0, 0], [0, 0, 7], [0, 1, 7], [0, 2, 7], [0, 2, 0], [1, 2, 0], [1, 1, 0], [2, 1, 0], [2, 1, 7], [2, 1, 6], [3, 1, 6], [3, 2, 6], [2, 2, 6], [2, 2, 7], [3, 2, 7], [3, 1, 7], [3, 1, 0], [4, 1, 0], [4, 1, 1], [4, 2, 1], [5, 2, 1], [5, 3, 1], [5, 3, 2], [5, 2, 2], [4, 2, 2], [3, 2, 2], [3, 1, 2], [3, 1, 3], [3, 2, 3], [3, 2, 4], [4, 2, 4], [4, 1, 4], [5, 1, 4], [5, 1, 3], [5, 0, 3], [5, 0, 4], [5, 7, 4], [5, 6, 4], [5, 5, 4], [5, 4, 4], [4, 4, 4], [4, 3, 4], [3, 3, 4], [3, 3, 3], [3, 4, 3], [2, 4, 3], [2, 5, 3], [2, 6, 3], [2, 7, 3], [2, 0, 3], [2, 0, 2], [1, 0, 2], [0, 0, 2], [0, 1, 2], [0, 2, 2], [7, 2, 2], [6, 2, 2], [6, 2, 1], [7, 2, 1], [7, 2, 0], [7, 3, 0], [7, 3, 7], [7, 2, 7], [7, 1, 7], [7, 1, 6], [7, 0, 6], [7, 0, 5], [7, 1, 5], [7, 1, 4], [7, 1, 3], [6, 1, 3], [6, 0, 3], [6, 0, 4], [6, 0, 5], [6, 7, 5], [6, 7, 4], [6, 7, 3], [5, 7, 3], [4, 7, 3], [3, 7, 3], [3, 0, 3], [3, 0, 2], [4, 0, 2], [4, 0, 3], [4, 0, 4], [4, 0, 5], [4, 0, 6], [4, 1, 6], [4, 2, 6], [5, 2, 6], [5, 3, 6], [5, 3, 5], [5, 2, 5], [5, 2, 4], [5, 3, 4], [6, 3, 4], [6, 4, 4], [6, 4, 5], [6, 3, 5], [6, 3, 6], [6, 2, 6], [6, 2, 5], [7, 2, 5], [7, 2, 4], [7, 2, 3], [7, 3, 3], [7, 3, 4], [7, 4, 4], [7, 4, 3], [0, 4, 3], [0, 3, 3], [1, 3, 3], [1, 2, 3], [2, 2, 3], [2, 1, 3], [2, 1, 2], [1, 1, 2], [1, 1, 3], [0, 1, 3], [0, 2, 3], [0, 2, 4], [0, 1, 4], [0, 0, 4], [0, 0, 3], [0, 7, 3], [0, 7, 4], [1, 7, 4], [2, 7, 4], [2, 0, 4], [2, 1, 4], [2, 1, 5], [2, 2, 5], [2, 2, 4], [2, 3, 4], [2, 3, 5], [3, 3, 5], [3, 3, 6], [2, 3, 6], [1, 3, 6], [0, 3, 6], [7, 3, 6], [7, 2, 6], [0, 2, 6], [1, 2, 6]], [[2, 0, 6], [2, 1, 6], [2, 1, 7], [2, 0, 7], [3, 0, 7], [3, 0, 0], [2, 0, 0], [2, 1, 0], [2, 1, 1], [1, 1, 1], [1, 1, 0], [1, 2, 0], [1, 2, 7], [0, 2, 7], [0, 1, 7], [0, 0, 7], [7, 0, 7], [7, 0, 6], [6, 0, 6], [6, 0, 5], [7, 0, 5], [7, 7, 5], [7, 7, 6], [6, 7, 6], [6, 7, 7], [7, 7, 7], [0, 7, 7], [0, 7, 6], [0, 7, 5], [0, 6, 5], [7, 6, 5], [6, 6, 5], [6, 6, 6], [7, 6, 6], [7, 5, 6], [7, 5, 7], [7, 4, 7], [7, 4, 0], [7, 5, 0], [7, 6, 0], [7, 7, 0], [7, 0, 0], [7, 0, 1], [7, 7, 1], [6, 7, 1], [5, 7, 1], [5, 7, 2], [5, 7, 3], [6, 7, 3], [7, 7, 3], [7, 7, 4], [7, 0, 4], [7, 0, 3], [0, 0, 3], [1, 0, 3], [1, 7, 3], [2, 7, 3], [2, 7, 2], [2, 0, 2], [2, 0, 3], [2, 0, 4], [1, 0, 4], [0, 0, 4], [0, 1, 4], [0, 1, 5], [0, 0, 5], [0, 0, 6], [1, 0, 6], [1, 0, 5], [1, 7, 5], [1, 6, 5], [1, 6, 6], [0, 6, 6], [0, 5, 6], [1, 5, 6], [1, 4, 6], [2, 4, 6], [3, 4, 6], [3, 4, 7], [3, 5, 7], [3, 5, 6], [2, 5, 6], [2, 5, 7], [1, 5, 7], [1, 6, 7], [0, 6, 7], [7, 6, 7], [6, 6, 7], [5, 6, 7], [5, 6, 0], [4, 6, 0], [3, 6, 0], [2, 6, 0], [2, 6, 7], [2, 7, 7], [3, 7, 7], [3, 7, 0], [2, 7, 0], [1, 7, 0], [1, 0, 0], [0, 0, 0], [0, 7, 0], [0, 7, 1], [0, 0, 1], [1, 0, 1], [2, 0, 1], [3, 0, 1], [3, 1, 1], [3, 2, 1], [3, 2, 2], [3, 3, 2], [3, 3, 3], [3, 2, 3], [3, 1, 3], [3, 1, 2], [2, 1, 2], [1, 1, 2], [0, 1, 2], [0, 2, 2], [1, 2, 2], [1, 2, 1], [2, 2, 1], [2, 2, 2], [2, 3, 2], [1, 3, 2], [1, 3, 1], [1, 3, 0], [0, 3, 0], [0, 3, 1], [0, 4, 1], [0, 5, 1], [7, 5, 1], [6, 5, 1], [6, 6, 1], [7, 6, 1], [0, 6, 1], [0, 6, 0], [1, 6, 0], [1, 5, 0], [0, 5, 0], [0, 5, 7], [0, 4, 7], [0, 4, 6], [0, 4, 5], [0, 5, 5], [1, 5, 5], [1, 5, 4], [2, 5, 4], [2, 5, 5], [3, 5, 5], [4, 5, 5], [4, 4, 5], [3, 4, 5], [2, 4, 5], [2, 4, 4], [1, 4, 4], [1, 4, 5], [1, 3, 5], [1, 3, 4], [2, 3, 4], [2, 2, 4], [2, 2, 5], [2, 1, 5], [3, 1, 5], [3, 0, 5], [2, 0, 5], [2, 7, 5], [2, 6, 5], [2, 6, 6], [3, 6, 6], [3, 7, 6], [2, 7, 6], [1, 7, 6], [1, 7, 7], [1, 0, 7], [1, 1, 7], [1, 1, 6], [0, 1, 6], [0, 2, 6], [1, 2, 6], [1, 3, 6], [0, 3, 6], [0, 3, 5], [0, 3, 4], [0, 2, 4], [1, 2, 4], [1, 2, 5], [1, 1, 5], [1, 1, 4], [2, 1, 4], [3, 1, 4], [3, 2, 4], [4, 2, 4], [4, 2, 5], [4, 2, 6], [4, 3, 6], [3, 3, 6], [2, 3, 6], [2, 2, 6], [3, 2, 6], [3, 2, 7], [2, 2, 7], [2, 2, 0], [2, 3, 0], [2, 3, 1], [2, 4, 1], [3, 4, 1], [3, 4, 2], [2, 4, 2], [1, 4, 2], [1, 5, 2], [0, 5, 2], [7, 5, 2], [7, 4, 2], [0, 4, 2], [0, 3, 2], [7, 3, 2], [7, 3, 3], [0, 3, 3], [1, 3, 3], [1, 4, 3], [2, 4, 3], [2, 3, 3], [2, 2, 3], [2, 1, 3], [1, 1, 3], [1, 2, 3], [0, 2, 3], [0, 1, 3], [7, 1, 3], [7, 2, 3], [7, 2, 2], [7, 2, 1], [0, 2, 1], [0, 1, 1], [7, 1, 1], [7, 1, 2], [6, 1, 2], [6, 0, 2], [7, 0, 2], [0, 0, 2], [1, 0, 2], [1, 7, 2], [1, 6, 2], [2, 6, 2], [2, 6, 1], [3, 6, 1], [3, 5, 1], [2, 5, 1], [2, 5, 0], [2, 4, 0], [2, 4, 7], [2, 3, 7], [1, 3, 7], [1, 4, 7], [1, 4, 0], [1, 4, 1], [1, 5, 1], [1, 6, 1], [1, 7, 1], [2, 7, 1], [3, 7, 1], [3, 7, 2], [3, 7, 3], [3, 7, 4], [2, 7, 4], [1, 7, 4], [0, 7, 4], [0, 6, 4], [1, 6, 4], [1, 6, 3], [2, 6, 3], [2, 5, 3], [1, 5, 3], [0, 5, 3], [0, 5, 4], [0, 4, 4], [0, 4, 3], [7, 4, 3], [7, 5, 3], [6, 5, 3], [6, 5, 2], [6, 6, 2], [6, 7, 2], [7, 7, 2], [0, 7, 2], [0, 7, 3], [0, 6, 3], [0, 6, 2], [7, 6, 2], [7, 6, 3], [6, 6, 3], [6, 6, 4], [7, 6, 4], [7, 5, 4], [6, 5, 4], [6, 4, 4], [7, 4, 4], [7, 4, 5], [7, 5, 5]], [[1, 1, 4], [0, 1, 4], [0, 1, 5], [0, 2, 5], [7, 2, 5], [6, 2, 5], [5, 2, 5], [4, 2, 5], [4, 1, 5], [4, 1, 4], [4, 2, 4], [4, 2, 3], [3, 2, 3], [3, 2, 2], [3, 1, 2], [3, 1, 3], [4, 1, 3], [4, 0, 3], [4, 0, 2], [4, 0, 1], [4, 1, 1], [5, 1, 1], [6, 1, 1], [7, 1, 1], [0, 1, 1], [0, 1, 2], [1, 1, 2], [1, 1, 3], [1, 2, 3], [1, 2, 4], [2, 2, 4], [2, 3, 4], [2, 4, 4], [2, 5, 4], [1, 5, 4], [0, 5, 4], [0, 4, 4], [1, 4, 4], [1, 4, 5], [1, 5, 5], [2, 5, 5], [2, 4, 5], [2, 3, 5], [1, 3, 5], [1, 3, 4], [1, 3, 3], [1, 4, 3], [2, 4, 3], [2, 3, 3], [2, 2, 3], [2, 2, 2], [2, 1, 2], [2, 1, 3], [2, 1, 4], [2, 0, 4], [2, 7, 4], [1, 7, 4], [1, 0, 4], [1, 0, 3], [1, 7, 3], [2, 7, 3], [2, 0, 3], [2, 0, 2], [1, 0, 2], [1, 0, 1], [0, 0, 1], [0, 0, 2], [0, 7, 2], [7, 7, 2], [7, 7, 3], [0, 7, 3], [0, 0, 3], [0, 1, 3], [0, 2, 3], [0, 2, 4], [7, 2, 4], [7, 1, 4], [7, 1, 5], [7, 0, 5], [7, 0, 6], [6, 0, 6], [5, 0, 6], [5, 0, 5], [5, 7, 5], [4, 7, 5], [4, 7, 4], [4, 7, 3], [4, 7, 2], [4, 6, 2], [3, 6, 2], [3, 7, 2], [3, 0, 2], [3, 0, 3], [3, 0, 4], [3, 1, 4], [3, 2, 4], [3, 2, 5], [3, 1, 5], [3, 1, 6], [3, 0, 6], [2, 0, 6], [2, 0, 5], [2, 1, 5], [2, 2, 5], [1, 2, 5], [1, 1, 5], [1, 1, 6], [1, 2, 6], [1, 3, 6], [1, 4, 6], [0, 4, 6], [0, 3, 6], [0, 3, 5], [0, 4, 5], [0, 5, 5], [0, 6, 5], [0, 6, 4], [0, 6, 3], [1, 6, 3], [2, 6, 3], [2, 6, 2], [2, 5, 2], [2, 5, 3], [3, 5, 3], [3, 5, 4], [3, 4, 4], [4, 4, 4], [5, 4, 4], [5, 5, 4], [6, 5, 4], [6, 6, 4], [7, 6, 4], [7, 5, 4], [7, 5, 3], [7, 6, 3], [6, 6, 3], [6, 7, 3], [6, 7, 4], [6, 7, 5], [6, 6, 5], [6, 6, 6], [6, 5, 6], [6, 5, 5], [7, 5, 5], [7, 6, 5], [7, 7, 5], [0, 7, 5], [0, 7, 6], [0, 6, 6], [0, 5, 6], [0, 5, 7], [7, 5, 7], [7, 5, 6], [7, 6, 6], [7, 7, 6], [6, 7, 6], [5, 7, 6], [5, 7, 7], [6, 7, 7], [7, 7, 7], [7, 7, 0], [7, 6, 0], [7, 6, 1], [7, 5, 1], [7, 5, 2], [7, 6, 2], [0, 6, 2], [1, 6, 2], [1, 7, 2], [1, 7, 1], [1, 6, 1], [0, 6, 1], [0, 7, 1], [7, 7, 1], [6, 7, 1], [6, 6, 1], [6, 6, 0], [6, 5, 0], [6, 5, 7], [6, 6, 7], [5, 6, 7], [5, 6, 0], [5, 7, 0], [6, 7, 0], [6, 0, 0], [6, 0, 1], [7, 0, 1], [7, 0, 2], [7, 1, 2], [6, 1, 2], [5, 1, 2], [5, 2, 2], [5, 3, 2], [4, 3, 2], [4, 4, 2], [4, 4, 1], [5, 4, 1], [5, 3, 1], [5, 2, 1], [5, 2, 0], [6, 2, 0], [6, 2, 1], [6, 3, 1], [7, 3, 1], [7, 2, 1], [7, 2, 2], [7, 3, 2], [7, 3, 3], [7, 2, 3], [7, 1, 3], [7, 0, 3], [7, 0, 4], [7, 7, 4], [0, 7, 4], [0, 0, 4], [0, 0, 5], [0, 0, 6], [1, 0, 6], [1, 0, 5], [1, 7, 5], [1, 7, 6], [1, 7, 7], [2, 7, 7], [2, 7, 6], [2, 7, 5], [2, 6, 5], [2, 6, 4], [1, 6, 4], [1, 6, 5], [1, 6, 6], [1, 6, 7], [1, 6, 0], [1, 5, 0], [1, 5, 7], [1, 5, 6], [2, 5, 6], [2, 6, 6], [2, 6, 7], [3, 6, 7], [3, 6, 6], [3, 6, 5], [3, 6, 4], [3, 7, 4], [3, 7, 3], [3, 6, 3], [4, 6, 3], [4, 5, 3], [4, 5, 4], [4, 6, 4], [4, 6, 5], [4, 5, 5], [3, 5, 5], [3, 5, 6], [4, 5, 6], [4, 6, 6], [5, 6, 6], [5, 6, 5], [5, 6, 4], [5, 7, 4], [5, 7, 3], [5, 6, 3], [5, 6, 2], [6, 6, 2], [6, 5, 2], [6, 4, 2], [6, 3, 2], [6, 2, 2], [6, 2, 3], [6, 1, 3], [5, 1, 3], [5, 0, 3], [5, 0, 2], [5, 7, 2], [6, 7, 2], [6, 0, 2], [6, 0, 3], [6, 0, 4], [6, 0, 5], [6, 1, 5], [6, 1, 4], [6, 2, 4], [6, 3, 4], [5, 3, 4], [5, 2, 4], [5, 1, 4], [5, 0, 4], [4, 0, 4], [4, 0, 5], [3, 0, 5], [3, 7, 5], [3, 7, 6], [3, 7, 7], [4, 7, 7], [4, 7, 6], [4, 0, 6], [4, 0, 7], [4, 1, 7], [4, 1, 6], [5, 1, 6], [5, 1, 5]]],HH=[1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 1, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1],LIN=[["record",[245,252,254]],["family 2",[249,251,253,254]],["family 3",[250,251,251,251,251,251]],["family 4",[246,249,249]],["family 5",[250,253,254]]];
+const cv=document.getElementById("fold"),g=cv.getContext("2d"),W=cv.width,Hh=cv.height;
+let ry=0.6,rx=-0.3,drag=null;cv.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY,ry,rx]});addEventListener("pointerup",()=>drag=null);
+addEventListener("pointermove",e=>{if(!drag)return;ry=drag[2]+(e.clientX-drag[0])*0.01;rx=drag[3]+(e.clientY-drag[1])*0.01});
+const CS=FS.map(P=>{const pos={};P.forEach((p,i)=>pos[p.join(",")]=i);const c=[];P.forEach((p,i)=>{if(!HH[i])return;for(let a=0;a<3;a++){const q=p.slice();q[a]=(q[a]+1)%8;const j=pos[q.join(",")];if(j!==undefined&&HH[j]&&Math.abs(i-j)>1&&p[a]!==7)c.push([i,j])}});return c});
+function proj(p,cx){let x=p[0]-3.5,y=p[1]-3.5,z=p[2]-3.5;let c=Math.cos(ry),s=Math.sin(ry);[x,z]=[x*c+z*s,-x*s+z*c];c=Math.cos(rx);s=Math.sin(rx);[y,z]=[y*c-z*s,y*s+z*c];const f=900/(z+20);return[cx+x*f*0.36,300-y*f*0.36,z]}
+const NAMES=["the record","family 2","family 5"];
+function frame(){if(!drag)ry+=0.004;g.clearRect(0,0,W,Hh);
+ FS.forEach((P,k)=>{const cx=250+k*500,Q=P.map(p=>proj(p,cx));
+  g.strokeStyle="rgba(184,40,30,.45)";g.lineWidth=1.3;g.beginPath();CS[k].forEach(([i,j])=>{g.moveTo(Q[i][0],Q[i][1]);g.lineTo(Q[j][0],Q[j][1])});g.stroke();
+  [...Array(300).keys()].sort((a,b)=>Q[b][2]-Q[a][2]).forEach(i=>{const[x,y,z]=Q[i];const r=(HH[i]?5.5:2.8)*(20/(z+20));g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=HH[i]?"#1d1a16":"#cdbf9f";g.fill()});
+  g.fillStyle="#1d1a16";g.font="bold 22px Georgia,serif";g.textAlign="center";g.fillText(NAMES[k]+" · 254",cx,560)});
+ const x0=180,x1=1400,y0=860,y1=630,Y=v=>y0+(y1-y0)*(v-244)/12;
+ g.strokeStyle="rgba(29,26,22,.25)";g.lineWidth=1;[246,250,254].forEach(v=>{g.beginPath();g.moveTo(x0,Y(v));g.lineTo(x1,Y(v));g.stroke();g.fillStyle="#5b5246";g.font="14px Courier New";g.textAlign="right";g.fillText(v,x0-8,Y(v)+5)});
+ g.setLineDash([6,5]);g.strokeStyle="#d4a017";g.lineWidth=2;g.beginPath();g.moveTo(x0,Y(254));g.lineTo(x1,Y(254));g.stroke();g.setLineDash([]);
+ LIN.forEach(([nm,v],k)=>{const xs=x0+40+k*240;const vals=v.filter(x=>x>0);g.strokeStyle=vals[vals.length-1]===254?"#d4a017":"#9a9080";g.lineWidth=3;g.beginPath();vals.forEach((x,j)=>{const xx=xs+j*34;j?g.lineTo(xx,Y(x)):g.moveTo(xx,Y(x))});g.stroke();
+  vals.forEach((x,j)=>{g.beginPath();g.arc(xs+j*34,Y(x),5,0,7);g.fillStyle="#1d1a16";g.fill()});g.fillStyle="#1d1a16";g.font="15px Georgia,serif";g.textAlign="left";g.fillText(nm,xs,y1-12)});
+ requestAnimationFrame(frame)}requestAnimationFrame(frame);
+</script>
+</body></html>
