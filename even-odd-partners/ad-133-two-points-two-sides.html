@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two Points, Two Sides</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 133</span><span>Two points, two sides</span></div>
+ <h1>We tested the ceiling at q = 1597, and the ceiling lost. <i>Last issue's "settled at 6.00" was two points from opposite sides of the zigzag. Compared side by side, it is still climbing.</i></h1>
+ <p class="dek">Last issue derived a ceiling for the lock coefficient, C<sub>∞</sub> ≈ 5.76, with one piece read off numerically: a combination that seemed to settle at 6.00 at q = 610 and 987. We tested it at the next Fibonacci lock, q = 1597, where the waves are near 10⁻¹⁷⁷: 8192 points at 720 bits, all three forecasts committed first. c/q came in at 5.709, inside the forecast interval but only just. The combination came in at 6.20, outside its forecast of 6.00 ± 0.03. The agreement at 610 and 987 was a coincidence: one lock sits below the golden mean and the other above, and their zigzags happened to cross. Compared side by side, the combination is still rising, and the ceiling moves up to about 6.2–6.3.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · every bead computed; the glow is ornament</span><canvas id="sides" width="1500" height="840"></canvas></div>
+ <p class="cap" style="margin-top:8px">The combination −Im v(θ*) − Re φ₁·Im u′(θ*), split by side. Indigo, below the golden mean: 4.90, 5.65, 6.01, 6.20 at q = 89, 233, 610, 1597. Ochre, above: 3.64, 4.90, 5.98 at q = 55, 144, 987. The red bar is last issue's "6.00". It is where the two sides crossed, not where either one stops.</p>
+ <div class="cols">
+  <p><span class="n">1.</span><b>The run.</b> 987/1597 sits 1.8 × 10⁻⁷ below the golden mean. Its wave ĝ<sub>1597</sub> is near 10⁻¹⁷⁷, so the samples carry 217 digits: 8192 points at 720 bits, three currents, about 15 minutes. The closed form keeps the lock's first-order wave a pure phase even here (real part of R₂,q/R₁,q: 1.3 × 10⁻⁷ of the imaginary part). It gives c = <b>9118.14</b>, so c/q = <b>5.709</b>.</p>
+  <p><span class="n">2.</span><b>The forecasts, scored.</b> All three were committed (f545653) before any sampling.
+  <br>– c/q in (5.385, 5.76): <b>5.709</b>, inside. But our point guess of 5.5–5.65 was low.
+  <br>– Im s₂ at scale q between −1.46 and −0.60: <b>−1.22</b>, inside.
+  <br>– The combination at 6.00 ± 0.03: <b>6.20</b>, outside by seven times the stated margin.</p>
+  <p><span class="n">3.</span><b>What went wrong last issue.</b> The combination zigzags with the same Cassini modes as everything else. q = 610 sits below the golden mean and q = 987 above, and below-side values run higher. A rising below-side value (6.01) and a rising above-side value (5.98) came out nearly equal, and we read that as convergence. Taken one side at a time, neither has stopped. Below: steps of +0.75, +0.36, +0.19, roughly halving each time. That halving extrapolates to about 6.39.</p>
+  <p><span class="n">4.</span><b>The ceiling, revised.</b> Im φ₂ → Im s₂ + 6.39 = −0.604 + 6.39 = 5.79. Plus the drift-shift's 0.364 gives C<sub>∞</sub> ≈ 6.15. Extrapolating c/q directly, one side at a time, gives 6.23 (below: 4.88, 5.39, 5.71) and 6.41 (above: 3.95, 4.82, 5.39). Together: <b>C<sub>∞</sub> ≈ 6.2–6.3, ± 0.15</b>, AMBER. That makes three retractions in a row (9, then 5.76, now this one moves). Every limit read across the zigzag has been wrong; only the side-by-side ones mean anything.</p>
+  <p><span class="n">5.</span><b>What did hold.</b> Im s₂ read at scale q keeps closing in on the escape's −0.604 (−1.46 at 987, −1.22 at 1597). Im φ₁ keeps dying (0.045 → 0.031). The gap between Im φ₂ and c<sub>NF</sub>/q keeps shrinking (0.49 → 0.36). The structure from last issue stands; only the numerical limit of one piece was misread.</p>
+ </div>
+ <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn</span><canvas id="ceil" width="1500" height="720"></canvas></div>
+ <p class="cap" style="margin-top:8px">c/q at eight Fibonacci locks, out to 1597, coloured by side. Rails: the retired ceilings 9 and 5.76 (red, dashed) and the current estimate, 6.2–6.3 (gold band).</p>
+ <div class="lower">
+  <div class="spec"><h3>The record</h3>
+   <table>
+    <tr><td>Closed form at q = 1597 (waves ~10⁻¹⁷⁷)</td><td>720 bits, 8192 points; pure phase holds to 1.3e-7</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>Forecast: c/q in (5.385, 5.76)</td><td>5.709, inside</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>Forecast: Im s₂ at scale q in (−1.46, −0.60)</td><td>−1.22, inside</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>Forecast: combination 6.00 ± 0.03</td><td>6.20</td><td><span class="st DEAD">DEAD</span></td></tr>
+    <tr><td>"C<sub>∞</sub> ≈ 5.76" (Issue 131)</td><td>c/q is already 5.71 at 1597 on a side still climbing</td><td><span class="st DEAD">DEAD</span></td></tr>
+    <tr><td>C<sub>∞</sub> ≈ 6.2–6.3 ± 0.15</td><td>side-by-side extrapolation; not derived</td><td><span class="st AMB">AMBER</span></td></tr>
+    <tr><td>Rule: never read a limit across the Cassini zigzag</td><td>three wrong ceilings in a row came from doing that</td><td><span class="st LIT">LIT</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>Lemon</h3>
+   <div class="big">6.00</div>
+   <p>Two numbers, 6.01 and 5.98, from two locks that sit on opposite sides of the golden mean. We took their agreement for a limit. It was two rising curves crossing.</p>
+   <p>The forecast we wrote down before sampling 1597 is what caught it: we gave a margin of 0.03, and the miss was 0.20.</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>Last time we said our climbing number would stop at about 5.8. Part of that answer came from two measurements that agreed, 6.01 and 5.98, so we thought "it has settled."</p>
+  <p>This time we checked with a much finer sweet spot, so fine it took numbers more than two hundred digits long to see it. Before looking, we wrote down what we expected. Two of our three guesses were right. The third was clearly wrong: that piece read 6.20, not 6.00.</p>
+  <p>Here's what fooled us. The sweet spots take turns sitting on two sides of the golden ratio, and the two sides run at slightly different heights, like two staircases next to each other. We'd compared a step on one staircase with a step on the other, and they happened to be level. But both staircases are still going up. So the ceiling is a bit higher than we said, around 6.2, and we've learned to compare steps on the same staircase only.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Bank it. Three ceilings in three issues says it's time: one sheet with the whole law, every derived constant, every blind call and forecast, and every retraction, stamped</label>
+  <label>☐ Derive the combination's limit properly, as a regularised sum at θ*, one Cassini side at a time</label>
+  <label>☐ One more lock on the above side, q = 2584 (~16k points, ~1150 bits, about an hour), to pin that side's run</label>
+  <div class="ledger">LEDGER · this issue: ~10 working calls · three forecasts committed first · 1597 sampled (15 min at 720 bits) · closed form (2 min) · full c (3.5 min) · normal-form pieces (1.3 min) · <b>waste:</b> none in the run. Last issue's "6.00" cost a wrong ceiling. Retired: C<sub>∞</sub> ≈ 5.76</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>Two staircases, still climbing.</small></div>
+  <div class="fine">On terms: a sequence that splits into two interleaved subsequences with different limits, or different approach rates, needs <b>subsequence</b> (same-parity) extrapolation; comparing across them is <b>aliasing the zigzag</b>. Halving steps extrapolated to their sum is <b>Aitken / geometric extrapolation</b>. A forecast with a stated margin, written before the test, is a <b>preregistered</b> prediction. Rails, beads and rotation are ornament; c, the pieces and the forecasts are data. CUBIT CHECKPOINT: the ceiling went up half a cubit, and the rule went into the record.</div>
+ </div>
+</article>
+<script>
+const D={"rows": [{"q": 55, "comb": 3.636815343364406, "ims2": -4.818850834742408, "res2": -4.557141343886393, "imphi2": 3.6119902728726383, "cnf": 2.4969731134476545}, {"q": 89, "comb": 4.896809409203126, "ims2": -4.005103751989393, "res2": -5.360159241807192, "imphi2": 4.6607498764278725, "cnf": 3.835969143835528}, {"q": 144, "comb": 4.895184524575789, "ims2": -3.263457380081481, "res2": -5.869394195893838, "imphi2": 4.565737729581058, "cnf": 3.6368367325830135}, {"q": 233, "comb": 5.6518377844310725, "ims2": -2.648049476520353, "res2": -6.133774973005621, "imphi2": 5.2694341739184605, "cnf": 4.55106564001266}, {"q": 610, "comb": 6.012071629235522, "ims2": -1.7586956724638707, "res2": -6.268658238526457, "imphi2": 5.568185204927608, "cnf": 5.040006024070852}, {"q": 987, "comb": 5.983826629107724, "ims2": -1.4553430996194958, "res2": -6.245100098968187, "imphi2": 5.515440440936673, "cnf": 5.028329775661702}, {"q": 1597, "comb": 6.19727937344846, "ims2": -1.2249035702376814, "res2": -6.200805178304102, "imphi2": 5.705446189548899, "cnf": 5.350245138795273}], "cq": [[55.0, 2.7072626145454546], [89.0, 4.10835931011236], [144.0, 3.9448796062500002], [233.0, 4.8807074377682405], [377.0, 4.819952960212202], [610.0, 5.391164547540983], [987.0, 5.384527231003039], [1597, 5.709540332498435]], "side": {"55": "a", "89": "b", "144": "a", "233": "b", "377": "a", "610": "b", "987": "a", "1597": "b"}};
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.4,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+orbit("sides",[.06,.2],(g,W,H,st,t)=>{if(st.auto)st.yaw=.06+Math.sin(t*.0003)*.08;g.clearRect(0,0,W,H);
+ const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ const P=(lq,v,z0)=>{const x2=(lq-2.5)*420,z=z0*90,yy=(v-5)*150;const X=x2*cy-z*sy,Z=x2*sy+z*cy,Y=yy*cp-Z*sp,Z2=yy*sp+Z*cp,k=1800/(1800+Z2);return [W/2+X*k,H/2+40-Y*k,Z2]};
+ const pulse=.5+.5*Math.sin(t*.004);
+ const a=P(1.7,6.0,0),b=P(3.3,6.0,0);g.strokeStyle="rgba(184,40,30,.75)";g.lineWidth=3;g.setLineDash([8,6]);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();g.setLineDash([]);g.fillStyle="#b8281e";g.font="bold 14px Georgia,serif";g.fillText("last issue's \"6.00\"",b[0]-150,b[1]-10);
+ for(const [s,col,lab] of [["b","58,60,140","below the golden mean"],["a","184,134,11","above"]]){const pts=D.rows.filter(r=>D.side[r.q]==s).map(r=>[P(Math.log10(r.q),r.comb,0),r]);
+  g.shadowColor=s=="b"?"#7a7ff0":"#ffd84a";g.shadowBlur=5+8*pulse;g.strokeStyle=`rgba(${col},.9)`;g.lineWidth=3;g.beginPath();pts.forEach(([p],i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();g.shadowBlur=0;
+  pts.forEach(([p,r])=>{g.beginPath();g.arc(p[0],p[1],r.q==1597?11:7,0,6.283);g.fillStyle=`rgb(${col})`;g.fill();g.fillStyle="#1d1a16";g.font="12px Georgia,serif";g.fillText(r.q+"  "+r.comb.toFixed(2),p[0]-22,p[1]+(s=="b"?-14:22))});
+  const e=pts[pts.length-1][0];g.fillStyle="#1d1a16";g.font="bold 14px Georgia,serif";g.fillText(lab,e[0]+16,e[1]+4)}
+ g.fillStyle="#1d1a16";g.font="bold 21px Georgia,serif";g.textAlign="center";g.fillText("the combination, one side at a time: both still climbing",W/2,38);g.textAlign="left"});
+orbit("ceil",[.06,.2],(g,W,H,st,t)=>{if(st.auto)st.yaw=.06+Math.sin(t*.0003)*.08;g.clearRect(0,0,W,H);
+ const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ const P=(lq,v,z0)=>{const x2=(lq-2.5)*420,z=z0*80,yy=(v-5.6)*70;const X=x2*cy-z*sy,Z=x2*sy+z*cy,Y=yy*cp-Z*sp,Z2=yy*sp+Z*cp,k=1800/(1800+Z2);return [W/2+X*k,H/2+40-Y*k,Z2]};
+ const pulse=.5+.5*Math.sin(t*.004);
+ const b1=P(1.7,6.15,0),b2=P(3.35,6.15,0),b3=P(3.35,6.40,0),b4=P(1.7,6.40,0);g.fillStyle=`rgba(212,160,23,${.18+.12*pulse})`;g.beginPath();[b1,b2,b3,b4].forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fill();g.fillStyle="#1d1a16";g.font="bold 14px Georgia,serif";g.fillText("current estimate 6.2–6.3",b3[0]-200,b3[1]-8);
+ for(const [v,lab] of [[9,"retired 9"],[5.76,"retired 5.76"]]){const a=P(1.7,v,0),b=P(3.35,v,0);g.strokeStyle="rgba(184,40,30,.7)";g.lineWidth=2;g.setLineDash([8,6]);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();g.setLineDash([]);g.fillStyle="#b8281e";g.font="13px Georgia,serif";g.fillText(lab,b[0]-90,b[1]-6)}
+ const pts=D.cq.map(([q,v])=>[P(Math.log10(q),v,0),q,v]);g.strokeStyle="rgba(29,26,22,.35)";g.lineWidth=2;g.beginPath();pts.forEach(([p],i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();
+ pts.forEach(([p,q,v])=>{const b=D.side[q]=="b";g.beginPath();g.arc(p[0],p[1],q==1597?10:7,0,6.283);g.fillStyle=b?"#3a3c8c":"#b8860b";g.fill();g.fillStyle="#1d1a16";g.font="12px Georgia,serif";g.fillText(q+"  "+v.toFixed(2),p[0]-22,p[1]+20)});
+ g.fillStyle="#1d1a16";g.font="bold 21px Georgia,serif";g.textAlign="center";g.fillText("c/q to q = 1597 (indigo below the golden mean, ochre above) and three ceilings",W/2,38);g.textAlign="left"});
+</script>
+</body></html>
