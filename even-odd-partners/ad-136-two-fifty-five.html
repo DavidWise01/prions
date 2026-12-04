@@ -115,7 +115,7 @@ addEventListener("pointermove",e=>{if(!drag)return;ry=drag[2]+(e.clientX-drag[0]
 const pos={};P.forEach((p,i)=>pos[p.join(",")]=i);const CON=[];
 P.forEach((p,i)=>{if(!HH[i])return;for(let a=0;a<3;a++){const q=p.slice();q[a]=(q[a]+1)%8;const j=pos[q.join(",")];if(j!==undefined&&HH[j]&&Math.abs(i-j)>1){const k=Math.min(i,j)*1000+Math.max(i,j);CON.push([i,j,OLD.has(k),p[a]===7])}}});
 function proj(p){let x=p[0]-3.5,y=p[1]-3.5,z=p[2]-3.5;let c=Math.cos(ry),s=Math.sin(ry);[x,z]=[x*c+z*s,-x*s+z*c];c=Math.cos(rx);s=Math.sin(rx);[y,z]=[y*c-z*s,y*s+z*c];const f=900/(z+17);return[460+x*f*0.6,430-y*f*0.6,z]}
-const STEPS=[["old record",254],["shoved out",241],["slid to a bottom",253],["nudged",255]];
+const STEPS=[["old record",254],["shoved out",249],["slid to a bottom",253],["nudged",255]];
 let t=0;function frame(){t++;if(!drag)ry+=0.004;g.clearRect(0,0,W,Hh);const Q=P.map(proj);
  g.lineWidth=1.5;g.strokeStyle="rgba(29,26,22,.16)";g.beginPath();for(let i=1;i<300;i++){const d=Math.abs(P[i][0]-P[i-1][0])+Math.abs(P[i][1]-P[i-1][1])+Math.abs(P[i][2]-P[i-1][2]);if(d===1){g.moveTo(Q[i-1][0],Q[i-1][1]);g.lineTo(Q[i][0],Q[i][1])}}g.stroke();
  const pulse=0.5+0.5*Math.sin(t*0.07);
