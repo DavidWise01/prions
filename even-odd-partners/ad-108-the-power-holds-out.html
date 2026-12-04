@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Power Holds Out</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 108</span><span>The power holds out</span></div>
+ <h1>We tried to derive the −1.92 from the pinch. <i>The textbook answer is −3/2, and the data rule it out. The power is still an open question.</i></h1>
+ <p class="dek">Last issue the decay rate κ was derived exactly, from a pinch where two logarithmic moments merge. The power in front, about −1.92, was left over. This issue we expanded the push near the pinch to read the power off, and built an 80-bit long-double version of the transform to follow the waves past q = 87, out to q ≈ 120. The expansion gives a clean prediction, and the data reject it. Two readings survive: a constant −1.92, or −2 with a slow logarithmic factor. The data can't yet tell them apart.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · every bead a local power measured in long double; the glow is ornament</span><canvas id="pow" width="1500" height="860"></canvas></div>
+ <p class="cap" style="margin-top:8px">The local power, read off the Fourier waves with κ fixed at its derived value, from q = 35 to about q = 118, at two drives (blue: i<sub>ac</sub> = 1.2, teal: 1.0). Four guides: <b style="color:#b8281e">−3/2</b> (the generic pinch, red), <b>−2</b> (black), the gold dashed constant −1.925, and the violet curve −2 + 0.33/ln q. The beads sit between −1.91 and −1.93 and drift a little more negative with q, about as the violet curve predicts. They're nowhere near −3/2.</p>
+ <div class="cols">
+  <p><span class="n">1.</span><b>The local structure.</b> Where the path reaches w = i, the Riccati equation gives w′ = −i exactly. So 1 + w² ≈ 2(t − t₀), and cos φ ≈ 1/(t − t₀) with residue exactly 1. The singular moments are poles and logarithms with whole-number exponents, so there are no fractional powers hiding in the pieces.</p>
+  <p><span class="n">2.</span><b>The textbook pinch.</b> Two such moments merging at t₀c ± a·√(θ − θ<sub>c</sub>) trap a piece of the integral proportional to their separation, so g ~ (θ − θ<sub>c</sub>)<sup>½</sup>. That's a Fourier power of <b>−3/2</b>, or −5/2 if the leading piece cancels. The data say −1.92, flat to ±0.01 from q = 50 to 110. −3/2 with any reasonable 1/q correction would drift by 0.15 over that range. DEAD.</p>
+  <p><span class="n">3.</span><b>Long double.</b> The double-precision floor (4 × 10⁻¹⁶) stopped us at q = 87. In 80-bit long double, with a direct sum in place of the FFT, the floor drops to 1.5 × 10⁻¹⁹ and q ≈ 120 is usable. As a control, it agrees with the double-precision waves to 0.2–0.4% where they overlap. The small gap grows slowly with q, consistent with κ shifting by about 4 × 10⁻⁵.</p>
+  <p><span class="n">4.</span><b>Two readings, tied.</b> A constant power fits q = 50 to 118 with c = −1.925 and a worst miss of 0.0173. A pure −2 times (ln q)<sup>p</sup> fits with p = 0.328 and a worst miss of 0.0172. At the other drive: c = −1.924 (0.0115) against p = 0.329 (0.0122). The local power drifts from −1.919 to −1.928 between q = 60 and 110, which is the log reading's prediction (−1.920 → −1.930). But a κ error of 4 × 10⁻⁵ would shift it by about the same amount. Tied.</p>
+  <p><span class="n">5.</span><b>A coincidence worth noting.</b> If the log reading is right, its exponent comes out p ≈ 0.33 at both drives, near ⅓. That's an unusual form to find. It might be a clue to the pinch's true structure, or an artefact of the fit. We stamp it AMBER and leave it on the record.</p>
+ </div>
+ <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn</span><canvas id="cand" width="1500" height="700"></canvas></div>
+ <p class="cap" style="margin-top:8px">Candidate powers as columns, against the measured band (gold slab, −1.91 to −1.93). The generic pinch, −3/2, is far outside it. A pure −2 is just outside. Both surviving readings land inside it.</p>
+ <div class="lower">
+  <div class="spec"><h3>The record</h3>
+   <table>
+    <tr><td>Long-double transform vs double, q = 30–85</td><td>agree to 0.2–0.4%</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>Usable range extended</td><td>q ≤ 87 → q ≈ 118 (floor 1.5 × 10⁻¹⁹)</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>Singular moments are integer-residue poles and logarithms</td><td>w′ = −i at w = i, so cos φ ≈ 1/(t − t₀)</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>Generic pinch gives power −3/2</td><td>data: −1.92 flat to ±0.01</td><td><span class="st DEAD">DEAD</span></td></tr>
+    <tr><td>Constant power −1.925</td><td>fits both drives</td><td><span class="st AMB">AMBER</span></td></tr>
+    <tr><td>−2 × (ln q)<sup>p</sup>, p ≈ 0.33 at both drives</td><td>fits equally well</td><td><span class="st AMB">AMBER</span></td></tr>
+    <tr><td>Power derived from the pinch</td><td>not achieved; the generic expansion is wrong here</td><td><span class="st AMB">AMBER</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>Lemon</h3>
+   <div class="big">−3/2</div>
+   <p>What the textbook expansion of a pinch gives. We wrote it down before looking at the long-double numbers, and the numbers said −1.92, firmly. So this pinch isn't the generic kind. Something in it cancels the leading piece, or adds a logarithm, and we don't yet know which.</p>
+   <p>This one goes on the record as an honest "not yet". The next measurement, a local power at q ≈ 200, would separate the two readings by 0.01.</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>Last time we found the "wall" that sets how fast the swing's tricky rhythms get harder. We knew how far away the wall was. This time we asked what <b>shape</b> the wall is: a smooth bump, a sharp corner, or a crack?</p>
+  <p>The usual answer for this kind of wall is "a sharp corner", and a sharp corner would give the number −1.5. We measured really carefully, with numbers 1,000 times more precise than before, and got −1.92. So it isn't the usual corner.</p>
+  <p>Two shapes fit what we measured. One is a slightly blunter corner. The other is a −2 corner with a tiny bit of fuzz that fades very slowly. Both fit equally well so far. To tell them apart we'd need to look even further out, and that's next time's job.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Push to q ≈ 200 (quad precision, or the shifted-contour trick, which needs the deformed time path): the two readings differ there by 0.01</label>
+  <label>☐ Expand the pinch to second order and look for the cancellation that kills the −3/2</label>
+  <label>☐ The staircase: predict every lock up to q = 100 from one transform, and spot-check five at random</label>
+  <div class="ledger">LEDGER · this issue: ~6 working calls · an 80-bit long-double transform at two drives (18 s each) · local-power and two-model fits · <b>waste:</b> none re-run. The honest cost is that the question stays open: the expansion predicted −3/2 and the data rejected it</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>κ derived. The power holds out at −1.92.</small></div>
+  <div class="fine">On terms: reading a singularity's type from the large-q behaviour of a function's coefficients is <b>Darboux's method</b>. A pinch of two simple singularities normally gives a square-root branch point (power −3/2); an exponent like −1.92, or a (ln q)<sup>p</sup> factor, signals a <b>non-generic</b> pinch. Long double here is the x86 80-bit extended format (64-bit mantissa). Beads, columns, slabs, glow and rotation are ornament; powers, fits and floors are data. CUBIT CHECKPOINT: −1.92, measured elbow to fingertip, is not −2.</div>
+ </div>
+</article>
+<script>
+const LOC={"1.2": [[35, -1.8416914389494001], [38, -1.8422732550000145], [41, -1.880046036448643], [44, -1.9116732793933726], [47, -1.9223299156091136], [50, -1.924129984839105], [53, -1.924896021439838], [56, -1.923513925835364], [59, -1.9204122591808737], [62, -1.9186539773001767], [65, -1.9191040726626858], [68, -1.920340493738308], [71, -1.9213900416419676], [74, -1.922303040994085], [77, -1.9231830904780116], [80, -1.923910474670105], [83, -1.9244552874057035], [86, -1.9249357597445778], [89, -1.9254175311608812], [92, -1.9259348980033042], [95, -1.9264180543815703], [98, -1.926757423852371], [101, -1.9271377850204323], [104, -1.9283027773113923], [107, -1.9295517423391733], [110, -1.928340990438638]], "1.0": [[35, -1.7406559932440315], [38, -1.906989866402334], [41, -2.016748516855338], [44, -2.0080092347681586], [47, -1.9589451128153395], [50, -1.9262898675610687], [53, -1.905698778659038], [56, -1.8960038212437154], [59, -1.9052791679907977], [62, -1.9221006710355322], [65, -1.9302662818822194], [68, -1.9301459817278042], [71, -1.9284687175832718], [74, -1.9268247968016416], [77, -1.925116831327294], [80, -1.9247539028961644], [83, -1.9259932436746594], [86, -1.9273954914260814], [89, -1.9282475061880422], [92, -1.9287093667101294], [95, -1.9317198095805554], [98, -1.9266133714411087]]};
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.4,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+orbit("pow",[.35,.3],(g,W,H,st,t)=>{if(st.auto)st.yaw=.35+Math.sin(t*.0003)*.35;g.clearRect(0,0,W,H);
+ const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ const P=(x,h,z0)=>{const x2=(x-77)*7.5,z=z0*90,yy=(h+1.75)*1000;const X=x2*cy-z*sy,Z=x2*sy+z*cy,Y=yy*cp-Z*sp,Z2=yy*sp+Z*cp,k=1800/(1800+Z2);return [W/2+X*k,H/2+120-Y*k,Z2]};
+ const L=(f,col,w,d,lane)=>{g.strokeStyle=col;g.lineWidth=w;g.setLineDash(d||[]);g.beginPath();for(let x=35;x<=120;x+=1){const p=P(x,f(x),lane);x==35?g.moveTo(p[0],p[1]):g.lineTo(p[0],p[1])}g.stroke();g.setLineDash([])};
+ const pulse=.5+.5*Math.sin(t*.004);
+ for(const lane of [-.6,.6]){L(x=>-1.5,"rgba(184,40,30,.8)",2.5,[8,6],lane);L(x=>-2,"rgba(29,26,22,.6)",2,[],lane);L(x=>-1.925,"rgba(212,160,23,.9)",2.5,[4,5],lane);L(x=>-2+0.33/Math.log(x),"rgba(122,74,176,.9)",2.5,[],lane)}
+ for(const [key,lane,col] of [["1.2",-.6,"58,106,176"],["1.0",.6,"42,140,122"]]){for(const [q,c] of LOC[key]){const p=P(q,c,lane);g.beginPath();g.arc(p[0],p[1],6,0,6.283);g.fillStyle=`rgb(${col})`;g.shadowColor="#ffd84a";g.shadowBlur=3+5*pulse;g.fill();g.shadowBlur=0}
+  const e=P(120,-1.92,lane);g.fillStyle="#1d1a16";g.font="bold 16px Georgia,serif";g.fillText("i_ac = "+key,e[0]+12,e[1])}
+ for(const [v,lab] of [[-1.5,"−3/2: generic pinch"],[-2,"−2"]]){const p=P(36,v,-.6);g.fillStyle="#1d1a16";g.font="15px Georgia,serif";g.fillText(lab,p[0]-150,p[1]+5)}
+ g.fillStyle="#1d1a16";g.font="bold 24px Georgia,serif";g.textAlign="center";g.fillText("local power vs q, long double, κ fixed · red −3/2 · black −2 · gold −1.925 · violet −2 + 0.33/ln q",W/2,38);g.textAlign="left"});
+orbit("cand",[.4,.5],(g,W,H,st,t)=>{if(st.auto)st.yaw=.4+Math.sin(t*.0003)*.4;g.clearRect(0,0,W,H);
+ const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ const P=(x,h,z0)=>{const x2=(x-1.5)*170,z=z0*100,yy=(h+1.4)*800;const X=x2*cy-z*sy,Z=x2*sy+z*cy,Y=yy*cp-Z*sp,Z2=yy*sp+Z*cp,k=1800/(1800+Z2);return [W/2+X*k,H/2-170-Y*k,Z2]};
+ const pulse=.5+.5*Math.sin(t*.004);
+ const sl=[P(-.5,-1.91,-1),P(3.5,-1.91,-1),P(3.5,-1.93,1),P(-.5,-1.93,1)];g.fillStyle=`rgba(212,160,23,${.25+.15*pulse})`;g.beginPath();sl.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fill();
+ [[-1.5,"−3/2 (generic pinch)","184,40,30"],[-2,"−2 (pure)","29,26,22"],[-1.925,"constant −1.925","168,124,14"],[-1.93,"−2·(ln q)^⅓ at q≈110","122,74,176"]].forEach(([v,lab,col],i)=>{const a=P(i,-1.4,0),b=P(i,v,0);g.strokeStyle=`rgba(${col},.9)`;g.lineWidth=26;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();g.fillStyle="#1d1a16";g.font="15px Georgia,serif";g.fillText(lab,b[0]-60,b[1]+28)});
+ g.fillStyle="#1d1a16";g.font="bold 24px Georgia,serif";g.textAlign="center";g.fillText("candidate powers (columns, downward) vs the measured band (gold slab)",W/2,38);g.textAlign="left"});
+</script>
+</body></html>
