@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advertisement · Three Tablelands at 255</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 138</span><span>Three tablelands at 255</span></div>
+ <h1>255 isn't a peak. <i>It's three tablelands.</i></h1>
+ <p class="dek">We wandered gently across our new record and counted the folds that score 255: twenty-nine of them, then a thirtieth. They sit on three separate tablelands: the first two flat and crowded, the third found only this issue, with one fold on it so far. And from a valley five points down, one gentle nudge climbed onto the third.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">ornament: 3D, live, drag to turn · positions from shared contacts</span><canvas id="fold" width="1500" height="900"></canvas></div>
+ <p class="cap" style="margin-top:8px">Thirty different folds that each score 255, placed by the contacts they share. Gold: the first tableland. Red: the second. Green: the third, found this issue. Within a tableland, every two folds share at least 95% of their contacts; between tablelands, at most 77%. Right: what one gentle nudge did from four starting depths.</p>
+ <div class="cols">
+  <p><span class="n">1.</span><b>Crowded tablelands.</b> Let a 255 fold wander at low heat and it keeps scoring 255 while it moves: 21 different versions on the first tableland, 5 on the second. Nothing on either went deeper.</p>
+  <p><span class="n">2.</span><b>Why the nudge worked.</b> We gave lower valleys the same treatment that turned 253 into 255. From 250 it reached 251; from 246, 248; from 240, 243. A nudge usually buys one or two points, so it breaks a record only from a valley already within a couple of it.</p>
+  <p><span class="n">3.</span><b>Usually, but not always.</b> We walked the road again from 255: shove it out, let it settle, nudge the best. One valley at 250 climbed straight to 255 on a single try, onto a tableland nobody had found before. Sealed as our third 255.</p>
+  <p><span class="n">4.</span><b>Still no 256.</b> Thirty shoves from the new record and the best place they settled was 250. The bracket is 255 to 301, and every new path we take arrives at the same height.</p>
+ </div>
+ <div class="lower">
+  <div class="spec"><h3>The record</h3>
+   <table>
+    <tr><td>Distinct folds scoring 255</td><td>30 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Separate tablelands</td><td>3 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Nudge from 250 · 246 · 240</td><td>251 · 248 · 243 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Nudge from a different 250</td><td>255, once in 8 <span class="st LIT">LIT</span></td></tr>
+    <tr><td>Anything at 256</td><td>none <span class="st LIT">LIT</span></td></tr>
+    <tr><td>255 is the true best</td><td>unknown, 255–301 <span class="st AMB">AMBER</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>Lemon</h3>
+   <div class="big">0 / 8</div>
+   <p>Tries that took our control valley at 250 past 251. A different 250 made the same climb, five points, once.</p>
+   <p>Same height, different valley, different luck. We report both.</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>When we found our best ball, 255, we thought it was one special shape. It turns out there are lots of shapes that score exactly 255, thirty that we've found, like lots of different ways to stack the same blocks to the same height.</p>
+  <p>Those shapes come in three groups. Inside a group they're nearly twins. Between groups they're quite different, like three flat hilltops with valleys between them.</p>
+  <p>And we learned that a little wiggle usually helps a ball by one or two points, so it only works on balls that are already almost as good as the best. Except once, when a ball jumped five points in one go!</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Patience on all three tablelands at once: does any edge drop to 256?</label>
+  <label>☐ Nudge many more valleys near 250: how often is the five-point jump?</label>
+  <label>☐ What do the three tablelands share that the 254s didn't?</label>
+  <div class="ledger">LEDGER · this issue: ~12 working calls · about 22 minutes of wandering, nudging and shoving · a third 255 refereed and sealed in the house language · waste: one list printed nowhere, recomputed</div>
+ </div>
+ <div class="sig">
+  <div class="mark">THREE TABLELANDS<small>Thirty folds at 255. Not one at 256. Yet.</small></div>
+  <div class="fine">Every 255 confirmed by the search engine, the house language's referee and an independent recount; three sealed in the book. Positions and rotation drawn in your browser: ornament.</div>
+ </div>
+</article>
+<script>
+const G={"p": [[0.216, -0.104, -0.016], [0.176, -0.016, 0.033], [0.146, 0.007, 0.06], [0.176, 0.017, 0.057], [0.232, -0.092, -0.027], [0.215, -0.124, -0.033], [0.189, -0.015, 0.06], [0.189, -0.048, 0.037], [0.203, 0.005, 0.087], [0.191, 0.047, 0.075], [0.232, -0.057, -0.011], [0.217, -0.027, 0.091], [0.189, -0.029, 0.058], [0.202, -0.089, -0.034], [0.203, -0.056, -0.021], [0.184, -0.1, -0.018], [0.171, -0.066, -0.019], [0.191, 0.014, 0.047], [0.204, 0.002, 0.074], [0.188, -0.026, 0.071], [0.158, -0.025, 0.063], [-0.999, 0.005, 0.064], [-0.958, 0.044, -0.133], [-0.996, 0.007, 0.093], [-0.959, 0.046, -0.114], [-1.0, 0.008, 0.084], [0.185, -0.03, -0.012], [0.171, -0.129, -0.278], [0.148, -0.078, -0.273], [0.337, 0.909, -0.065]], "g": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 2]},COL=["#d4a017","#b8281e","#2f6b3f"],NUD=[["253",255],["250",251],["246",248],["240",243]];
+const cv=document.getElementById("fold"),g=cv.getContext("2d"),W=cv.width,Hh=cv.height;
+let ry=0.6,rx=-0.3,drag=null;cv.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY,ry,rx]});addEventListener("pointerup",()=>drag=null);
+addEventListener("pointermove",e=>{if(!drag)return;ry=drag[2]+(e.clientX-drag[0])*0.01;rx=drag[3]+(e.clientY-drag[1])*0.01});
+function proj(p){let x=p[0]*3.6,y=p[1]*3.6,z=p[2]*3.6;let c=Math.cos(ry),s=Math.sin(ry);[x,z]=[x*c+z*s,-x*s+z*c];c=Math.cos(rx);s=Math.sin(rx);[y,z]=[y*c-z*s,y*s+z*c];const f=900/(z+12);return[470+x*f*0.75,420-y*f*0.75,z]}
+let t=0;function frame(){t++;if(!drag)ry+=0.004;g.clearRect(0,0,W,Hh);const Q=G.p.map(proj),pulse=0.5+0.5*Math.sin(t*0.07);
+ [...Q.keys()].sort((a,b)=>Q[b][2]-Q[a][2]).forEach(i=>{const[x,y,z]=Q[i];g.beginPath();g.arc(x,y,9*(12/(z+12)),0,7);g.shadowColor=COL[G.g[i]];g.shadowBlur=6+8*pulse;g.fillStyle=COL[G.g[i]];g.fill();g.shadowBlur=0});
+ const cnt=[0,1,2].map(k=>G.g.filter(x=>x===k).length);g.fillStyle="#1d1a16";g.font="bold 21px Georgia,serif";g.textAlign="center";g.fillText(G.p.length+" folds at 255 · tablelands of "+cnt.join(", "),470,860);
+ const x0=980,y0=640,Y=v=>y0-(v-236)*24;g.textAlign="left";g.font="bold 20px Georgia,serif";g.fillText("ONE NUDGE, FROM FOUR DEPTHS",x0,170);
+ [238,242,246,250,254].forEach(v=>{g.fillStyle="#5b5246";g.font="14px Courier New";g.fillText(v,x0-40,Y(v)+5);g.strokeStyle="rgba(29,26,22,.12)";g.beginPath();g.moveTo(x0,Y(v));g.lineTo(x0+430,Y(v));g.stroke()});
+ const grow=Math.min(1,(t%400)/200);
+ NUD.forEach(([from,to],k)=>{const x=x0+40+k*105,a=+from,b=a+(to-a)*grow;g.strokeStyle=to>=255?"#d4a017":"#5b5246";g.lineWidth=4;g.beginPath();g.moveTo(x,Y(a));g.lineTo(x,Y(b));g.stroke();
+  g.fillStyle="#9a9080";g.beginPath();g.arc(x,Y(a),7,0,7);g.fill();g.fillStyle=to>=255?"#d4a017":"#1d1a16";g.beginPath();g.arc(x,Y(b),7,0,7);g.fill();g.fillStyle="#1d1a16";g.font="15px Georgia,serif";g.fillText(from+" → "+to,x-26,y0+30)});
+ requestAnimationFrame(frame)}requestAnimationFrame(frame);
+</script>
+</body></html>
