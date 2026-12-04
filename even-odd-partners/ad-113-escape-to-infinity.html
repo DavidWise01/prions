@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escape to Infinity</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 113</span><span>Escape to infinity</span></div>
+ <h1>The "pinch" was never a pinch. <i>The singular moment runs off to infinity, and the power's correction turned out to be a logarithm of a logarithm, not (ln q)<sup>⅓</sup>.</i></h1>
+ <p class="dek">We set out to derive last issue's (ln q)<sup>⅓</sup> by checking whether the pinch was a degenerate, cubic meeting. It wasn't any kind of meeting. Near the "pinch", θ(t₀) is flat to a part in ten million, because the singular moment is escaping to t₀ = −i∞ and θ is closing in on its limit doubly exponentially. We pushed the waves to q = 290 at 300 bits. The (ln q)<sup>p</sup> exponent slid steadily, so "exactly ⅓" died, and a log-of-log form fit up to a hundred times better, with parameters that hold still.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · every bead a computed θ(t₀); the glow is ornament</span><canvas id="esc" width="1500" height="820"></canvas></div>
+ <p class="cap" style="margin-top:8px">How far θ(t₀) sits from its limit θ<sub>c</sub> as the singular moment t₀ goes deeper into complex time (depth 1, 2, 3, then the old "pinch" at 3.25). Height is log₁₀ of the gap: 10⁻², 10⁻⁴, 10⁻⁸, 10⁻¹⁴. The exponent roughly doubles with each unit of depth: a doubly exponential approach. The gold post at the far end is θ<sub>c</sub>, reached only at infinity.</p>
+ <div class="cols">
+  <p><span class="n">1.</span><b>A correction to our own hint.</b> We suggested a cubic merge would produce a fractional power of a logarithm. It wouldn't: three singular moments meeting give a fractional <i>power</i>, (θ − θ<sub>c</sub>)<sup>⅓</sup>, so q<sup>−4/3</sup> in the waves, not a log. A (ln q)<sup>p</sup> needs logarithms in the singularity itself.</p>
+  <p><span class="n">2.</span><b>The pinch test.</b> At the "pinch" Newton found, dθ/dt₀ is 7 × 10⁻⁹, but so are the higher derivatives: |θ″| = 1 × 10⁻⁷. That's no quadratic or cubic meeting; it's flat. Walking t₀ deeper in complex time shows why. θ closes in on θ<sub>c</sub> with gaps of 1.1 × 10⁻², 1.6 × 10⁻⁴ and 1.8 × 10⁻⁸ at depths 1, 2 and 3. The singular moment escapes to t₀ = −i∞ (to +i∞ at the other drive), and θ<sub>c</sub> is the value it approaches. So last issue's κ stands, since θ<sub>c</sub> is the right point, but "two logarithms merge" is DEAD.</p>
+  <p><span class="n">3.</span><b>Why logs of logs.</b> Deep in complex time the drive sin t grows like e<sup>|Im t|</sup>, and the escape is doubly exponential. Inverting that, the singular moment depends on θ − θ<sub>c</sub> through a logarithm of a logarithm. A singularity built that way puts slowly varying factors like ln ln q into the waves, rather than clean powers. That's argued, not derived, so it's AMBER.</p>
+  <p><span class="n">4.</span><b>The 300-bit run.</b> 1,024 points at 300 bits took 13 seconds and agreed with the 200-bit run to 4 × 10⁻¹³. A floor of 6 × 10⁻⁴² appeared past q = 340. It was ours: each sample was written out with only 40 digits. So the fits stop at q = 290, where the floor is below 10⁻⁶ of the wave.</p>
+  <p><span class="n">5.</span><b>The verdict across windows (κ fixed, 1/q in every model).</b> (ln q)<sup>p</sup> still beats a constant power 3×, but p slides 0.328 → 0.325 → 0.322 → 0.319 as the window moves out, so it's effective, not exact. ⅓ is DEAD. (ln ln q)<sup>r</sup> fits 5× better than (ln q)<sup>p</sup>, with r = 0.630, 0.628, 0.627. Both together, (ln q)<sup>−0.085</sup>·(ln ln q)<sup>0.79</sup>, fit down to 1.2 × 10⁻⁷, a hundred times better than the (ln q)<sup>⅓</sup> reading, with the same parameters in every window. The form is q<sup>−2</sup>·e<sup>−κq</sup> times a log-of-log factor.</p>
+ </div>
+ <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn</span><canvas id="models" width="1500" height="760"></canvas></div>
+ <p class="cap" style="margin-top:8px">Fit residual for four forms of the correction, in three windows (q from 95, 130 and 170, to 290), on a log scale. <b style="color:#b8281e">Red</b>: constant power. <b style="color:#7a4ab0">Violet</b>: (ln q)<sup>p</sup>. <b style="color:#2a8c7a">Teal</b>: (ln ln q)<sup>r</sup>. <b style="color:#d4a017">Gold</b>: (ln q)<sup>p</sup>·(ln ln q)<sup>r</sup>. Each step down is a better form. The gold sits flat across windows, the only one that does.</p>
+ <div class="lower">
+  <div class="spec"><h3>The record</h3>
+   <table>
+    <tr><td>"A cubic merge gives (ln q)<sup>⅓</sup>" (our hint)</td><td>a cubic merge gives a power, not a log</td><td><span class="st DEAD">DEAD</span></td></tr>
+    <tr><td>The "pinch" is a meeting of two singular moments</td><td>θ flat there (|θ″| ~ 10⁻⁷); one moment escapes to −i∞</td><td><span class="st DEAD">DEAD</span></td></tr>
+    <tr><td>θ(t₀) → θ<sub>c</sub> doubly exponentially as t₀ → −i∞</td><td>gaps 10⁻², 10⁻⁴, 10⁻⁸ at depths 1, 2, 3</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>κ = |Im θ<sub>c</sub>| (Issue 106)</td><td>stands: θ<sub>c</sub> is the right point, reached at infinity</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>300-bit waves to q = 290</td><td>agree with 200-bit to 4 × 10⁻¹³</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>Floor at 6 × 10⁻⁴² past q = 340</td><td>our 40-digit output, not the physics</td><td><span class="st DEAD">DEAD</span></td></tr>
+    <tr><td>p = ⅓ exactly (Issue 111)</td><td>p slides 0.328 → 0.319 across windows</td><td><span class="st DEAD">DEAD</span></td></tr>
+    <tr><td>(ln q)<sup>p</sup>·(ln ln q)<sup>r</sup> correction</td><td>p ≈ −0.085, r ≈ 0.79, stable; rms 1.2 × 10⁻⁷</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>Why logs of logs: the doubly exponential escape</td><td>argued, not derived</td><td><span class="st AMB">AMBER</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>Lemon</h3>
+   <div class="big">10⁻⁷</div>
+   <p>The size of θ″ at the point we've called "the pinch" for three issues. A real meeting of two singular moments has a healthy second derivative there. This one was flat, because the moment wasn't meeting anything. It was leaving for infinity.</p>
+   <p>The κ we derived from it stays: the point was right, just the story was wrong. And the ⅓ we leaned on for two issues turned out to be one stop on a slow slide.</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>We thought the "wall" that sets how fast the ripples shrink was a spot where two holes squeeze together. Today we looked closer and found there's no squeeze. It's one hole sliding off forever into the distance, getting closer and closer to a spot but never quite landing on it.</p>
+  <p>Things that slide off forever leave a special kind of trace: very, very slow changes, the kind you only notice if you measure from far, far away. That's what we found in the ripples. Not "a third of a log" as we guessed, but a "log of a log", which changes so slowly you need a ruler with 90 marks to see it.</p>
+  <p>The good news: we still know exactly where the wall is. We just learned it's a different kind of wall than we thought.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Derive the log-of-log: solve the escape to −i∞ asymptotically (the drive's e<sup>|Im t|</sup> growth) and read off g's singular term</label>
+  <label>☐ Re-run at 300 bits with 90-digit output, out to q ≈ 450, to test the (ln q)<sup>p</sup>·(ln ln q)<sup>r</sup> form far beyond where it was fitted</label>
+  <label>☐ Bank what's solid: the whole staircase to q = 100 from one transform, five random spot-checks</label>
+  <div class="ledger">LEDGER · this issue: ~12 working calls · 300-bit transform (13 s) · escape probe along complex time · fits in six model forms across windows · <b>waste:</b> 5 minutes when importing the pinch script re-ran its whole search (no main guard; now guarded), and the 40-digit output that capped the 300-bit run at q ≈ 300 instead of 450</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>The singular moment escapes to infinity and leaves a logarithm of a logarithm behind.</small></div>
+  <div class="fine">On terms: a value a function approaches only at infinity is an <b>asymptotic value</b>. A singularity of the inverse function there is a <b>transcendental (logarithmic-type) singularity</b>, unlike the algebraic branch point a true pinch gives. Factors like ln ln q are <b>slowly varying</b> corrections to an asymptotic law. Beads, bars, glow and rotation are ornament; gaps, residuals and parameters are data. CUBIT CHECKPOINT: a log of a log, a cubit you only see from very far away.</div>
+ </div>
+</article>
+<script>
+const D={"esc": [[-1.0, 0.0107], [-2.0, 0.000161], [-3.0, 1.81e-08], [-3.25, 7.34e-14]], "rms": {"constant": [4.89e-05, 1.78e-05, 5.11e-06], "(ln q)^p": [1.58e-05, 5.89e-06, 1.72e-06], "(ln ln q)^r": [3.26e-06, 1.24e-06, 3.78e-07], "(ln q)^p\u00b7(ln ln q)^r": [1.42e-07, 1.13e-07, 1.3e-07]}, "params": {"(ln q)^p": [0.3281, 0.3246, 0.3216], "(ln ln q)^r": [0.6297, 0.6283, 0.6271]}};
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.4,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+orbit("esc",[.45,.4],(g,W,H,st,t)=>{if(st.auto)st.yaw=.45+Math.sin(t*.0003)*.4;g.clearRect(0,0,W,H);
+ const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ const P=(x,h,z0)=>{const x2=(x-2.3)*150,z=z0*80,yy=(h+8)*34;const X=x2*cy-z*sy,Z=x2*sy+z*cy,Y=yy*cp-Z*sp,Z2=yy*sp+Z*cp,k=1800/(1800+Z2);return [W/2+X*k,H/2+100-Y*k,Z2]};
+ const pulse=.5+.5*Math.sin(t*.004);const pts=D.esc.map(([d,v])=>P(-d,Math.log10(v),0));
+ g.strokeStyle="rgba(58,106,176,.85)";g.lineWidth=3;g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();
+ D.esc.forEach(([d,v],i)=>{const p=pts[i],b=P(-d,-15,0);g.strokeStyle="rgba(29,26,22,.15)";g.lineWidth=1;g.beginPath();g.moveTo(b[0],b[1]);g.lineTo(p[0],p[1]);g.stroke();g.beginPath();g.arc(p[0],p[1],8,0,6.283);g.fillStyle="#3a6ab0";g.fill();g.fillStyle="#1d1a16";g.font="15px Georgia,serif";g.fillText("depth "+(-d)+": "+v.toExponential(1),p[0]+12,p[1]-6)});
+ const a=P(4.6,-15,0),b=P(4.6,-1,0);g.strokeStyle=`rgba(212,160,23,${.6+.4*pulse})`;g.lineWidth=7;g.shadowColor="#ffd84a";g.shadowBlur=10*pulse;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();g.shadowBlur=0;g.fillStyle="#1d1a16";g.font="bold 16px Georgia,serif";g.fillText("θ_c, reached at t₀ = −i∞",b[0]+10,b[1]);
+ g.fillStyle="#1d1a16";g.font="bold 24px Georgia,serif";g.textAlign="center";g.fillText("log₁₀ |θ(t₀) − θ_c| as the singular moment goes deeper into complex time",W/2,38);g.textAlign="left"});
+orbit("models",[.45,.45],(g,W,H,st,t)=>{if(st.auto)st.yaw=.45+Math.sin(t*.0003)*.4;g.clearRect(0,0,W,H);
+ const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ const P=(x,h,z0)=>{const x2=(x-1)*170,z=(z0-1.5)*90,yy=(h+8)*120;const X=x2*cy-z*sy,Z=x2*sy+z*cy,Y=yy*cp-Z*sp,Z2=yy*sp+Z*cp,k=1800/(1800+Z2);return [W/2+X*k,H/2+230-Y*k,Z2]};
+ const cols={"constant":"184,40,30","(ln q)^p":"122,74,176","(ln ln q)^r":"42,140,122","(ln q)^p·(ln ln q)^r":"212,160,23"};const names=Object.keys(D.rms);
+ const items=[];names.forEach((nm,j)=>D.rms[nm].forEach((v,i)=>items.push([i,j,v,nm])));items.sort((a,b)=>P(b[0],0,b[1])[2]-P(a[0],0,a[1])[2]);
+ for(const [i,j,v,nm] of items){const a=P(i,-8,j),b=P(i,Math.log10(v),j);g.strokeStyle=`rgba(${cols[nm]},.9)`;g.lineWidth=20;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}
+ names.forEach((nm,j)=>{const p=P(2.5,Math.log10(D.rms[nm][2]),j);g.fillStyle="#1d1a16";g.font="15px Georgia,serif";g.fillText(nm,p[0]+16,p[1])});
+ ["q≥95","q≥130","q≥170"].forEach((s,i)=>{const p=P(i,-8,-.6);g.fillStyle="#1d1a16";g.font="14px Georgia,serif";g.fillText(s,p[0]-20,p[1]+18)});
+ g.fillStyle="#1d1a16";g.font="bold 24px Georgia,serif";g.textAlign="center";g.fillText("log₁₀ rms residual of four correction forms, three windows (to q = 290) · lower is better",W/2,38);g.textAlign="left"});
+</script>
+</body></html>
