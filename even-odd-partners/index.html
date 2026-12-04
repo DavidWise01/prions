@@ -27,7 +27,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
 <article class="sheet">
  <div class="adv"><span>Advertisement</span><span>Issue No. 25</span><span>Now on the newsstand</span></div>
  <h1>Every issue. <i>One rack.</i> Free to read.</h1>
- <p class="dek">100 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
+ <p class="dek">101 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
  <div class="hero"><span class="orn">3D, live · ornament</span><canvas id="rack" width="1500" height="520"></canvas></div>
  <p class="cap">The rack: one card per issue, red for the latest. Ornament; the issues themselves are below.</p>
  <div class="list">
@@ -119,6 +119,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
    <a class="it" href="ad-13-meet-the-firm.html"><span class="no">No. 13</span><span class="t">Meet the firm. They picked their own colours. Four of them picked blue.</span><span class="d">Seven specialists and one empty chair. Each chose a colour the only fair way: from a number its own work produced this session. Nobody coordinated. Nobody was asked.</span></a>
    <a class="it" href="ad-12-the-second-opinion.html"><span class="no">No. 12</span><span class="t">We hired a second referee who never went to the same school. Twenty-two cases. Not one disagreement.</span><span class="d">Same rulebook, different method. When one of them is wrong, the other one says so, and we proved it by sabotaging each of them in turn.</span></a>
    <a class="it" href="ad-11-the-conductor.html"><span class="no">No. 11</span><span class="t">He plays no instrument. He decides who plays, and when everybody goes home.</span><span class="d">Meet the Conductor: a brain written by hand in the house language, a pair of hands that do exactly what it says, and a ledger that counts every penny of work.</span></a>
+   <a class="it" href="ad-102-mixed-marriage.html"><span class="no">No. 10</span><span class="t">Every touch is a mixed marriage. The checkerboard insists.</span><span class="d">Make each bead&#x27;s twin its next-door neighbour and the spins must alternate down the chain. Then a fact about checkerboards does the rest: every bead that touches another, touches the opposite kind. We said 508 before we ran it. It came out 508.</span></a>
    <a class="it" href="ad-101-opposites-attract.html"><span class="no">No. 10</span><span class="t">Opposites attract. Partners, it turns out, don&#x27;t have to.</span><span class="d">We gave every bead a spin, up or down, and let only opposites bond. Then we tied each bead to its mirror twin at the far end of the chain, sworn always to answer opposite. The fold didn&#x27;t care, and we told you so before it ran.</span></a>
    <a class="it" href="ad-100-no-fold-no-threshold.html"><span class="no">No. 10</span><span class="t">We went looking for the amplitude where the golden point locks. There isn&#x27;t one. Here&#x27;s what turning up the amplitude does instead.</span><span class="d">Last issue&#x27;s coupon asked us to turn the spoiler up until the golden point locks. That request was ours, and it was wrong twice. An irrational rotation can&#x27;t lock: a lock holds a rational rotation over a stretch of current. And the junction can&#x27;t &quot;turn rough&quot;, because its once-per-wobble map never folds over. So we measured what the amplitude does do. It squeezes the map flatter and flatter, it changes the rate at which the Fibonacci locks shrink, and the high-q locks grow faster than straight-line. We also took the recursion one step deeper, to 21/34.</span></a>
    <a class="it" href="ad-10-still-hiring.html"><span class="no">No. 10</span><span class="t">Four seats filled. Four to go. Two of them we didn&#x27;t know we needed.</span><span class="d">The work itself wrote two of these listings. The forger showed us the books need a copy kept outside. The rest showed us that one hand writing every check is one point of failure.</span></a>
@@ -140,7 +141,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
  <div class="coupon"><h3>Clip and mail</h3>
   <div>New issues are posted here as they're made.</div>
-  <div class="ledger">LEDGER · 100 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
+  <div class="ledger">LEDGER · 101 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
  </div>
  <div class="sig">
   <div class="mark">EVEN, ODD &amp; PARTNERS<small>Folding puzzles shaped like proteins, and proving our answers.</small></div>
@@ -148,7 +149,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
 </article>
 <script>
-const N=100,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
+const N=101,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
 function frame(ts){g.clearRect(0,0,W,H);const a=ts/6000,cards=[];
  for(let i=0;i<N;i++){const t=i/N*2*Math.PI+a,R=520,x=R*Math.cos(t),z=R*Math.sin(t),f=1100/(1100+z),cx=W/2+x*f,cy=H/2-20+z*.28*f,w=70*f,h=96*f;cards.push({z,cx,cy,w,h,i,f})}
  cards.sort((p,q)=>q.z-p.z);
