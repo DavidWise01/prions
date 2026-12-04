@@ -27,7 +27,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
 <article class="sheet">
  <div class="adv"><span>Advertisement</span><span>Issue No. 25</span><span>Now on the newsstand</span></div>
  <h1>Every issue. <i>One rack.</i> Free to read.</h1>
- <p class="dek">131 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
+ <p class="dek">132 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
  <div class="hero"><span class="orn">3D, live · ornament</span><canvas id="rack" width="1500" height="520"></canvas></div>
  <p class="cap">The rack: one card per issue, red for the latest. Ornament; the issues themselves are below.</p>
  <div class="list">
@@ -116,6 +116,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
    <a class="it" href="ad-16-why-not-real.html"><span class="no">No. 16</span><span class="t">Why we don&#x27;t fold real proteins.</span><span class="d">Three real sequences. Three signed folds. None of them is the real shape, and here is exactly why.</span></a>
    <a class="it" href="ad-15-bring-us-your-chain.html"><span class="no">No. 15</span><span class="t">Bring us your chain.</span><span class="d">Until today we folded one necklace. Now we fold any you write down, and when we&#x27;ve done the best that can ever be done, we can prove it.</span></a>
    <a class="it" href="ad-14-even-odd-and-partners.html"><span class="no">No. 14</span><span class="t">Even, Odd &amp; Partners.</span><span class="d">Eight seats. Every one filled. The last one chose red, the colour of sealing wax.</span></a>
+   <a class="it" href="ad-133-two-rulers.html"><span class="no">No. 13</span><span class="t">We measured the valleys two different ways. Both said at least 571.</span><span class="d">Last issue, &quot;how many valleys?&quot; had four answers depending on how you squinted. This issue we fixed the squint. Compare only what&#x27;s new in each landing, or let each landing slide to the bottom of its own valley and compare the bottoms. Either way: no two of our 59 landings share a valley.</span></a>
    <a class="it" href="ad-132-what-is-a-valley.html"><span class="no">No. 13</span><span class="t">How many valleys are there? That depends on what you call a valley.</span><span class="d">We shoved our record 59 times and asked how often two shoves land in the same valley. Call two landings &quot;the same&quot; if they share half their contacts and there are about nine valleys. Ask for four-fifths and there are at least 571. The arithmetic is sound. The definition decides the answer.</span></a>
    <a class="it" href="ad-131-the-ceiling-comes-down.html"><span class="no">No. 13</span><span class="t">We derived the ceiling. It&#x27;s 5.8, not 9. The fit that said 9 had assumed a slower climb than the one that&#x27;s really there.</span><span class="d">The request was to pin the ceiling of c/q near 9 by deriving it from the escape. Deriving it moved it. At an exact resonance the coordinate change has a closed form, so the lock&#x27;s singular point can be followed into normal-form coordinates. There its first-order motion is a pure phase, checked at five locks, and its second-order motion is the ceiling. The second-order shift of the push&#x27;s singular point comes from the escape: s₂ = −5.924 − 0.604i. The one remaining piece settles to 6.00 at q = 610 and 987. Total: C∞ ≈ 5.76. Last issue&#x27;s &quot;about 9&quot; assumed a pure 1/ln q approach. The real approach is faster, so the fit overshot. The partner&#x27;s original &quot;about 5&quot; was nearer.</span></a>
    <a class="it" href="ad-130-the-pass-home.html"><span class="no">No. 13</span><span class="t">We found the pass. It&#x27;s 32 contacts high.</span><span class="d">Every hard shove lands the fold in a valley of its own: 22 shoves, 22 valleys, not one visited twice. Shaking them didn&#x27;t bring a single one home. So we pulled. One walk, tugged toward the record contact by contact, climbed over a ridge and came down into 254 exactly.</span></a>
@@ -171,7 +172,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
  <div class="coupon"><h3>Clip and mail</h3>
   <div>New issues are posted here as they're made.</div>
-  <div class="ledger">LEDGER · 131 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
+  <div class="ledger">LEDGER · 132 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
  </div>
  <div class="sig">
   <div class="mark">EVEN, ODD &amp; PARTNERS<small>Folding puzzles shaped like proteins, and proving our answers.</small></div>
@@ -179,7 +180,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
 </article>
 <script>
-const N=131,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
+const N=132,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
 function frame(ts){g.clearRect(0,0,W,H);const a=ts/6000,cards=[];
  for(let i=0;i<N;i++){const t=i/N*2*Math.PI+a,R=520,x=R*Math.cos(t),z=R*Math.sin(t),f=1100/(1100+z),cx=W/2+x*f,cy=H/2-20+z*.28*f,w=70*f,h=96*f;cards.push({z,cx,cy,w,h,i,f})}
  cards.sort((p,q)=>q.z-p.z);
