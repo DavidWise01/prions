@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two Mirrors</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 202</span><span>Two mirrors</span></div>
+ <h1>Why b and c wouldn't come apart. <i>Two mirrors held them together, and it takes three moves to break both.</i></h1>
+ <p class="dek">Your map puts a and d in one sector and gives b and c a sector each. Three issues running, the flow refused: whatever told b from c told a from d as well. This issue we found out why. A smooth ring carries two mirrors. Its left side copies its right, and turned end over end it copies itself with the twist reversed. Tilt it and one mirror survives; let it melt and the other survives. Only a melted ring, tilted, and cut off its centre breaks both. Then the swirl does split b from c, and a and d stay together. But c then joins a and d, so the flow sorts the quads into two groups, not three.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · data: the steady ring's swirl in each quad at 11 tilts; the glow is ornament</span><canvas id="ring" width="1500" height="780"></canvas></div>
+ <p class="cap" style="margin-top:8px">Swirl in each quad as the ring tilts from 0° to 90°. Gold is a, red b, indigo c, teal d. a and c cross zero together at exactly 45°, and so do b and d: the mirror keeps them in step.</p>
+ <div class="cols">
+  <p><span class="n">1.</span><b>Mirror one: left and right.</b> A round ring looks the same on both sides of its axis, so b is a's mirror image and c is d's. On the melted ring the match is exact: difference 0.0.</p>
+  <p><span class="n">2.</span><b>Mirror two: end over end.</b> Turn the steady ring end over end and it matches itself with its twist reversed, so c is a and b is d. At all 11 tilts the difference is 0.0.</p>
+  <p><span class="n">3.</span><b>Tilting alone doesn't do it.</b> Tilting breaks the first mirror but keeps the second. Past 45° the swirl pairs swap from sides (a–d) to top and bottom (a–b), but b is always tied to d.</p>
+  <p><span class="n">4.</span><b>Melting alone doesn't either.</b> Melting breaks the second mirror (a and c now differ by 0.05) but keeps the first, and the left side still copies the right.</p>
+  <p><span class="n">5.</span><b>All three moves.</b> Take the melted ring, tilt it 45° and slide the cut 0.15 to one side. Swirl signs: a +, b −, c +, d +. a and d stay together and b and c come apart. But c lands with a and d.</p>
+  <p><span class="n">6.</span><b>The alarm, rung early.</b> Two rings of different sizes give a lopsided start. The rigged energy scheme is off by 1.4e-4 at the first instant, while the honest one balances to 4e-16. No waiting for the flow to lose its balance.</p>
+ </div>
+ <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn · data</span><canvas id="arrows" width="1500" height="640"></canvas></div>
+ <p class="cap" style="margin-top:8px">The four quad arrows of the melted ring, tilted 45° and cut 0.15 off-centre. Gold leans toward you (+ swirl), indigo away (−). Three gold, one indigo: b stands alone.</p>
+ <div class="lower">
+  <div class="spec"><h3>The record</h3><table>
+   <tr><td>End-over-end mirror, steady ring</td><td>0.0 at 11 tilts</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Left-right mirror, melted ring</td><td>0.0</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Melt breaks end over end</td><td>0.051</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Quarter-turn check</td><td>3.9e-15</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Unrotated velocities (known-bad)</td><td>0.54</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>b split from c, a with d</td><td>tilt 45°, cut +0.15</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Three sectors from swirl alone</td><td>c joins a and d</td><td><span class="st AMBER">AMBER</span></td></tr>
+   <tr><td>Rigged scheme, two-ring start</td><td>1.4e-4 vs 4e-16</td><td><span class="st LIT">LIT</span></td></tr>
+  </table></div>
+  <div class="lemon"><h3>Lemon</h3><div class="big">3≠2</div>
+   <p>Your map has three sectors; the swirl only ever gives two signs. Whatever puts c in a sector of its own isn't swirl. It would need a second quantity we haven't found yet.</p>
+   <p>Our tilt is only a tilt of the picture. A ring that is really tilted and moving through a fluid would need a full 3D solver, which we don't have.</p></div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>Hold a donut up to a mirror. The left half looks exactly like the right half. That's why, whatever we did, the two left-hand pieces (b and c) always copied the two right-hand pieces (a and d).</p>
+  <p>The spinning smoke ring has a second trick too: flip it upside down and it looks the same, just spinning the other way. So the top-left piece always copied the bottom-right one.</p>
+  <p>To stop the pieces copying each other we had to do three things at once: let the ring melt a bit so it's lopsided, tip it over, and cut it a little off-centre. Then b finally looked different from c. But c ended up looking like a and d, so we got two teams, not three.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Find the second quantity that could give c a sector of its own (pressure? spin around the cut? which way the flow crosses the cut?)</label>
+  <label>☐ Double the tube again and see whether the ring speeds have stopped rising</label>
+  <label>☐ A time step that keeps the energy books exact for a whole run</label>
+  <div class="ledger">LEDGER · this issue: ~14 calls · ~70 programs, ~220M VM steps · <b>waste:</b> one division by zero on the axis at 45°, two syntax fixes (a global named before it was bound; a missing f-string)</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>Two mirrors, three moves, two teams.</small></div>
+  <div class="fine">On terms: the left–right mirror is the <b>reflection symmetry of an axisymmetric flow</b> (with the swirl reversed); the end-over-end mirror is the <b>fore–aft symmetry</b> of Hill's vortex, which with swirl is a symmetry only if the twist is reversed too. Breaking both is <b>symmetry breaking</b>; the quad-average swirl crossing zero is a <b>sign change</b> of a continuous function, so it happens at a definite tilt. Curves and arrows are data; colour and glow are ornament. CUBIT CHECKPOINT: tilt in steps of 10°, cut slid 0.15.</div>
+ </div>
+</article>
+<script>
+const D={"deg": [0, 10, 20, 30, 40, 45, 50, 60, 70, 80, 90], "sw": {"a": [0.3273, 0.2655, 0.1956, 0.1198, 0.0403, 0.0, -0.0403, -0.1198, -0.1956, -0.2655, -0.3273], "b": [-0.3273, -0.3792, -0.4195, -0.4471, -0.4611, -0.4629, -0.4611, -0.4471, -0.4195, -0.3792, -0.3273], "c": [-0.3273, -0.2655, -0.1956, -0.1198, -0.0403, -0.0, 0.0403, 0.1198, 0.1956, 0.2655, 0.3273], "d": [0.3273, 0.3792, 0.4195, 0.4471, 0.4611, 0.4629, 0.4611, 0.4471, 0.4195, 0.3792, 0.3273]}, "q": {"a": [0.6206, 0.0698, 0.5001], "b": [0.6151, -0.3256, 0.6448], "c": [0.5886, 0.1078, 0.6883], "d": [0.1939, 0.2452, 0.141]}};
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.4,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+function proj(st,cx,cy0,k0){const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ return (x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=k0/(k0+Z2);return [cx+X*k,cy0-Y*k,Z2]}}
+const cl={a:"212,160,23",b:"184,40,30",c:"70,80,170",d:"42,140,122"};
+orbit("ring",[.5,.4],(g2,W,H,st,t)=>{if(st.auto)st.yaw=.5+Math.sin(t*.00025)*.45;g2.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+40,1800);const L=900,Hh=360;
+ ["a","b","c","d"].forEach((k,r)=>{const z0=(1.5-r)*120;const pt=(i)=>P(D.deg[i]/90*L-L/2,D.sw[k][i]*Hh,z0);
+  const zl=[P(-L/2,0,z0),P(L/2,0,z0)];g2.strokeStyle="rgba(29,26,22,.25)";g2.lineWidth=1;g2.beginPath();g2.moveTo(zl[0][0],zl[0][1]);g2.lineTo(zl[1][0],zl[1][1]);g2.stroke();
+  g2.strokeStyle=`rgba(${cl[k]},1)`;g2.lineWidth=4;g2.beginPath();D.deg.forEach((d,i)=>{const p=pt(i);i?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1])});g2.stroke();
+  D.deg.forEach((d,i)=>{const p=pt(i);g2.fillStyle=`rgba(${cl[k]},1)`;g2.beginPath();g2.arc(p[0],p[1],5,0,7);g2.fill()});
+  const lb=pt(D.deg.length-1);g2.fillStyle="#1d1a16";g2.font="bold 20px Georgia,serif";g2.fillText(k,lb[0]+12,lb[1]+6)});
+ const m=P(0,-Hh*.55,0),m2=P(0,Hh*.55,0);g2.setLineDash([8,8]);g2.strokeStyle="rgba(29,26,22,.5)";g2.beginPath();g2.moveTo(m[0],m[1]);g2.lineTo(m2[0],m2[1]);g2.stroke();g2.setLineDash([]);
+ const pulse=.5+.5*Math.sin(t*.004);g2.shadowColor="#ffcc55";g2.shadowBlur=10+8*pulse;g2.fillStyle="#fff1c4";const c0=P(0,0,0);g2.beginPath();g2.arc(c0[0],c0[1],7,0,7);g2.fill();g2.shadowBlur=0;
+ g2.fillStyle="#1d1a16";g2.font="bold 20px Georgia,serif";g2.textAlign="center";g2.fillText("swirl in each quad vs tilt, 0° to 90° · dashed line: 45°",W/2,36);g2.textAlign="left"});
+orbit("arrows",[.55,.35],(g2,W,H,st,t)=>{if(st.auto)st.yaw=.55+Math.sin(t*.0003)*.4;g2.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+30,1800);const S=220,L=420;
+ const pos={a:[1,1],b:[-1,1],c:[-1,-1],d:[1,-1]};Object.entries(D.q).forEach(([lab,[ux,uy,uz]])=>{const [px,pz]=pos[lab];const o=[px*S,pz*S,0];const e=[o[0]+ux*L,o[1]+uz*L,o[2]+uy*L];
+  const A=P(...o),B=P(...e);g2.strokeStyle=uy>0?"rgba(212,160,23,.95)":"rgba(70,80,170,.95)";g2.lineWidth=6;g2.beginPath();g2.moveTo(A[0],A[1]);g2.lineTo(B[0],B[1]);g2.stroke();
+  g2.fillStyle=g2.strokeStyle;g2.beginPath();g2.arc(B[0],B[1],9,0,7);g2.fill();g2.fillStyle="#1d1a16";g2.font="bold 18px Georgia,serif";g2.fillText(lab,A[0]-6,A[1]+22)});
+ [[-1,0],[1,0]].forEach(()=>{});const c1=P(0,-S*1.5,0),c2=P(0,S*1.5,0);g2.strokeStyle="rgba(29,26,22,.25)";g2.lineWidth=1;g2.beginPath();g2.moveTo(c1[0],c1[1]);g2.lineTo(c2[0],c2[1]);g2.stroke();
+ g2.fillStyle="#1d1a16";g2.font="bold 20px Georgia,serif";g2.textAlign="center";g2.fillText("melted ring, tilted 45°, cut 0.15 off-centre · gold +swirl, indigo −swirl",W/2,36);g2.textAlign="left"});
+</script>
+</body></html>
