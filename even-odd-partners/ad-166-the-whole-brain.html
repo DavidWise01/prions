@@ -65,20 +65,20 @@ td:last-child{text-align:right;white-space:nowrap}
 <article class="sheet">
  <div class="adv"><span>Advertisement</span><span>Issue No. 166</span><span>The whole brain</span></div>
  <h1>We shook every dial in the brain, and the language put them all back. <i>From 30% to 94%, with a square root it built from scratch.</i></h1>
- <p class="dek">Last issue, I-13 could only retrain the network's last layer. This issue it trains every weight, all 13,015, using Adam. Adam is the optimiser that keeps a running memory of each weight's gradient and divides by a square root. I-13 has no square root, so it builds one: scale into [1, 4) by powers of four, eight Newton steps, scale back. We added noise to every weight matrix in the trained network, which knocked held-out accuracy down to 29.7%. Three hundred I-13 lessons brought it back to 94.3%. Every lesson was replayed bit for bit by an independent pass: parameters, both memories, everything, 39,045 numbers a step.</p>
- <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · towers computed in I-13; the glow is ornament</span><canvas id="race" width="1500" height="760"></canvas></div>
- <p class="cap" style="margin-top:8px">Held-out accuracy by lesson, measured by I-13 inference on 300 fresh sequences. Front row, gold: this issue, Adam on every weight, from 29.7% to 94.3%. Back row, grey: last issue, plain SGD on the output layer of a different damage, from 9.0% to 62.7%. Teal line: confidence on its own lessons.</p>
+ <p class="dek">Last issue, our house language could only retrain the network's last layer. This issue it trains every weight, all 13,015, using Adam. Adam is the optimiser that keeps a running memory of each weight's gradient and divides by a square root. our house language has no square root, so it builds one: scale into [1, 4) by powers of four, eight Newton steps, scale back. We added noise to every weight matrix in the trained network, which knocked held-out accuracy down to 29.7%. Three hundred our house language lessons brought it back to 94.3%. Every lesson was replayed bit for bit by an independent pass: parameters, both memories, everything, 39,045 numbers a step.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · towers computed in our house language; the glow is ornament</span><canvas id="race" width="1500" height="760"></canvas></div>
+ <p class="cap" style="margin-top:8px">Held-out accuracy by lesson, measured by our house language inference on 300 fresh sequences. Front row, gold: this issue, Adam on every weight, from 29.7% to 94.3%. Back row, grey: last issue, plain SGD on the output layer of a different damage, from 9.0% to 62.7%. Teal line: confidence on its own lessons.</p>
  <div class="cols">
   <p><span class="n">1.</span><b>A square root from four operations.</b> Multiplying or dividing by 4 is exact in binary, so scaling into [1, 4) and back by 2s loses nothing. Newton's step y ← (y + x/y)/2 from 1.5 converges in five or six; we always take eight, so the cost is fixed and the result reproducible. Tested on 1,000 inputs from 10⁻³⁰⁰ to 10³⁰⁰: 1,000 of 1,000 identical to the mirror. 721 are the correctly rounded root, and the other 279 are one last-place digit off.</p>
   <p><span class="n">2.</span><b>Adam, in the language.</b> Each lesson is four programs:
   <br>– one for the gradient (forward and full backward, as last issue);
   <br>– three for the update, split because the whole update in one program ran past the 8-million-step ceiling.
-  <br>Each weight keeps two memories: a running mean of its gradient and of its squared gradient. The step is the first divided by the square root of the second, with both corrected for their early bias (1 − 0.9<sup>t</sup> and 1 − 0.98<sup>t</sup>, multiplied out in I-13).</p>
+  <br>Each weight keeps two memories: a running mean of its gradient and of its squared gradient. The step is the first divided by the square root of the second, with both corrected for their early bias (1 − 0.9<sup>t</sup> and 1 − 0.98<sup>t</sup>, multiplied out in our house language).</p>
   <p><span class="n">3.</span><b>The repair.</b> Every tensor got Gaussian noise of half its own spread. Then 300 lessons of two sequences each, every weight moving.
   <br>– Held-out accuracy: 29.7 → 60.0 → 75.7 → 82.0 → 84.0 → 90.7 → 94.3%.
   <br>– 1,200 programs and 3.18 billion VM steps, about 13 minutes.</p>
-  <p><span class="n">4.</span><b>Bit for bit, all the way.</b> A pure-Python pass repeated every lesson in the same order: gradient, both memories, the square root, the update. 300 of 300 lessons match I-13 exactly, comparing a hash over all 39,045 numbers in hex plus both confidence values.</p>
-  <p><span class="n">5.</span><b>Honest about the rehearsals.</b> Before spending I-13 time, numpy rehearsed the options.
+  <p><span class="n">4.</span><b>Bit for bit, all the way.</b> A pure-Python pass repeated every lesson in the same order: gradient, both memories, the square root, the update. 300 of 300 lessons match our house language exactly, comparing a hash over all 39,045 numbers in hex plus both confidence values.</p>
+  <p><span class="n">5.</span><b>Honest about the rehearsals.</b> Before spending our house language time, numpy rehearsed the options.
   <br>– Adam on every weight did nothing for last issue's damage, which was noise on the output layer only: 12.6% to 12.6%. Head-only SGD is what fixes that kind.
   <br>– Spread damage is the opposite: Adam on everything repairs it.
   <br>– From scratch is still out of reach, at roughly 40 billion steps.</p>
@@ -88,30 +88,30 @@ td:last-child{text-align:right;white-space:nowrap}
  <div class="lower">
   <div class="spec"><h3>The record</h3>
    <table>
-    <tr><td>I-13 square root vs mirror (1,000 inputs)</td><td>1,000 identical</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>our house language square root vs mirror (1,000 inputs)</td><td>1,000 identical</td><td><span class="st LIT">LIT</span></td></tr>
     <tr><td>vs correctly rounded</td><td>721 exact, rest ±1 ulp</td><td><span class="st LIT">LIT</span></td></tr>
     <tr><td>Adam trajectory vs mirror</td><td>300 / 300 steps, 39,045 numbers each</td><td><span class="st LIT">LIT</span></td></tr>
     <tr><td>Full repair, held-out</td><td>29.7% → 94.3%</td><td><span class="st LIT">LIT</span></td></tr>
     <tr><td>Adam on all weights for head damage</td><td>12.6% → 12.6%</td><td><span class="st DEAD">DEAD</span></td></tr>
-    <tr><td>From scratch in I-13</td><td>~40B steps</td><td><span class="st AMB">AMBER</span></td></tr>
+    <tr><td>From scratch in our house language</td><td>~40B steps</td><td><span class="st AMB">AMBER</span></td></tr>
    </table>
   </div>
   <div class="lemon"><h3>Lemon</h3>
    <div class="big">3</div>
    <p>The update had to be split into three programs, because one Adam pass over all 13,015 weights ran past the 8-million-step ceiling.</p>
-   <p>The square root is the cost: tiny second moments, like 10⁻¹⁰, take seventeen scalings down and seventeen back up around their eight Newton steps. The ceiling is a feature of I-13, a promise that every run halts, so we work inside it.</p>
+   <p>The square root is the cost: tiny second moments, like 10⁻¹⁰, take seventeen scalings down and seventeen back up around their eight Newton steps. The ceiling is a feature of our house language, a promise that every run halts, so we work inside it.</p>
   </div>
  </div>
  <div class="eli"><h3>Explained for the youngest member of the household</h3>
-  <p>Last time we only scrambled the brain's mouth, and I-13 retrained just the mouth. This time we gave every single dial in the brain a shake, all thirteen thousand of them. The brain went from mostly right to mostly wrong: 30 out of 100.</p>
-  <p>Fixing all the dials at once needs a smarter way to nudge, one that remembers how each dial has been moving and takes careful steps. That method needs square roots, and I-13 doesn't have a square-root button. So it makes one: guess, check, improve the guess, eight times.</p>
+  <p>Last time we only scrambled the brain's mouth, and our house language retrained just the mouth. This time we gave every single dial in the brain a shake, all thirteen thousand of them. The brain went from mostly right to mostly wrong: 30 out of 100.</p>
+  <p>Fixing all the dials at once needs a smarter way to nudge, one that remembers how each dial has been moving and takes careful steps. That method needs square roots, and our house language doesn't have a square-root button. So it makes one: guess, check, improve the guess, eight times.</p>
   <p>After 300 lessons the brain got 94 out of 100 right on brand-new questions. Our second calculator checked every one of the 300 lessons, and they matched exactly every time.</p>
  </div>
  <div class="coupon"><h3>Clip and mail for the next issue</h3>
   <label>☐ From scratch, budgeted: Adam at a larger batch spread over many programs; estimate first, run a slice, extrapolate</label>
   <label>☐ The VM change (reuse an array when nothing else holds it): it would cut memory and time for training, but it's a language decision, his call</label>
   <label>☐ Look inside the repaired network: did it return to the same frequencies (6, 2, 5), or find new ones?</label>
-  <div class="ledger">LEDGER · this issue: ~22 calls · 1 numpy rehearsal (6 configurations) · 1 I-13 sqrt test (726k steps) · 1,200 training programs, 3.18B VM steps (~13 min) · 7 held-out evaluations · 1 full mirror replay (300 steps) · <b>waste:</b> one Adam program over the step ceiling (split in three), one sqrt test missing its constants, one sleep the shell refused</div>
+  <div class="ledger">LEDGER · this issue: ~22 calls · 1 numpy rehearsal (6 configurations) · 1 our house language sqrt test (726k steps) · 1,200 training programs, 3.18B VM steps (~13 min) · 7 held-out evaluations · 1 full mirror replay (300 steps) · <b>waste:</b> one Adam program over the step ceiling (split in three), one sqrt test missing its constants, one sleep the shell refused</div>
  </div>
  <div class="sig">
   <div class="mark">EVEN, ODD &amp; PARTNERS<small>Every dial shaken, every dial restored, every step reproducible.</small></div>
@@ -136,7 +136,7 @@ orbit("race",[.3,.25],(g,W,H,st,t)=>{if(st.auto)st.yaw=.3+Math.sin(t*.0003)*.25;
   const p=P(X(s),Y(v)+16,-60);g.fillStyle="#1d1a16";g.font="bold 13px Georgia,serif";g.fillText((v*100).toFixed(1)+"%",p[0]-18,p[1]);const q=P(X(s),-26,-60);g.font="12px Georgia,serif";g.fillText("step "+s,q[0]-20,q[1])});
  g.strokeStyle="rgba(42,140,122,.9)";g.lineWidth=3;g.beginPath();D.curve.forEach((v,i)=>{const p=P(X(i*10+5),Y(v),20);i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])});g.stroke();
  const a=P(X(320),Y(0.94),-60),b=P(X(320),Y(0.63),140);g.fillStyle="#1d1a16";g.font="bold 13px Georgia,serif";g.fillText("Adam, all weights",a[0]+8,a[1]);g.fillText("last issue: SGD, head only",b[0]+8,b[1]);
- g.font="bold 20px Georgia,serif";g.textAlign="center";g.fillText("held-out accuracy by lesson, both trained inside I-13",W/2,38);g.textAlign="left"});
+ g.font="bold 20px Georgia,serif";g.textAlign="center";g.fillText("held-out accuracy by lesson, both trained inside our house language",W/2,38);g.textAlign="left"});
 orbit("root",[.25,.3],(g,W,H,st,t)=>{if(st.auto)st.yaw=.25+Math.sin(t*.0003)*.3;g.clearRect(0,0,W,H);
  const P=proj(st,W/2,H/2+120,1800);const xs=[1.05,1.7,2.6,3.9];const cols=["212,160,23","42,140,122","184,40,30","42,110,160"];
  xs.forEach((x,j)=>{let y=1.5;const pts=[[0,y]];for(let i=1;i<=8;i++){y=(y+x/y)/2;pts.push([i,y])}
