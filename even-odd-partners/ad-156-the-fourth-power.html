@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Fourth Power</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 156</span><span>The fourth power</span></div>
+ <h1>We computed the b⁴ term. The first measurement disagreed, <i>so we checked the ruler, and the ruler was wrong.</i></h1>
+ <p class="dek">The request was c₄, the b⁴ term of the lock law. We got it by computing the exact power series of the map, not by fitting widths at finite b. We re-derived the pushes g₁ to g₅ with Taylor-mode arithmetic, then found the exact lock edges of the order-5 straightened map at fourteen tiny spoiler strengths and read the series off. The answers: c₄ = 16011 at drive 1.0 and 7338 at drive 1.2. The second one contradicted the sheet's banked "≈ 5 × 10⁴", and it contradicted our own first fresh measurement too. Tracing that turned up a one-line bug in the edge finder, carried over from older code: its refinement loop always stopped after one step. Fixed, the measurement lands on the committed forecast to 6 parts in 10⁹.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · points measured, rails computed; the glow is ornament</span><canvas id="rail" width="1500" height="760"></canvas></div>
+ <p class="cap" style="margin-top:8px">The c₄ implied by each measured width, (W/W₁ − 1 − c·b²)/b⁴, against b. Drive 1.2 is in front and 1.0 behind. The rails are the computed c₄. Hollow grey rings are the same 1.2 widths from the buggy edge finder, scattered from −22,000 to +8,400. Solid points are after the fix, sitting on the rail.</p>
+ <div class="cols">
+  <p><span class="n">1.</span><b>Pushes to fifth order, the honest way.</b> Instead of hand-deriving two more variational equations, we integrated the same RK4 (1024 steps, tabulated drive) on truncated power series in b. g₁, g₂ and g₃ come out equal to the old hand-derived pushes to 10⁻⁹⁵. That's the control. g₄ and g₅ come out alongside them. Seven currents per drive take about 20 seconds each.</p>
+  <p><span class="n">2.</span><b>Why order 5.</b> The width is 4b|ĝ<sub>q</sub>|/α′ times a series in b. Its relative b⁴ term needs the map through b⁵. A map cut off at b⁵ is exact through that term and only gets the odd b⁵ term and above wrong. So we found the exact lock edges of the cut-off map at fourteen b between 5 × 10⁻⁵ and 7 × 10⁻⁴, at 288 bits, and fitted the series by QR at degrees 7 to 10. The b² coefficient comes back as 207.6451723 and 148.8994436, equal to the closed form to 10⁻⁹.</p>
+  <p><span class="n">3.</span><b>c₄.</b>
+  <br>– Drive 1.0: 16011.2 ± 0.3. Drive 1.2: 7338.4 ± 0.5.
+  <br>– By map order the cancellation is brutal. At 1.0: 385,270 with the map cut at order 3, 70,663 at order 4, 16,011 at order 5. At 1.2: 524,282, then −191,656, then 7,338.
+  <br>– The centre's b⁴ coefficient comes out of the same fit: −0.4782 and −0.3554. The measured values agree to 0.1%.</p>
+  <p><span class="n">4.</span><b>The bent tooth.</b>
+  <br>– Before measuring at 1.2 we committed the forecast (41541d9). The first measurement missed it by 1.2 × 10⁻⁵ at b = 0.01, and a third point at b = 0.0025 implied c₄ = −22,000.
+  <br>– A rule this house learned the hard way: when the derivation and the ruler disagree, check the ruler. The edge finder's secant loop compared its new point with itself after the swap, so it always stopped after one step.
+  <br>– At 1.0 that left edges about 10⁻⁶ off, which is why last issue still looked clean. At 1.2 it was 10⁻⁵.
+  <br>– Fixed and re-run: the forecast misses by −5.5 × 10⁻⁹ and −6.0 × 10⁻⁹.</p>
+  <p><span class="n">5.</span><b>What died.</b>
+  <br>– The sheet's "c₄ ≈ 5 × 10⁴ at q = 55" is wrong. It came from an old b = 0.01 width that is off by 4.5 × 10⁻⁴. The q = 233 value read off the same way is now suspect.
+  <br>– Last issue's 1.0 numbers move only in the sixth digit: misses 1.001 × 10⁻⁵ and 1.606 × 10⁻⁴.</p>
+ </div>
+ <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn</span><canvas id="stair" width="1500" height="640"></canvas></div>
+ <p class="cap" style="margin-top:8px">c₄ by how far the map is kept: order 3, 4 and 5, per drive (bars to scale, signed). Hundreds of thousands cancel down to 16,011 and 7,338. That cancellation is why reading c₄ off a few finite-b widths was hopeless.</p>
+ <div class="lower">
+  <div class="spec"><h3>The record</h3>
+   <table>
+    <tr><td>Taylor-mode g₁–g₃ vs variational</td><td>equal to 1e-95</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>c from the series vs closed form</td><td>equal to 1e-9</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>c₄(55), drive 1.0 / 1.2</td><td>16011.2 / 7338.4</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>Blind at 1.2, b = 0.005 / 0.01</td><td>−5.5e-9 / −6.0e-9</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>Centre b⁴: −0.4782 / −0.3554</td><td>0.1%</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>c₄ in closed form (θ*-frame)</td><td>not yet</td><td><span class="st AMB">AMBER</span></td></tr>
+    <tr><td>Banked c₄ ≈ 5e4 (q = 55, 1.2)</td><td>it's 7338</td><td><span class="st DEAD">DEAD</span></td></tr>
+    <tr><td>Edge finder, one-step secant</td><td>fixed</td><td><span class="st DEAD">DEAD</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>Lemon</h3>
+   <div class="big">1</div>
+   <p>One line of code. A loop that checked whether its new guess equalled its new guess, which it always does. It had been carried over between two scripts and passed every check it ever faced, because one secant step on a nearly straight line looks converged.</p>
+   <p>Only a computed prediction sharper than the ruler could catch it.</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>Our rule for how wide the sweet spots are has a main part, a small correction and a tiny, tiny correction. This time we worked out the tiny, tiny one with pure arithmetic: about 16,000 for the softer swing and about 7,300 for the regular one.</p>
+  <p>Then we measured, and the measurement said "no." When a careful calculation and a measurement disagree, either one could be wrong. So we checked our measuring tool, and it had a bent tooth. It was stopping after its first guess instead of zeroing in. Once we fixed the tooth, the measurement matched our calculation almost perfectly, to about 6 parts in a billion.</p>
+  <p>And an old number written on our sheet, "50,000," turned out to be a bad measurement from long ago. We crossed it out.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ c₄ in closed form: extend the normal form from third to fifth order using the new g₄, g₅, and match 16011 / 7338</label>
+  <label>☐ Re-check the q = 233 "c₄ ≈ 6e5" with the fixed finder and the series method (seconds for the series; minutes per edge)</label>
+  <label>☐ c₄(q) up the Fibonacci ladder with the series method: does c₄/q⁴ have a ceiling like c/q?</label>
+  <div class="ledger">LEDGER · this issue: ~45 calls · Taylor-mode sampler (14 currents, ~20 s each) · 8 order-K edge sweeps (seconds each) · 7 lock-edge measurements at 256 bits (minutes each; 5 of them were re-runs after the fix) · <b>waste:</b> 3 measurements made with the buggy finder, 1 run that crashed at the precision floor after the fix, 1 overfitted 7-point extraction (c₄ 16114, superseded by least squares at 16011)</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>When the arithmetic and the ruler disagree, check the ruler.</small></div>
+  <div class="fine">On terms: integrating the equations on truncated power series is <b>Taylor-mode</b> (or jet) arithmetic. It's the formal version of "variational equations to any order." Pulling coefficients from exact values at tiny b is <b>numerical analytic continuation by polynomial fitting</b>. It's stable here only because the widths are exact to ~10⁻³⁰. A loop whose stop test is always true is a <b>vacuous termination condition</b>. Rails, bars and turning are ornament; points, rails' heights and bar lengths are data. CUBIT CHECKPOINT: the fourth power, measured in cubits of 10⁻⁹.</div>
+ </div>
+</article>
+<script>
+const D={"c4_10": 16011.3, "c4_12": 7338.5, "fix_10": [[0.005, 16021.0], [0.01, 16063.0]], "fix_12": [[0.0025, 7344.8], [0.005, 7341.4], [0.01, 7349.6]], "bug_12": [[0.0025, -22456.7], [0.005, 8422.4], [0.01, 6156.0]], "K_10": [385270, 70663, 16011], "K_12": [524282, -191656, 7338]};
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.4,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+function proj(st,cx,cy0,k0){const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ return (x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=k0/(k0+Z2);return [cx+X*k,cy0-Y*k]}}
+orbit("rail",[.3,.25],(g,W,H,st,t)=>{if(st.auto)st.yaw=.3+Math.sin(t*.0003)*.25;g.clearRect(0,0,W,H);
+ const P=proj(st,W/2,H/2+40,1800);const X=b=>(b*1e3-6)*80,Y=c=>(c-10000)/40;const pulse=.5+.5*Math.sin(t*.004);
+ [["12",120,"212,160,23"],["10",-120,"42,110,160"]].forEach(([d,z,col])=>{
+  const a=P(X(1.5e-3),Y(D["c4_"+d]),z),b=P(X(11e-3),Y(D["c4_"+d]),z);g.setLineDash([10,7]);g.strokeStyle=`rgba(${col},.85)`;g.lineWidth=2.5;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();g.setLineDash([]);
+  g.fillStyle="#1d1a16";g.font="bold 14px Georgia,serif";g.fillText("drive "+(d=="10"?"1.0":"1.2")+" · computed c₄ = "+D["c4_"+d].toFixed(1),b[0]+8,b[1]+4);
+  D["fix_"+d].forEach(([bb,v])=>{const p=P(X(bb),Y(v),z);g.shadowColor=`rgb(${col})`;g.shadowBlur=6+8*pulse;g.beginPath();g.arc(p[0],p[1],8,0,6.283);g.fillStyle=`rgb(${col})`;g.fill();g.shadowBlur=0});
+  (D["bug_"+d]||[]).forEach(([bb,v])=>{const vv=Math.max(2500,Math.min(24000,v));const p=P(X(bb),Y(vv),z);g.beginPath();g.arc(p[0],p[1],9,0,6.283);g.strokeStyle="rgba(110,110,110,.9)";g.lineWidth=2;g.stroke();
+   g.fillStyle="#555";g.font="12px Georgia,serif";g.fillText("buggy: "+Math.round(v)+(v!=vv?" (off scale)":""),p[0]+12,p[1]+4)})});
+ g.fillStyle="#1d1a16";g.font="bold 20px Georgia,serif";g.textAlign="center";g.fillText("implied c₄ from each measured width vs b; dashed rails = computed from the series",W/2,38);g.textAlign="left";
+ g.font="12px Georgia,serif";[0.0025,0.005,0.01].forEach(bb=>{const p=P(X(bb),Y(-6000),0);g.fillText("b "+bb,p[0]-12,p[1])})});
+orbit("stair",[.45,.3],(g,W,H,st,t)=>{if(st.auto)st.yaw=.45+Math.sin(t*.0003)*.3;g.clearRect(0,0,W,H);
+ const P=proj(st,W/2,H/2+40,1600);const S=1/2600;
+ const box=(x0,y1,z0,col)=>{const w=40,y0=0;const c=[[x0-w,y0,z0-w],[x0+w,y0,z0-w],[x0+w,y0,z0+w],[x0-w,y0,z0+w],[x0-w,y1,z0-w],[x0+w,y1,z0-w],[x0+w,y1,z0+w],[x0-w,y1,z0+w]].map(v=>P(...v));
+  [[0,1,5,4],[1,2,6,5],[3,0,4,7],[4,5,6,7]].forEach((f,i)=>{g.beginPath();f.forEach((j,k)=>k?g.lineTo(c[j][0],c[j][1]):g.moveTo(c[j][0],c[j][1]));g.closePath();g.fillStyle=`rgba(${col},${.5+.12*i})`;g.fill();g.strokeStyle="rgba(29,26,22,.3)";g.stroke()})};
+ [["10",-110,"42,110,160"],["12",110,"212,160,23"]].forEach(([d,z,col])=>{D["K_"+d].forEach((v,i)=>{const x=-200+i*200;box(x,v*S,z,v<0?"184,40,30":col);
+  const p=P(x,v*S+(v<0?-14:14),z);g.fillStyle="#1d1a16";g.font="13px Georgia,serif";g.fillText("K="+(i+3)+": "+Math.round(v),p[0]-40,p[1]+(v<0?14:-4))})});
+ const a=P(-300,0,-110),b=P(300,0,110);g.fillStyle="#1d1a16";g.font="bold 14px Georgia,serif";g.fillText("drive 1.0 (blue)",P(330,0,-110)[0],P(330,0,-110)[1]);g.fillText("drive 1.2 (gold)",P(330,0,110)[0],P(330,0,110)[1]);
+ g.font="bold 20px Georgia,serif";g.textAlign="center";g.fillText("c₄ by order of the map kept: the cancellation staircase",W/2,38);g.textAlign="left"});
+</script>
+</body></html>
