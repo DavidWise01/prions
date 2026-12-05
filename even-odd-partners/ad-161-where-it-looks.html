@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where It Looks</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 161</span><span>Where it looks</span></div>
+ <h1>Now the language pays attention. <i>We watched where it looked: half on the first word, half on the last, and nothing in between.</i></h1>
+ <p class="dek">The second network to run inside I-13 is a step up. It has an attention layer that reads a whole sequence and decides where to look. Its job: six numbers go in, and the answer is the first plus the last on a 23-hour clock. The four in the middle are decoys. It ran on the plain language again, with softmax built from scratch, and 2,000 of 2,000 answers matched a reference pass bit for bit, all six attention weights included. Inside, it ignores the decoys completely and splits its gaze exactly half and half. Then we tried attention surgery. Forcing it to look only at the first word, which sounds like the obvious fix, breaks it.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · bar heights computed in I-13; the glow is ornament</span><canvas id="gaze" width="1500" height="760"></canvas></div>
+ <p class="cap" style="margin-top:8px">Mean attention on each of the six positions over 2,000 sequences. Front row: the trained model, gold, with 0.52 on the first, 0.47 on the last, and 0.0016 on each decoy. Back row: the untrained known-bad, grey, scattered. On the right, the four forced-attention tests: only the 50/50 split works.</p>
+ <div class="cols">
+  <p><span class="n">1.</span><b>Attention, from scratch.</b> The model embeds each token with its position. It asks one question from the last position and weighs every position by softmax. It adds the weighted answer back, then runs a 128-neuron ReLU layer and reads out 23 scores. Softmax needs e<sup>x</sup>, and I-13 has none, so it's built from what's there: halve x until it's small, use a 17-term Horner series, then square back up. Training was in numpy with hand-written backprop, checked against finite differences to 9 × 10⁻⁸.</p>
+  <p><span class="n">2.</span><b>Bit for bit, again.</b> 2,000 fresh sequences ran in 182 I-13 programs, 1.38 billion steps. Prediction, top score and all six attention weights match a pure-Python pass in the same order: 2,000 of 2,000. It is 100% accurate on sequences it never saw; it trained on fresh random data, so there was nothing to memorise. The known-bad, the same model untrained, scores 5.6%.</p>
+  <p><span class="n">3.</span><b>Attention surgery, in I-13.</b> We overrode the attention and ran 500 sequences per setting.
+  <br>– 50% first, 50% last: 100%.
+  <br>– 100% first: 6.2%. 100% last: 4.2%. Spread evenly over all six: 11.8%.
+  <br>The model didn't learn "go fetch the first word." It learned to blend the two, and everything downstream is tuned to that blend.</p>
+  <p><span class="n">4.</span><b>The fold.</b> With the gaze frozen at 50/50, the whole attention model is linear up to the neurons, so it folds exactly into last issue's two-input engine. Run in I-13 on all 529 pairs, it scores 99.62%. The attention layer reduces to a fixed mixing desk.</p>
+  <p><span class="n">5.</span><b>The same hum, fewer notes.</b> I-13's own Fourier pass (matching numpy to 10⁻¹⁵) finds the neurons leaning to one frequency each: median purity 0.63, against 0.25 untrained. The phase rule φ<sub>out</sub> = φ<sub>first</sub> + φ<sub>last</sub> holds to 0.25 rad, against 1.57 untrained. But where the first network spread over 28 frequencies, this one uses four: 5, 8, 10 and 11 carry 89% of the power. Keeping just those four leaves 94.9%; removing each neuron's own frequency leaves 9.3%.</p>
+ </div>
+ <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn</span><canvas id="notes" width="1500" height="640"></canvas></div>
+ <p class="cap" style="margin-top:8px">Share of the folded model's weight power at each frequency of the 23-clock. Four tall columns, 5, 8, 10 and 11, glow; the rest are low. Labels give the accuracy, run in I-13, when only the glowing frequencies are kept.</p>
+ <div class="lower">
+  <div class="spec"><h3>The record</h3>
+   <table>
+    <tr><td>I-13 vs reference, 2,000 sequences</td><td>bit-identical, incl. attention</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>Attention: first / last / each decoy</td><td>0.521 / 0.472 / 0.0016</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>Forced 50/50 · 100% first · 100% last</td><td>100% · 6.2% · 4.2%</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>Folded into the two-input engine</td><td>99.62%</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>Phase rule</td><td>0.25 rad vs 1.57</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>Four frequencies carry it</td><td>89% of power, 94.9% kept</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>"It's a pointer to the first token"</td><td>6.2%</td><td><span class="st DEAD">DEAD</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>Lemon</h3>
+   <div class="big">0.63</div>
+   <p>The neurons here are less pure than last issue's 0.88, and keeping each neuron's own frequency only holds 88.8%, not 99%.</p>
+   <p>This network has no weight decay worth the name and endless fresh data. Nothing pushed it to tidy up, so it didn't. The structure is real but blurrier, and we're reporting the blur.</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>This time the little brain gets a whole row of six numbers and has to add the first one and the last one on a clock. The four in the middle are tricks, there to confuse it.</p>
+  <p>It has a flashlight called attention that it can shine on any of the six. When we watched, it shone half its light on the first number, half on the last, and none on the tricks. Clever!</p>
+  <p>Then we grabbed the flashlight and pointed it only at the first number, which you'd think is the important one. The brain got confused and was almost always wrong. It had learned to look at both at once, half and half, and everything else inside it expects exactly that.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Training inside I-13: the backprop here is ~40 lines of numpy; written in I-13, one batch per run under the 8M ceiling</label>
+  <label>☐ A content-dependent task (e.g. "add the two numbers marked by a flag"), where where-to-look must change with the input</label>
+  <label>☐ Two layers, to see whether a second head learns to read the first head's output</label>
+  <div class="ledger">LEDGER · this issue: ~20 calls · 2 numpy trainings (gradient-checked; 1 known-bad untrained) · 1.38B + 0.34B + 4 × 0.24B I-13 steps for the attention model · 7 folded-engine runs (48M steps each) · 6 I-13 Fourier runs · <b>waste:</b> one sed that needed a second pass; nothing re-run</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>It looks where it should. Make it look anywhere else and it's lost.</small></div>
+  <div class="fine">On terms: the "flashlight" is a single <b>attention head</b>. The question from the last position is the <b>query</b>. Weights that barely move with the input are <b>positional</b> attention, as opposed to content-based. Freezing them and multiplying the layers through is <b>folding</b>, exact here because nothing nonlinear sits between them. Overriding a model's internals to test a story about it is an <b>intervention</b>. An intervention that breaks the model refutes the story. Rows, glow and turning are ornament; heights and labels are data. CUBIT CHECKPOINT: six tokens, two looked at, measured in cubits of attention.</div>
+ </div>
+</article>
+<script>
+const D={"trained": {"acc": 1.0, "att": [0.5213378198203216, 0.00169096809525007, 0.001635127698472108, 0.0016034986224164115, 0.0015508915169544248, 0.47218169424658607], "bitexact": 2000, "n": 2000, "steps": 1378357388}, "untrained": {"acc": 0.056, "att": [0.11869723844746607, 0.26766879653545356, 0.15603975531962705, 0.0947460344037661, 0.29465506897263094, 0.06819310632105606], "bitexact": 500, "n": 500, "steps": 344547106}, "force": [{"force": [0, 0, 0, 0, 0, 1], "acc": 0.042, "bitexact": 500}, {"force": [0.5, 0, 0, 0, 0, 0.5], "acc": 1.0, "bitexact": 500}, {"force": [0.16666666666666666, 0.16666666666666666, 0.16666666666666666, 0.16666666666666666, 0.16666666666666666, 0.16666666666666666], "acc": 0.118, "bitexact": 500}, {"force": [1, 0, 0, 0, 0, 0], "acc": 0.062, "bitexact": 500}], "eng": 0.996219281663516, "eng_untrained": 0.03213610586011342, "eng_only": 0.888468809073724, "eng_minus": 0.09262759924385633, "eng_k3": 0.8809073724007561, "eng_k4": 0.9489603024574669, "eng_k5": 0.9584120982986768, "freq_share": [0.023, 0.039, 0.011, 0.012, 0.134, 0.006, 0.006, 0.186, 0.014, 0.179, 0.392]};
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.4,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+function proj(st,cx,cy0,k0){const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ return (x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=k0/(k0+Z2);return [cx+X*k,cy0-Y*k]}}
+function box(g,P,x0,y1,z0,col,w){const y0=0;const c=[[x0-w,y0,z0-w],[x0+w,y0,z0-w],[x0+w,y0,z0+w],[x0-w,y0,z0+w],[x0-w,y1,z0-w],[x0+w,y1,z0-w],[x0+w,y1,z0+w],[x0-w,y1,z0+w]].map(v=>P(...v));
+ [[0,1,5,4],[1,2,6,5],[3,0,4,7],[4,5,6,7]].forEach((f,i)=>{g.beginPath();f.forEach((j,k)=>k?g.lineTo(c[j][0],c[j][1]):g.moveTo(c[j][0],c[j][1]));g.closePath();g.fillStyle=`rgba(${col},${.5+.12*i})`;g.fill();g.strokeStyle="rgba(29,26,22,.3)";g.stroke()})}
+orbit("gaze",[.35,.3],(g,W,H,st,t)=>{if(st.auto)st.yaw=.35+Math.sin(t*.0003)*.3;g.clearRect(0,0,W,H);
+ const P=proj(st,W/2,H/2+120,1800);const pulse=.5+.5*Math.sin(t*.004);
+ [["untrained",170,"130,130,130"],["trained",-130,"212,160,23"]].forEach(([k,z,col])=>{D[k].att.forEach((a,i)=>{const x=-330+i*100;if(k=="trained"&&a>0.3){g.shadowColor="#ffcc55";g.shadowBlur=8+10*pulse}
+   box(g,P,x,a*480,z,col,30);g.shadowBlur=0;const p=P(x,a*480+14,z);g.fillStyle="#1d1a16";g.font="12px Georgia,serif";g.fillText(a.toFixed(3),p[0]-16,p[1])});
+  const p=P(-420,0,z);g.font="bold 13px Georgia,serif";g.fillText(k,p[0]-40,p[1])});
+ ["first","decoy","decoy","decoy","decoy","last"].forEach((s,i)=>{const p=P(-330+i*100,-30,-140);g.fillStyle="#1d1a16";g.font="12px Georgia,serif";g.fillText(s,p[0]-14,p[1])});
+ D.force.forEach((f,i)=>{const x=330,z=-60+i*70;const lab=f.force[0]==0.5?"50/50":f.force[0]==1?"100% first":f.force[5]==1?"100% last":"uniform";const p=P(x+60,f.acc*300,z);box(g,P,x+60,f.acc*300,z,f.acc>0.9?"42,140,122":"184,40,30",18);g.fillStyle="#1d1a16";g.font="12px Georgia,serif";g.fillText(lab+": "+(f.acc*100).toFixed(1)+"%",p[0]+22,p[1])});
+ g.fillStyle="#1d1a16";g.font="bold 20px Georgia,serif";g.textAlign="center";g.fillText("where it looks (mean attention by position) · right: accuracy when attention is forced",W/2,38);g.textAlign="left"});
+orbit("notes",[.25,.3],(g,W,H,st,t)=>{if(st.auto)st.yaw=.25+Math.sin(t*.0003)*.3;g.clearRect(0,0,W,H);
+ const P=proj(st,W/2,H/2+140,1800);const pulse=.5+.5*Math.sin(t*.004);const key=[5,8,10,11];
+ D.freq_share.forEach((s,i)=>{const f=i+1,x=-500+i*95,k=key.includes(f);if(k){g.shadowColor="#ffcc55";g.shadowBlur=8+10*pulse}box(g,P,x,s*700,0,k?"212,160,23":"130,130,130",28);g.shadowBlur=0;
+  const p=P(x,-26,0);g.fillStyle="#1d1a16";g.font="12px Georgia,serif";g.fillText("f "+f,p[0]-8,p[1]);const q=P(x,s*700+14,0);g.fillText((s*100).toFixed(1)+"%",q[0]-14,q[1])});
+ const lab=[["keep {8,10,11}",D.eng_k3],["keep {5,8,10,11}",D.eng_k4],["keep {2,5,8,10,11}",D.eng_k5],["full fold",D.eng]];
+ lab.forEach(([s,v],i)=>{g.fillStyle="#1d1a16";g.font="bold 14px Georgia,serif";g.fillText(s+": "+(v*100).toFixed(1)+"%",60,90+i*22)});
+ g.fillStyle="#1d1a16";g.font="bold 20px Georgia,serif";g.textAlign="center";g.fillText("share of weight power per frequency (folded model, I-13's Fourier pass)",W/2,38);g.textAlign="left"});
+</script>
+</body></html>
