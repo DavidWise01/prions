@@ -65,21 +65,21 @@ td:last-child{text-align:right;white-space:nowrap}
 <article class="sheet">
  <div class="adv"><span>Advertisement</span><span>Issue No. 170</span><span>Fifty-one</span></div>
  <h1>Anton was handed 128 neurons and asked which could go. <i>It sent home 77, and turned away a rival who cut the wrong ones.</i></h1>
- <p class="dek">Last issue the Sun of Anton chose notes. This issue it chose staff: the 128 hidden neurons of the folded flag network. Every candidate was a smaller network, and it counted only if I-13 inference answered every question exactly. Two proposers lined up candidates, one neuron at a time; Anton decided each step with its own law, unchanged. One proposer reached 51 neurons and stayed perfect everywhere. The other also reached 51, perfect on its training questions and wrong on four it had never seen. Anton refused it.</p>
+ <p class="dek">Last issue the Sun of Anton chose notes. This issue it chose staff: the 128 hidden neurons of the folded flag network. Every candidate was a smaller network, and it counted only if our house language inference answered every question exactly. Two proposers lined up candidates, one neuron at a time; Anton decided each step with its own law, unchanged. One proposer reached 51 neurons and stayed perfect everywhere. The other also reached 51, perfect on its training questions and wrong on four it had never seen. Anton refused it.</p>
  <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · heights and colours are data; the glow is ornament</span><canvas id="staff" width="1500" height="760"></canvas></div>
  <p class="cap" style="margin-top:8px">The 128 neurons, 8 rows × 16. Height is each neuron's contribution (mean |W| × mean activation). Gold: kept by the admitted 51. Grey: sent home. A dark cap marks neurons also in the smallest set found, 43. Column tint is each neuron's dominant frequency.</p>
  <div class="cols">
-  <p><span class="n">1.</span><b>The law, applied to neurons.</b> Payload = neurons kept. Valid = exact in I-13 on every pair of the population.
+  <p><span class="n">1.</span><b>The law, applied to neurons.</b> Payload = neurons kept. Valid = exact in our house language on every pair of the population.
   <br>– Training: the same 264 value pairs as last issue.
   <br>– Held-out: the other 265.
-  <br>128 removals a generation is too many to score them all in I-13 (about 100 billion steps). So a proposer ranks the removals in numpy, I-13 scores them in that order, and sun_of_anton.i13 says yes or no: meet(train, ancestry) for each step, embassy(train, held-out, ancestry) at the end.</p>
+  <br>128 removals a generation is too many to score them all in our house language (about 100 billion steps). So a proposer ranks the removals in numpy, our house language scores them in that order, and sun_of_anton says yes or no: meet(train, ancestry) for each step, embassy(train, held-out, ancestry) at the end.</p>
   <p><span class="n">2.</span><b>MARGIN, admitted.</b> This proposer drops whichever neuron leaves the widest worst-case margin. 128 → 51.
-  <br>– At the stop, I-13 scored all 51 further removals: the best managed 263 of 264, so it's a certified local stop.
+  <br>– At the stop, our house language scored all 51 further removals: the best managed 263 of 264, so it's a certified local stop.
   <br>– Held-out 265 of 265, all 529. FINAL +1.
   <br>– The other 14 position pairs: exact on all 529 each.</p>
   <p><span class="n">3.</span><b>CONTRIB, refused.</b> This proposer drops the smallest contributors first. It also reached 51 and was exact on training, but held-out came back 261 of 265. The held-out trit was −1, so Anton's final verdict was −1, HOLD. That is GA-108 doing its job: the evidence it never chose on vetoed it.</p>
   <p><span class="n">4.</span><b>The known-bad made noise.</b> Removing the 64 largest contributors scored 55 of 264. STEP −1.</p>
-  <p><span class="n">5.</span><b>How far down is the floor?</b> Greedy order matters here. 300 random orders stop anywhere from 43 to 79 neurons, median 60. The best gave 43, a swap search couldn't shrink it, and I-13 confirms it at 529 of 529. So Anton's 51 is eight above the best known, and 43 isn't proven to be the floor.</p>
+  <p><span class="n">5.</span><b>How far down is the floor?</b> Greedy order matters here. 300 random orders stop anywhere from 43 to 79 neurons, median 60. The best gave 43, a swap search couldn't shrink it, and our house language confirms it at 529 of 529. So Anton's 51 is eight above the best known, and 43 isn't proven to be the floor.</p>
   <p><span class="n">6.</span><b>What got pruned.</b> By dominant frequency the staff was {2: 42, 3: 9, 5: 33, 6: 39, 10: 5}. The 51 keep {2: 16, 3: 5, 5: 13, 6: 15, 10: 2}, about 40% of every group, and no group is abandoned. And no neuron at all is mainly frequency 4, though 4 is one of the six notes the network can't do without.</p>
  </div>
  <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn</span><canvas id="ladder" width="1500" height="640"></canvas></div>
@@ -92,7 +92,7 @@ td:last-child{text-align:right;white-space:nowrap}
     <tr><td>CONTRIB overfit refused</td><td>261 / 265, FINAL −1</td><td><span class="st LIT">LIT</span></td></tr>
     <tr><td>Known-bad, 64 largest removed</td><td>55 / 264, STEP −1</td><td><span class="st LIT">LIT</span></td></tr>
     <tr><td>Adverse shift, 14 position pairs</td><td>all 529 / 529</td><td><span class="st LIT">LIT</span></td></tr>
-    <tr><td>43-neuron set, in I-13</td><td>529 / 529</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>43-neuron set, in our house language</td><td>529 / 529</td><td><span class="st LIT">LIT</span></td></tr>
     <tr><td>43 is the floor</td><td>best found, unproven</td><td><span class="st AMBER">AMBER</span></td></tr>
     <tr><td>"Smallest contributors go first"</td><td>fails held-out</td><td><span class="st DEAD">DEAD</span></td></tr>
    </table>
@@ -113,7 +113,7 @@ td:last-child{text-align:right;white-space:nowrap}
   <label>☐ Let Anton swap as well as drop (two out, one in) and see whether it walks itself from 51 down to 43</label>
   <label>☐ The clean head-to-head still owed: plain Adam on the governed run's exact batches, plus its bit-for-bit replay</label>
   <label>☐ A lower bound on the floor: how few neurons can an exact network of this shape possibly need?</label>
-  <div class="ledger">LEDGER · this issue: ~14 calls · 224 I-13 scorings, 3.38B VM steps + 16M for the floor check · numpy: 200 + 300 greedy orders, 1 swap search · <b>waste:</b> none</div>
+  <div class="ledger">LEDGER · this issue: ~14 calls · 224 our house language scorings, 3.38B VM steps + 16M for the floor check · numpy: 200 + 300 greedy orders, 1 swap search · <b>waste:</b> none</div>
  </div>
  <div class="sig">
   <div class="mark">EVEN, ODD &amp; PARTNERS<small>A hundred and twenty-eight in, fifty-one kept, one impostor turned away.</small></div>

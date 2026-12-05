@@ -74,8 +74,8 @@ td:last-child{text-align:right;white-space:nowrap}
   <br>– Brace { } = majority. Every brace in this string holds a single member, so here it changes nothing.
   <br>– Toroid ( ), reading A = WRAP: a sum that loops round mod 3, so 1 + 1 comes back as −1.
   <br>– Toroid ( ), reading B = CONSENSUS: if the members agree, that's the answer; a pass against anything else is P0; otherwise N1.</p>
-  <p><span class="n">2.</span><b>Every pattern, counted in I-13.</b> All 2,048 pass/fail patterns of the eleven gates, through each tree, with the law file unchanged. MEET admits 1, the all-pass pattern. WRAP admits 849, and 848 of them have failures; the smallest is gates 1 and 2 failing together. CONSENSUS admits 1, with zero monotonicity violations. A Python mirror agrees on every count.</p>
-  <p><span class="n">3.</span><b>Real candidates.</b> 61 networks scored through all eleven gates in I-13: 40 random moves from the 51, the 20 best moves at 37, and the known-bad. None passes every gate. MEET holds all 61. WRAP admits 48, the known-bad included (10 of 11 gates failed). CONSENSUS admits none: 13 FLAY, 48 HOLD.</p>
+  <p><span class="n">2.</span><b>Every pattern, counted in our house language.</b> All 2,048 pass/fail patterns of the eleven gates, through each tree, with the law file unchanged. MEET admits 1, the all-pass pattern. WRAP admits 849, and 848 of them have failures; the smallest is gates 1 and 2 failing together. CONSENSUS admits 1, with zero monotonicity violations. A Python mirror agrees on every count.</p>
+  <p><span class="n">3.</span><b>Real candidates.</b> 61 networks scored through all eleven gates in our house language: 40 random moves from the 51, the 20 best moves at 37, and the known-bad. None passes every gate. MEET holds all 61. WRAP admits 48, the known-bad included (10 of 11 gates failed). CONSENSUS admits none: 13 FLAY, 48 HOLD.</p>
   <p><span class="n">4.</span><b>Why WRAP breaks on real data.</b> The gates are ordered hardest first, so failures pile up at gates 1 and 2. The most common real pattern, xx........., is exactly the pair WRAP cancels.</p>
   <p><span class="n">5.</span><b>What CONSENSUS buys.</b> Its FLAY candidates fail 1.6 gates on average; its HOLD candidates fail 5.3. The nest now tells a near miss from a wreck, and it still never lets a failure through.</p>
  </div>
@@ -84,10 +84,10 @@ td:last-child{text-align:right;white-space:nowrap}
  <div class="lower">
   <div class="spec"><h3>The record</h3>
    <table>
-    <tr><td>Enumeration, 2,048 patterns, in I-13</td><td>mirror agrees</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>Enumeration, 2,048 patterns, in our house language</td><td>mirror agrees</td><td><span class="st LIT">LIT</span></td></tr>
     <tr><td>MEET control</td><td>1 admitted, 0 unsafe</td><td><span class="st LIT">LIT</span></td></tr>
     <tr><td>CONSENSUS toroid</td><td>safe, monotone; 13 FLAY on real</td><td><span class="st LIT">LIT</span></td></tr>
-    <tr><td>Real candidates, all gates, in I-13</td><td>61 of 61 fail a gate</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>Real candidates, all gates, in our house language</td><td>61 of 61 fail a gate</td><td><span class="st LIT">LIT</span></td></tr>
     <tr><td>WRAP toroid as a gate rule</td><td>848 unsafe; known-bad admitted</td><td><span class="st DEAD">DEAD</span></td></tr>
     <tr><td>The operators themselves</td><td>our derivation from the shape</td><td><span class="st AMBER">AMBER</span></td></tr>
     <tr><td>Brace changes this verdict</td><td>every brace has one member</td><td><span class="st DEAD">DEAD</span></td></tr>
