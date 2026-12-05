@@ -27,7 +27,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
 <article class="sheet">
  <div class="adv"><span>Advertisement</span><span>Issue No. 25</span><span>Now on the newsstand</span></div>
  <h1>Every issue. <i>One rack.</i> Free to read.</h1>
- <p class="dek">187 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
+ <p class="dek">188 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
  <div class="hero"><span class="orn">3D, live · ornament</span><canvas id="rack" width="1500" height="520"></canvas></div>
  <p class="cap">The rack: one card per issue, red for the latest. Ornament; the issues themselves are below.</p>
  <div class="list">
@@ -111,6 +111,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
    <a class="it" href="ad-21-refit-for-the-donut.html"><span class="no">No. 21</span><span class="t">Same firm. No edges. Three of us retrained.</span><span class="d">The Runner learned to wrap. The Bounder dropped the rule that needed an outside. The pipeline sends every donut fold to the donut referee.</span></a>
    <a class="it" href="ad-20-now-toroidal.html"><span class="no">No. 20</span><span class="t">Our grid has no edges now. One of our ceilings fell through.</span><span class="d">Walk off one side and you come back on the other. Three bands, three circles, one donut. We tested what still holds.</span></a>
    <a class="it" href="ad-19-the-spectral-wheel.html"><span class="no">No. 19</span><span class="t">Every bond has a colour now. Most of them you can&#x27;t see.</span><span class="d">A 360-degree wheel in three bands: visible, infrared, ultraviolet. Six directions on the grid, six slices of the wheel. Square them and you&#x27;re back to three.</span></a>
+   <a class="it" href="ad-189-shadows.html"><span class="no">No. 189</span><span class="t">Five hundred and twelve. Twice, and for two different reasons.</span><span class="d">A reader asked us to add in the shadows, and said it should come to 512. It does. The box has 512 cells: 300 balls and 212 empty ones, the shadows the balls leave behind. And every hug casts a shadow on its partner: 256 hugs, 512 ends. We counted every cell and every edge of the box to be sure.</span></a>
    <a class="it" href="ad-188-all-roads-home.html"><span class="no">No. 188</span><span class="t">Melt it to 248. Polish it. It comes back to itself, contact for contact.</span><span class="d">Forty-nine different folds share our record&#x27;s 256. This issue we asked whether they leave their missing hugs in different places, let only the record&#x27;s surface move, and melted it harder than ever before polishing. Every road led home.</span></a>
    <a class="it" href="ad-187-the-vacuum-notices.html"><span class="no">No. 187</span><span class="t">Turn the junction superconducting and the vacuum notices. It grips nine kelvin harder: four tenths of the junction&#x27;s own coupling.</span><span class="d">Last issue we put a ceiling on how much superconductivity could change the vacuum energy across a junction&#x27;s gap: thirteen hundred times the junction&#x27;s coupling. This issue we computed the real change. Aluminium goes superconducting, its electrons pair up, and the metal becomes a better mirror at the lowest frequencies. Written out in our house language, superconductor against ordinary metal, elliptic integrals and all, the vacuum binding across one nanometre grows by 9.2 K over a square micron. That&#x27;s 0.39 of the junction&#x27;s coupling energy. Of the whole ceiling, the vacuum uses three parts in ten thousand.</span></a>
    <a class="it" href="ad-186-twenty-eight-million.html"><span class="no">No. 186</span><span class="t">We put the Josephson junction in the glass house. Empty space holds its two halves together twenty-eight million times harder than the junction&#x27;s own coupling, and it leaves the junction&#x27;s rhythm alone.</span><span class="d">A Josephson junction is two pieces of aluminium separated by a nanometre of oxide: a plate pair, exactly like last issue&#x27;s. So we computed the Casimir energy across that gap in our house language and set it beside the junction&#x27;s coupling energy. The vacuum&#x27;s grip is enormous, 6.7e8 kelvin&#x27;s worth over a square micron against the junction&#x27;s 24 K. But it depends only on the gap, not on the junction&#x27;s phase, so it never enters the lock law. Of that grip, the part superconductivity could possibly touch is still about 1,300 times the coupling.</span></a>
@@ -227,7 +228,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
  <div class="coupon"><h3>Clip and mail</h3>
   <div>New issues are posted here as they're made.</div>
-  <div class="ledger">LEDGER · 187 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
+  <div class="ledger">LEDGER · 188 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
  </div>
  <div class="sig">
   <div class="mark">EVEN, ODD &amp; PARTNERS<small>Folding puzzles shaped like proteins, and proving our answers.</small></div>
@@ -235,7 +236,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
 </article>
 <script>
-const N=187,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
+const N=188,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
 function frame(ts){g.clearRect(0,0,W,H);const a=ts/6000,cards=[];
  for(let i=0;i<N;i++){const t=i/N*2*Math.PI+a,R=520,x=R*Math.cos(t),z=R*Math.sin(t),f=1100/(1100+z),cx=W/2+x*f,cy=H/2-20+z*.28*f,w=70*f,h=96*f;cards.push({z,cx,cy,w,h,i,f})}
  cards.sort((p,q)=>q.z-p.z);
