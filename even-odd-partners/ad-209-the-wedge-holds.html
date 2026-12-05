@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Wedge Holds</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 209</span><span>The wedge holds</span></div>
+ <h1>Fourth call, fresh ground, 95%. <i>The wedge is a law of this ring.</i></h1>
+ <p class="dek">Four issues ago your three sectors turned up in the ring's pressure, inside a window we'd found by looking. Since then we've called that window in advance three times, losing some calls and learning from each loss. This time we redrew it from every cell measured so far, committed the rule before running anything, and kept the same bar: 90% makes it a law, under 80% kills it. Then our house language read 256 tilts and cuts that nobody had touched. The rule called 243 of them correctly.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · data: 256 fresh cells, tilt 38.75°→76.25° by slide −0.38→+0.01; the glow is ornament</span><canvas id="ring" width="1500" height="780"></canvas></div>
+ <p class="cap" style="margin-top:8px">Every cell of the fourth call. Teal and grey are right. The amber and red misses sit along the edges, each about a quarter of a step off.</p>
+ <div class="cols">
+  <p><span class="n">1.</span><b>The rule.</b> The map holds from 40° of tilt up. The left edge slopes out with tilt until it stops at −0.325, and the right edge bends right at steep tilts. Every number in it came from earlier scans.</p>
+  <p><span class="n">2.</span><b>One correction to the brief.</b> The brief put the left edge at −0.34, but that's where it sits in the wide tube. In this ring's own tube it's at −0.325, and it's only straight above about 52°. We called it the way the data said.</p>
+  <p><span class="n">3.</span><b>The score.</b> 243 of 256, or 94.9%, on ground never measured before. That's over the line we drew before the second call and haven't moved since.</p>
+  <p><span class="n">4.</span><b>Right edge.</b> Eight misses: the edge sits a quarter step further right than we drew it.</p>
+  <p><span class="n">5.</span><b>Bottom and left.</b> Two misses at 38.75°, where the map still holds a little below 40°. Three on the sloped left edge, which runs slightly inside our line.</p>
+  <p><span class="n">6.</span><b>Close calls.</b> Most misses have margins under 0.03. They're edge-placement errors, not the wrong shape.</p>
+ </div>
+ <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn · data</span><canvas id="arrows" width="1500" height="640"></canvas></div>
+ <p class="cap" style="margin-top:8px">The scoreboard. The bars were set before the second call; the first call had no bar and is shown against them only for comparison. The wall test was a yes/no question, so it isn't on this board.</p>
+ <div class="lower">
+  <div class="spec"><h3>The record</h3><table>
+   <tr><td>Rule committed first</td><td>1f085ad</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Fresh cells</td><td>256, none seen before</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Score vs 90% bar</td><td>94.9%</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>The wedge, law of this ring</td><td>by the advance mark</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Edges to the quarter step</td><td>13 misses</td><td><span class="st AMBER">AMBER</span></td></tr>
+   <tr><td>Law of other rings</td><td>untested</td><td><span class="st AMBER">AMBER</span></td></tr>
+  </table></div>
+  <div class="lemon"><h3>Lemon</h3><div class="big">this ring</div>
+   <p>It's a law of one ring: this melted swirling ring, in this tube, at this moment. Whether other rings keep the same wedge is a separate question.</p>
+   <p>It took four calls to get here, and each one learned from the misses before it. The fourth was made on ground the first three never touched.</p></div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>We've been hunting for the patch of sand where your treasure map comes true. Each time, we drew where we thought the patch was before digging, then dug to check.</p>
+  <p>The first times we got the edges a bit wrong and fixed them. This time we dug 256 brand-new holes and our drawing was right for 243 of them. That's more than 9 out of every 10, which is what we'd promised from the start would count as "we really know where it is".</p>
+  <p>The few we got wrong were right at the edge of the patch, a tiny bit off. The patch itself is exactly where we said.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ The low-tilt region (0° to 30°), called in advance like this one</label>
+  <label>☐ The same wedge on the wide-tube ring: is it a law of rings, or of this one?</label>
+  <label>☐ Why pressure? What sets the edges of the wedge physically?</label>
+  <div class="ledger">LEDGER · this issue: ~5 calls · ~1,030 programs, ~864M VM steps · <b>waste:</b> none</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>Called four times. The fourth cleared the bar.</small></div>
+  <div class="fine">On terms: a rule fitted on earlier data and scored on new data is <b>out-of-sample validation</b>; holding the pass mark fixed across attempts guards against <b>moving the goalposts</b>. Several attempts at one bar still invite a <b>multiple-comparisons</b> caution, which is why each call used new ground. The cells near an edge are where the classifier's <b>decision boundary</b> sits; a quarter-step offset there is a <b>calibration</b> error, not a shape error. Tiles and bars are data; colour and glow are ornament. CUBIT CHECKPOINT: 16 tilts × 16 slides.</div>
+ </div>
+</article>
+<script>
+const D={"W": [[38.75, -0.38125, 0, 0], [38.75, -0.35625, 0, 0], [38.75, -0.33125, 0, 0], [38.75, -0.30625, 0, 0], [38.75, -0.28125, 0, 0], [38.75, -0.25625, 0, 0], [38.75, -0.23125, 0, 0], [38.75, -0.20625, 0, 0], [38.75, -0.18125, 0, 0], [38.75, -0.15625, 0, 0], [38.75, -0.13125, 1, 0], [38.75, -0.10625, 1, 0], [38.75, -0.08125, 0, 0], [38.75, -0.05625, 0, 0], [38.75, -0.03125, 0, 0], [38.75, -0.00625, 0, 0], [41.25, -0.38125, 0, 0], [41.25, -0.35625, 0, 0], [41.25, -0.33125, 0, 0], [41.25, -0.30625, 0, 0], [41.25, -0.28125, 0, 0], [41.25, -0.25625, 0, 0], [41.25, -0.23125, 0, 0], [41.25, -0.20625, 0, 0], [41.25, -0.18125, 0, 0], [41.25, -0.15625, 1, 1], [41.25, -0.13125, 1, 1], [41.25, -0.10625, 1, 1], [41.25, -0.08125, 0, 0], [41.25, -0.05625, 0, 0], [41.25, -0.03125, 0, 0], [41.25, -0.00625, 0, 0], [43.75, -0.38125, 0, 0], [43.75, -0.35625, 0, 0], [43.75, -0.33125, 0, 0], [43.75, -0.30625, 0, 0], [43.75, -0.28125, 0, 0], [43.75, -0.25625, 0, 0], [43.75, -0.23125, 0, 0], [43.75, -0.20625, 0, 0], [43.75, -0.18125, 1, 1], [43.75, -0.15625, 1, 1], [43.75, -0.13125, 1, 1], [43.75, -0.10625, 1, 1], [43.75, -0.08125, 0, 0], [43.75, -0.05625, 0, 0], [43.75, -0.03125, 0, 0], [43.75, -0.00625, 0, 0], [46.25, -0.38125, 0, 0], [46.25, -0.35625, 0, 0], [46.25, -0.33125, 0, 0], [46.25, -0.30625, 0, 0], [46.25, -0.28125, 0, 0], [46.25, -0.25625, 0, 0], [46.25, -0.23125, 0, 1], [46.25, -0.20625, 1, 1], [46.25, -0.18125, 1, 1], [46.25, -0.15625, 1, 1], [46.25, -0.13125, 1, 1], [46.25, -0.10625, 1, 1], [46.25, -0.08125, 1, 0], [46.25, -0.05625, 0, 0], [46.25, -0.03125, 0, 0], [46.25, -0.00625, 0, 0], [48.75, -0.38125, 0, 0], [48.75, -0.35625, 0, 0], [48.75, -0.33125, 0, 0], [48.75, -0.30625, 0, 0], [48.75, -0.28125, 0, 0], [48.75, -0.25625, 0, 1], [48.75, -0.23125, 1, 1], [48.75, -0.20625, 1, 1], [48.75, -0.18125, 1, 1], [48.75, -0.15625, 1, 1], [48.75, -0.13125, 1, 1], [48.75, -0.10625, 1, 1], [48.75, -0.08125, 1, 0], [48.75, -0.05625, 0, 0], [48.75, -0.03125, 0, 0], [48.75, -0.00625, 0, 0], [51.25, -0.38125, 0, 0], [51.25, -0.35625, 0, 0], [51.25, -0.33125, 0, 0], [51.25, -0.30625, 0, 1], [51.25, -0.28125, 1, 1], [51.25, -0.25625, 1, 1], [51.25, -0.23125, 1, 1], [51.25, -0.20625, 1, 1], [51.25, -0.18125, 1, 1], [51.25, -0.15625, 1, 1], [51.25, -0.13125, 1, 1], [51.25, -0.10625, 1, 1], [51.25, -0.08125, 1, 0], [51.25, -0.05625, 0, 0], [51.25, -0.03125, 0, 0], [51.25, -0.00625, 0, 0], [53.75, -0.38125, 0, 0], [53.75, -0.35625, 0, 0], [53.75, -0.33125, 0, 0], [53.75, -0.30625, 1, 1], [53.75, -0.28125, 1, 1], [53.75, -0.25625, 1, 1], [53.75, -0.23125, 1, 1], [53.75, -0.20625, 1, 1], [53.75, -0.18125, 1, 1], [53.75, -0.15625, 1, 1], [53.75, -0.13125, 1, 1], [53.75, -0.10625, 1, 1], [53.75, -0.08125, 1, 0], [53.75, -0.05625, 0, 0], [53.75, -0.03125, 0, 0], [53.75, -0.00625, 0, 0], [56.25, -0.38125, 0, 0], [56.25, -0.35625, 0, 0], [56.25, -0.33125, 0, 0], [56.25, -0.30625, 1, 1], [56.25, -0.28125, 1, 1], [56.25, -0.25625, 1, 1], [56.25, -0.23125, 1, 1], [56.25, -0.20625, 1, 1], [56.25, -0.18125, 1, 1], [56.25, -0.15625, 1, 1], [56.25, -0.13125, 1, 1], [56.25, -0.10625, 1, 1], [56.25, -0.08125, 1, 0], [56.25, -0.05625, 0, 0], [56.25, -0.03125, 0, 0], [56.25, -0.00625, 0, 0], [58.75, -0.38125, 0, 0], [58.75, -0.35625, 0, 0], [58.75, -0.33125, 0, 0], [58.75, -0.30625, 1, 1], [58.75, -0.28125, 1, 1], [58.75, -0.25625, 1, 1], [58.75, -0.23125, 1, 1], [58.75, -0.20625, 1, 1], [58.75, -0.18125, 1, 1], [58.75, -0.15625, 1, 1], [58.75, -0.13125, 1, 1], [58.75, -0.10625, 1, 1], [58.75, -0.08125, 1, 1], [58.75, -0.05625, 0, 0], [58.75, -0.03125, 0, 0], [58.75, -0.00625, 0, 0], [61.25, -0.38125, 0, 0], [61.25, -0.35625, 0, 0], [61.25, -0.33125, 0, 0], [61.25, -0.30625, 1, 1], [61.25, -0.28125, 1, 1], [61.25, -0.25625, 1, 1], [61.25, -0.23125, 1, 1], [61.25, -0.20625, 1, 1], [61.25, -0.18125, 1, 1], [61.25, -0.15625, 1, 1], [61.25, -0.13125, 1, 1], [61.25, -0.10625, 1, 1], [61.25, -0.08125, 1, 1], [61.25, -0.05625, 0, 0], [61.25, -0.03125, 0, 0], [61.25, -0.00625, 0, 0], [63.75, -0.38125, 0, 0], [63.75, -0.35625, 0, 0], [63.75, -0.33125, 0, 0], [63.75, -0.30625, 1, 1], [63.75, -0.28125, 1, 1], [63.75, -0.25625, 1, 1], [63.75, -0.23125, 1, 1], [63.75, -0.20625, 1, 1], [63.75, -0.18125, 1, 1], [63.75, -0.15625, 1, 1], [63.75, -0.13125, 1, 1], [63.75, -0.10625, 1, 1], [63.75, -0.08125, 1, 1], [63.75, -0.05625, 1, 0], [63.75, -0.03125, 0, 0], [63.75, -0.00625, 0, 0], [66.25, -0.38125, 0, 0], [66.25, -0.35625, 0, 0], [66.25, -0.33125, 0, 0], [66.25, -0.30625, 1, 1], [66.25, -0.28125, 1, 1], [66.25, -0.25625, 1, 1], [66.25, -0.23125, 1, 1], [66.25, -0.20625, 1, 1], [66.25, -0.18125, 1, 1], [66.25, -0.15625, 1, 1], [66.25, -0.13125, 1, 1], [66.25, -0.10625, 1, 1], [66.25, -0.08125, 1, 1], [66.25, -0.05625, 1, 0], [66.25, -0.03125, 0, 0], [66.25, -0.00625, 0, 0], [68.75, -0.38125, 0, 0], [68.75, -0.35625, 0, 0], [68.75, -0.33125, 0, 0], [68.75, -0.30625, 1, 1], [68.75, -0.28125, 1, 1], [68.75, -0.25625, 1, 1], [68.75, -0.23125, 1, 1], [68.75, -0.20625, 1, 1], [68.75, -0.18125, 1, 1], [68.75, -0.15625, 1, 1], [68.75, -0.13125, 1, 1], [68.75, -0.10625, 1, 1], [68.75, -0.08125, 1, 1], [68.75, -0.05625, 1, 1], [68.75, -0.03125, 0, 0], [68.75, -0.00625, 0, 0], [71.25, -0.38125, 0, 0], [71.25, -0.35625, 0, 0], [71.25, -0.33125, 0, 0], [71.25, -0.30625, 1, 1], [71.25, -0.28125, 1, 1], [71.25, -0.25625, 1, 1], [71.25, -0.23125, 1, 1], [71.25, -0.20625, 1, 1], [71.25, -0.18125, 1, 1], [71.25, -0.15625, 1, 1], [71.25, -0.13125, 1, 1], [71.25, -0.10625, 1, 1], [71.25, -0.08125, 1, 1], [71.25, -0.05625, 1, 1], [71.25, -0.03125, 1, 0], [71.25, -0.00625, 0, 0], [73.75, -0.38125, 0, 0], [73.75, -0.35625, 0, 0], [73.75, -0.33125, 0, 0], [73.75, -0.30625, 1, 1], [73.75, -0.28125, 1, 1], [73.75, -0.25625, 1, 1], [73.75, -0.23125, 1, 1], [73.75, -0.20625, 1, 1], [73.75, -0.18125, 1, 1], [73.75, -0.15625, 1, 1], [73.75, -0.13125, 1, 1], [73.75, -0.10625, 1, 1], [73.75, -0.08125, 1, 1], [73.75, -0.05625, 1, 1], [73.75, -0.03125, 1, 1], [73.75, -0.00625, 0, 0], [76.25, -0.38125, 0, 0], [76.25, -0.35625, 0, 0], [76.25, -0.33125, 0, 0], [76.25, -0.30625, 1, 1], [76.25, -0.28125, 1, 1], [76.25, -0.25625, 1, 1], [76.25, -0.23125, 1, 1], [76.25, -0.20625, 1, 1], [76.25, -0.18125, 1, 1], [76.25, -0.15625, 1, 1], [76.25, -0.13125, 1, 1], [76.25, -0.10625, 1, 1], [76.25, -0.08125, 1, 1], [76.25, -0.05625, 1, 1], [76.25, -0.03125, 1, 1], [76.25, -0.00625, 0, 0]], "score": [["call 1", 0.8131868131868132], ["call 2", 0.8431372549019608], ["call 4", 0.94921875]]};
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.4,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+function proj(st,cx,cy0,k0){const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ return (x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=k0/(k0+Z2);return [cx+X*k,cy0-Y*k,Z2]}}
+function box(g2,P,x,z,w,hgt,col,al){const c=[[x-w,0,z-w],[x+w,0,z-w],[x+w,0,z+w],[x-w,0,z+w]].map(q=>P(...q)),t=[[x-w,hgt,z-w],[x+w,hgt,z-w],[x+w,hgt,z+w],[x-w,hgt,z+w]].map(q=>P(...q));
+ g2.fillStyle=`rgba(${col},${al||.6})`;g2.strokeStyle=`rgba(${col},1)`;g2.lineWidth=1;for(let i=0;i<4;i++){const j=(i+1)%4;g2.beginPath();g2.moveTo(c[i][0],c[i][1]);g2.lineTo(c[j][0],c[j][1]);g2.lineTo(t[j][0],t[j][1]);g2.lineTo(t[i][0],t[i][1]);g2.closePath();g2.fill();g2.stroke()}
+ g2.beginPath();t.forEach((p,i)=>i?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1]));g2.closePath();g2.fill();g2.stroke()}
+function tile(a,p){if(a&&p)return ["42,140,122",110];if(a&&!p)return ["212,160,23",110];if(!a&&p)return ["184,40,30",28];return ["150,150,150",5]}
+function grid(id,cells,fx,fz,w,title,lab){const ts=cells.slice().sort((p,q)=>q[0]-p[0]||q[1]-p[1]);
+ orbit(id,[.6,.55],(g2,W,H,st,t)=>{if(st.auto)st.yaw=.6+Math.sin(t*.00025)*.4;g2.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+90,1800);
+  ts.forEach(([tt,s,a,p])=>{const [col,h]=tile(a,p);box(g2,P,fx(s),fz(tt),w,h,col)});
+  lab(g2,P);const pulse=.5+.5*Math.sin(t*.004);g2.shadowColor="#ffcc55";g2.shadowBlur=10+8*pulse;g2.fillStyle="#fff1c4";const c0=P(0,140,0);g2.beginPath();g2.arc(c0[0],c0[1],5,0,7);g2.fill();g2.shadowBlur=0;
+  g2.fillStyle="#1d1a16";g2.font="bold 20px Georgia,serif";g2.textAlign="center";g2.fillText(title,W/2,36);g2.textAlign="left"})}
+grid("ring",D.W,s=>(s+0.1875)/0.025*38,t=>(t-57.5)/2.5*42,14,"256 fresh cells · teal right · amber surprise · red missed · grey failed as called",(g2,P)=>{[38.75,57.5,76.25].forEach(tt=>{const q=P(-420,0,(tt-57.5)/2.5*42);g2.fillStyle="#1d1a16";g2.font="bold 16px Georgia,serif";g2.textAlign="right";g2.fillText(tt+"°",q[0],q[1])})});
+orbit("arrows",[.5,.3],(g2,W,H,st,t)=>{if(st.auto)st.yaw=.5+Math.sin(t*.0003)*.4;g2.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+170,1800);const Hh=380;
+ [[0.9,"42,140,122","law · 90%"],[0.8,"184,40,30","dead · 80%"]].forEach(([y,col,nm])=>{const a=P(-420,y*Hh,-120),b=P(420,y*Hh,-120),c=P(420,y*Hh,120),e=P(-420,y*Hh,120);g2.fillStyle=`rgba(${col},.12)`;g2.strokeStyle=`rgba(${col},.8)`;g2.beginPath();[a,b,c,e].forEach((p,i)=>i?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1]));g2.closePath();g2.fill();g2.stroke();g2.fillStyle="#1d1a16";g2.font="bold 15px Georgia,serif";g2.fillText(nm,b[0]+8,b[1])});
+ D.score.forEach(([nm,v],i)=>{const x=(i-1)*260;const col=v>=0.9?"42,140,122":(v>=0.8?"212,160,23":"184,40,30");box(g2,P,x,0,60,v*Hh,col,.75);const q=P(x,v*Hh+40,0);g2.fillStyle="#1d1a16";g2.font="bold 18px Georgia,serif";g2.textAlign="center";g2.fillText(nm+": "+(v*100).toFixed(1)+"%",q[0],q[1]);g2.textAlign="left"});
+ const pulse=.5+.5*Math.sin(t*.004);g2.shadowColor="#ffcc55";g2.shadowBlur=10+8*pulse;g2.fillStyle="#fff1c4";const c0=P(260,D.score[2][1]*Hh+10,0);g2.beginPath();g2.arc(c0[0],c0[1],6,0,7);g2.fill();g2.shadowBlur=0;
+ g2.fillStyle="#1d1a16";g2.font="bold 20px Georgia,serif";g2.textAlign="center";g2.fillText("three scored calls · bars set before call 2 · call 1 for comparison",W/2,36);g2.textAlign="left"});
+</script>
+</body></html>
