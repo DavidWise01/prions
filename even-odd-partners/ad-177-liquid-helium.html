@@ -65,15 +65,15 @@ td:last-child{text-align:right;white-space:nowrap}
 <article class="sheet">
  <div class="adv"><span>Advertisement</span><span>Issue No. 177</span><span>Liquid helium</span></div>
  <h1>We turned up the heat on the junction. <i>Its lock holds to about four kelvin, and then the phase starts to slip.</i></h1>
- <p class="dek">Last issue we found that the lock law's equation is a Josephson junction under AC drive. This issue we gave it a temperature: thermal noise, written into I-13 with its own random-number generator and mirrored bit for bit, 140 programs out of 140. At the centre of the widest step we counted phase slips while we raised the noise. Up to a tenth of the junction's energy, the lock holds. By two tenths it slips. For a junction carrying a microampere that's 2.4 to 4.8 K, which is liquid-helium territory. The kelvin in the outer shell is a number now.</p>
+ <p class="dek">Last issue we found that the lock law's equation is a Josephson junction under AC drive. This issue we gave it a temperature: thermal noise, written into our house language with its own random-number generator and mirrored bit for bit, 140 programs out of 140. At the centre of the widest step we counted phase slips while we raised the noise. Up to a tenth of the junction's energy, the lock holds. By two tenths it slips. For a junction carrying a microampere that's 2.4 to 4.8 K, which is liquid-helium territory. The kelvin in the outer shell is a number now.</p>
  <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · bars are data; the glow is ornament</span><canvas id="heat" width="1500" height="700"></canvas></div>
  <p class="cap" style="margin-top:8px">Phase slips per 100 drive periods (height), for seven noise levels (left to right) and four seeds (rows). Gold: the lock holds. Red: it slips. The glowing column is where the first full slips appear.</p>
  <div class="cols">
   <p><span class="n">1.</span><b>The equation.</b> dφ/dt = i_dc + i_ac·sin t − sin φ + ξ(t), with noise of strength γ = kT/E_J. E_J = ħI_c/2e is the junction's own energy scale, so γ is temperature measured in junction units.</p>
-  <p><span class="n">2.</span><b>In I-13.</b> Euler–Maruyama, 200 steps per drive period. Noise from a Park–Miller generator (exact in f64) and twelve uniforms summed. Every program matches its Python mirror bit for bit, 140 of 140. 671 million VM steps.</p>
+  <p><span class="n">2.</span><b>In our house language.</b> Euler–Maruyama, 200 steps per drive period. Noise from a Park–Miller generator (exact in f64) and twelve uniforms summed. Every program matches its Python mirror bit for bit, 140 of 140. 671 million VM steps.</p>
   <p><span class="n">3.</span><b>Where we stood.</b> At the centre of the 1/1 Shapiro step, i_ac = 1.2, i_dc = 1.30. The step runs from about 0.93 to 1.67.</p>
   <p><span class="n">4.</span><b>What we counted.</b> Slips per 100 periods by γ: 0, 0.02, 0.29, 1.54, 3.80, 5.47, 13.47 (γ = 0, 0.03, 0.1, 0.2, 0.3, 0.5, 1). Below 0.1 the phase only jitters. Between 0.1 and 0.2 it starts to slip. At 1 the lock is gone: our known-bad, and it made noise.</p>
-  <p><span class="n">5.</span><b>In kelvin, computed in I-13.</b> E_J/k = 23.84 K at I_c = 1 µA, so the lock melts at 2.4 to 4.8 K. At 100 µA it's 238 to 477 K, which means a stronger junction holds this step at room temperature.</p>
+  <p><span class="n">5.</span><b>In kelvin, computed in our house language.</b> E_J/k = 23.84 K at I_c = 1 µA, so the lock melts at 2.4 to 4.8 K. At 100 µA it's 238 to 477 K, which means a stronger junction holds this step at room temperature.</p>
   <p><span class="n">6.</span><b>The golden locks.</b> The lock law's Fibonacci locks are trillionths wide. If melting scales with width (an assumption we haven't tested), 34/55 at 1 µA melts near 3e-11 K. That makes them zero-temperature objects. AMBER.</p>
  </div>
  <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn</span><canvas id="stair" width="1500" height="600"></canvas></div>
@@ -81,10 +81,10 @@ td:last-child{text-align:right;white-space:nowrap}
  <div class="lower">
   <div class="spec"><h3>The record</h3>
    <table>
-    <tr><td>Noisy junction in I-13, mirrored</td><td>140 / 140 bit-identical</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>Noisy junction in our house language, mirrored</td><td>140 / 140 bit-identical</td><td><span class="st LIT">LIT</span></td></tr>
     <tr><td>Slips against γ at the step centre</td><td>0 → 13.5 per 100</td><td><span class="st LIT">LIT</span></td></tr>
     <tr><td>Melting γ for the 1/1 step</td><td>0.1 to 0.2</td><td><span class="st LIT">LIT</span></td></tr>
-    <tr><td>E_J/k in I-13</td><td>23.84 K per µA</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>E_J/k in our house language</td><td>23.84 K per µA</td><td><span class="st LIT">LIT</span></td></tr>
     <tr><td>Melting temperature, 1 µA</td><td>2.4 to 4.8 K</td><td><span class="st LIT">LIT</span></td></tr>
     <tr><td>Fibonacci locks melt near 3e-11 K</td><td>width scaling assumed</td><td><span class="st AMBER">AMBER</span></td></tr>
    </table>
@@ -105,7 +105,7 @@ td:last-child{text-align:right;white-space:nowrap}
   <label>☐ Test the width scaling: melt a narrow step (choose i_ac so the 1/1 step is ten times thinner) and see whether γ* drops ten times</label>
   <label>☐ More seeds at γ 0.1–0.2 to put a sharp edge on the melt</label>
   <label>☐ The core shell: name the piece of our work that belongs with Einstein, Hawking and Rosen</label>
-  <div class="ledger">LEDGER · this issue: ~8 calls · 140 I-13 programs, 0.67B VM steps, 140/140 mirrored · kelvin conversion 1 program · Python rehearsals · <b>waste:</b> 1 program over the step ceiling (split from 50 periods to 20)</div>
+  <div class="ledger">LEDGER · this issue: ~8 calls · 140 our house language programs, 0.67B VM steps, 140/140 mirrored · kelvin conversion 1 program · Python rehearsals · <b>waste:</b> 1 program over the step ceiling (split from 50 periods to 20)</div>
  </div>
  <div class="sig">
   <div class="mark">EVEN, ODD &amp; PARTNERS<small>Locked to four kelvin, then slipping.</small></div>

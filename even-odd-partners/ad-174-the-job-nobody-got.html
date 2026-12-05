@@ -73,8 +73,8 @@ td:last-child{text-align:right;white-space:nowrap}
   <p><span class="n">2.</span><b>The walk.</b> Ten swaps, 51 → 41, each the first proposal and a clean P1. At 41, twenty proposals: nineteen fail gates 1 and 2, one fails gates 1 and 3. All HOLD.</p>
   <p><span class="n">3.</span><b>Refused.</b> The walk's end, 41 neurons, gets 396 of 396 on training and 130 of 133 held-out. FINAL −1; the 51 stays. The known-bad swap fails ten of eleven gates: HOLD.</p>
   <p><span class="n">4.</span><b>Why FLAY never fired.</b> In the nest the first gate sits outermost: con(G1, meet(G2, …)). Ordered hardest first, a near miss fails G1 and something inside, and that gives N1. So with hardest-first gates, CONSENSUS behaves like MEET on exactly the candidates FLAY was meant for. Ordered easiest first, the same failures would land on gates 10 and 11 and come back FLAY.</p>
-  <p><span class="n">5.</span><b>The repair, run anyway.</b> Each of the twenty got its best exchange, scored in I-13: 18 HOLD, 2 FLAY, none admitted. In numpy the best repair still has a negative margin. One exchange isn't enough.</p>
-  <p><span class="n">6.</span><b>The 43 on the road.</b> Step eight of the walk is a 43-neuron network that I-13 scores 529 of 529, a second exact 43 beside last month's. Picking it would mean choosing with the held-out half. That's early stopping, and it needs a third, untouched split to stay honest.</p>
+  <p><span class="n">5.</span><b>The repair, run anyway.</b> Each of the twenty got its best exchange, scored in our house language: 18 HOLD, 2 FLAY, none admitted. In numpy the best repair still has a negative margin. One exchange isn't enough.</p>
+  <p><span class="n">6.</span><b>The 43 on the road.</b> Step eight of the walk is a 43-neuron network that our house language scores 529 of 529, a second exact 43 beside last month's. Picking it would mean choosing with the held-out half. That's early stopping, and it needs a third, untouched split to stay honest.</p>
  </div>
  <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn</span><canvas id="doors" width="1500" height="640"></canvas></div>
  <p class="cap" style="margin-top:8px">The twenty proposals at 41 (front block, as run: failures at doors 1–2, all HOLD). Behind them, the same failures if the doors were ordered easiest first: they fall on doors 10–11, and the verdict towers turn teal, FLAY. The rear block is derived from the tree, not run.</p>
@@ -84,9 +84,9 @@ td:last-child{text-align:right;white-space:nowrap}
     <tr><td>Walk under CONSENSUS, 396 / 133</td><td>51 → 41</td><td><span class="st LIT">LIT</span></td></tr>
     <tr><td>GA-108 on the end</td><td>130 / 133, FINAL −1</td><td><span class="st LIT">LIT</span></td></tr>
     <tr><td>FLAY at the stop</td><td>0 of 20 (all HOLD)</td><td><span class="st LIT">LIT</span></td></tr>
-    <tr><td>Repairs, counterfactual, in I-13</td><td>0 of 20 admitted</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>Repairs, counterfactual, in our house language</td><td>0 of 20 admitted</td><td><span class="st LIT">LIT</span></td></tr>
     <tr><td>Known-bad swap</td><td>HOLD</td><td><span class="st LIT">LIT</span></td></tr>
-    <tr><td>The walk's 43, in I-13</td><td>529 / 529</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>The walk's 43, in our house language</td><td>529 / 529</td><td><span class="st LIT">LIT</span></td></tr>
     <tr><td>Easiest-first order would give FLAY</td><td>from the tree, not run</td><td><span class="st AMBER">AMBER</span></td></tr>
     <tr><td>"One repair rescues near misses"</td><td>best margin −0.137</td><td><span class="st DEAD">DEAD</span></td></tr>
    </table>
