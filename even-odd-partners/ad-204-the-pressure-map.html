@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Pressure Map</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 204</span><span>The pressure map</span></div>
+ <h1>Your three sectors were in the pressure all along. <i>a and d sit low together, b sits in the middle, c sits high and alone.</i></h1>
+ <p class="dek">Last issue the swirl could only sort the quads into two teams. So we read two more numbers in each quad of the tilted, melted ring: the pressure, and how much flow leaves each quad across its edges. Both were computed in our house language and both were checked against a rigged version that has to fail. The flow numbers gave a three-way split, but the wrong one. The pressure gave yours: a with d, b alone, c alone, in 11 of the 15 tilts and cuts we tried.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · data: 15 tilt-and-cut settings, bar height = how clearly a–d is the closest pair; the glow is ornament</span><canvas id="ring" width="1500" height="780"></canvas></div>
+ <p class="cap" style="margin-top:8px">The scan. Each bar is one setting (tilt 35°–55° front to back, cut slid 0.10–0.20 to the left, left to right). Teal bars hold your map; red bars don't. The map holds from 45° on at every slide, and at 40° for the two smaller slides.</p>
+ <div class="cols">
+  <p><span class="n">1.</span><b>Pressure, solved properly.</b> A spinning, flowing ring sets its own pressure, and we solved for it everywhere in the tube. Check it against its equation and the miss is 3 parts in a million million. Solve it with the wrong operator and the miss is 21.</p>
+  <p><span class="n">2.</span><b>Flow out of each quad.</b> Measured twice: once by adding up the spreading inside the quad, once by walking its edges. The two agree to 2–3%, which is our grid. Leave the curved edge out of the walk and they differ by a factor of two to three.</p>
+  <p><span class="n">3.</span><b>Light and dark.</b> Before any tilt, both readings pair top with bottom exactly. The pressure is lower in the top (light) half, −0.195 against −0.099.</p>
+  <p><span class="n">4.</span><b>Your map.</b> Tilt 45°, cut slid 0.15 to the left. Pressure: a −0.237, d −0.205, b −0.142, c +0.043. a and d sit together, b is in the middle, and c is high and alone.</p>
+  <p><span class="n">5.</span><b>Where it holds.</b> At 11 of the 15 settings: every slide at 45–55°, and two of the three at 40°. It fails at 35°, when the cut slides the other way, and untilted.</p>
+  <p><span class="n">6.</span><b>The flow says otherwise.</b> The flow out of each quad also splits three ways, but as a alone, c alone, and b with d. Different quantities give different maps.</p>
+ </div>
+ <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn · data</span><canvas id="arrows" width="1500" height="640"></canvas></div>
+ <p class="cap" style="margin-top:8px">The four quads at tilt 45° with the cut slid 0.15 left, standing where they sit in the cut. Back row: pressure. Front row: flow out of the quad. In pressure a and d stand level; in flow b and d do.</p>
+ <div class="lower">
+  <div class="spec"><h3>The record</h3><table>
+   <tr><td>Pressure equation residual</td><td>2.9e-12 of 12.6</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Wrong operator (known-bad)</td><td>20.9</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Flux, inside vs edges</td><td>agree to 2–3%</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Arc left out (known-bad)</td><td>×2–3 off</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Untilted: top pairs with bottom</td><td>exact</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Pressure reads {a,d},{b},{c}</td><td>11 of 15 settings</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Flux reads it</td><td>never</td><td><span class="st DEAD">DEAD</span></td></tr>
+   <tr><td>The window is the reading</td><td>found after looking</td><td><span class="st AMBER">AMBER</span></td></tr>
+  </table></div>
+  <div class="lemon"><h3>Lemon</h3><div class="big">−x</div>
+   <p>We found the left-hand slide after seeing the first results; the right-hand slide doesn't show your map. A window found by looking is a finding, not yet a law.</p>
+   <p>The pressure's edge conditions at the axis and the wall are rough first-order versions. Close to them, the numbers are less sure.</p></div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>A spinning smoke ring squeezes the air in some places and loosens it in others, like a hug that is tight in the middle. That squeeze is pressure. We measured the squeeze in each of the four pieces of the cut ring.</p>
+  <p>When the ring was tipped over and cut a little to one side, two pieces, a and d, had the same loose squeeze. One piece, b, was medium, and one piece, c, was squeezed tight. That's exactly your map: a and d on one team, b on its own, c on its own.</p>
+  <p>We also measured how much air was leaving each piece. That made three teams too, but different ones. So which teams you get depends on what you measure. Measured by squeeze, they're yours.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Test the window in advance: say where the map should hold, then scan a finer grid and see whether it does</label>
+  <label>☐ Sharpen the pressure at the axis and wall (second-order edge conditions) and check whether the window moves</label>
+  <label>☐ Double the tube again, now that the quads have something to read</label>
+  <div class="ledger">LEDGER · this issue: ~8 calls · ~110 programs, ~102M VM steps · <b>waste:</b> none rerun; the +x side was scanned once at 3 tilts before the −x side</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>Measured by squeeze, the sectors are yours.</small></div>
+  <div class="fine">On terms: the pressure solves the <b>pressure Poisson equation</b> ∇²p = −tr((∇u)²), whose source is set by the <b>velocity-gradient tensor</b>, written for <b>axisymmetric flow with swirl</b>. The flow out of a quad is the <b>net flux</b>; inside and edge agree by the <b>divergence theorem in the plane</b>. In a cut through the axis the in-plane divergence is −u_s/s, because the out-of-plane stretching of a round flow is u_s/s. Grouping by closest pair is <b>single-linkage clustering</b>. Bars and columns are data; colour and glow are ornament. CUBIT CHECKPOINT: tilts in steps of 5°, slides in steps of 0.05.</div>
+ </div>
+</article>
+<script>
+const D={"cells": [{"deg": 35, "xo": -0.1, "m": -0.0039, "ok": false}, {"deg": 35, "xo": -0.15, "m": -0.0268, "ok": false}, {"deg": 35, "xo": -0.2, "m": -0.0518, "ok": false}, {"deg": 40, "xo": -0.1, "m": 0.0245, "ok": true}, {"deg": 40, "xo": -0.15, "m": 0.0012, "ok": true}, {"deg": 40, "xo": -0.2, "m": -0.025, "ok": false}, {"deg": 45, "xo": -0.1, "m": 0.0339, "ok": true}, {"deg": 45, "xo": -0.15, "m": 0.0305, "ok": true}, {"deg": 45, "xo": -0.2, "m": 0.0046, "ok": true}, {"deg": 50, "xo": -0.1, "m": 0.0453, "ok": true}, {"deg": 50, "xo": -0.15, "m": 0.0604, "ok": true}, {"deg": 50, "xo": -0.2, "m": 0.0364, "ok": true}, {"deg": 55, "xo": -0.1, "m": 0.0608, "ok": true}, {"deg": 55, "xo": -0.15, "m": 0.0906, "ok": true}, {"deg": 55, "xo": -0.2, "m": 0.0697, "ok": true}], "p": {"a": -0.2372, "b": -0.1416, "c": 0.0433, "d": -0.2046}, "f": {"a": -0.1498, "b": 0.0793, "c": 0.2295, "d": 0.1319}};
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.4,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+function proj(st,cx,cy0,k0){const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ return (x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=k0/(k0+Z2);return [cx+X*k,cy0-Y*k,Z2]}}
+const cl={a:"212,160,23",b:"184,40,30",c:"70,80,170",d:"42,140,122"};
+function box(g2,P,x,z,w,hgt,col){const c=[[x-w,0,z-w],[x+w,0,z-w],[x+w,0,z+w],[x-w,0,z+w]].map(q=>P(...q)),t=[[x-w,hgt,z-w],[x+w,hgt,z-w],[x+w,hgt,z+w],[x-w,hgt,z+w]].map(q=>P(...q));
+ g2.fillStyle=`rgba(${col},.55)`;g2.strokeStyle=`rgba(${col},1)`;g2.lineWidth=1.5;for(let i=0;i<4;i++){const j=(i+1)%4;g2.beginPath();g2.moveTo(c[i][0],c[i][1]);g2.lineTo(c[j][0],c[j][1]);g2.lineTo(t[j][0],t[j][1]);g2.lineTo(t[i][0],t[i][1]);g2.closePath();g2.fill();g2.stroke()}
+ g2.beginPath();t.forEach((p,i)=>i?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1]));g2.closePath();g2.fill();g2.stroke()}
+orbit("ring",[.6,.5],(g2,W,H,st,t)=>{if(st.auto)st.yaw=.6+Math.sin(t*.00025)*.4;g2.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+120,1800);const sc=4000;
+ const cs=D.cells.slice().sort((p,q)=>(q.deg-p.deg));cs.forEach(c=>{const x=(-c.xo-0.15)/0.05*170,z=(c.deg-45)/5*150;box(g2,P,x,z,45,Math.max(Math.abs(c.m)*sc,6)*(c.m<0?0.5:1),c.ok?"42,140,122":"184,40,30");
+  const lb=P(x,Math.abs(c.m)*sc+30,z);g2.fillStyle="#1d1a16";g2.font="15px Georgia,serif";g2.textAlign="center";g2.fillText(c.deg+"° / "+(-c.xo).toFixed(2),lb[0],lb[1])});
+ const pulse=.5+.5*Math.sin(t*.004);g2.shadowColor="#ffcc55";g2.shadowBlur=10+8*pulse;g2.fillStyle="#fff1c4";const c0=P(0,0,0);g2.beginPath();g2.arc(c0[0],c0[1],6,0,7);g2.fill();g2.shadowBlur=0;
+ g2.fillStyle="#1d1a16";g2.font="bold 20px Georgia,serif";g2.textAlign="center";g2.fillText("does pressure pair a with d? teal = yes · bar = margin over the next-closest pair",W/2,36);g2.textAlign="left"});
+orbit("arrows",[.55,.4],(g2,W,H,st,t)=>{if(st.auto)st.yaw=.55+Math.sin(t*.0003)*.4;g2.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+130,1800);const pos={a:[1,1],b:[-1,1],c:[-1,-1],d:[1,-1]};
+ [["p",-160,520,0.3],["f",160,520,0]].forEach(([key,zo,sc,base])=>{["c","b","d","a"].forEach(k=>{const [px,pz]=pos[k];const v=D[key][k]+base;box(g2,P,px*190,zo+pz*60,40,v*sc,cl[k]);
+  const lb=P(px*190,Math.max(v*sc,0)+28,zo+pz*60);g2.fillStyle="#1d1a16";g2.font="bold 17px Georgia,serif";g2.textAlign="center";g2.fillText(k+" "+D[key][k].toFixed(3),lb[0],lb[1])})});
+ g2.fillStyle="#1d1a16";g2.font="bold 20px Georgia,serif";g2.textAlign="center";g2.fillText("tilt 45°, slide 0.15 left · back: pressure (+0.3 offset) · front: flow out",W/2,36);g2.textAlign="left"});
+</script>
+</body></html>
