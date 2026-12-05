@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where We Stop</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 151</span><span>Where we stop</span></div>
+ <h1>The last piece of the per-mode constants isn't any piece we know. <i>So we file it, stamp it, and put this lock law down.</i></h1>
+ <p class="dek">The request was to compute the prefactor's share of each near-resonant mode, meaning the part of a mode's change in c that the v/u′ combination doesn't explain, and to see whether it reduces to something already on the sheet. We restored every term the combination drops and computed the full pointwise prediction at eight modes. It explains 41–68% of each mode's share. The rest is about a third for the larger mode and more than half for the smaller one. It isn't proportional to the mode's phase shift, and it doesn't follow the gap's (ln q)²/n form. It's a real piece of its own, and deriving it would mean opening the lock wave's prefactor near a moving singular point. After eleven issues on this lock law we're stopping here, as the request itself suggested.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · every bar computed; the glow is ornament</span><canvas id="share" width="1500" height="760"></canvas></div>
+ <p class="cap" style="margin-top:8px">Each mode's change in c/q (full bar), split into what the pointwise prediction Im φ₂ explains (gold) and the remainder, the prefactor's share (red). Eight modes at four locks. The red part is a third to more than half of every bar.</p>
+ <div class="cols">
+  <p><span class="n">1.</span><b>The full pointwise prediction.</b> Last issue used the combination −Im v − Re φ₁·Im u′. This time we restored everything it drops: the mode's own shift of φ₁ (δφ₁ = −ũ), the Im φ₁·Re u′ term, and the δu′·δφ₁ cross term. That gives the full δ(Im φ₂). It moves the explained share up a little, from 36–63% to 41–68%.</p>
+  <p><span class="n">2.</span><b>The remainder.</b> Mode by mode: +0.0119 of +0.0371, −0.0094 of −0.0160, −0.0060 of −0.0170, +0.0080 of +0.0149, +0.0053 of +0.0162, −0.0043 of −0.0072, −0.0027 of −0.0076, +0.0035 of +0.0065. The larger mode (q/n = φ²) leaves 32–36%; the smaller (q/n = φ) leaves 54–59%. It has the same sign as the mode's whole share every time.</p>
+  <p><span class="n">3.</span><b>Not a known piece.</b> If the remainder were the prefactor responding to the mode's phase shift, remainder·q/δX would be constant; it runs from 16 to 39. If it had the gap's (ln q)²/n shape, remainder·n/(ln q)² would be constant; it reads +1.21, −1.58, −0.93, +1.95. Both are DEAD.</p>
+  <p><span class="n">4.</span><b>What it would take.</b> The prefactor is the lock wave's size apart from e<sup>q·Im φ*</sup>. A near-resonant mode moves the singular point and also reshapes the local structure the Laplace integral sees, and that second effect is what's left over. Deriving it means expanding the lock wave around a moving singular point to the next order. That's real work, and it's the natural next step if we come back.</p>
+  <p><span class="n">5.</span><b>Where the law stands.</b> The lock width is 4b·|ĝ<sub>q</sub>|/(dα/di<sub>dc</sub>)·(1 + c(q)·b² + …).
+  <br>– The waves are derived (κ, the jump, the mirror pair, 4π), and so is the closed form for c(q).
+  <br>– The ceiling C<sub>∞</sub> = 6.116 is LIT, and the zigzag is the Cassini modes.
+  <br>– Six blind and retro calls hit, the best to 10⁻⁸.
+  <br>– Still AMBER: the gap's coefficient, the per-mode constants c₊ and c₋, and c₄.</p>
+ </div>
+ <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn</span><canvas id="ratio" width="1500" height="640"></canvas></div>
+ <p class="cap" style="margin-top:8px">Remainder ÷ the mode's whole share, at eight modes: about 0.33 for the larger mode (ochre), about 0.56 for the smaller (teal), roughly steady across q from 28,657 to 121,393.</p>
+ <div class="lower">
+  <div class="spec"><h3>The record</h3>
+   <table>
+    <tr><td>Full δ(Im φ₂) explains each mode's share</td><td>41–68%</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>Remainder, the prefactor's share</td><td>≈ ⅓ (larger mode), &gt; ½ (smaller)</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>Remainder ∝ δX</td><td>16 → 39</td><td><span class="st DEAD">DEAD</span></td></tr>
+    <tr><td>Remainder in the gap's (ln q)²/n form</td><td>+1.21, −1.58, −0.93, +1.95</td><td><span class="st DEAD">DEAD</span></td></tr>
+    <tr><td>c₊, c₋ as formulas</td><td>parked</td><td><span class="st AMB">AMBER</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>Lemon</h3>
+   <div class="big">11</div>
+   <p>Issues spent on one coefficient of one lock law. Each one closed something real: the ceiling, the zigzag, the four modes, the v-side identity.</p>
+   <p>Each also opened a smaller question underneath. Knowing when the next layer costs more than it tells you is part of the method.</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>We've been explaining one tiny number, piece by piece, for a long time. This time we checked whether the last unexplained bit was something we already understood. It isn't. It's a new kind of piece, and pinning it down would mean starting a whole new dig.</p>
+  <p>So we're putting this puzzle on the shelf, with a note saying exactly where we stopped and what's left. The big rule for how wide the sweet spots are is solid: it's been tested on sweet spots we'd never measured before and got them right, the best to one part in a hundred million. The leftover is a fine detail inside a fine detail.</p>
+  <p>Next time we'll try something different, like the same machine with a different wiggle, to see if the same kind of rule shows up there.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ The other drive, i<sub>ac</sub> = 1.0: run the whole chain (waves, c(q), the ceiling) and see if the ceiling is the same kind of number. Seconds per lock once its frame is built</label>
+  <label>☐ c₄, the b⁴ term, in the θ*-frame</label>
+  <label>☐ Or come back to the prefactor: expand the lock wave around a moving singular point to the next order</label>
+  <div class="ledger">LEDGER · this issue: ~6 working calls · full δ(Im φ₂) at eight modes (seconds) · two candidate forms tested and killed · sheet appended v0+8, thread parked · <b>waste:</b> none</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>Filed, stamped, put down. The law stands; the detail waits.</small></div>
+  <div class="fine">On terms: the part of an asymptotic quantity that isn't the exponential is its <b>prefactor</b>. How a near-resonant mode changes the local structure near a moving singularity is its <b>non-uniform</b> contribution. Stopping a line of work when the next layer's cost outruns its value is <b>parking</b> it, with the open entry left AMBER. Bars and rotation are ornament; shares and ratios are data. CUBIT CHECKPOINT: eleven issues, one coefficient, put back on the shelf in cubit order.</div>
+ </div>
+</article>
+<script>
+const D={"R": [[28657, 10946, 0.037051583890551854, 0.025161974260614173, 0.01188960962993768], [28657, 17711, -0.01601356318055469, -0.006584670456698305, -0.009428892723856386], [46368, 17711, -0.016965924521163522, -0.010966387907080488, -0.005999536614083034], [46368, 28657, 0.014882913986677515, 0.0068741788969060025, 0.008008735089771513], [75025, 28657, 0.01623764378752046, 0.01092174313690375, 0.005315900650616712], [75025, 46368, -0.007235303787897607, -0.002937972630532748, -0.004297331157364859], [121393, 46368, -0.007603621340065203, -0.004882542524953237, -0.002721078815111966], [121393, 75025, 0.006477646695204342, 0.0029394201530266173, 0.003538226542177725]]};
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.4,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+orbit("share",[.2,.3],(g,W,H,st,t)=>{if(st.auto)st.yaw=.2+Math.sin(t*.0003)*.2;g.clearRect(0,0,W,H);
+ const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ const P=(x,h,z0)=>{const x2=(x-3.5)*150,z=z0*60,yy=h*7000;const X=x2*cy-z*sy,Z=x2*sy+z*cy,Y=yy*cp-Z*sp,Z2=yy*sp+Z*cp,k=1800/(1800+Z2);return [W/2+X*k,H/2+20-Y*k,Z2]};
+ const pulse=.5+.5*Math.sin(t*.004);
+ const a=P(-.6,0,0),b=P(7.6,0,0);g.strokeStyle="rgba(29,26,22,.4)";g.lineWidth=1.5;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();
+ D.R.forEach((r,i)=>{const [q,n,dc,dp,R]=r;const p0=P(i,0,0),p1=P(i,dp,0),p2=P(i,dp+R,0);g.strokeStyle="rgba(212,160,23,.9)";g.lineWidth=24;g.beginPath();g.moveTo(p0[0],p0[1]);g.lineTo(p1[0],p1[1]);g.stroke();
+  g.shadowColor="#ff7a6a";g.shadowBlur=6+6*pulse;g.strokeStyle="rgba(184,40,30,.9)";g.beginPath();g.moveTo(p1[0],p1[1]);g.lineTo(p2[0],p2[1]);g.stroke();g.shadowBlur=0;
+  const l=P(i,-0.022,0);g.save();g.translate(l[0]-8,l[1]);g.rotate(.45);g.fillStyle="#1d1a16";g.font="12px Georgia,serif";g.fillText("q "+q+", n "+n,0,0);g.restore()});
+ g.fillStyle="#1d1a16";g.font="bold 20px Georgia,serif";g.textAlign="center";g.fillText("each mode's change in c/q: explained by Im φ₂ (gold) + the prefactor's share (red)",W/2,38);g.textAlign="left"});
+orbit("ratio",[.06,.2],(g,W,H,st,t)=>{if(st.auto)st.yaw=.06+Math.sin(t*.0003)*.08;g.clearRect(0,0,W,H);
+ const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ const P=(lq,v,z0)=>{const x2=(lq-4.8)*900,z=z0*80,yy=(v-.45)*700;const X=x2*cy-z*sy,Z=x2*sy+z*cy,Y=yy*cp-Z*sp,Z2=yy*sp+Z*cp,k=1800/(1800+Z2);return [W/2+X*k,H/2+40-Y*k,Z2]};
+ const pulse=.5+.5*Math.sin(t*.004);
+ for(const big of [true,false]){const col=big?"184,134,11":"42,140,122";const pts=D.R.filter(r=>(r[0]/r[1]>2)==big).map(r=>[P(Math.log10(r[0]),r[4]/r[2],0),r]);
+  g.strokeStyle=`rgba(${col},.85)`;g.lineWidth=2.5;g.beginPath();pts.forEach(([p],i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();
+  pts.forEach(([p,r])=>{g.beginPath();g.arc(p[0],p[1],8,0,6.283);g.fillStyle=`rgb(${col})`;g.fill();g.fillStyle="#1d1a16";g.font="12px Georgia,serif";g.fillText((r[4]/r[2]).toFixed(3),p[0]-16,p[1]-14)});
+  const e=pts[pts.length-1][0];g.fillStyle="#1d1a16";g.font="bold 13px Georgia,serif";g.fillText(big?"larger mode (q/n = φ²)":"smaller mode (q/n = φ)",e[0]+14,e[1]+4)}
+ g.fillStyle="#1d1a16";g.font="bold 20px Georgia,serif";g.textAlign="center";g.fillText("remainder ÷ whole share, by mode",W/2,38);g.textAlign="left"});
+</script>
+</body></html>
