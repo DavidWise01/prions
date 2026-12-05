@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Second Call</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 207</span><span>The second call</span></div>
+ <h1>We called it again, on ground nobody had touched. <i>84%: the wedge is real, but it isn't a law yet. And the island turned out to be the tip of something bigger.</i></h1>
+ <p class="dek">Last issue's misses redrew the window: a wedge that opens as the ring tilts. We wrote the new edges down, set the pass mark in advance (90% for a law, under 80% and it's dead), and committed it before running anything. Then our house language read the pressure at 153 fresh tilts and cuts, none of them measured before, out to 77.5° and a slide of −0.39. The wedge scored 129 of 153: alive, short of a law. The little island at 30° scored worse and died, because it isn't an island.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · data: 153 fresh cells, tilt 37.5°→77.5° by slide −0.39→+0.01; the glow is ornament</span><canvas id="ring" width="1500" height="780"></canvas></div>
+ <p class="cap" style="margin-top:8px">The wedge test. Tall teal: holds, as called. Tall amber: holds, not called. Low red: called, doesn't hold. Flat grey: fails, as called. The red rows on the left are where the cut first reaches the cell next to the wall.</p>
+ <div class="cols">
+  <p><span class="n">1.</span><b>Called first, again.</b> The rule: the map holds at tilts of 40° and up, with slides between a left edge that moves out 0.05 for every 5° of tilt and a right edge at −0.10, creeping to −0.075. The pass marks were set before the scan.</p>
+  <p><span class="n">2.</span><b>The score.</b> 129 of 153: 84%. Above the line for dead, below the line for a law. The wedge is real but its edges aren't pinned yet.</p>
+  <p><span class="n">3.</span><b>The left edge stops.</b> From 57.5° on, the left edge parks at −0.31 instead of moving out. All 12 misses sit where the cut first reaches the last cell before the tube wall. That looks like the wall, not the ring.</p>
+  <p><span class="n">4.</span><b>The right edge creeps.</b> Above 60° the right edge keeps moving right, to −0.0125 at 77.5°. Eight misses.</p>
+  <p><span class="n">5.</span><b>The island isn't one.</b> On a fine grid, the 30° patch is the narrow tip of a second region that widens as the tilt falls below 30° and runs off our grid. Its rule scored 70%, so it's dead as an island.</p>
+  <p><span class="n">6.</span><b>Thin calls.</b> Four misses at low tilt have margins of 0.001 to 0.017. They're near-ties, and a coin could have called them.</p>
+ </div>
+ <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn · data</span><canvas id="arrows" width="1500" height="640"></canvas></div>
+ <p class="cap" style="margin-top:8px">The fine grid around 30°: tilt 26°→34° by slide −0.12→+0.02. The patch we boxed in (the low red tiles) is the top of a region that keeps widening toward low tilt (amber).</p>
+ <div class="lower">
+  <div class="spec"><h3>The record</h3><table>
+   <tr><td>Rules committed first</td><td>before the scan</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Wedge shape on fresh ground</td><td>survives</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Wedge as a law (≥ 90%)</td><td>129/153 = 84%</td><td><span class="st AMBER">AMBER</span></td></tr>
+   <tr><td>Left-edge plateau is the wall</td><td>misses start at the wall cell</td><td><span class="st AMBER">AMBER</span></td></tr>
+   <tr><td>Right edge flat after 55°</td><td>creeps right</td><td><span class="st DEAD">DEAD</span></td></tr>
+   <tr><td>Island rule</td><td>94/135 = 70%</td><td><span class="st DEAD">DEAD</span></td></tr>
+   <tr><td>A second region at low tilt</td><td>new</td><td><span class="st AMBER">AMBER</span></td></tr>
+  </table></div>
+  <div class="lemon"><h3>Lemon</h3><div class="big">84</div>
+   <p>We set 90 as the bar for a law, and we missed it. We're not moving the bar after the fact.</p>
+   <p>The most likely culprit, the tube wall, is the same one that stalled the ring two issues ago. A wider tube would tell.</p></div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>Last time we guessed where the treasure was, got most of it right, and learned from the spots we got wrong. So we drew a new map, showed everyone before digging, and dug in 153 brand-new spots. We were right 129 times.</p>
+  <p>We'd said we'd only call the map perfect if we got 9 out of every 10 right. We got a bit more than 8, so the map is good but not perfect. Most of the wrong spots were right up against the wall of the sandbox, where the wall might be spoiling the digging.</p>
+  <p>We also looked closely at a tiny patch of treasure we'd found off on its own. It wasn't tiny at all. It was the corner of a whole second treasure field, getting bigger the further we looked.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Re-run the left edge in the wide tube: if the plateau moves, it was the wall</label>
+  <label>☐ Map the second region from 0° to 30° with its own advance call</label>
+  <label>☐ Write the right edge as a curve, call it, and test it past 80°</label>
+  <div class="ledger">LEDGER · this issue: ~7 calls · ~1,150 programs, ~970M VM steps · <b>waste:</b> none rerun</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>Called twice. The bar stays where we set it.</small></div>
+  <div class="fine">On terms: a fresh, untouched grid is an <b>out-of-sample test</b>; a pass mark fixed before the result is a <b>pre-specified decision threshold</b>. The left-edge plateau that starts where the measurement touches the boundary is a suspected <b>boundary (wall) effect</b>, a <b>confound</b> until the wide tube separates it. A region where the classification flips is a <b>basin</b> or <b>phase region</b> of the reading; the near-ties sit on its <b>decision boundary</b>. Tiles are data; colour and glow are ornament. CUBIT CHECKPOINT: 9 tilts × 17 slides, 9 × 15 on the fine grid.</div>
+ </div>
+</article>
+<script>
+const D={"W": [[37.5, -0.3875, 0, 0], [37.5, -0.3625, 0, 0], [37.5, -0.3375, 0, 0], [37.5, -0.3125, 0, 0], [37.5, -0.2875, 0, 0], [37.5, -0.2625, 0, 0], [37.5, -0.2375, 0, 0], [37.5, -0.2125, 0, 0], [37.5, -0.1875, 0, 0], [37.5, -0.1625, 0, 0], [37.5, -0.1375, 0, 0], [37.5, -0.1125, 1, 0], [37.5, -0.0875, 1, 0], [37.5, -0.0625, 0, 0], [37.5, -0.0375, 0, 0], [37.5, -0.0125, 0, 0], [37.5, 0.0125, 0, 0], [42.5, -0.3875, 0, 0], [42.5, -0.3625, 0, 0], [42.5, -0.3375, 0, 0], [42.5, -0.3125, 0, 0], [42.5, -0.2875, 0, 0], [42.5, -0.2625, 0, 0], [42.5, -0.2375, 0, 0], [42.5, -0.2125, 0, 0], [42.5, -0.1875, 0, 0], [42.5, -0.1625, 1, 1], [42.5, -0.1375, 1, 1], [42.5, -0.1125, 1, 1], [42.5, -0.0875, 1, 0], [42.5, -0.0625, 0, 0], [42.5, -0.0375, 0, 0], [42.5, -0.0125, 0, 0], [42.5, 0.0125, 0, 0], [47.5, -0.3875, 0, 0], [47.5, -0.3625, 0, 0], [47.5, -0.3375, 0, 0], [47.5, -0.3125, 0, 0], [47.5, -0.2875, 0, 0], [47.5, -0.2625, 0, 0], [47.5, -0.2375, 1, 0], [47.5, -0.2125, 1, 1], [47.5, -0.1875, 1, 1], [47.5, -0.1625, 1, 1], [47.5, -0.1375, 1, 1], [47.5, -0.1125, 1, 1], [47.5, -0.0875, 1, 0], [47.5, -0.0625, 0, 0], [47.5, -0.0375, 0, 0], [47.5, -0.0125, 0, 0], [47.5, 0.0125, 0, 0], [52.5, -0.3875, 0, 0], [52.5, -0.3625, 0, 0], [52.5, -0.3375, 0, 0], [52.5, -0.3125, 0, 0], [52.5, -0.2875, 1, 0], [52.5, -0.2625, 1, 1], [52.5, -0.2375, 1, 1], [52.5, -0.2125, 1, 1], [52.5, -0.1875, 1, 1], [52.5, -0.1625, 1, 1], [52.5, -0.1375, 1, 1], [52.5, -0.1125, 1, 1], [52.5, -0.0875, 1, 1], [52.5, -0.0625, 0, 0], [52.5, -0.0375, 0, 0], [52.5, -0.0125, 0, 0], [52.5, 0.0125, 0, 0], [57.5, -0.3875, 0, 0], [57.5, -0.3625, 0, 0], [57.5, -0.3375, 0, 0], [57.5, -0.3125, 1, 1], [57.5, -0.2875, 1, 1], [57.5, -0.2625, 1, 1], [57.5, -0.2375, 1, 1], [57.5, -0.2125, 1, 1], [57.5, -0.1875, 1, 1], [57.5, -0.1625, 1, 1], [57.5, -0.1375, 1, 1], [57.5, -0.1125, 1, 1], [57.5, -0.0875, 1, 1], [57.5, -0.0625, 0, 0], [57.5, -0.0375, 0, 0], [57.5, -0.0125, 0, 0], [57.5, 0.0125, 0, 0], [62.5, -0.3875, 0, 0], [62.5, -0.3625, 0, 1], [62.5, -0.3375, 0, 1], [62.5, -0.3125, 1, 1], [62.5, -0.2875, 1, 1], [62.5, -0.2625, 1, 1], [62.5, -0.2375, 1, 1], [62.5, -0.2125, 1, 1], [62.5, -0.1875, 1, 1], [62.5, -0.1625, 1, 1], [62.5, -0.1375, 1, 1], [62.5, -0.1125, 1, 1], [62.5, -0.0875, 1, 1], [62.5, -0.0625, 1, 0], [62.5, -0.0375, 0, 0], [62.5, -0.0125, 0, 0], [62.5, 0.0125, 0, 0], [67.5, -0.3875, 0, 1], [67.5, -0.3625, 0, 1], [67.5, -0.3375, 0, 1], [67.5, -0.3125, 1, 1], [67.5, -0.2875, 1, 1], [67.5, -0.2625, 1, 1], [67.5, -0.2375, 1, 1], [67.5, -0.2125, 1, 1], [67.5, -0.1875, 1, 1], [67.5, -0.1625, 1, 1], [67.5, -0.1375, 1, 1], [67.5, -0.1125, 1, 1], [67.5, -0.0875, 1, 1], [67.5, -0.0625, 1, 0], [67.5, -0.0375, 0, 0], [67.5, -0.0125, 0, 0], [67.5, 0.0125, 0, 0], [72.5, -0.3875, 0, 1], [72.5, -0.3625, 0, 1], [72.5, -0.3375, 0, 1], [72.5, -0.3125, 1, 1], [72.5, -0.2875, 1, 1], [72.5, -0.2625, 1, 1], [72.5, -0.2375, 1, 1], [72.5, -0.2125, 1, 1], [72.5, -0.1875, 1, 1], [72.5, -0.1625, 1, 1], [72.5, -0.1375, 1, 1], [72.5, -0.1125, 1, 1], [72.5, -0.0875, 1, 1], [72.5, -0.0625, 1, 0], [72.5, -0.0375, 1, 0], [72.5, -0.0125, 0, 0], [72.5, 0.0125, 0, 0], [77.5, -0.3875, 0, 1], [77.5, -0.3625, 0, 1], [77.5, -0.3375, 0, 1], [77.5, -0.3125, 1, 1], [77.5, -0.2875, 1, 1], [77.5, -0.2625, 1, 1], [77.5, -0.2375, 1, 1], [77.5, -0.2125, 1, 1], [77.5, -0.1875, 1, 1], [77.5, -0.1625, 1, 1], [77.5, -0.1375, 1, 1], [77.5, -0.1125, 1, 1], [77.5, -0.0875, 1, 1], [77.5, -0.0625, 1, 0], [77.5, -0.0375, 1, 0], [77.5, -0.0125, 1, 0], [77.5, 0.0125, 0, 0]], "I": [[26, -0.12, 0, 0], [26, -0.11, 0, 0], [26, -0.1, 0, 0], [26, -0.09, 0, 0], [26, -0.08, 0, 0], [26, -0.07, 1, 0], [26, -0.06, 1, 0], [26, -0.05, 1, 0], [26, -0.04, 1, 0], [26, -0.03, 1, 0], [26, -0.02, 1, 0], [26, -0.01, 1, 0], [26, 0.0, 1, 0], [26, 0.01, 1, 0], [26, 0.02, 1, 0], [27, -0.12, 0, 0], [27, -0.11, 0, 0], [27, -0.1, 0, 0], [27, -0.09, 0, 0], [27, -0.08, 0, 0], [27, -0.07, 1, 0], [27, -0.06, 1, 0], [27, -0.05, 1, 0], [27, -0.04, 1, 0], [27, -0.03, 1, 0], [27, -0.02, 1, 0], [27, -0.01, 1, 0], [27, 0.0, 1, 0], [27, 0.01, 1, 0], [27, 0.02, 1, 0], [28, -0.12, 0, 0], [28, -0.11, 0, 0], [28, -0.1, 0, 0], [28, -0.09, 0, 0], [28, -0.08, 0, 1], [28, -0.07, 1, 1], [28, -0.06, 1, 1], [28, -0.05, 1, 1], [28, -0.04, 1, 1], [28, -0.03, 1, 1], [28, -0.02, 1, 1], [28, -0.01, 1, 0], [28, 0.0, 1, 0], [28, 0.01, 1, 0], [28, 0.02, 1, 0], [29, -0.12, 0, 0], [29, -0.11, 0, 0], [29, -0.1, 0, 0], [29, -0.09, 0, 0], [29, -0.08, 0, 1], [29, -0.07, 1, 1], [29, -0.06, 1, 1], [29, -0.05, 1, 1], [29, -0.04, 1, 1], [29, -0.03, 1, 1], [29, -0.02, 1, 1], [29, -0.01, 1, 0], [29, 0.0, 1, 0], [29, 0.01, 1, 0], [29, 0.02, 1, 0], [30, -0.12, 0, 0], [30, -0.11, 0, 0], [30, -0.1, 0, 0], [30, -0.09, 0, 0], [30, -0.08, 0, 1], [30, -0.07, 1, 1], [30, -0.06, 1, 1], [30, -0.05, 1, 1], [30, -0.04, 1, 1], [30, -0.03, 1, 1], [30, -0.02, 1, 1], [30, -0.01, 1, 0], [30, 0.0, 1, 0], [30, 0.01, 0, 0], [30, 0.02, 0, 0], [31, -0.12, 0, 0], [31, -0.11, 0, 0], [31, -0.1, 0, 0], [31, -0.09, 0, 0], [31, -0.08, 1, 1], [31, -0.07, 1, 1], [31, -0.06, 1, 1], [31, -0.05, 1, 1], [31, -0.04, 1, 1], [31, -0.03, 1, 1], [31, -0.02, 0, 1], [31, -0.01, 0, 0], [31, 0.0, 0, 0], [31, 0.01, 0, 0], [31, 0.02, 0, 0], [32, -0.12, 0, 0], [32, -0.11, 0, 0], [32, -0.1, 0, 0], [32, -0.09, 0, 0], [32, -0.08, 1, 1], [32, -0.07, 1, 1], [32, -0.06, 1, 1], [32, -0.05, 1, 1], [32, -0.04, 0, 1], [32, -0.03, 0, 1], [32, -0.02, 0, 1], [32, -0.01, 0, 0], [32, 0.0, 0, 0], [32, 0.01, 0, 0], [32, 0.02, 0, 0], [33, -0.12, 0, 0], [33, -0.11, 0, 0], [33, -0.1, 0, 0], [33, -0.09, 0, 0], [33, -0.08, 1, 0], [33, -0.07, 1, 0], [33, -0.06, 1, 0], [33, -0.05, 0, 0], [33, -0.04, 0, 0], [33, -0.03, 0, 0], [33, -0.02, 0, 0], [33, -0.01, 0, 0], [33, 0.0, 0, 0], [33, 0.01, 0, 0], [33, 0.02, 0, 0], [34, -0.12, 0, 0], [34, -0.11, 0, 0], [34, -0.1, 0, 0], [34, -0.09, 0, 0], [34, -0.08, 1, 0], [34, -0.07, 0, 0], [34, -0.06, 0, 0], [34, -0.05, 0, 0], [34, -0.04, 0, 0], [34, -0.03, 0, 0], [34, -0.02, 0, 0], [34, -0.01, 0, 0], [34, 0.0, 0, 0], [34, 0.01, 0, 0], [34, 0.02, 0, 0]]};
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.4,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+function proj(st,cx,cy0,k0){const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ return (x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=k0/(k0+Z2);return [cx+X*k,cy0-Y*k,Z2]}}
+function box(g2,P,x,z,w,hgt,col,al){const c=[[x-w,0,z-w],[x+w,0,z-w],[x+w,0,z+w],[x-w,0,z+w]].map(q=>P(...q)),t=[[x-w,hgt,z-w],[x+w,hgt,z-w],[x+w,hgt,z+w],[x-w,hgt,z+w]].map(q=>P(...q));
+ g2.fillStyle=`rgba(${col},${al||.6})`;g2.strokeStyle=`rgba(${col},1)`;g2.lineWidth=1;for(let i=0;i<4;i++){const j=(i+1)%4;g2.beginPath();g2.moveTo(c[i][0],c[i][1]);g2.lineTo(c[j][0],c[j][1]);g2.lineTo(t[j][0],t[j][1]);g2.lineTo(t[i][0],t[i][1]);g2.closePath();g2.fill();g2.stroke()}
+ g2.beginPath();t.forEach((p,i)=>i?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1]));g2.closePath();g2.fill();g2.stroke()}
+function tile(a,p){if(a&&p)return ["42,140,122",110];if(a&&!p)return ["212,160,23",110];if(!a&&p)return ["184,40,30",28];return ["150,150,150",5]}
+function grid(id,cells,fx,fz,w,title,lab){const ts=cells.slice().sort((p,q)=>q[0]-p[0]||q[1]-p[1]);
+ orbit(id,[.6,.55],(g2,W,H,st,t)=>{if(st.auto)st.yaw=.6+Math.sin(t*.00025)*.4;g2.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+90,1800);
+  ts.forEach(([tt,s,a,p])=>{const [col,h]=tile(a,p);box(g2,P,fx(s),fz(tt),w,h,col)});
+  lab(g2,P);const pulse=.5+.5*Math.sin(t*.004);g2.shadowColor="#ffcc55";g2.shadowBlur=10+8*pulse;g2.fillStyle="#fff1c4";const c0=P(0,140,0);g2.beginPath();g2.arc(c0[0],c0[1],5,0,7);g2.fill();g2.shadowBlur=0;
+  g2.fillStyle="#1d1a16";g2.font="bold 20px Georgia,serif";g2.textAlign="center";g2.fillText(title,W/2,36);g2.textAlign="left"})}
+grid("ring",D.W,s=>(s+0.1875)/0.025*40,t=>(t-57.5)/5*85,17,"wedge, 153 fresh cells · teal right · amber surprise · red missed",(g2,P)=>{[37.5,57.5,77.5].forEach(tt=>{const q=P(-420,0,(tt-57.5)/5*85);g2.fillStyle="#1d1a16";g2.font="bold 16px Georgia,serif";g2.textAlign="right";g2.fillText(tt+"°",q[0],q[1])})});
+grid("arrows",D.I,s=>(s+0.05)/0.01*36,t=>(t-30)*60,15,"fine grid around 30° · the island is the tip of a lobe",(g2,P)=>{[26,30,34].forEach(tt=>{const q=P(-300,0,(tt-30)*60);g2.fillStyle="#1d1a16";g2.font="bold 16px Georgia,serif";g2.textAlign="right";g2.fillText(tt+"°",q[0],q[1])})});
+</script>
+</body></html>
