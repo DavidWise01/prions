@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Thinking Machine</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 160</span><span>The thinking machine</span></div>
+ <h1>We taught the language to think. <i>Then we opened it up, and every neuron inside was humming one note.</i></h1>
+ <p class="dek">I-13 now runs a neural network. It's a small one: 128 neurons, trained to add two numbers on a 59-hour clock. It runs on the plain language: numbers, bounded arrays, recursion, nothing added. All 3,481 possible questions went through it in 205 runs and 1.52 billion machine steps, and every answer and every top score came out bit for bit identical to a reference forward pass. Then we used I-13 to look inside. It did its own Fourier analysis, with sines and cosines built from scratch, and it found that each neuron is a single pure tone. The tones fit together by one rule: the output's phase is the sum of the two inputs' phases. That's how a network adds on a clock.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · bars computed; the glow is ornament</span><canvas id="ring" width="1500" height="760"></canvas></div>
+ <p class="cap" style="margin-top:8px">Every neuron placed around the clock at its own frequency (1 to 29); bar height is how much of its power sits in that one frequency. Inner ring: the trained network, gold, median 0.88. Outer ring: the known-bad, a network trained on a random answer table, grey, median 0.13.</p>
+ <div class="cols">
+  <p><span class="n">1.</span><b>The engine.</b> The whole forward pass is four short recursive functions:
+  <br>– relu;
+  <br>– the hidden layer, built one bounded-array write at a time;
+  <br>– a left-fold dot product;
+  <br>– an argmax.
+  <br>The weights go in as 22,775 array literals, each written as the shortest decimal that reads back the exact double. Nothing new was added to the language. Training happened outside, in numpy, because I-13 has no gradients and an 8-million-step ceiling. It's the engine, not the gym.</p>
+  <p><span class="n">2.</span><b>Bit for bit.</b> I sent every one of the 59 × 59 inputs through <code>i13 run</code>, 17 per program, 205 programs, 1,519,706,237 steps. Each prediction and each winning logit was compared in hex against a pure-Python pass written in the same order. Result: 3,481 of 3,481 identical. Accuracy is 100% on the half it trained on and 98.62% on the half it never saw, the same as numpy.</p>
+  <p><span class="n">3.</span><b>The look inside, done by I-13.</b> A second program takes each weight matrix and measures its power at every frequency of the 59-clock. Sines and cosines are Taylor series in Horner form, after reducing the angle to ±π. It matches numpy's FFT to 10⁻¹⁵. Seen per neuron, the answer is plain: a median of 88% of each neuron's input power, and 92% of its output power, sits on one frequency. 125 of 128 neurons use the same frequency in all three matrices. The known-bad model scores 13% and 0.</p>
+  <p><span class="n">4.</span><b>The rule.</b> If a neuron hears input a as cos(2πfa/59 + φ<sub>A</sub>) and input b with phase φ<sub>B</sub>, it writes its vote with phase φ<sub>W</sub> = φ<sub>A</sub> + φ<sub>B</sub>. The median miss is 0.048 radians (random model: 1.80). That's why the votes pile up at j = a + b.
+  <br>– My first guess, φ<sub>W</sub> = −(φ<sub>A</sub> + φ<sub>B</sub>), had the sign wrong. The data said so (1.69 rad, no better than random), and I fixed it.</p>
+  <p><span class="n">5.</span><b>Proof by surgery, also in I-13.</b>
+  <br>– Strip every neuron down to its one frequency: held-out accuracy goes <i>up</i>, to 98.91%.
+  <br>– Cut that one frequency out of every neuron: 0.57%, which is chance.
+  <br>– The other 12% of each neuron was memorization noise.</p>
+ </div>
+ <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn</span><canvas id="phase" width="1500" height="640"></canvas></div>
+ <p class="cap" style="margin-top:8px">Each neuron as a point: input phases summed (φ<sub>A</sub> + φ<sub>B</sub>) across, output phase φ<sub>W</sub> up. Trained neurons (gold, front plane) fall on the diagonal; the random model's (grey, back plane) fill the square.</p>
+ <div class="lower">
+  <div class="spec"><h3>The record</h3>
+   <table>
+    <tr><td>I-13 vs reference, 3,481 inputs</td><td>bit-identical (hex)</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>Accuracy in I-13: train / held-out</td><td>100% / 98.62%</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>I-13 Fourier vs numpy FFT</td><td>≤ 1.1e-15</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>One frequency per neuron</td><td>0.88 / 0.88 / 0.92 vs 0.13</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>φ<sub>W</sub> = φ<sub>A</sub> + φ<sub>B</sub></td><td>0.048 rad vs 1.80</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>Keep only / remove own frequency</td><td>98.91% / 0.57%</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>φ<sub>W</sub> = −(φ<sub>A</sub> + φ<sub>B</sub>)</td><td>1.69 rad</td><td><span class="st DEAD">DEAD</span></td></tr>
+    <tr><td>Whole-matrix spectrum shows it</td><td>25% vs 19%</td><td><span class="st DEAD">DEAD</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>Lemon</h3>
+   <div class="big">25%</div>
+   <p>My first look inside summed the spectrum over all neurons. It said the top five frequencies hold 25% of the power, against 19% for the random network. That's nearly nothing.</p>
+   <p>The structure was there all along. The network spreads its work over 28 of the 29 frequencies, a few neurons each, so the sum washes it out. Only the per-neuron view sees it. The known-bad caught my wrong instrument before I could believe it.</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>We built a tiny brain out of the language. Its only job is clock arithmetic: if it's 50 o'clock on a 59-hour clock and you wait 10 hours, what time is it? We gave it half the questions to learn from. Then we asked it the other half, which it had never seen, and it got almost all of them right.</p>
+  <p>Then we looked inside. Every one of its 128 little thinking-cells turned out to be a tuning fork, humming one pure note. Each fork hears the two numbers as two waves, adds the waves together, and hums the answer. When all the forks hum together, the loudest spot is the right time on the clock.</p>
+  <p>To be sure, we tried two operations. Keep just each fork's one note and the brain still works, even a little better. Take that one note away and it knows nothing at all.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Training in I-13 too: the gradient of this network is just as short, if the 8M-step ceiling is spent one epoch per run</label>
+  <label>☐ A bigger brain: a one-layer attention model on a sequence task, run in I-13, and the same Fourier and ablation look inside</label>
+  <label>☐ Build it to wasm: arrays aren't in the wasm backend yet, which is the gap between this engine and a page</label>
+  <div class="ledger">LEDGER · this issue: ~35 calls · 5 numpy trainings (2 failed to generalize, 1 known-bad) · 1.52B + 2 × 0.77B I-13 inference steps (≈ 5 min) · 6 × 47M I-13 Fourier steps · <b>waste:</b> one Fourier run over the step ceiling (split in three), one wrong-sign phase law, one wrong instrument (whole-matrix spectrum), one known-bad training lost to a backgrounded shell</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>It thinks in the language. And when you look, it hums.</small></div>
+  <div class="fine">On terms: "inference engine" means two things. In classic AI it's the part of an expert system that chains rules. In machine learning it's the runtime that executes a trained model's forward pass. This build is the second kind. Writing each neuron's weights in the frequency basis is a <b>discrete Fourier transform over the cyclic group</b>. The rule φ<sub>W</sub> = φ<sub>A</sub> + φ<sub>B</sub> is the angle-addition identity at work. Rings, glow and turning are ornament; bar heights and points are data. CUBIT CHECKPOINT: 128 forks, one note each, measured in cubits of the 59-clock.</div>
+ </div>
+</article>
+<script>
+const D={"trained": {"f": [25, 26, 27, 26, 14, 11, 26, 25, 20, 8, 28, 23, 18, 22, 12, 1, 3, 22, 26, 6, 5, 8, 28, 27, 15, 6, 28, 22, 5, 3, 11, 2, 6, 15, 21, 16, 6, 27, 15, 4, 28, 26, 21, 2, 24, 10, 29, 9, 2, 5, 11, 14, 14, 19, 25, 14, 18, 9, 21, 20, 13, 6, 3, 20, 19, 5, 3, 22, 16, 20, 24, 17, 4, 24, 4, 2, 15, 19, 6, 14, 24, 6, 27, 22, 5, 15, 17, 1, 17, 10, 24, 9, 13, 22, 17, 23, 8, 27, 23, 13, 8, 3, 18, 13, 5, 20, 2, 1, 4, 24, 24, 16, 2, 19, 15, 11, 12, 10, 10, 27, 25, 14, 12, 4, 22, 9, 9, 6], "purity": [0.9075, 0.8392, 0.8749, 0.9056, 0.9062, 0.8305, 0.8848, 0.903, 0.2519, 0.8735, 0.4635, 0.8836, 0.8567, 0.8511, 0.8847, 0.9003, 0.8945, 0.8523, 0.9167, 0.9147, 0.8856, 0.875, 0.8406, 0.9145, 0.8781, 0.8751, 0.8616, 0.8691, 0.9018, 0.2718, 0.8779, 0.8608, 0.888, 0.919, 0.9012, 0.887, 0.8623, 0.8911, 0.8784, 0.9174, 0.838, 0.8893, 0.896, 0.8145, 0.8743, 0.8684, 0.7952, 0.8845, 0.896, 0.8854, 0.8628, 0.8927, 0.8914, 0.8957, 0.8923, 0.8721, 0.8948, 0.8798, 0.8463, 0.8832, 0.8916, 0.8868, 0.8847, 0.8874, 0.9001, 0.9031, 0.8718, 0.9098, 0.8374, 0.8871, 0.763, 0.8686, 0.8905, 0.8914, 0.8936, 0.8984, 0.8915, 0.8704, 0.1812, 0.8547, 0.1993, 0.9254, 0.9111, 0.873, 0.8802, 0.9056, 0.7769, 0.9128, 0.8611, 0.8628, 0.8949, 0.564, 0.8414, 0.2119, 0.2994, 0.8683, 0.9035, 0.8709, 0.8796, 0.896, 0.9082, 0.8684, 0.7871, 0.872, 0.8759, 0.873, 0.8966, 0.8898, 0.8887, 0.9114, 0.8339, 0.8722, 0.8931, 0.8999, 0.9063, 0.8604, 0.8754, 0.8696, 0.141, 0.9209, 0.8792, 0.8996, 0.9221, 0.858, 0.895, 0.9096, 0.881, 0.8939], "sumAB": [0.6009, 2.8976, -0.9513, 0.3913, -3.1168, 2.9871, 1.5339, -0.3359, -2.956, -1.8821, -2.4136, 1.7806, 1.6709, 2.3027, 1.5424, -1.3944, 2.0789, -1.9042, -0.7379, -1.4742, -1.4062, -0.5911, -0.1638, -2.409, 1.9802, 0.6563, 2.046, -0.0881, 3.0075, 0.2735, 2.5312, 1.5174, 3.1361, -1.4121, -0.766, 2.1711, 2.4446, -1.8284, -0.1817, -1.2657, -0.8998, -2.0642, -1.1656, -1.1211, -0.8957, 2.4384, -0.7335, -2.5791, -2.4207, 2.7665, 1.6861, 0.0042, 1.0001, 2.6441, -1.5129, -1.2219, -0.1004, 1.4212, 1.291, -0.366, 2.5156, -0.5285, -0.1639, 2.3805, 1.5071, 1.2255, 1.697, -1.7278, -0.5714, -1.17, 0.808, 1.1404, 2.8345, -1.9494, -2.0756, 2.8984, 2.4538, -2.9788, -0.5423, 1.176, 1.1323, 1.1461, -1.0842, 0.3095, -2.9284, -2.5359, -2.9151, -1.7872, -1.4006, -2.1707, -1.3002, -0.5112, -2.5608, 2.4409, -1.6876, -1.8932, -2.5541, -0.3897, -0.6927, 1.6332, -1.4346, 0.2931, -0.7591, -1.3499, 1.728, -2.0405, -3.1398, -1.2728, -2.1605, -0.1295, -1.6532, 2.9461, 1.7455, 1.069, 0.6392, -2.1313, 1.5722, 2.4447, 0.1811, -2.9368, -0.6597, 2.4947, 1.6645, 2.1836, -1.4592, 2.1614, -0.1919, -2.2571], "pW": [0.5601, 2.9325, -0.9813, 0.3808, -3.0884, 2.9846, 1.5245, -0.2875, -2.8974, -1.8521, -2.7077, 1.7717, 1.7411, 2.2915, 1.5257, -1.3803, 2.1928, -1.8697, -0.7683, -1.4284, -1.3528, -0.5772, -0.2626, -2.4566, 2.0019, 0.6365, 2.1914, -0.0049, 3.0537, 0.1521, 2.4844, 1.5112, 3.1402, -1.4741, -0.9137, 2.4132, 2.4653, -1.8988, -0.0918, -1.325, -0.8877, -2.1086, -1.0776, -1.231, -0.9327, 2.4602, -0.7328, -2.5699, -2.3568, 2.6846, 1.6284, 0.058, 1.0514, 2.7423, -1.5559, -1.2393, -0.167, 1.3403, 1.3208, -0.5403, 2.401, -0.4688, -0.1158, 2.4171, 1.3821, 1.3405, 1.7287, -1.6181, -0.5963, -1.049, 0.8671, 1.1723, 2.8276, -1.9452, -2.0957, 2.7733, 2.4164, -2.9277, -0.9035, 1.0357, 1.2554, 1.0716, -1.0314, 0.178, -2.9512, -2.5154, -2.8275, -1.7494, -1.5461, -2.1513, -1.3323, -0.5874, -2.4711, 2.4875, -1.3843, -1.6633, -2.5169, -0.3606, -0.7999, 1.6845, -1.4823, 0.1739, -0.5527, -1.3698, 1.578, -1.9767, -3.0872, -1.2579, -2.1534, -0.129, -1.6594, 2.7308, 1.8066, 1.1242, 0.6363, -2.1151, 1.6018, 2.3291, -0.3447, -2.9716, -0.6463, 2.5106, 1.6827, 2.2243, -1.5698, 2.2246, -0.164, -2.3126]}, "random": {"f": [1, 29, 15, 11, 16, 9, 8, 23, 16, 25, 24, 10, 24, 13, 27, 16, 22, 13, 9, 6, 27, 25, 29, 7, 3, 10, 8, 9, 7, 28, 15, 11, 19, 9, 14, 28, 15, 25, 13, 22, 3, 27, 5, 24, 4, 5, 10, 24, 4, 20, 23, 1, 21, 8, 14, 21, 13, 24, 26, 14, 13, 16, 3, 4, 3, 24, 10, 20, 26, 25, 10, 1, 27, 1, 14, 26, 22, 29, 24, 7, 18, 24, 3, 24, 1, 10, 6, 9, 6, 20, 6, 11, 4, 28, 12, 20, 6, 19, 27, 3, 2, 10, 10, 4, 4, 9, 24, 1, 13, 5, 6, 26, 22, 9, 8, 20, 9, 16, 10, 24, 27, 27, 2, 5, 11, 20, 20, 2], "purity": [0.1045, 0.1415, 0.1228, 0.0997, 0.1095, 0.1032, 0.1199, 0.0976, 0.0965, 0.0949, 0.1817, 0.1331, 0.1137, 0.1609, 0.1187, 0.2908, 0.0932, 0.1162, 0.1523, 0.1926, 0.0935, 0.1091, 0.2021, 0.2925, 0.1654, 0.1523, 0.1059, 0.1776, 0.1429, 0.1266, 0.1554, 0.0896, 0.217, 0.1191, 0.1593, 0.1582, 0.1726, 0.1016, 0.1407, 0.1246, 0.131, 0.1158, 0.1134, 0.0879, 0.1967, 0.1408, 0.1242, 0.1449, 0.1375, 0.1319, 0.1698, 0.1364, 0.138, 0.0889, 0.1462, 0.1107, 0.1224, 0.1527, 0.1147, 0.1248, 0.1715, 0.1125, 0.1128, 0.1144, 0.1091, 0.1617, 0.1255, 0.0855, 0.1295, 0.0871, 0.1393, 0.1108, 0.1188, 0.097, 0.1202, 0.1164, 0.1048, 0.1295, 0.112, 0.1664, 0.1514, 0.0981, 0.1156, 0.1117, 0.1034, 0.1133, 0.1292, 0.2419, 0.1464, 0.1176, 0.1884, 0.1067, 0.1356, 0.1227, 0.1084, 0.0902, 0.1616, 0.1547, 0.1304, 0.1575, 0.1291, 0.1803, 0.2461, 0.2096, 0.1378, 0.1386, 0.148, 0.1359, 0.111, 0.1135, 0.128, 0.0743, 0.1104, 0.1573, 0.102, 0.1647, 0.117, 0.1132, 0.1482, 0.12, 0.1432, 0.1946, 0.1377, 0.1892, 0.1416, 0.1419, 0.1361, 0.1035], "sumAB": [-0.2921, -2.6932, -0.6845, -1.0539, 2.0167, -0.2189, 1.2748, -3.0722, 0.9938, -2.0004, -0.8335, -0.5011, 1.7165, 1.6058, -1.102, 0.4526, -2.2112, 0.9202, -2.2875, 0.7473, 3.0588, -1.27, -1.097, 1.0019, -2.471, 1.82, 0.7704, 0.4712, -1.4968, -1.3311, 0.9715, 0.3348, -0.3318, -2.025, -0.7356, 0.3114, 1.4265, -0.6869, 0.0816, 0.1077, -1.4715, -2.741, -0.3611, -2.0205, 0.3266, -1.1015, 2.1182, 1.1665, 2.8743, -2.4727, -1.8519, 3.0993, 2.8308, -2.0562, -1.1732, 2.911, -2.7442, -2.4834, 1.2084, -0.1021, 3.04, -0.4295, 0.8351, 0.6204, 1.5087, 1.9065, -0.6115, -1.351, -1.6375, 0.3535, 2.7046, -1.5504, 1.4456, 2.6768, -2.2443, -2.7365, -2.4943, 1.9245, 2.323, -0.451, -1.0599, -0.5031, -1.593, -1.4121, -0.6669, -1.3589, -0.0319, 0.8367, 1.7365, 1.1557, 0.5524, 0.9733, 1.6879, 2.8571, 0.333, -2.6647, 1.6893, -0.0587, 0.7985, -2.2126, -0.2281, -0.421, 0.8992, 3.0229, -0.7231, 0.5396, 2.4648, -2.0366, -1.0182, 1.5617, 0.1906, -0.9401, -1.8825, 0.2799, 0.9665, 0.4614, 1.6793, -2.211, -1.3982, 1.9152, 2.237, -1.8672, -2.1931, -0.691, -2.7088, 1.9991, 1.7681, -0.2173], "pW": [-2.9984, -1.1107, -1.2772, 0.7736, -1.2615, 1.523, 1.0644, 1.9894, 1.6782, 1.3624, 2.3088, 2.7707, -1.1347, -1.2268, 2.3545, 0.2923, -1.3245, 1.2363, -2.9734, -0.5591, 0.6354, -0.2033, 2.8375, 1.1246, 0.0839, -1.5324, -1.0382, -2.92, -2.7566, -3.1044, -2.7245, 0.5162, 1.3252, 1.5301, 2.7958, 0.0573, 0.1918, -0.5552, 1.171, -0.5639, 2.6386, 1.0053, -2.6722, -0.3857, 2.3461, 2.8096, 0.6107, -2.907, 2.155, 1.4835, -1.6828, 1.9144, 0.0315, -2.6721, -3.1191, 1.5671, 0.3287, -0.0561, -0.3813, 1.7589, 0.5602, 0.8047, 0.8752, -2.2493, 0.8606, 1.679, -2.4879, -1.6806, 0.1444, -1.5839, 2.9266, -2.7149, -2.9645, -2.2513, -0.0834, -2.3584, 2.6589, -0.8667, 1.8275, -2.0557, 2.394, 2.652, -0.0436, -2.6905, 0.9942, 1.3367, 2.7359, 1.4848, -1.2083, -1.3193, -2.1587, -1.9259, -2.4743, 0.6458, 1.4279, -2.3457, 0.4636, 0.8647, 2.8944, -0.9223, 0.2146, 0.189, 0.3949, -0.5028, -2.6601, 0.1984, -0.425, 0.012, -0.5158, -1.6279, 2.9704, -2.5308, 1.12, 3.037, 2.6464, -2.4526, -1.4029, 1.9373, 3.1015, -2.4511, -0.9337, -3.102, -2.4028, 2.9645, -1.0211, 0.1475, -2.0505, -0.5329]}};
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.4,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+function proj(st,cx,cy0,k0){const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ return (x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=k0/(k0+Z2);return [cx+X*k,cy0-Y*k,Z2]}}
+orbit("ring",[0,.55],(g,W,H,st,t)=>{if(st.auto)st.yaw=t*.00012;g.clearRect(0,0,W,H);
+ const P=proj(st,W/2,H/2+80,1800);const pulse=.5+.5*Math.sin(t*.004);const items=[];
+ [["trained",250,"212,160,23"],["random",420,"130,130,130"]].forEach(([k,R,col])=>{const cnt={};D[k].f.forEach((f,i)=>{const n=(cnt[f]=(cnt[f]||0)+1);const ang=2*Math.PI*(f-1+ (n-1)*0.11)/29;
+  const x=R*Math.cos(ang),z=R*Math.sin(ang),h=D[k].purity[i]*300;items.push([P(x,0,z),P(x,h,z),col,k]);})});
+ items.sort((a,b)=>b[0][2]-a[0][2]).forEach(([a,b,col,k])=>{g.strokeStyle=`rgba(${col},${k=="trained"?.9:.6})`;g.lineWidth=k=="trained"?4:3;if(k=="trained"){g.shadowColor="#ffcc55";g.shadowBlur=4+6*pulse}
+  g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();g.shadowBlur=0});
+ for(let f=1;f<=29;f+=4){const ang=2*Math.PI*(f-1)/29,p=P(190*Math.cos(ang),0,190*Math.sin(ang));g.fillStyle="#1d1a16";g.font="12px Georgia,serif";g.fillText("f "+f,p[0]-8,p[1])}
+ g.fillStyle="#1d1a16";g.font="bold 20px Georgia,serif";g.textAlign="center";g.fillText("each neuron at its frequency; height = share of its power in that one frequency",W/2,38);g.textAlign="left"});
+orbit("phase",[.35,.25],(g,W,H,st,t)=>{if(st.auto)st.yaw=.35+Math.sin(t*.0003)*.3;g.clearRect(0,0,W,H);
+ const P=proj(st,W/2,H/2+55,1800);const S=62;
+ [["trained",-80,"212,160,23"],["random",80,"130,130,130"]].forEach(([k,z,col])=>{
+  const c=[[-Math.PI,-Math.PI],[Math.PI,-Math.PI],[Math.PI,Math.PI],[-Math.PI,Math.PI]].map(([x,y])=>P(x*S,y*S,z));g.strokeStyle="rgba(29,26,22,.3)";g.lineWidth=1;g.beginPath();c.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.stroke();
+  const a=P(-Math.PI*S,-Math.PI*S,z),b=P(Math.PI*S,Math.PI*S,z);g.setLineDash([8,6]);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();g.setLineDash([]);
+  D[k].sumAB.forEach((x,i)=>{const p=P(x*S,D[k].pW[i]*S,z);g.beginPath();g.arc(p[0],p[1],4,0,6.283);g.fillStyle=`rgba(${col},.9)`;g.fill()});
+  const L=P(-Math.PI*S,Math.PI*S+20,z);g.fillStyle="#1d1a16";g.font="bold 14px Georgia,serif";g.fillText(k=="trained"?"trained: φW = φA + φB":"random table: no rule",L[0],L[1])});
+ g.fillStyle="#1d1a16";g.font="bold 20px Georgia,serif";g.textAlign="center";g.fillText("per neuron: input phases summed (across) vs output phase (up)",W/2,38);g.textAlign="left"});
+</script>
+</body></html>
