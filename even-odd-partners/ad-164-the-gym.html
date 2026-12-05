@@ -64,23 +64,23 @@ td:last-child{text-align:right;white-space:nowrap}
 </style></head><body>
 <article class="sheet">
  <div class="adv"><span>Advertisement</span><span>Issue No. 164</span><span>The gym</span></div>
- <h1>The language can learn now. <i>Three hundred lessons, every one of them done in I-13, and every one reproducible to the last bit.</i></h1>
- <p class="dek">Until now, I-13 ran networks that numpy had trained. This issue the training moves inside. The flag network's forward pass, its full backward pass through attention, softmax and all, and the weight update are written in I-13. Each program is one lesson. We broke the network's output layer on purpose, so it was right only 9% of the time on held-out questions, and let I-13 teach it back for 300 lessons. Held-out accuracy climbed to 62.7%. Every lesson's result was reproduced bit for bit by an independent pure-Python pass, and every one of the 13,015 gradient numbers matches numpy's to about 10⁻¹⁵.</p>
- <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · points computed in I-13; the glow is ornament</span><canvas id="climb" width="1500" height="760"></canvas></div>
- <p class="cap" style="margin-top:8px">The climb. Gold towers: held-out accuracy at steps 0, 50, …, 300, each measured by I-13 inference on 300 fresh sequences: 9.0, 27.7, 27.3, 44.0, 51.7, 56.3, 62.7%. Teal line: the network's confidence in the right answer on its own lessons, averaged over 10 steps.</p>
+ <h1>The language can learn now. <i>Three hundred lessons, every one of them done in our house language, and every one reproducible to the last bit.</i></h1>
+ <p class="dek">Until now, our house language ran networks that numpy had trained. This issue the training moves inside. The flag network's forward pass, its full backward pass through attention, softmax and all, and the weight update are written in our house language. Each program is one lesson. We broke the network's output layer on purpose, so it was right only 9% of the time on held-out questions, and let our house language teach it back for 300 lessons. Held-out accuracy climbed to 62.7%. Every lesson's result was reproduced bit for bit by an independent pure-Python pass, and every one of the 13,015 gradient numbers matches numpy's to about 10⁻¹⁵.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · points computed in our house language; the glow is ornament</span><canvas id="climb" width="1500" height="760"></canvas></div>
+ <p class="cap" style="margin-top:8px">The climb. Gold towers: held-out accuracy at steps 0, 50, …, 300, each measured by our house language inference on 300 fresh sequences: 9.0, 27.7, 27.3, 44.0, 51.7, 56.3, 62.7%. Teal line: the network's confidence in the right answer on its own lessons, averaged over 10 steps.</p>
  <div class="cols">
   <p><span class="n">1.</span><b>The backward pass, by hand, in the language.</b> The whole chain rule is written as recursive functions over bounded arrays:
   <br>– the softmax gradient, the unembedding and ReLU layer;
   <br>– back through the mixing matrix;
   <br>– into the attention weights through the softmax Jacobian;
   <br>– into the queries, the keys, the values, and finally the embeddings and positions.
-  <br>Nothing was added to I-13. The host never multiplies anything: it picks the lessons and copies printed numbers into the next program.</p>
+  <br>Nothing was added to our house language. The host never multiplies anything: it picks the lessons and copies printed numbers into the next program.</p>
   <p><span class="n">2.</span><b>The check, three ways.</b> On a batch of two:
   <br>– All 13,015 gradient entries are bit-identical to a pure-Python mirror written in the same order.
   <br>– Against numpy's backprop, which runs in a different order and was itself checked against finite differences, they agree to within 1.5 × 10⁻¹⁵ on the untrained model and 2 × 10⁻¹⁵ on the damaged one.
   <br>– On the fully trained model the agreement is only 10⁻⁷. That isn't a bug: p(correct) − 1 there is −5 × 10⁻⁹, so the gradient is itself a cancellation that small.</p>
   <p><span class="n">3.</span><b>Three hundred lessons.</b> Two examples per lesson, learning rate 0.03. The full gradient is computed every time; only the damaged output layer is stepped. Plain SGD on every weight at this batch size blew up in rehearsal, while the output layer alone is a convex problem. 300 programs, 1.59 billion VM steps. Every lesson was replayed by the mirror: 300 of 300 updated layers identical in hex.</p>
-  <p><span class="n">4.</span><b>What it cost, and the wall we hit.</b> The first trainer kept all 13,015 weights in one array. I-13's arrays are values, never shared, so every single write copied the whole thing, and the run keeps every copy until it ends. That came to 5 GB per example, and the second example was killed for running out of memory. Splitting into one array per weight matrix brought it down to 0.68 GB for two examples. Loops were nested to stay under the 4,096-frame limit. A lesson costs 5.3 million steps.</p>
+  <p><span class="n">4.</span><b>What it cost, and the wall we hit.</b> The first trainer kept all 13,015 weights in one array. our house language's arrays are values, never shared, so every single write copied the whole thing, and the run keeps every copy until it ends. That came to 5 GB per example, and the second example was killed for running out of memory. Splitting into one array per weight matrix brought it down to 0.68 GB for two examples. Loops were nested to stay under the 4,096-frame limit. A lesson costs 5.3 million steps.</p>
   <p><span class="n">5.</span><b>Not done: training from scratch.</b> At batch 2, plain SGD learned nothing in 600 rehearsal steps. The original training took 30,000 Adam steps at batch 512, roughly 40 billion VM steps here, plus a square root built from arithmetic. Repair works today; growing a network from nothing is a budget question, not a language question.</p>
  </div>
  <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn</span><canvas id="blocks" width="1500" height="640"></canvas></div>
@@ -94,25 +94,25 @@ td:last-child{text-align:right;white-space:nowrap}
     <tr><td>Training trajectory vs mirror</td><td>300 / 300 steps</td><td><span class="st LIT">LIT</span></td></tr>
     <tr><td>Held-out accuracy, 0 → 300 steps</td><td>9.0% → 62.7%</td><td><span class="st LIT">LIT</span></td></tr>
     <tr><td>One packed parameter array</td><td>5 GB per example</td><td><span class="st DEAD">DEAD</span></td></tr>
-    <tr><td>Training from scratch in I-13</td><td>~40B steps, not run</td><td><span class="st AMB">AMBER</span></td></tr>
+    <tr><td>Training from scratch in our house language</td><td>~40B steps, not run</td><td><span class="st AMB">AMBER</span></td></tr>
    </table>
   </div>
   <div class="lemon"><h3>Lemon</h3>
    <div class="big">5 GB</div>
-   <p>That was the memory for one example, because every write to a 13,015-long array made a fresh copy and kept the old one. It's the price of arrays that can never alias, which is a rule I-13 refuses to break.</p>
+   <p>That was the memory for one example, because every write to a 13,015-long array made a fresh copy and kept the old one. It's the price of arrays that can never alias, which is a rule our house language refuses to break.</p>
    <p>The fix was to work with it, not around it: smaller arrays, one per tensor. Same numbers, same order, an eighth of the memory.</p>
   </div>
  </div>
  <div class="eli"><h3>Explained for the youngest member of the household</h3>
-  <p>Before, I-13 could only use a brain somebody else had taught. Now it can teach one itself.</p>
-  <p>We scrambled the part of the brain that says the answer out loud, so it only got 9 out of 100 right. Then I-13 gave it lessons, two questions at a time. After each lesson it worked out, all by itself, which way to nudge each of the brain's thirteen thousand dials. After 300 lessons the brain got 63 out of 100 right on questions it had never seen.</p>
+  <p>Before, our house language could only use a brain somebody else had taught. Now it can teach one itself.</p>
+  <p>We scrambled the part of the brain that says the answer out loud, so it only got 9 out of 100 right. Then our house language gave it lessons, two questions at a time. After each lesson it worked out, all by itself, which way to nudge each of the brain's thirteen thousand dials. After 300 lessons the brain got 63 out of 100 right on questions it had never seen.</p>
   <p>And we checked every lesson with a second, completely separate calculator. All 300 times, the two came out exactly the same, down to the very last digit.</p>
  </div>
  <div class="coupon"><h3>Clip and mail for the next issue</h3>
-  <label>☐ Keep training: 300 more lessons in I-13 to see where the repair levels off (~8 min)</label>
-  <label>☐ Adam in I-13: square root by Newton's method, mirrored, so every weight can be trained, not just the head</label>
+  <label>☐ Keep training: 300 more lessons in our house language to see where the repair levels off (~8 min)</label>
+  <label>☐ Adam in our house language: square root by Newton's method, mirrored, so every weight can be trained, not just the head</label>
   <label>☐ A memory-light array write in the VM (reuse when nothing else holds the old copy) — a language-level change, his call</label>
-  <div class="ledger">LEDGER · this issue: ~30 calls · 3 numpy probes (SGD from scratch, full-net repair, head repair) · 3 I-13 gradient checks (5.3M steps each) · 300 training programs, 1.59B VM steps (~8 min) · 6 I-13 held-out evaluations (300 sequences each) · 2 mirror replays · <b>waste:</b> the packed-array trainer (killed at 5 GB), one run over the frame limit, one over the step ceiling, a /usr/bin/time that wasn't there</div>
+  <div class="ledger">LEDGER · this issue: ~30 calls · 3 numpy probes (SGD from scratch, full-net repair, head repair) · 3 our house language gradient checks (5.3M steps each) · 300 training programs, 1.59B VM steps (~8 min) · 6 our house language held-out evaluations (300 sequences each) · 2 mirror replays · <b>waste:</b> the packed-array trainer (killed at 5 GB), one run over the frame limit, one over the step ceiling, a /usr/bin/time that wasn't there</div>
  </div>
  <div class="sig">
   <div class="mark">EVEN, ODD &amp; PARTNERS<small>Engine and gym, one language. Every lesson reproducible to the bit.</small></div>
@@ -136,7 +136,7 @@ orbit("climb",[.3,.25],(g,W,H,st,t)=>{if(st.auto)st.yaw=.3+Math.sin(t*.0003)*.25
   const p=P(X(s),Y(v)+16,-40);g.fillStyle="#1d1a16";g.font="bold 13px Georgia,serif";g.fillText((v*100).toFixed(1)+"%",p[0]-18,p[1]);const q=P(X(s),-26,-40);g.font="12px Georgia,serif";g.fillText("step "+s,q[0]-20,q[1])});
  g.strokeStyle="rgba(42,140,122,.9)";g.lineWidth=3;g.beginPath();D.train_curve.forEach((v,i)=>{const p=P(X(i*10+5),Y(v),60);i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])});g.stroke();
  const e=P(X(300),Y(D.train_curve[D.train_curve.length-1]),60);g.fillStyle="#2a8c7a";g.font="bold 13px Georgia,serif";g.fillText("p(correct) on its own lessons",e[0]+8,e[1]);
- g.fillStyle="#1d1a16";g.font="bold 20px Georgia,serif";g.textAlign="center";g.fillText("repair by I-13 training: held-out accuracy (towers) and lesson confidence (line)",W/2,38);g.textAlign="left"});
+ g.fillStyle="#1d1a16";g.font="bold 20px Georgia,serif";g.textAlign="center";g.fillText("repair by our house language training: held-out accuracy (towers) and lesson confidence (line)",W/2,38);g.textAlign="left"});
 orbit("blocks",[.15,.3],(g,W,H,st,t)=>{if(st.auto)st.yaw=.15+Math.sin(t*.0003)*.15;g.clearRect(0,0,W,H);
  const P=proj(st,W/2,H/2+170,1900);const pulse=.5+.5*Math.sin(t*.004);let x=-330;
  D.tensors.forEach(([k,n,rel])=>{const w=Math.max(10,Math.sqrt(n)*0.55),h=-Math.log10(rel)*16;x+=w+16;g.shadowColor="#4fd1b5";g.shadowBlur=4+6*pulse;box(g,P,x,h,0,"42,140,122",w,24);g.shadowBlur=0;
