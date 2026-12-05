@@ -65,25 +65,25 @@ td:last-child{text-align:right;white-space:nowrap}
 <article class="sheet">
  <div class="adv"><span>Advertisement</span><span>Issue No. 161</span><span>Where it looks</span></div>
  <h1>Now the language pays attention. <i>We watched where it looked: half on the first word, half on the last, and nothing in between.</i></h1>
- <p class="dek">The second network to run inside I-13 is a step up. It has an attention layer that reads a whole sequence and decides where to look. Its job: six numbers go in, and the answer is the first plus the last on a 23-hour clock. The four in the middle are decoys. It ran on the plain language again, with softmax built from scratch, and 2,000 of 2,000 answers matched a reference pass bit for bit, all six attention weights included. Inside, it ignores the decoys completely and splits its gaze exactly half and half. Then we tried attention surgery. Forcing it to look only at the first word, which sounds like the obvious fix, breaks it.</p>
- <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · bar heights computed in I-13; the glow is ornament</span><canvas id="gaze" width="1500" height="760"></canvas></div>
+ <p class="dek">The second network to run inside our house language is a step up. It has an attention layer that reads a whole sequence and decides where to look. Its job: six numbers go in, and the answer is the first plus the last on a 23-hour clock. The four in the middle are decoys. It ran on the plain language again, with softmax built from scratch, and 2,000 of 2,000 answers matched a reference pass bit for bit, all six attention weights included. Inside, it ignores the decoys completely and splits its gaze exactly half and half. Then we tried attention surgery. Forcing it to look only at the first word, which sounds like the obvious fix, breaks it.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · bar heights computed in our house language; the glow is ornament</span><canvas id="gaze" width="1500" height="760"></canvas></div>
  <p class="cap" style="margin-top:8px">Mean attention on each of the six positions over 2,000 sequences. Front row: the trained model, gold, with 0.52 on the first, 0.47 on the last, and 0.0016 on each decoy. Back row: the untrained known-bad, grey, scattered. On the right, the four forced-attention tests: only the 50/50 split works.</p>
  <div class="cols">
-  <p><span class="n">1.</span><b>Attention, from scratch.</b> The model embeds each token with its position. It asks one question from the last position and weighs every position by softmax. It adds the weighted answer back, then runs a 128-neuron ReLU layer and reads out 23 scores. Softmax needs e<sup>x</sup>, and I-13 has none, so it's built from what's there: halve x until it's small, use a 17-term Horner series, then square back up. Training was in numpy with hand-written backprop, checked against finite differences to 9 × 10⁻⁸.</p>
-  <p><span class="n">2.</span><b>Bit for bit, again.</b> 2,000 fresh sequences ran in 182 I-13 programs, 1.38 billion steps. Prediction, top score and all six attention weights match a pure-Python pass in the same order: 2,000 of 2,000. It is 100% accurate on sequences it never saw; it trained on fresh random data, so there was nothing to memorise. The known-bad, the same model untrained, scores 5.6%.</p>
-  <p><span class="n">3.</span><b>Attention surgery, in I-13.</b> We overrode the attention and ran 500 sequences per setting.
+  <p><span class="n">1.</span><b>Attention, from scratch.</b> The model embeds each token with its position. It asks one question from the last position and weighs every position by softmax. It adds the weighted answer back, then runs a 128-neuron ReLU layer and reads out 23 scores. Softmax needs e<sup>x</sup>, and our house language has none, so it's built from what's there: halve x until it's small, use a 17-term Horner series, then square back up. Training was in numpy with hand-written backprop, checked against finite differences to 9 × 10⁻⁸.</p>
+  <p><span class="n">2.</span><b>Bit for bit, again.</b> 2,000 fresh sequences ran in 182 our house language programs, 1.38 billion steps. Prediction, top score and all six attention weights match a pure-Python pass in the same order: 2,000 of 2,000. It is 100% accurate on sequences it never saw; it trained on fresh random data, so there was nothing to memorise. The known-bad, the same model untrained, scores 5.6%.</p>
+  <p><span class="n">3.</span><b>Attention surgery, in our house language.</b> We overrode the attention and ran 500 sequences per setting.
   <br>– 50% first, 50% last: 100%.
   <br>– 100% first: 6.2%. 100% last: 4.2%. Spread evenly over all six: 11.8%.
   <br>The model didn't learn "go fetch the first word." It learned to blend the two, and everything downstream is tuned to that blend.</p>
-  <p><span class="n">4.</span><b>The fold.</b> With the gaze frozen at 50/50, the whole attention model is linear up to the neurons, so it folds exactly into last issue's two-input engine. Run in I-13 on all 529 pairs, it scores 99.62%. The attention layer reduces to a fixed mixing desk.</p>
-  <p><span class="n">5.</span><b>The same hum, fewer notes.</b> I-13's own Fourier pass (matching numpy to 10⁻¹⁵) finds the neurons leaning to one frequency each: median purity 0.63, against 0.25 untrained. The phase rule φ<sub>out</sub> = φ<sub>first</sub> + φ<sub>last</sub> holds to 0.25 rad, against 1.57 untrained. But where the first network spread over 28 frequencies, this one uses four: 5, 8, 10 and 11 carry 89% of the power. Keeping just those four leaves 94.9%; removing each neuron's own frequency leaves 9.3%.</p>
+  <p><span class="n">4.</span><b>The fold.</b> With the gaze frozen at 50/50, the whole attention model is linear up to the neurons, so it folds exactly into last issue's two-input engine. Run in our house language on all 529 pairs, it scores 99.62%. The attention layer reduces to a fixed mixing desk.</p>
+  <p><span class="n">5.</span><b>The same hum, fewer notes.</b> our house language's own Fourier pass (matching numpy to 10⁻¹⁵) finds the neurons leaning to one frequency each: median purity 0.63, against 0.25 untrained. The phase rule φ<sub>out</sub> = φ<sub>first</sub> + φ<sub>last</sub> holds to 0.25 rad, against 1.57 untrained. But where the first network spread over 28 frequencies, this one uses four: 5, 8, 10 and 11 carry 89% of the power. Keeping just those four leaves 94.9%; removing each neuron's own frequency leaves 9.3%.</p>
  </div>
  <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn</span><canvas id="notes" width="1500" height="640"></canvas></div>
- <p class="cap" style="margin-top:8px">Share of the folded model's weight power at each frequency of the 23-clock. Four tall columns, 5, 8, 10 and 11, glow; the rest are low. Labels give the accuracy, run in I-13, when only the glowing frequencies are kept.</p>
+ <p class="cap" style="margin-top:8px">Share of the folded model's weight power at each frequency of the 23-clock. Four tall columns, 5, 8, 10 and 11, glow; the rest are low. Labels give the accuracy, run in our house language, when only the glowing frequencies are kept.</p>
  <div class="lower">
   <div class="spec"><h3>The record</h3>
    <table>
-    <tr><td>I-13 vs reference, 2,000 sequences</td><td>bit-identical, incl. attention</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>our house language vs reference, 2,000 sequences</td><td>bit-identical, incl. attention</td><td><span class="st LIT">LIT</span></td></tr>
     <tr><td>Attention: first / last / each decoy</td><td>0.521 / 0.472 / 0.0016</td><td><span class="st LIT">LIT</span></td></tr>
     <tr><td>Forced 50/50 · 100% first · 100% last</td><td>100% · 6.2% · 4.2%</td><td><span class="st LIT">LIT</span></td></tr>
     <tr><td>Folded into the two-input engine</td><td>99.62%</td><td><span class="st LIT">LIT</span></td></tr>
@@ -104,10 +104,10 @@ td:last-child{text-align:right;white-space:nowrap}
   <p>Then we grabbed the flashlight and pointed it only at the first number, which you'd think is the important one. The brain got confused and was almost always wrong. It had learned to look at both at once, half and half, and everything else inside it expects exactly that.</p>
  </div>
  <div class="coupon"><h3>Clip and mail for the next issue</h3>
-  <label>☐ Training inside I-13: the backprop here is ~40 lines of numpy; written in I-13, one batch per run under the 8M ceiling</label>
+  <label>☐ Training inside our house language: the backprop here is ~40 lines of numpy; written in our house language, one batch per run under the 8M ceiling</label>
   <label>☐ A content-dependent task (e.g. "add the two numbers marked by a flag"), where where-to-look must change with the input</label>
   <label>☐ Two layers, to see whether a second head learns to read the first head's output</label>
-  <div class="ledger">LEDGER · this issue: ~20 calls · 2 numpy trainings (gradient-checked; 1 known-bad untrained) · 1.38B + 0.34B + 4 × 0.24B I-13 steps for the attention model · 7 folded-engine runs (48M steps each) · 6 I-13 Fourier runs · <b>waste:</b> one sed that needed a second pass; nothing re-run</div>
+  <div class="ledger">LEDGER · this issue: ~20 calls · 2 numpy trainings (gradient-checked; 1 known-bad untrained) · 1.38B + 0.34B + 4 × 0.24B our house language steps for the attention model · 7 folded-engine runs (48M steps each) · 6 our house language Fourier runs · <b>waste:</b> one sed that needed a second pass; nothing re-run</div>
  </div>
  <div class="sig">
   <div class="mark">EVEN, ODD &amp; PARTNERS<small>It looks where it should. Make it look anywhere else and it's lost.</small></div>
@@ -139,6 +139,6 @@ orbit("notes",[.25,.3],(g,W,H,st,t)=>{if(st.auto)st.yaw=.25+Math.sin(t*.0003)*.3
   const p=P(x,-26,0);g.fillStyle="#1d1a16";g.font="12px Georgia,serif";g.fillText("f "+f,p[0]-8,p[1]);const q=P(x,s*700+14,0);g.fillText((s*100).toFixed(1)+"%",q[0]-14,q[1])});
  const lab=[["keep {8,10,11}",D.eng_k3],["keep {5,8,10,11}",D.eng_k4],["keep {2,5,8,10,11}",D.eng_k5],["full fold",D.eng]];
  lab.forEach(([s,v],i)=>{g.fillStyle="#1d1a16";g.font="bold 14px Georgia,serif";g.fillText(s+": "+(v*100).toFixed(1)+"%",60,90+i*22)});
- g.fillStyle="#1d1a16";g.font="bold 20px Georgia,serif";g.textAlign="center";g.fillText("share of weight power per frequency (folded model, I-13's Fourier pass)",W/2,38);g.textAlign="left"});
+ g.fillStyle="#1d1a16";g.font="bold 20px Georgia,serif";g.textAlign="center";g.fillText("share of weight power per frequency (folded model, our house language's Fourier pass)",W/2,38);g.textAlign="left"});
 </script>
 </body></html>

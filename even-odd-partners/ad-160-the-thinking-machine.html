@@ -65,7 +65,7 @@ td:last-child{text-align:right;white-space:nowrap}
 <article class="sheet">
  <div class="adv"><span>Advertisement</span><span>Issue No. 160</span><span>The thinking machine</span></div>
  <h1>We taught the language to think. <i>Then we opened it up, and every neuron inside was humming one note.</i></h1>
- <p class="dek">I-13 now runs a neural network. It's a small one: 128 neurons, trained to add two numbers on a 59-hour clock. It runs on the plain language: numbers, bounded arrays, recursion, nothing added. All 3,481 possible questions went through it in 205 runs and 1.52 billion machine steps, and every answer and every top score came out bit for bit identical to a reference forward pass. Then we used I-13 to look inside. It did its own Fourier analysis, with sines and cosines built from scratch, and it found that each neuron is a single pure tone. The tones fit together by one rule: the output's phase is the sum of the two inputs' phases. That's how a network adds on a clock.</p>
+ <p class="dek">our house language now runs a neural network. It's a small one: 128 neurons, trained to add two numbers on a 59-hour clock. It runs on the plain language: numbers, bounded arrays, recursion, nothing added. All 3,481 possible questions went through it in 205 runs and 1.52 billion machine steps, and every answer and every top score came out bit for bit identical to a reference forward pass. Then we used our house language to look inside. It did its own Fourier analysis, with sines and cosines built from scratch, and it found that each neuron is a single pure tone. The tones fit together by one rule: the output's phase is the sum of the two inputs' phases. That's how a network adds on a clock.</p>
  <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · bars computed; the glow is ornament</span><canvas id="ring" width="1500" height="760"></canvas></div>
  <p class="cap" style="margin-top:8px">Every neuron placed around the clock at its own frequency (1 to 29); bar height is how much of its power sits in that one frequency. Inner ring: the trained network, gold, median 0.88. Outer ring: the known-bad, a network trained on a random answer table, grey, median 0.13.</p>
  <div class="cols">
@@ -74,12 +74,12 @@ td:last-child{text-align:right;white-space:nowrap}
   <br>– the hidden layer, built one bounded-array write at a time;
   <br>– a left-fold dot product;
   <br>– an argmax.
-  <br>The weights go in as 22,775 array literals, each written as the shortest decimal that reads back the exact double. Nothing new was added to the language. Training happened outside, in numpy, because I-13 has no gradients and an 8-million-step ceiling. It's the engine, not the gym.</p>
+  <br>The weights go in as 22,775 array literals, each written as the shortest decimal that reads back the exact double. Nothing new was added to the language. Training happened outside, in numpy, because our house language has no gradients and an 8-million-step ceiling. It's the engine, not the gym.</p>
   <p><span class="n">2.</span><b>Bit for bit.</b> I sent every one of the 59 × 59 inputs through <code>i13 run</code>, 17 per program, 205 programs, 1,519,706,237 steps. Each prediction and each winning logit was compared in hex against a pure-Python pass written in the same order. Result: 3,481 of 3,481 identical. Accuracy is 100% on the half it trained on and 98.62% on the half it never saw, the same as numpy.</p>
-  <p><span class="n">3.</span><b>The look inside, done by I-13.</b> A second program takes each weight matrix and measures its power at every frequency of the 59-clock. Sines and cosines are Taylor series in Horner form, after reducing the angle to ±π. It matches numpy's FFT to 10⁻¹⁵. Seen per neuron, the answer is plain: a median of 88% of each neuron's input power, and 92% of its output power, sits on one frequency. 125 of 128 neurons use the same frequency in all three matrices. The known-bad model scores 13% and 0.</p>
+  <p><span class="n">3.</span><b>The look inside, done by our house language.</b> A second program takes each weight matrix and measures its power at every frequency of the 59-clock. Sines and cosines are Taylor series in Horner form, after reducing the angle to ±π. It matches numpy's FFT to 10⁻¹⁵. Seen per neuron, the answer is plain: a median of 88% of each neuron's input power, and 92% of its output power, sits on one frequency. 125 of 128 neurons use the same frequency in all three matrices. The known-bad model scores 13% and 0.</p>
   <p><span class="n">4.</span><b>The rule.</b> If a neuron hears input a as cos(2πfa/59 + φ<sub>A</sub>) and input b with phase φ<sub>B</sub>, it writes its vote with phase φ<sub>W</sub> = φ<sub>A</sub> + φ<sub>B</sub>. The median miss is 0.048 radians (random model: 1.80). That's why the votes pile up at j = a + b.
   <br>– My first guess, φ<sub>W</sub> = −(φ<sub>A</sub> + φ<sub>B</sub>), had the sign wrong. The data said so (1.69 rad, no better than random), and I fixed it.</p>
-  <p><span class="n">5.</span><b>Proof by surgery, also in I-13.</b>
+  <p><span class="n">5.</span><b>Proof by surgery, also in our house language.</b>
   <br>– Strip every neuron down to its one frequency: held-out accuracy goes <i>up</i>, to 98.91%.
   <br>– Cut that one frequency out of every neuron: 0.57%, which is chance.
   <br>– The other 12% of each neuron was memorization noise.</p>
@@ -89,9 +89,9 @@ td:last-child{text-align:right;white-space:nowrap}
  <div class="lower">
   <div class="spec"><h3>The record</h3>
    <table>
-    <tr><td>I-13 vs reference, 3,481 inputs</td><td>bit-identical (hex)</td><td><span class="st LIT">LIT</span></td></tr>
-    <tr><td>Accuracy in I-13: train / held-out</td><td>100% / 98.62%</td><td><span class="st LIT">LIT</span></td></tr>
-    <tr><td>I-13 Fourier vs numpy FFT</td><td>≤ 1.1e-15</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>our house language vs reference, 3,481 inputs</td><td>bit-identical (hex)</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>Accuracy in our house language: train / held-out</td><td>100% / 98.62%</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>our house language Fourier vs numpy FFT</td><td>≤ 1.1e-15</td><td><span class="st LIT">LIT</span></td></tr>
     <tr><td>One frequency per neuron</td><td>0.88 / 0.88 / 0.92 vs 0.13</td><td><span class="st LIT">LIT</span></td></tr>
     <tr><td>φ<sub>W</sub> = φ<sub>A</sub> + φ<sub>B</sub></td><td>0.048 rad vs 1.80</td><td><span class="st LIT">LIT</span></td></tr>
     <tr><td>Keep only / remove own frequency</td><td>98.91% / 0.57%</td><td><span class="st LIT">LIT</span></td></tr>
@@ -111,10 +111,10 @@ td:last-child{text-align:right;white-space:nowrap}
   <p>To be sure, we tried two operations. Keep just each fork's one note and the brain still works, even a little better. Take that one note away and it knows nothing at all.</p>
  </div>
  <div class="coupon"><h3>Clip and mail for the next issue</h3>
-  <label>☐ Training in I-13 too: the gradient of this network is just as short, if the 8M-step ceiling is spent one epoch per run</label>
-  <label>☐ A bigger brain: a one-layer attention model on a sequence task, run in I-13, and the same Fourier and ablation look inside</label>
+  <label>☐ Training in our house language too: the gradient of this network is just as short, if the 8M-step ceiling is spent one epoch per run</label>
+  <label>☐ A bigger brain: a one-layer attention model on a sequence task, run in our house language, and the same Fourier and ablation look inside</label>
   <label>☐ Build it to wasm: arrays aren't in the wasm backend yet, which is the gap between this engine and a page</label>
-  <div class="ledger">LEDGER · this issue: ~35 calls · 5 numpy trainings (2 failed to generalize, 1 known-bad) · 1.52B + 2 × 0.77B I-13 inference steps (≈ 5 min) · 6 × 47M I-13 Fourier steps · <b>waste:</b> one Fourier run over the step ceiling (split in three), one wrong-sign phase law, one wrong instrument (whole-matrix spectrum), one known-bad training lost to a backgrounded shell</div>
+  <div class="ledger">LEDGER · this issue: ~35 calls · 5 numpy trainings (2 failed to generalize, 1 known-bad) · 1.52B + 2 × 0.77B our house language inference steps (≈ 5 min) · 6 × 47M our house language Fourier steps · <b>waste:</b> one Fourier run over the step ceiling (split in three), one wrong-sign phase law, one wrong instrument (whole-matrix spectrum), one known-bad training lost to a backgrounded shell</div>
  </div>
  <div class="sig">
   <div class="mark">EVEN, ODD &amp; PARTNERS<small>It thinks in the language. And when you look, it hums.</small></div>
