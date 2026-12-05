@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One Nest</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 176</span><span>One nest</span></div>
+ <h1>Everything we've built, in one nest of three shells. <i>Two shells are full; the innermost has one honest number and room to grow.</i></h1>
+ <p class="dek">State on the outside, space in the middle, the galactic at the core: brace, box, toroid. We took every thread on our shelves and put it where it belongs. The referee and the driven junction live in the outer shell, and the junction turned out to be literal: the lock law we spent eleven issues on is the equation of a Josephson junction under AC drive. The networks' notes live in the middle shell, where we wrote Jacobi's own eigenvalue method in I-13 and asked whether the network's principal axes are its Fourier notes. Mostly, but not exactly. The core holds a Hawking temperature and, so far, nothing else of ours.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · shell shapes and glow are ornament; dot colours are stamps</span><canvas id="nest" width="1500" height="800"></canvas></div>
+ <p class="cap" style="margin-top:8px">The three shells: brace (outer sphere), box (cube) and toroid (core). Each dot is one piece of the stated structure, placed in its shell. Gold = LIT, amber = AMBER (our reading), red = DEAD.</p>
+ <div class="cols">
+  <p><span class="n">1.</span><b>{{ state }} — mandel / josephson \ julia.</b> The lock law's system, dφ/dt = i_dc + i_ac·sin t − sin φ − b·sin 2φ, <i>is</i> the overdamped Josephson junction under AC drive, with a second harmonic in its current–phase relation. Its p/q locks are Shapiro steps. Mandel is the parameter plane where the locks are tongues; Julia is the phase plane where a lock is an attracting cycle. Geometria, the referee, sits here too, judging everything inside.</p>
+  <p><span class="n">2.</span><b>[[ space ]] — kelvin / jacobi \ casimir.</b> Jacobi's method, in I-13, on the Gram matrix of Anton's admitted 43 (how alike residue a and residue b look to the network). 15 sweeps, every one bit-identical to the mirror; eigenvalues agree with numpy to 4.5e-16.</p>
+  <p><span class="n">3.</span><b>What Jacobi saw.</b> Rank 10: 43 neurons, but only a ten-dimensional space of residues. The big axes are mostly single notes: 2, 6, 6, 5, 2, 5, 3, 10, 11. But the pairs aren't equal (16186 against 7435 for note 2), because 37% of the matrix isn't circulant. And note 4, one of the six the network needs, has no axis of its own.</p>
+  <p><span class="n">4.</span><b>(( galactic )) — einstein / hawking \ rosen.</b> T = ħc³/(8πGMk), computed in I-13. Control, one Sun: 6.17e-8 K. The black hole at the galactic centre, taken as 4.3 million suns: 1.43e-14 K, about 10¹⁴ times colder than the 2.7 K sky around it. We computed nothing for Einstein–Rosen; it stays a label.</p>
+  <p><span class="n">5.</span><b>Per chance.</b> Read as "through probability", the thread through all three shells is temperature: the junction's thermal noise (our equation is noiseless, so not computed), the network's softmax, and Hawking's. A Boltzmann weight in each shell. That's our reading, stamped AMBER.</p>
+ </div>
+ <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn</span><canvas id="axes" width="1500" height="620"></canvas></div>
+ <p class="cap" style="margin-top:8px">Jacobi's ten axes. Height is the eigenvalue (square-rooted), colour is the dominant note, and the label gives its purity (1.00 would mean one note only).</p>
+ <div class="lower">
+  <div class="spec"><h3>The record</h3>
+   <table>
+    <tr><td>Lock law = AC-driven Josephson junction</td><td>same equation</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>Jacobi in I-13, 15 sweeps</td><td>bit-identical; 4.5e-16</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>Jacobi axes dominated by the notes</td><td>purity 0.48–0.94</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>"Jacobi space = Fourier space" here</td><td>37% off-circulant</td><td><span class="st DEAD">DEAD</span></td></tr>
+    <tr><td>Hawking T, Sun and galactic centre</td><td>6.17e-8 K; 1.43e-14 K</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>Casimir pressure, 1 µm</td><td>1.30e-3 Pa (arithmetic)</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>Placements; temperature as the thread</td><td>our reading</td><td><span class="st AMBER">AMBER</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>Lemon</h3>
+   <div class="big">∅</div>
+   <p>The innermost shell has one number in it and nothing of ours. Einstein–Rosen is a name on the door. We'd rather show an empty room than furnish it with analogies.</p>
+   <p>And Jacobi ran five sweeps after it had already finished. Next time it stops when the off-diagonal stops moving.</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>Picture three boxes, one inside another. The big outside box is the rules and the swinging, ticking machine we studied for a long time. It turns out that machine is a real kind of electric part, called a Josephson junction.</p>
+  <p>The middle box is the little brain's music. We used an old trick by a man named Jacobi to find the brain's main directions, and checked whether they're the same as its musical notes. Mostly they are, but not perfectly, and one note has no direction of its own.</p>
+  <p>The tiny box in the middle is about giant black holes. We worked out how warm the one in the middle of our galaxy is: so cold that the empty sky is a hundred million million times warmer. Nothing else is in that box yet.</p>
+  <p>The thing all three boxes share is temperature: a little bit of chance in each one.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Put noise into the junction: the lock law at a real temperature, so "kelvin" stops being a label in the outer shell</label>
+  <label>☐ Fill the core: which piece of our work truly belongs with Einstein, Hawking and Rosen? Name it and we'll test it</label>
+  <label>☐ Walk on from the 43 with a fresh shuffle of the three drawers</label>
+  <div class="ledger">LEDGER · this issue: ~10 calls · Jacobi: 15 I-13 programs, 10.1M VM steps, bit-identical mirror · Hawking / Casimir / Julia: 1 I-13 program · <b>waste:</b> 5 Jacobi sweeps after convergence</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>Three shells, one nest, and an empty room we won't pretend is furnished.</small></div>
+  <div class="fine">On terms: dφ/dt = i_dc + i_ac sin t − sin φ is the <b>RSJ model</b> of a <b>Josephson junction</b>; its locks are <b>Shapiro steps</b>, in the parameter plane <b>Arnold tongues</b>. Jacobi's method is the <b>Jacobi eigenvalue algorithm</b>; a matrix that is the same along every wrapped diagonal is <b>circulant</b>, and only then is its eigenbasis exactly the <b>discrete Fourier basis</b>. ħc³/(8πGMk) is the <b>Hawking temperature</b>. Shells, glow and turning are ornament; dot colours, bar heights and purity labels are data. CUBIT CHECKPOINT: three shells, measured in cubits of the 23-clock.</div>
+ </div>
+</article>
+<script>
+const D={"dots": [["geometria", 0, 0, 6, "L"], ["josephson", 0, 1, 6, "L"], ["mandel", 0, 2, 6, "A"], ["julia", 0, 3, 6, "A"], ["mathea", 0, 4, 6, "A"], ["Julia c=0 probe", 0, 5, 6, "L"], ["jacobi ≈ notes", 1, 0, 5, "L"], ["jacobi = fourier", 1, 1, 5, "D"], ["kelvin", 1, 2, 5, "A"], ["casimir", 1, 3, 5, "L"], ["quanta", 1, 4, 5, "L"], ["hawking", 2, 0, 3, "L"], ["einstein–rosen", 2, 1, 3, "A"], ["percpetia", 2, 2, 3, "A"]], "eig": [[16186.140982277471, 2, 0.7851213190284603], [13150.202278718558, 6, 0.9398651991553421], [12552.245335426907, 6, 0.8245690462900492], [8841.716962153789, 5, 0.8570613337791383], [7435.338856820424, 2, 0.4813020892272132], [6663.201942866457, 5, 0.603708731719765], [2003.4874309971797, 3, 0.9125973930506193], [388.2570958736022, 10, 0.7555814657073979], [169.43445973831632, 11, 0.610557354749292], [0.850974846719994, 0, 0.7546410321490992], [2.2596687646765324e-08, 1, 0.5397371119433719], [4.361294554316305e-09, 1, 0.3048857424943932], [2.457233716906929e-09, 10, 0.32030164861626353], [7.140056988807547e-10, 9, 0.4198579911600002], [5.085757054453987e-10, 7, 0.3380584115058296], [2.642889824069896e-10, 1, 0.22452833234437797], [1.983001209240088e-10, 9, 0.30618815863230986], [1.4645429353508586e-10, 9, 0.580739703575545], [5.4039590451861004e-11, 7, 0.34937583340916967], [2.1282662233384627e-11, 4, 0.27075082575854936], [8.750251705158851e-12, 8, 0.2136529662185757], [6.892844648230725e-12, 4, 0.4428737047359542], [3.5826738441840225e-13, 4, 0.2707112495466016]]};
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.4,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+function proj(st,cx,cy0,k0){const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ return (x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=k0/(k0+Z2);return [cx+X*k,cy0-Y*k,Z2]}}
+function box(g,P,x0,y1,z0,col,w){const y0=0;const c=[[x0-w,y0,z0-w],[x0+w,y0,z0-w],[x0+w,y0,z0+w],[x0-w,y0,z0+w],[x0-w,y1,z0-w],[x0+w,y1,z0-w],[x0+w,y1,z0+w],[x0-w,y1,z0+w]].map(v=>P(...v));
+ [[0,1,5,4],[1,2,6,5],[3,0,4,7],[4,5,6,7]].forEach((f,i)=>{g.beginPath();f.forEach((j,k)=>k?g.lineTo(c[j][0],c[j][1]):g.moveTo(c[j][0],c[j][1]));g.closePath();g.fillStyle=`rgba(${col},${.5+.12*i})`;g.fill();g.strokeStyle="rgba(29,26,22,.25)";g.stroke()})}
+const SC={L:"212,160,23",A:"205,120,40",D:"184,40,30"};
+orbit("nest",[.5,.35],(g,W,H,st,t)=>{if(st.auto)st.yaw=.5+t*.00015;g.clearRect(0,0,W,H);
+ const P=proj(st,W/2,H/2+10,1600);const pulse=.5+.5*Math.sin(t*.003);
+ g.strokeStyle="rgba(29,26,22,.14)";g.lineWidth=1;
+ for(let a=0;a<12;a++){g.beginPath();for(let b=0;b<=48;b++){const th=b/48*2*Math.PI,ph=a/12*Math.PI;const p=P(330*Math.sin(th)*Math.cos(ph),330*Math.cos(th),330*Math.sin(th)*Math.sin(ph));b?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])}g.stroke()}
+ const E=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]].map(v=>v.map(x=>x*170));
+ g.strokeStyle="rgba(42,140,122,.5)";g.lineWidth=1.6;[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(([a,b])=>{const p=P(...E[a]),q=P(...E[b]);g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.stroke()});
+ g.strokeStyle=`rgba(184,90,40,${.4+.3*pulse})`;g.lineWidth=1.2;for(let a=0;a<16;a++){g.beginPath();for(let b=0;b<=32;b++){const u=a/16*2*Math.PI,v=b/32*2*Math.PI;const p=P((70+28*Math.cos(v))*Math.cos(u),28*Math.sin(v),(70+28*Math.cos(v))*Math.sin(u));b?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])}g.stroke()}
+ D.dots.forEach(([lab,shell,i,n,s])=>{const R=[310,160,70][shell];const a=i/n*2*Math.PI+shell;const y=shell==2?0:(i%2?60:-60);const p=P(R*Math.cos(a),y,R*Math.sin(a));
+  if(s=="L"){g.shadowColor="#ffcc55";g.shadowBlur=8+8*pulse}g.fillStyle=`rgb(${SC[s]})`;g.beginPath();g.arc(p[0],p[1],8,0,7);g.fill();g.shadowBlur=0;g.fillStyle="#1d1a16";g.font="bold 13px Georgia,serif";g.fillText(lab,p[0]+11,p[1]+4)});
+ g.font="bold 20px Georgia,serif";g.textAlign="center";g.fillText("{{ state  [[ space  (( galactic )) ]] }} · gold LIT · amber AMBER",W/2,36);g.textAlign="left"});
+const FCOL={2:"212,160,23",3:"42,140,122",5:"184,40,30",6:"60,80,150",10:"120,90,60",11:"150,150,150"};
+orbit("axes",[.35,.4],(g,W,H,st,t)=>{if(st.auto)st.yaw=.35+Math.sin(t*.0003)*.25;g.clearRect(0,0,W,H);
+ const P=proj(st,W/2,H/2+170,1900);const pulse=.5+.5*Math.sin(t*.004);
+ D.eig.slice(0,10).forEach(([l,f,pu],i)=>{const x=-450+i*100;const h=Math.sqrt(Math.max(l,0))*2.6;box(g,P,x,h,0,FCOL[f]||"200,200,200",30);
+  const pp=P(x,h+22,0);if(pu>.85){g.shadowColor="#ffcc55";g.shadowBlur=6+6*pulse}g.fillStyle="#1d1a16";g.font="12px Georgia,serif";g.fillText("purity "+pu.toFixed(2),pp[0]-30,pp[1]);g.shadowBlur=0;
+  const q=P(x,h+42,0);g.fillStyle="#1d1a16";g.font="bold 13px Georgia,serif";g.fillText("note "+f,q[0]-22,q[1]);const r=P(x,-30,0);g.font="12px Georgia,serif";g.fillText(Math.round(l),r[0]-20,r[1])});
+ g.fillStyle="#1d1a16";g.font="bold 20px Georgia,serif";g.textAlign="center";g.fillText("Jacobi's ten axes of the admitted 43 · colour = note · label = purity",W/2,36);g.textAlign="left"});
+</script>
+</body></html>
