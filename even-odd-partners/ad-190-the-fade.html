@@ -65,23 +65,23 @@ td:last-child{text-align:right;white-space:nowrap}
 <article class="sheet">
  <div class="adv"><span>Advertisement</span><span>Issue No. 190</span><span>The fade</span></div>
  <h1>We warmed the superconductor from absolute zero to its critical point. <i>The vacuum's extra grip fades to nothing, and it fades faster than the superfluid does.</i></h1>
- <p class="dek">Last issue's number, a 9.2 K tighter vacuum grip once the junction goes superconducting, was for absolute zero. This issue we warmed it up. First the gap, from the BCS equation solved in I-13, matching scipy at every temperature. Then the vacuum's free energy summed over thermal frequencies, one term at a time. The grip holds almost full strength to a third of the critical temperature, halves near 0.73, and is gone at 1.184 K with no step. Near the end it fades faster than the superfluid itself. Then, as you asked, we took a first step toward the sun: where in the solar core two protons actually manage to fuse, and how tightly a hot proton circles in a magnetic field.</p>
+ <p class="dek">Last issue's number, a 9.2 K tighter vacuum grip once the junction goes superconducting, was for absolute zero. This issue we warmed it up. First the gap, from the BCS equation solved in our house language, matching scipy at every temperature. Then the vacuum's free energy summed over thermal frequencies, one term at a time. The grip holds almost full strength to a third of the critical temperature, halves near 0.73, and is gone at 1.184 K with no step. Near the end it fades faster than the superfluid itself. Then, as you asked, we took a first step toward the sun: where in the solar core two protons actually manage to fuse, and how tightly a hot proton circles in a magnetic field.</p>
  <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · bars are data; the glow is ornament</span><canvas id="fade" width="1500" height="720"></canvas></div>
  <p class="cap" style="margin-top:8px">From 0 to T_c. Front row: the vacuum shift as a share of its zero-temperature value (gold). Back row: the superfluid weight (teal). Near T_c the gold falls below the teal: the grip fades faster than the superfluid.</p>
  <div class="cols">
-  <p><span class="n">1.</span><b>The gap, warmed.</b> BCS in I-13, by bisection, one program per temperature. Δ/Δ₀ = 1.000, 0.997, 0.957, 0.829, 0.630, 0.380, 0.173 at T/T_c = 0.1 … 0.99, identical to scipy. Our first attempt was 18% high at 0.99 T_c because the integrand is a narrow spike there. Changing variables (ε = Δ sinh w) fixed it.</p>
+  <p><span class="n">1.</span><b>The gap, warmed.</b> BCS in our house language, by bisection, one program per temperature. Δ/Δ₀ = 1.000, 0.997, 0.957, 0.829, 0.630, 0.380, 0.173 at T/T_c = 0.1 … 0.99, identical to scipy. Our first attempt was 18% high at 0.99 T_c because the integrand is a narrow spike there. Changing variables (ε = Δ sinh w) fixed it.</p>
   <p><span class="n">2.</span><b>The field, warmed.</b> At a temperature the vacuum keeps a free energy summed over thermal (Matsubara) frequencies. The first forty terms are added one by one, the rest by their integral. The zeroth term is special: only a superconductor reflects static TE fields, so that term belongs to the superfluid alone.</p>
   <p><span class="n">3.</span><b>The curve.</b> −9.198, −9.199, −9.107, −7.961, −5.160, −2.346, −0.571, −0.066, 0 K at T/T_c = 0, 0.1, 0.3, 0.5, 0.7, 0.85, 0.95, 0.99, 1.</p>
   <p><span class="n">4.</span><b>Two checks that had to close.</b> At 0.1 T_c the thermal sum agrees with the zero-temperature integral to 9 parts in 100,000. Moving the split between sum and integral from term 40 to term 80 changes the answer by 6 parts in a million.</p>
   <p><span class="n">5.</span><b>Faster than the superfluid.</b> At 0.95 T_c the grip keeps 6.2% while the superfluid keeps 12.9%; at 0.99, 0.72% against 2.6%. The static TE term peaks near 0.7 T_c, fed by warmth while its superfluid fades.</p>
-  <p><span class="n">6.</span><b>Toward the sun.</b> The superfluid share is half of a two-fluid model: an inviscid part, plus a normal part that carries viscosity, which is where Navier–Stokes lives. A hot plasma adds magnetism to Navier–Stokes, and its particles gyrate. In I-13: in the solar core (15.7 MK, kT = 1.35 keV), two protons fuse mostly near 6.09 keV, 4.5 times the thermal energy, where tunnelling still costs a factor of 1.4e-6. A thermal proton in a 5 T toroidal field circles at 0.75 mm.</p>
+  <p><span class="n">6.</span><b>Toward the sun.</b> The superfluid share is half of a two-fluid model: an inviscid part, plus a normal part that carries viscosity, which is where Navier–Stokes lives. A hot plasma adds magnetism to Navier–Stokes, and its particles gyrate. In our house language: in the solar core (15.7 MK, kT = 1.35 keV), two protons fuse mostly near 6.09 keV, 4.5 times the thermal energy, where tunnelling still costs a factor of 1.4e-6. A thermal proton in a 5 T toroidal field circles at 0.75 mm.</p>
  </div>
  <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn</span><canvas id="gamow" width="1500" height="620"></canvas></div>
  <p class="cap" style="margin-top:8px">The Gamow peak. Each bar is the chance two protons meet with energy E (red, thermal tail) times the chance they tunnel through their repulsion (teal); the gold product peaks at 6.1 keV. Heights rescaled per row to show shape.</p>
  <div class="lower">
   <div class="spec"><h3>The record</h3>
    <table>
-    <tr><td>BCS gap in I-13</td><td>= scipy, 7 temperatures</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>BCS gap in our house language</td><td>= scipy, 7 temperatures</td><td><span class="st LIT">LIT</span></td></tr>
     <tr><td>Near-T_c law check</td><td>0.1730 vs 0.1737</td><td><span class="st LIT">LIT</span></td></tr>
     <tr><td>Shift curve, 0 → T_c</td><td>−9.198 → 0 K, no step</td><td><span class="st LIT">LIT</span></td></tr>
     <tr><td>Thermal sum vs T = 0 integral</td><td>9e-5</td><td><span class="st LIT">LIT</span></td></tr>
@@ -105,8 +105,8 @@ td:last-child{text-align:right;white-space:nowrap}
   <p>And a hot hydrogen nucleus in a strong magnet runs in tiny circles, less than a millimetre across. That's the "spinning top" part of a plasma.</p>
  </div>
  <div class="coupon"><h3>Clip and mail for the next issue</h3>
-  <label>☐ Navier–Stokes in I-13 at the primitive scale: a 2D lid-driven or vortex flow, checked against a known solution</label>
-  <label>☐ The proton's gyration as a running orbit (Boris pusher in I-13) in a toroidal field, showing the drift that makes tokamaks leak</label>
+  <label>☐ Navier–Stokes in our house language at the primitive scale: a 2D lid-driven or vortex flow, checked against a known solution</label>
+  <label>☐ The proton's gyration as a running orbit (Boris pusher in our house language) in a toroidal field, showing the drift that makes tokamaks leak</label>
   <label>☐ Stochastic Heun, then the 5/8 and 8/13 rungs</label>
   <div class="ledger">LEDGER · this issue: ~16 calls · BCS 7 programs (37M steps) · warm shift ~280 programs (1.72B) + split control (0.29B) · dip 1 program · <b>waste:</b> 3 gap-solver attempts (over the step limit twice; the narrow-peak error once)</div>
  </div>
