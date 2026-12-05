@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Whole Brain</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 166</span><span>The whole brain</span></div>
+ <h1>We shook every dial in the brain, and the language put them all back. <i>From 30% to 94%, with a square root it built from scratch.</i></h1>
+ <p class="dek">Last issue, I-13 could only retrain the network's last layer. This issue it trains every weight, all 13,015, using Adam. Adam is the optimiser that keeps a running memory of each weight's gradient and divides by a square root. I-13 has no square root, so it builds one: scale into [1, 4) by powers of four, eight Newton steps, scale back. We added noise to every weight matrix in the trained network, which knocked held-out accuracy down to 29.7%. Three hundred I-13 lessons brought it back to 94.3%. Every lesson was replayed bit for bit by an independent pass: parameters, both memories, everything, 39,045 numbers a step.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · towers computed in I-13; the glow is ornament</span><canvas id="race" width="1500" height="760"></canvas></div>
+ <p class="cap" style="margin-top:8px">Held-out accuracy by lesson, measured by I-13 inference on 300 fresh sequences. Front row, gold: this issue, Adam on every weight, from 29.7% to 94.3%. Back row, grey: last issue, plain SGD on the output layer of a different damage, from 9.0% to 62.7%. Teal line: confidence on its own lessons.</p>
+ <div class="cols">
+  <p><span class="n">1.</span><b>A square root from four operations.</b> Multiplying or dividing by 4 is exact in binary, so scaling into [1, 4) and back by 2s loses nothing. Newton's step y ← (y + x/y)/2 from 1.5 converges in five or six; we always take eight, so the cost is fixed and the result reproducible. Tested on 1,000 inputs from 10⁻³⁰⁰ to 10³⁰⁰: 1,000 of 1,000 identical to the mirror. 721 are the correctly rounded root, and the other 279 are one last-place digit off.</p>
+  <p><span class="n">2.</span><b>Adam, in the language.</b> Each lesson is four programs:
+  <br>– one for the gradient (forward and full backward, as last issue);
+  <br>– three for the update, split because the whole update in one program ran past the 8-million-step ceiling.
+  <br>Each weight keeps two memories: a running mean of its gradient and of its squared gradient. The step is the first divided by the square root of the second, with both corrected for their early bias (1 − 0.9<sup>t</sup> and 1 − 0.98<sup>t</sup>, multiplied out in I-13).</p>
+  <p><span class="n">3.</span><b>The repair.</b> Every tensor got Gaussian noise of half its own spread. Then 300 lessons of two sequences each, every weight moving.
+  <br>– Held-out accuracy: 29.7 → 60.0 → 75.7 → 82.0 → 84.0 → 90.7 → 94.3%.
+  <br>– 1,200 programs and 3.18 billion VM steps, about 13 minutes.</p>
+  <p><span class="n">4.</span><b>Bit for bit, all the way.</b> A pure-Python pass repeated every lesson in the same order: gradient, both memories, the square root, the update. 300 of 300 lessons match I-13 exactly, comparing a hash over all 39,045 numbers in hex plus both confidence values.</p>
+  <p><span class="n">5.</span><b>Honest about the rehearsals.</b> Before spending I-13 time, numpy rehearsed the options.
+  <br>– Adam on every weight did nothing for last issue's damage, which was noise on the output layer only: 12.6% to 12.6%. Head-only SGD is what fixes that kind.
+  <br>– Spread damage is the opposite: Adam on everything repairs it.
+  <br>– From scratch is still out of reach, at roughly 40 billion steps.</p>
+ </div>
+ <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn</span><canvas id="root" width="1500" height="640"></canvas></div>
+ <p class="cap" style="margin-top:8px">The square root's eight Newton steps from 1.5, for four inputs scaled into [1, 4). Each ribbon falls onto its true root by step 5 or 6; steps 7 and 8 change nothing but are always taken.</p>
+ <div class="lower">
+  <div class="spec"><h3>The record</h3>
+   <table>
+    <tr><td>I-13 square root vs mirror (1,000 inputs)</td><td>1,000 identical</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>vs correctly rounded</td><td>721 exact, rest ±1 ulp</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>Adam trajectory vs mirror</td><td>300 / 300 steps, 39,045 numbers each</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>Full repair, held-out</td><td>29.7% → 94.3%</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>Adam on all weights for head damage</td><td>12.6% → 12.6%</td><td><span class="st DEAD">DEAD</span></td></tr>
+    <tr><td>From scratch in I-13</td><td>~40B steps</td><td><span class="st AMB">AMBER</span></td></tr>
+   </table>
+  </div>
+  <div class="lemon"><h3>Lemon</h3>
+   <div class="big">3</div>
+   <p>The update had to be split into three programs, because one Adam pass over all 13,015 weights ran past the 8-million-step ceiling.</p>
+   <p>The square root is the cost: tiny second moments, like 10⁻¹⁰, take seventeen scalings down and seventeen back up around their eight Newton steps. The ceiling is a feature of I-13, a promise that every run halts, so we work inside it.</p>
+  </div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>Last time we only scrambled the brain's mouth, and I-13 retrained just the mouth. This time we gave every single dial in the brain a shake, all thirteen thousand of them. The brain went from mostly right to mostly wrong: 30 out of 100.</p>
+  <p>Fixing all the dials at once needs a smarter way to nudge, one that remembers how each dial has been moving and takes careful steps. That method needs square roots, and I-13 doesn't have a square-root button. So it makes one: guess, check, improve the guess, eight times.</p>
+  <p>After 300 lessons the brain got 94 out of 100 right on brand-new questions. Our second calculator checked every one of the 300 lessons, and they matched exactly every time.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ From scratch, budgeted: Adam at a larger batch spread over many programs; estimate first, run a slice, extrapolate</label>
+  <label>☐ The VM change (reuse an array when nothing else holds it): it would cut memory and time for training, but it's a language decision, his call</label>
+  <label>☐ Look inside the repaired network: did it return to the same frequencies (6, 2, 5), or find new ones?</label>
+  <div class="ledger">LEDGER · this issue: ~22 calls · 1 numpy rehearsal (6 configurations) · 1 I-13 sqrt test (726k steps) · 1,200 training programs, 3.18B VM steps (~13 min) · 7 held-out evaluations · 1 full mirror replay (300 steps) · <b>waste:</b> one Adam program over the step ceiling (split in three), one sqrt test missing its constants, one sleep the shell refused</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>Every dial shaken, every dial restored, every step reproducible.</small></div>
+  <div class="fine">On terms: Adam is <b>adaptive moment estimation</b>; its two memories are the first and second <b>moments</b> of the gradient, and the 1 − β<sup>t</sup> factors are its <b>bias correction</b>. Scaling by powers of the base before a root is <b>argument reduction</b>. A result within one unit in the last place of the true value is <b>faithfully rounded</b>; equal to the nearest representable value is <b>correctly rounded</b>. Towers, ribbons and turning are ornament; heights and points are data. CUBIT CHECKPOINT: thirteen thousand dials, eight Newton steps each, in cubits of 10⁻¹⁶.</div>
+ </div>
+</article>
+<script>
+const D={"curve": [0.36161573957785687, 0.37288211174550756, 0.40995252697870255, 0.5129730028316856, 0.5681382772094855, 0.6974018581516604, 0.7826464605711099, 0.8825707531651433, 0.6418443919927952, 0.5970734291915278, 0.5627485382543487, 0.8344623300985589, 0.7048478812289604, 0.899734414786657, 0.915606379658686, 0.929986615144507, 0.8825787342818845, 0.8325295293513871, 0.8385486294089863, 0.7348100686536163, 0.8521694677213063, 0.8403266153561567, 0.883556133292992, 0.7939680927034095, 0.8617978374757014, 0.8783198810065587, 0.9026067164263478, 0.9338475744070924, 0.9034225442007789, 0.9012565340320033], "heldout": {"0": 0.2966666666666667, "50": 0.6, "100": 0.7566666666666667, "150": 0.82, "200": 0.84, "250": 0.9066666666666666, "300": 0.9433333333333334}, "vm_steps": 3184381558, "prev_sgd": {"0": 0.09, "50": 0.2767, "100": 0.2733, "150": 0.44, "200": 0.5167, "250": 0.5633, "300": 0.6267}};
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.4,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+function proj(st,cx,cy0,k0){const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ return (x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=k0/(k0+Z2);return [cx+X*k,cy0-Y*k]}}
+function box(g,P,x0,y1,z0,col,w){const y0=0;const c=[[x0-w,y0,z0-w],[x0+w,y0,z0-w],[x0+w,y0,z0+w],[x0-w,y0,z0+w],[x0-w,y1,z0-w],[x0+w,y1,z0-w],[x0+w,y1,z0+w],[x0-w,y1,z0+w]].map(v=>P(...v));
+ [[0,1,5,4],[1,2,6,5],[3,0,4,7],[4,5,6,7]].forEach((f,i)=>{g.beginPath();f.forEach((j,k)=>k?g.lineTo(c[j][0],c[j][1]):g.moveTo(c[j][0],c[j][1]));g.closePath();g.fillStyle=`rgba(${col},${.5+.12*i})`;g.fill();g.strokeStyle="rgba(29,26,22,.3)";g.stroke()})}
+orbit("race",[.3,.25],(g,W,H,st,t)=>{if(st.auto)st.yaw=.3+Math.sin(t*.0003)*.25;g.clearRect(0,0,W,H);
+ const P=proj(st,W/2,H/2+170,1800);const X=s=>(s-150)*3.2,Y=v=>v*500;const pulse=.5+.5*Math.sin(t*.004);
+ Object.entries(D.prev_sgd).forEach(([s,v])=>{box(g,P,X(+s),Y(v),140,"130,130,130",18)});
+ Object.entries(D.heldout).forEach(([s,v])=>{s=+s;g.shadowColor="#ffcc55";g.shadowBlur=s==300?10+12*pulse:0;box(g,P,X(s),Y(v),-60,"212,160,23",22);g.shadowBlur=0;
+  const p=P(X(s),Y(v)+16,-60);g.fillStyle="#1d1a16";g.font="bold 13px Georgia,serif";g.fillText((v*100).toFixed(1)+"%",p[0]-18,p[1]);const q=P(X(s),-26,-60);g.font="12px Georgia,serif";g.fillText("step "+s,q[0]-20,q[1])});
+ g.strokeStyle="rgba(42,140,122,.9)";g.lineWidth=3;g.beginPath();D.curve.forEach((v,i)=>{const p=P(X(i*10+5),Y(v),20);i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])});g.stroke();
+ const a=P(X(320),Y(0.94),-60),b=P(X(320),Y(0.63),140);g.fillStyle="#1d1a16";g.font="bold 13px Georgia,serif";g.fillText("Adam, all weights",a[0]+8,a[1]);g.fillText("last issue: SGD, head only",b[0]+8,b[1]);
+ g.font="bold 20px Georgia,serif";g.textAlign="center";g.fillText("held-out accuracy by lesson, both trained inside I-13",W/2,38);g.textAlign="left"});
+orbit("root",[.25,.3],(g,W,H,st,t)=>{if(st.auto)st.yaw=.25+Math.sin(t*.0003)*.3;g.clearRect(0,0,W,H);
+ const P=proj(st,W/2,H/2+120,1800);const xs=[1.05,1.7,2.6,3.9];const cols=["212,160,23","42,140,122","184,40,30","42,110,160"];
+ xs.forEach((x,j)=>{let y=1.5;const pts=[[0,y]];for(let i=1;i<=8;i++){y=(y+x/y)/2;pts.push([i,y])}
+  const z=-150+j*100;g.strokeStyle=`rgb(${cols[j]})`;g.lineWidth=3;g.beginPath();pts.forEach(([i,v],k)=>{const p=P(-400+i*100,(v-1)*300,z);k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])});g.stroke();
+  pts.forEach(([i,v])=>{const p=P(-400+i*100,(v-1)*300,z);g.beginPath();g.arc(p[0],p[1],4,0,6.283);g.fillStyle=`rgb(${cols[j]})`;g.fill()});
+  const e=P(-400+8*100,(Math.sqrt(x)-1)*300,z);g.fillStyle="#1d1a16";g.font="12px Georgia,serif";g.fillText("√"+x+" = "+Math.sqrt(x).toFixed(5),e[0]+10,e[1])});
+ for(let i=0;i<=8;i++){const p=P(-400+i*100,-30,-150);g.fillStyle="#1d1a16";g.font="12px Georgia,serif";g.fillText("step "+i,p[0]-14,p[1])}
+ g.fillStyle="#1d1a16";g.font="bold 20px Georgia,serif";g.textAlign="center";g.fillText("Newton's square root, eight fixed steps from 1.5",W/2,38);g.textAlign="left"});
+</script>
+</body></html>
