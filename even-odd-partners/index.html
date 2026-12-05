@@ -27,7 +27,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
 <article class="sheet">
  <div class="adv"><span>Advertisement</span><span>Issue No. 25</span><span>Now on the newsstand</span></div>
  <h1>Every issue. <i>One rack.</i> Free to read.</h1>
- <p class="dek">178 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
+ <p class="dek">179 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
  <div class="hero"><span class="orn">3D, live · ornament</span><canvas id="rack" width="1500" height="520"></canvas></div>
  <p class="cap">The rack: one card per issue, red for the latest. Ornament; the issues themselves are below.</p>
  <div class="list">
@@ -111,6 +111,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
    <a class="it" href="ad-21-refit-for-the-donut.html"><span class="no">No. 21</span><span class="t">Same firm. No edges. Three of us retrained.</span><span class="d">The Runner learned to wrap. The Bounder dropped the rule that needed an outside. The pipeline sends every donut fold to the donut referee.</span></a>
    <a class="it" href="ad-20-now-toroidal.html"><span class="no">No. 20</span><span class="t">Our grid has no edges now. One of our ceilings fell through.</span><span class="d">Walk off one side and you come back on the other. Three bands, three circles, one donut. We tested what still holds.</span></a>
    <a class="it" href="ad-19-the-spectral-wheel.html"><span class="no">No. 19</span><span class="t">Every bond has a colour now. Most of them you can&#x27;t see.</span><span class="d">A 360-degree wheel in three bands: visible, infrared, ultraviolet. Six directions on the grid, six slices of the wheel. Square them and you&#x27;re back to three.</span></a>
+   <a class="it" href="ad-180-six-arrows.html"><span class="no">No. 180</span><span class="t">Every ball has six arrows. Count them, and the ceiling counts itself.</span><span class="d">A reader asked a plain question: take one ball, how many arrows does it have where another ball can connect, and are all the balls the same size? The answer turned out to hold the whole ceiling of the puzzle.</span></a>
    <a class="it" href="ad-18-a-planck-bubble.html"><span class="no">No. 18</span><span class="t">We&#x27;d love to measure a Planck bubble. So would everyone.</span><span class="d">We can tell you exactly how big it is. Nobody can show you one. And the protein&#x27;s bill was never down there anyway.</span></a>
    <a class="it" href="ad-179-the-way-back.html"><span class="no">No. 179</span><span class="t">Melt it gently. Polish it exactly. It finds its own way home.</span><span class="d">Sixty searches from nothing found sixty different places. This issue we asked what those places agree on, climbed the best of them, and melted the record itself, gently, then let our exact search polish what was left, one proven step at a time.</span></a>
    <a class="it" href="ad-178-ten-times-thinner.html"><span class="no">No. 178</span><span class="t">We made the lock ten times thinner and turned up the heat. It melted only four times sooner, and our last estimate moved four decades.</span><span class="d">Last issue we guessed that a lock&#x27;s melting point is proportional to its width, and from that guess put the golden Fibonacci locks near 3e-11 K. This issue we tested the guess. Driving the junction harder shrinks the main step toward zero, so we picked a drive where it is 10.5 times thinner and melted it in our house language exactly as before. Proportional scaling predicted the first slips at a tenth of the old noise. They came at about a quarter. A third width, predicted before its run from the first two, landed within ten percent. The melting point goes as width to the power 0.62.</span></a>
@@ -218,7 +219,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
  <div class="coupon"><h3>Clip and mail</h3>
   <div>New issues are posted here as they're made.</div>
-  <div class="ledger">LEDGER · 178 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
+  <div class="ledger">LEDGER · 179 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
  </div>
  <div class="sig">
   <div class="mark">EVEN, ODD &amp; PARTNERS<small>Folding puzzles shaped like proteins, and proving our answers.</small></div>
@@ -226,7 +227,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
 </article>
 <script>
-const N=178,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
+const N=179,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
 function frame(ts){g.clearRect(0,0,W,H);const a=ts/6000,cards=[];
  for(let i=0;i<N;i++){const t=i/N*2*Math.PI+a,R=520,x=R*Math.cos(t),z=R*Math.sin(t),f=1100/(1100+z),cx=W/2+x*f,cy=H/2-20+z*.28*f,w=70*f,h=96*f;cards.push({z,cx,cy,w,h,i,f})}
  cards.sort((p,q)=>q.z-p.z);
