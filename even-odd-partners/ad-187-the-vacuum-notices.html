@@ -65,13 +65,13 @@ td:last-child{text-align:right;white-space:nowrap}
 <article class="sheet">
  <div class="adv"><span>Advertisement</span><span>Issue No. 187</span><span>The vacuum notices</span></div>
  <h1>Turn the junction superconducting and the vacuum notices. <i>It grips nine kelvin harder: four tenths of the junction's own coupling.</i></h1>
- <p class="dek">Last issue we put a ceiling on how much superconductivity could change the vacuum energy across a junction's gap: thirteen hundred times the junction's coupling. This issue we computed the real change. Aluminium goes superconducting, its electrons pair up, and the metal becomes a better mirror at the lowest frequencies. Written out in I-13, superconductor against ordinary metal, elliptic integrals and all, the vacuum binding across one nanometre grows by 9.2 K over a square micron. That's 0.39 of the junction's coupling energy. Of the whole ceiling, the vacuum uses three parts in ten thousand.</p>
+ <p class="dek">Last issue we put a ceiling on how much superconductivity could change the vacuum energy across a junction's gap: thirteen hundred times the junction's coupling. This issue we computed the real change. Aluminium goes superconducting, its electrons pair up, and the metal becomes a better mirror at the lowest frequencies. Written out in our house language, superconductor against ordinary metal, elliptic integrals and all, the vacuum binding across one nanometre grows by 9.2 K over a square micron. That's 0.39 of the junction's coupling energy. Of the whole ceiling, the vacuum uses three parts in ten thousand.</p>
  <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · towers are data (log scale); the glow is ornament</span><canvas id="scale" width="1500" height="720"></canvas></div>
  <p class="cap" style="margin-top:8px">One square micron of junction, in kelvin, log scale: the actual superconducting shift (9.2 K), the junction's coupling (23.8 K), last issue's ceiling (3.2e4 K), an electrode's condensation energy (≈2.9e5 K) and the whole vacuum binding (6.7e8 K).</p>
  <div class="cols">
   <p><span class="n">1.</span><b>Two kinds of metal.</b> Normal aluminium: an ordinary resistive metal (Drude). Superconducting aluminium: no absorption below the pair-breaking edge 2Δ/ħ, a gradual recovery above it (Mattis–Bardeen), and all the lost absorption moved into a lossless supercurrent at zero frequency.</p>
-  <p><span class="n">2.</span><b>Elliptic integrals by averaging.</b> The superconductor's response needs two elliptic integrals. I-13 computes them with the arithmetic–geometric mean: average two numbers two ways, repeat twenty times.</p>
-  <p><span class="n">3.</span><b>The check that must close.</b> The absorption a superconductor loses has to add up to exactly π²/4. I-13 gets 2.467329 against 2.467401; the gap is the tail we cut off at a hundred thousand times the gap frequency.</p>
+  <p><span class="n">2.</span><b>Elliptic integrals by averaging.</b> The superconductor's response needs two elliptic integrals. our house language computes them with the arithmetic–geometric mean: average two numbers two ways, repeat twenty times.</p>
+  <p><span class="n">3.</span><b>The check that must close.</b> The absorption a superconductor loses has to add up to exactly π²/4. our house language gets 2.467329 against 2.467401; the gap is the tail we cut off at a hundred thousand times the gap frequency.</p>
   <p><span class="n">4.</span><b>The shift.</b> Across 1 nm: −9.20 K over a square micron (TM −5.24, TE −3.96). Across 2 nm: −5.02 K. Superconductivity makes the plates better mirrors, so the vacuum pulls harder.</p>
   <p><span class="n">5.</span><b>Same size as the coupling.</b> 0.39 E_J at 1 nm, 0.21 at 2 nm. The vacuum feels the superconducting transition at about the junction's own energy scale. It's still independent of the phase, though, so it still doesn't enter the lock law.</p>
   <p><span class="n">6.</span><b>The old puzzle, switched on.</b> Nearly half the shift at 1 nm, and three quarters at 2 nm, comes from the zero-frequency TE mode: the one the two standard metal descriptions disagreed about in issue 184. Superconductivity is what actually turns that mode on.</p>
@@ -81,7 +81,7 @@ td:last-child{text-align:right;white-space:nowrap}
  <div class="lower">
   <div class="spec"><h3>The record</h3>
    <table>
-    <tr><td>Sum rule π²/4 in I-13</td><td>2.467329 (cut tail 3e-5)</td><td><span class="st LIT">LIT</span></td></tr>
+    <tr><td>Sum rule π²/4 in our house language</td><td>2.467329 (cut tail 3e-5)</td><td><span class="st LIT">LIT</span></td></tr>
     <tr><td>Δε against scipy</td><td>1e-9 at 2Δ/ħ</td><td><span class="st LIT">LIT</span></td></tr>
     <tr><td>Quadrature, 300 vs 1,200 panels</td><td>1e-11</td><td><span class="st LIT">LIT</span></td></tr>
     <tr><td>Shift at 1 nm, 1 µm²</td><td>−9.20 K = 0.39 E_J</td><td><span class="st LIT">LIT</span></td></tr>
@@ -93,7 +93,7 @@ td:last-child{text-align:right;white-space:nowrap}
   </div>
   <div class="lemon"><h3>Lemon</h3>
    <div class="big">1.6%</div>
-   <p>Our first Python prototype was off by 1.6% at the key frequency. Its integrator had quietly settled for a loose answer. I-13's fixed grid got it right, and a tight check confirmed it.</p>
+   <p>Our first Python prototype was off by 1.6% at the key frequency. Its integrator had quietly settled for a loose answer. our house language's fixed grid got it right, and a tight check confirmed it.</p>
    <p>And the gap is still vacuum. Real oxide would change these numbers, and we haven't put it in yet.</p>
   </div>
  </div>
@@ -106,8 +106,8 @@ td:last-child{text-align:right;white-space:nowrap}
  <div class="coupon"><h3>Clip and mail for the next issue</h3>
   <label>☐ Put the oxide in the gap (a frequency-dependent dielectric) and redo the shift</label>
   <label>☐ Warm it up: the shift against temperature from 0 to T_c, where the superfluid fades</label>
-  <label>☐ Stochastic Heun in I-13, then the 5/8 and 8/13 rungs</label>
-  <div class="ledger">LEDGER · this issue: ~14 calls · 103 I-13 programs, 0.63B VM steps · scipy prototypes and high-precision probes · <b>waste:</b> the first prototype's flat-conductivity model (it over-counted high frequencies) and its loose integrator, both replaced before the I-13 run</div>
+  <label>☐ Stochastic Heun in our house language, then the 5/8 and 8/13 rungs</label>
+  <div class="ledger">LEDGER · this issue: ~14 calls · 103 our house language programs, 0.63B VM steps · scipy prototypes and high-precision probes · <b>waste:</b> the first prototype's flat-conductivity model (it over-counted high frequencies) and its loose integrator, both replaced before the our house language run</div>
  </div>
  <div class="sig">
   <div class="mark">EVEN, ODD &amp; PARTNERS<small>Nine kelvin of difference, and the vacuum noticed.</small></div>
