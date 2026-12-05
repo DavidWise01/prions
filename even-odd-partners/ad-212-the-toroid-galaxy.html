@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Toroid Galaxy</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 212</span><span>The toroid galaxy</span></div>
+ <h1>Our smoke ring, seen as a galaxy. <i>It spins up, peaks and fades, like a galaxy with nothing unseen holding it together.</i></h1>
+ <p class="dek">Take the swirling ring from five issues back and read it as a galaxy. Its twist is the disk's rotation; the flow up its core and down its outside is the galaxy's fountain of gas. Our house language measured how fast it turns from the centre out to the rim. Then we added gravity, the one force we'd left out, and ran a Milky-Way-sized ball of visible stars through it. Both curves rise, peak and fall. The real Milky Way doesn't fall. Holding it at 230 km/s needs mass nobody can see: half of it at the Sun's distance, 84% by the outer edge.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · each star circles at the ring's measured rotation for its radius (data); positions, colours and glow are ornament</span><canvas id="ring" width="1500" height="780"></canvas></div>
+ <p class="cap" style="margin-top:8px">The toroid galaxy. Stars near the middle and the rim move slowly; those halfway out move fastest, at the ring's measured peak. The gold wisps rising through the core are the fountain.</p>
+ <div class="cols">
+  <p><span class="n">1.</span><b>The ring's rotation curve.</b> From the centre outward the twist climbs almost in a straight line, peaks at 0.77 halfway out, and falls to 0.15 at the rim. Take the twist away and it all drops to almost nothing, as it should.</p>
+  <p><span class="n">2.</span><b>Gravity, added.</b> 50 billion suns in a disk and 10 billion in a central bulge. Their pull gives 182 km/s at 2 kpc, falling to 92 km/s at 30 kpc.</p>
+  <p><span class="n">3.</span><b>What's missing.</b> Measured stars near the Sun circle at about 230 km/s, out to the edge. To hold that, half the mass inside the Sun's orbit must be unseen, and 84% inside 30 kpc.</p>
+  <p><span class="n">4.</span><b>Same shape, same lack.</b> The ring and the visible galaxy both rise, peak and fall. Neither has anything holding the outside up.</p>
+  <p><span class="n">5.</span><b>The forces, by scale.</b> Gravity runs the galaxy. --@-- runs the gas and plasma. Inside stars --#-- holds nuclei together, --~-- releases the energy, and --&amp;-- turns protons into neutrons so hydrogen can fuse.</p>
+  <p><span class="n">6.</span><b>Which balls become stars.</b> Squeeze a ball of hydrogen and its centre heats, until the electrons' Pauli crowding stops the squeeze. Our balance gives 0.26 suns as the lightest ball that can light (measured: about 0.08). Remove the Pauli crowding and every ball lights, which is the alarm.</p>
+ </div>
+ <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn · data</span><canvas id="arrows" width="1500" height="640"></canvas></div>
+ <p class="cap" style="margin-top:8px">Rotation curves. Gold: the ring, scaled so its rim is 30 kpc and its peak is 230. Indigo: visible Milky Way mass. Dashed: the flat 230 km/s that stars actually show. The gap between indigo and dashed is the unseen mass.</p>
+ <div class="lower">
+  <div class="spec"><h3>The record</h3><table>
+   <tr><td>Ring rotation, peak at s ≈ 0.5</td><td>0.77</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>No-twist control</td><td>≤ 0.014</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Visible curve falls</td><td>182 → 92 km/s</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Unseen share, Sun's orbit</td><td>50%</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Lightest star</td><td>0.26 (≈0.08)</td><td><span class="st AMBER">AMBER</span></td></tr>
+   <tr><td>No Pauli (known-bad)</td><td>everything lights</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Ring = galaxy, in shape</td><td>peaks at 0.5 vs 0.07</td><td><span class="st AMBER">AMBER</span></td></tr>
+  </table></div>
+  <div class="lemon"><h3>Lemon</h3><div class="big">0.5 vs 0.07</div>
+   <p>The ring peaks halfway out; visible Milky Way mass peaks very close to the centre. It's an analog in shape, not a scale model.</p>
+   <p>The visible masses were inputs, not derived, and we treated the disk's pull as if it were a ball's.</p></div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>Picture our spinning smoke ring as a big whirlpool of stars. Stars near the middle go round slowly, stars halfway out go fastest, and stars at the edge slow down again, because there's less pulling them round.</p>
+  <p>When we did the same sum for all the stars we can see in our own galaxy, the edge stars should also slow down. But they don't: they whizz round just as fast as the middle ones. That means something we can't see is helping to hold them, and there's more of it the further out you go.</p>
+  <p>And to be a star at all, a ball of gas has to be big enough to squeeze itself hot enough to start fusion. Too small, and it gets stuck before it lights.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Give the toroid a halo: what flow around the ring would hold its rim speed up, like unseen mass does?</label>
+  <label>☐ --&amp;-- at work in the sun: the proton that must become a neutron</label>
+  <label>☐ A real thin disk instead of a ball for the visible pull</label>
+  <div class="ledger">LEDGER · this issue: ~6 calls · 6 programs, ~0.4M VM steps · <b>waste:</b> none</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>A ring that spins like a galaxy, and fades like one with nothing unseen.</small></div>
+  <div class="fine">On terms: speed against radius is a <b>rotation curve</b>; the gap between what visible mass gives and what stars do is the evidence for <b>dark matter</b> (a <b>halo</b>). Gas lifted out of a disk and falling back is a <b>galactic fountain</b>. The lightest star that ignites is the <b>hydrogen-burning limit</b>; below it is a <b>brown dwarf</b>, held up by <b>electron degeneracy pressure</b>. The ring's swirl is its <b>azimuthal (toroidal) velocity</b>; its fountain is the <b>poloidal</b> flow. Curves are data; star positions, colours and glow are ornament. CUBIT CHECKPOINT: 19 radii on the ring, 12 in the galaxy.</div>
+ </div>
+</article>
+<script>
+const D={"s": [0.05, 0.1, 0.15000000000000002, 0.2, 0.25, 0.30000000000000004, 0.35000000000000003, 0.4, 0.45, 0.5, 0.55, 0.6000000000000001, 0.65, 0.7000000000000001, 0.75, 0.8, 0.8500000000000001, 0.9, 0.9500000000000001], "u": [0.11211346021168163, 0.22191512685591117, 0.32713029278795913, 0.42555777588801613, 0.5151050739247651, 0.593821623345056, 0.6599295844644374, 0.7118516209128384, 0.7482351962760494, 0.7679729746223689, 0.7702189828067966, 0.754400269754817, 0.7202238798828846, 0.667679042866654, 0.5970345685191116, 0.508831521962869, 0.4038713389549305, 0.28319962256739245, 0.14808593893144592], "uz": [1.4896923038408885, 1.458930396751267, 1.4081540677114814, 1.3380949877438324, 1.2497603993508188, 1.1444164122683071, 1.023567023663455, 0.8889292544248493, 0.7424048413687884, 0.586048988126503, 0.4220367285195168, 0.25262749699747156, 0.08012853047036404, -0.09314225591089804, -0.26489327009608193, -0.4328954782151402, -0.5950172473293889, -0.7492571985194926, -0.893774512527838], "r": [1, 2, 4, 6, 8, 8.2, 10, 12, 15, 20, 25, 30], "v": [177.41174127663373, 182.03769317062398, 181.53542922700984, 173.64917928265106, 163.06661735058134, 161.97021670349065, 152.24783159993132, 142.2233491475949, 129.30059839291962, 112.94449984498617, 101.2387779696642, 92.48959229335355], "f": [0.4050108517427745, 0.3735780390381429, 0.3770300176817637, 0.42998038817507944, 0.4973398545527238, 0.5040765387717254, 0.5618260448604718, 0.6176279576038055, 0.6839575662614916, 0.7588570879917943, 0.8062516036901519, 0.83829253908146]};
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.4,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+function proj(st,cx,cy0,k0){const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ return (x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=k0/(k0+Z2);return [cx+X*k,cy0-Y*k,Z2]}}
+const stars=[];for(let i=0;i<900;i++){const s=0.05+0.9*Math.random();const ph=Math.random()*6.283;stars.push([s,ph,(Math.random()-.5)*0.06,Math.random()])}
+function urot(s){const k=Math.max(0,Math.min(D.s.length-1,(s-0.05)/0.05));const i=Math.floor(k),f=k-i;return i+1<D.u.length?D.u[i]*(1-f)+D.u[i+1]*f:D.u[i]}
+orbit("ring",[.4,.6],(g2,W,H,st,t)=>{if(st.auto)st.yaw=.4+t*.00005;g2.clearRect(0,0,W,H);g2.fillStyle="#0d1020";g2.fillRect(0,0,W,H);const P=proj(st,W/2,H/2+20,1800);const S=420;
+ const pulse=.5+.5*Math.sin(t*.003);const cg=P(0,0,0);const gr=g2.createRadialGradient(cg[0],cg[1],5,cg[0],cg[1],160);gr.addColorStop(0,`rgba(255,220,140,${.6+.3*pulse})`);gr.addColorStop(1,"rgba(255,220,140,0)");g2.fillStyle=gr;g2.beginPath();g2.arc(cg[0],cg[1],160,0,7);g2.fill();
+ stars.forEach(sr=>{const [s,ph0,y,c]=sr;const ph=ph0+urot(s)/s*t*.0006;const p=P(s*S*Math.cos(ph),y*S,s*S*Math.sin(ph));const col=c<.3?"170,190,255":(c<.7?"255,240,210":"255,190,140");g2.fillStyle=`rgba(${col},.9)`;g2.fillRect(p[0],p[1],3.4,3.4)});
+ for(let k=0;k<40;k++){const ph=k*0.157+t*.0003;const hgt=((t*.05+k*37)%300)-150;const rr=0.12*S*(1-Math.abs(hgt)/150)+10;const p=P(rr*Math.cos(ph),hgt,rr*Math.sin(ph));g2.fillStyle="rgba(212,160,23,.55)";g2.beginPath();g2.arc(p[0],p[1],2.5,0,7);g2.fill()}
+ g2.fillStyle="#f4ead2";g2.font="bold 20px Georgia,serif";g2.textAlign="center";g2.fillText("the toroid galaxy · star speeds from the ring's measured rotation",W/2,36);g2.textAlign="left"});
+orbit("arrows",[.2,.1],(g2,W,H,st,t)=>{if(st.auto)st.yaw=.2+Math.sin(t*.0003)*.3;g2.clearRect(0,0,W,H);const P=proj(st,W/2-30,H/2+170,1800);const X=r=>r/30*900-450,Y=v=>v*1.3;
+ const um=Math.max(...D.u);const ring=D.s.map((s,i)=>[s*30/0.95,D.u[i]/um*230]);const vis=D.r.map((r,i)=>[r,D.v[i]]);
+ [[ring,"212,160,23",-60,"ring (scaled)"],[vis,"70,80,170",60,"visible mass"]].forEach(([c,col,z0,nm])=>{g2.fillStyle=`rgba(${col},.22)`;g2.strokeStyle=`rgba(${col},1)`;g2.lineWidth=4;g2.beginPath();c.forEach(([r,v],i)=>{const p=P(X(r),Y(v),z0);i?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1])});for(let i=c.length-1;i>=0;i--){const p=P(X(c[i][0]),0,z0);g2.lineTo(p[0],p[1])}g2.closePath();g2.fill();
+  g2.beginPath();c.forEach(([r,v],i)=>{const p=P(X(r),Y(v),z0);i?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1])});g2.stroke();const lb=P(X(31),Y(c[c.length-1][1]),z0);g2.fillStyle="#1d1a16";g2.font="bold 16px Georgia,serif";g2.fillText(nm,lb[0]+6,lb[1])});
+ g2.setLineDash([10,8]);g2.strokeStyle="rgba(29,26,22,.8)";g2.lineWidth=3;g2.beginPath();[0,30].forEach((r,i)=>{const p=P(X(r),Y(230),60);i?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1])});g2.stroke();g2.setLineDash([]);const q=P(X(31),Y(230),60);g2.fillStyle="#1d1a16";g2.fillText("stars: flat 230",q[0]+6,q[1]);
+ const pulse=.5+.5*Math.sin(t*.004);g2.shadowColor="#ffcc55";g2.shadowBlur=10+8*pulse;g2.fillStyle="#fff1c4";const c0=P(X(8.2),Y(162),60);g2.beginPath();g2.arc(c0[0],c0[1],6,0,7);g2.fill();g2.shadowBlur=0;
+ g2.fillStyle="#1d1a16";g2.font="bold 20px Georgia,serif";g2.textAlign="center";g2.fillText("rotation curves, km/s vs kpc · the dot is the Sun's orbit",W/2,36);g2.textAlign="left"});
+</script>
+</body></html>
