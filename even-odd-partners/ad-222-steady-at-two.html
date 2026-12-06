@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Steady At Two</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 222</span><span>Steady at two</span></div>
+ <h1>From strength 2 it spins forever. <i>Keeping 80% of its spin costs about strength 4.</i></h1>
+ <p class="dek">Last issue showed that a push on one side can't hold the toroid in place. So this time we pushed both halves, and asked how gently we could push and still hold it, with the test written down first: steady, and at least 80% of the energy kept. Our house language tried strengths 1, 2 and 3. At 1 the toroid still slowly drains. At 2 and 3 it settles and spins forever, but at 67% and 76%, short of our bar. The bar sits between 3 and 5. A simple law fits all four runs and puts the line near 4.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · data: energy over time for strengths 1, 2, 3 and 5; the glow is ornament</span><canvas id="ring" width="1500" height="780"></canvas></div>
+ <p class="cap" style="margin-top:8px">Energy against time. Strength 1 (grey) keeps sinking. Strengths 2 (gold) and 3 (indigo) flatten into a steady spin. Strength 5 (teal) flattens highest.</p>
+ <div class="cols">
+  <p><span class="n">1.</span><b>The test, in advance.</b> Held means steady to within 2% of friction, with 80% or more of the energy kept. The weakest held strength wins; if none holds, the answer is "between 3 and 5".</p>
+  <p><span class="n">2.</span><b>Strength 1:</b> 50% kept, still draining at 4.5% of the friction rate. Close to steady, but not there.</p>
+  <p><span class="n">3.</span><b>Strengths 2 and 3: steady.</b> The energy changes by 2 parts in 10,000 of the friction or less. It spins forever, at 67% and at 76%.</p>
+  <p><span class="n">4.</span><b>The verdict.</b> Neither reaches 80%, so the answer is between 3 and 5 by the rule we wrote first.</p>
+  <p><span class="n">5.</span><b>A law that fits.</b> The level it settles at follows κ/(κ + 0.9): a push of strength κ against the toroid's own run-down rate of about 0.9. On that law, 80% needs a strength of about 3.6 to 3.9.</p>
+  <p><span class="n">6.</span><b>Both sides pin it.</b> Every both-sides push holds the ring near home: its centre settles between 1.10 and 1.21, never riding off as it did under the one-sided pushes.</p>
+ </div>
+ <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn · data: the four measured levels (dots) and the fitted law (line, a fit); the 80% bar is drawn for reference</span><canvas id="arrows" width="1500" height="640"></canvas></div>
+ <p class="cap" style="margin-top:8px">Energy kept against strength. The dots are measured. The curve is κ/(κ + 0.9). The bar is 80%, and the curve crosses it near 3.6.</p>
+ <div class="lower">
+  <div class="spec"><h3>The record</h3><table>
+   <tr><td>Test written before the runs</td><td>committed first</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Steady from strength 2</td><td>yes</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>80% held at 1, 2 or 3</td><td>no</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Weakest 80% hold</td><td>between 3 and 5</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Level = κ/(κ + 0.9)</td><td>fits 4 points</td><td><span class="st AMBER">AMBER</span></td></tr>
+   <tr><td>80% at κ ≈ 3.6–3.9</td><td>from the fit</td><td><span class="st AMBER">AMBER</span></td></tr>
+  </table></div>
+  <div class="lemon"><h3>Lemon</h3><div class="big">80%</div>
+   <p>Our bar was 80%, so strengths 2 and 3 "failed", even though both keep the toroid spinning forever. Whether you need 80% or would settle for a steady 67% is a choice about the device, not a fact about the flow.</p>
+   <p>The law that fits is drawn through four points. It's a good fit, not a proof.</p></div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>We're pushing our water merry-go-round from both sides now, so it can't float away, and trying soft, medium and firm pushes.</p>
+  <p>A very soft push wasn't quite enough: it still slowly ran down. A medium push was enough to keep it going forever, just a bit slower than at the start. A firmer push kept it going forever and faster.</p>
+  <p>The harder you push, the faster it settles. To keep it going at 8 out of every 10 of its starting speed, you need a push of about 4 on our scale.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Test the law: call strength 4 in advance as just above 80%, then run it</label>
+  <label>☐ Measure the toroid's own run-down rate directly and check it's 0.9</label>
+  <label>☐ A 3D model, so single quads can be pushed on their own</label>
+  <div class="ledger">LEDGER · this issue: ~4 calls · ~1,200 programs, ~245M VM steps · <b>waste:</b> none</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>Push from both sides, and it spins as long as you like.</small></div>
+  <div class="fine">On terms: the steady level of a relaxed system driven toward a target at rate κ against its own decay rate c is κ/(κ + c), the <b>steady-state fraction of first-order relaxation</b>; c is the system's <b>natural decay rate</b>. A proportional drive that never quite reaches its target leaves a <b>steady-state error</b>, here 1 − κ/(κ + c). The pass mark was a <b>pre-specified threshold</b>. Curves and dots are data or fit as labelled; colour and glow are ornament. CUBIT CHECKPOINT: 3 strengths × 60 steps.</div>
+ </div>
+</article>
+<script>
+const D={"E": {"1": [0.5196572085423928, 0.5062988486614995, 0.49397504970737255, 0.4824919807159309, 0.4716978928148009, 0.4614746436848813, 0.4517310097946094, 0.44239734288723925, 0.43342125540468857, 0.42476410711478463, 0.4163981258603115, 0.4083040379096679, 0.40046911365019777, 0.39288555614667475, 0.38554917593218896, 0.37845830702076094, 0.3716129277036273, 0.3650139560354481, 0.35866269462816586, 0.3525604029002705, 0.3467079776315033, 0.34110572482414775, 0.33575320767882105, 0.3306491570976237, 0.3257914326179147, 0.3211770231003646, 0.3168020778605539, 0.3126619602414722, 0.30875131686269564, 0.3050641569353886, 0.30159393708584004, 0.2983336480728582, 0.29527590060951064, 0.29241300820650273, 0.28973706554665957, 0.2872400213853989, 0.2849137453612367, 0.2827500884053372, 0.2807409366723585, 0.2788782590885517, 0.277154148738307, 0.27556085839712885, 0.2740908305756854, 0.27273672247323283, 0.27149142625498973, 0.2703480850714361, 0.2693001052315117, 0.2683411649290017, 0.26746521990393024, 0.26666650640021117, 0.2659395417580956, 0.2652791229561258, 0.26468032339289915, 0.2641384881745823, 0.2636492281501011, 0.2632084129126776, 0.26281216296408383, 0.2624568412168509, 0.2621390439898497, 0.2618555916342333, 0.2616035189097539], "2": [0.5196572085423928, 0.5065246883947135, 0.4948047024416186, 0.48417788647660054, 0.47441468454213237, 0.4653517421643484, 0.45687421571435044, 0.448902478235848, 0.44138212686665046, 0.4342764892659798, 0.4275610318712292, 0.42121922020476094, 0.41523948926666426, 0.40961306219567517, 0.40433241570173023, 0.3993902365779697, 0.3947787485997848, 0.390489315996932, 0.38651225043176163, 0.38283676453012394, 0.37945102762231975, 0.3763422893072456, 0.37349704438137027, 0.3709012190340222, 0.36854036333409396, 0.3663998391621206, 0.3644649960542876, 0.36272133005757967, 0.3611546227570671, 0.3597510592182334, 0.35849732476830415, 0.35738068139039264, 0.35638902508499576, 0.3555109259195926, 0.35473565268641216, 0.3540531841614488, 0.3534542089383217, 0.35293011572621047, 0.3524729758737551, 0.35207551972745044, 0.3517311082665081, 0.35143370128578594, 0.3511778232308545, 0.3509585276291895, 0.3507713609117492, 0.3506123262817076, 0.3504778481626865, 0.3503647376478905, 0.35027015927385013, 0.3501915993576578, 0.3501268360639023, 0.3500739113061457, 0.350031104536808, 0.34999690843769793, 0.3499700064901395, 0.34994925237765173, 0.34993365115443686, 0.34992234209859585, 0.3499145831591245, 0.3499097368995774, 0.349907257838086], "3": [0.5196572085423928, 0.5067516258094014, 0.495616297344824, 0.48580663324415424, 0.47702505724714883, 0.46907320936390895, 0.4618188830752092, 0.45517325419475035, 0.4490753190719109, 0.4434813835775372, 0.43835808130939197, 0.4336778444028891, 0.42941606422504935, 0.4255494021743314, 0.4220548697795889, 0.4189094108231567, 0.4160897992786836, 0.41357272465763173, 0.41133497748245107, 0.409353676774165, 0.40760650204782845, 0.4060719067793891, 0.4047293003775295, 0.40355919260374773, 0.4025432990205027, 0.4016646090487999, 0.40090742004552543, 0.40025734180535383, 0.39970127630152474, 0.3992273774894064, 0.3988249957440124, 0.39848461108938915, 0.3981977588784249, 0.3979569510495029, 0.39775559555852197, 0.3975879160856518, 0.39744887366075654, 0.3973340914477318, 0.3972397835788449, 0.3971626886351273, 0.39710000812482454, 0.39704935011466197, 0.39700867801318523, 0.3969762643863006, 0.3969506495971816, 0.39693060500096505, 0.3969151003844576, 0.3969032753184128, 0.3968944140810564, 0.3968879238133791, 0.3968833155765272, 0.39688018799715286, 0.39687821320601147, 0.3968771247968351, 0.396876707555508, 0.3968767887326817, 0.3968772306558312, 0.3968779244985038, 0.39687878504516333, 0.3968797463091123, 0.39688075787854615]}, "E5": [0.5196572085423928, 0.5072087936831957, 0.4971822553697137, 0.48887600351569294, 0.48186366039114426, 0.4758775435030945, 0.4707406635004202, 0.4663275960879734, 0.46254239857636015, 0.45930646022494037, 0.4565520351285186, 0.454218939926147, 0.4522529465629933, 0.4506050299616183, 0.4492310049788277, 0.4480913065137332, 0.44715079252128276, 0.4463785196254681, 0.4457474780025946, 0.445234290155443, 0.44481888549499904, 0.44448416424883874, 0.4442156630110046, 0.4440012318724102, 0.4438307304130121, 0.4436957473488742, 0.4435893465089483, 0.4435058401286194, 0.4434405891766283, 0.44338982953087896, 0.4433505222254835, 0.44332022564377666, 0.44329698737240797, 0.4432792534101731, 0.4432657925006693, 0.4432556334969738, 0.44324801384369483, 0.44324233745758557, 0.4432381404883522, 0.443235063636727, 0.44323282989072343], "pts": [[1, 0.5034155489607005], [2, 0.6733424497652112], [3, 0.7637356922109726], [5, 0.8529330924398505]], "c": 0.9};
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.4,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+function proj(st,cx,cy0,k0){const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ return (x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=k0/(k0+Z2);return [cx+X*k,cy0-Y*k,Z2]}}
+const cols={"1":"150,150,150","2":"212,160,23","3":"70,80,170"};
+orbit("ring",[.3,.25],(g2,W,H,st,t)=>{if(st.auto)st.yaw=.3+Math.sin(t*.00025)*.35;g2.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+170,1800);const X=i=>i*14.5-435,Y=v=>v*500;
+ [["1",-120],["2",-40],["3",40]].forEach(([k,z0])=>{const e=D.E[k];g2.strokeStyle=`rgba(${cols[k]},1)`;g2.fillStyle=`rgba(${cols[k]},.2)`;g2.lineWidth=4;g2.beginPath();e.forEach((v,i)=>{const p=P(X(i),Y(v),z0);i?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1])});for(let i=e.length-1;i>=0;i--){const p=P(X(i),0,z0);g2.lineTo(p[0],p[1])}g2.closePath();g2.fill();
+  g2.beginPath();e.forEach((v,i)=>{const p=P(X(i),Y(v),z0);i?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1])});g2.stroke();const lb=P(X(e.length-1)+12,Y(e[e.length-1]),z0);g2.fillStyle="#1d1a16";g2.font="bold 15px Georgia,serif";g2.fillText("strength "+k,lb[0],lb[1])});
+ const e=D.E5;g2.strokeStyle="rgba(42,140,122,1)";g2.lineWidth=4;g2.beginPath();e.forEach((v,i)=>{const p=P(X(i),Y(v),120);i?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1])});g2.stroke();const lb=P(X(e.length-1)+12,Y(e[e.length-1]),120);g2.fillStyle="#1d1a16";g2.fillText("strength 5",lb[0],lb[1]);
+ const pulse=.5+.5*Math.sin(t*.004);g2.shadowColor="#ffcc55";g2.shadowBlur=10+8*pulse;g2.fillStyle="#fff1c4";const c0=P(X(60),Y(D.E["2"][60]),-40);g2.beginPath();g2.arc(c0[0],c0[1],6,0,7);g2.fill();g2.shadowBlur=0;
+ g2.fillStyle="#1d1a16";g2.font="bold 20px Georgia,serif";g2.textAlign="center";g2.fillText("toroid energy under a both-sides push (strength 5 run to t = 1.6)",W/2,36);g2.textAlign="left"});
+orbit("arrows",[0,0.02],(g2,W,H,st,t)=>{if(st.auto)st.yaw=Math.sin(t*.0003)*.08;g2.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+200,1800);const X=k=>(k-3)*150,Y=f=>(f-0.4)*900;
+ g2.strokeStyle="rgba(212,160,23,1)";g2.lineWidth=3;g2.beginPath();for(let k=0.3;k<=6.01;k+=0.05){const p=P(X(k),Y(k/(k+D.c)),0);k<0.31?g2.moveTo(p[0],p[1]):g2.lineTo(p[0],p[1])}g2.stroke();
+ const a=P(X(0.3),Y(0.8),0),b=P(X(6),Y(0.8),0);g2.setLineDash([8,6]);g2.strokeStyle="rgba(184,40,30,.8)";g2.beginPath();g2.moveTo(a[0],a[1]);g2.lineTo(b[0],b[1]);g2.stroke();g2.setLineDash([]);g2.fillStyle="#1d1a16";g2.font="15px Georgia,serif";g2.fillText("80% bar",b[0]+6,b[1]);
+ D.pts.forEach(([k,f])=>{const p=P(X(k),Y(f),0);g2.fillStyle="rgba(70,80,170,1)";g2.beginPath();g2.arc(p[0],p[1],8,0,7);g2.fill();g2.fillStyle="#1d1a16";g2.font="bold 15px Georgia,serif";g2.textAlign="center";g2.fillText((f*100).toFixed(0)+"% at "+k,p[0],p[1]-14);g2.textAlign="left"});
+ const pulse=.5+.5*Math.sin(t*.004);g2.shadowColor="#ffcc55";g2.shadowBlur=10+8*pulse;g2.fillStyle="#fff1c4";const c0=P(X(3.6),Y(0.8),0);g2.beginPath();g2.arc(c0[0],c0[1],7,0,7);g2.fill();g2.shadowBlur=0;
+ g2.fillStyle="#1d1a16";g2.font="bold 20px Georgia,serif";g2.textAlign="center";g2.fillText("energy kept vs push strength · dots measured, curve κ/(κ+0.9) fitted",W/2,36);g2.textAlign="left"});
+</script>
+</body></html>
