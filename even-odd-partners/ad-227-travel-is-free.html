@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Travel Is Free</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 227</span><span>Travel is free</span></div>
+ <h1>We let the push ride along with the ring. <i>Nothing changed, and that told us what the leak really is.</i></h1>
+ <p class="dek">Last issue the pushed toroid's spin leaked 56% to friction and 44% to its own flow, and we called the second part drift. If it really were drift, a push that follows the ring wherever it goes should plug it. So our house language aimed the push at the ring's current position, step by step, and let the ring travel. We called it in writing first: the flow leak would halve, and the toroid would keep more of its spin. The ring travelled 0.41 up the tube. The flow leak stayed at 0.241, to three digits. The leak was never the travelling. It's the flow reshaping the ring.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · data: the ring's height over time under a fixed push and a riding push; the glow is ornament</span><canvas id="ring" width="1500" height="780"></canvas></div>
+ <p class="cap" style="margin-top:8px">Where the ring goes. Indigo: the fixed push holds it near home. Gold: the riding push lets it travel 0.41. Its energy is the same either way.</p>
+ <div class="cols">
+  <p><span class="n">1.</span><b>The call, in writing.</b> If the 44% is drift, following the ring should cut it below half, under 0.12, and keep more spin than 81.8%.</p>
+  <p><span class="n">2.</span><b>The ring travels.</b> With the push riding along, the ring's centre climbs from 1.0 to 1.41, while the fixed push held it at 1.11.</p>
+  <p><span class="n">3.</span><b>The leak doesn't move.</b> Friction 0.312, flow 0.241, the same as with the fixed push to three digits. Call one is dead.</p>
+  <p><span class="n">4.</span><b>The spin doesn't move.</b> 81.81% kept against 81.77%. It technically passes our 81.8% line, but a difference of 0.04 points is noise. Nothing was gained.</p>
+  <p><span class="n">5.</span><b>So what is the leak?</b> Not travel: following the ring costs and saves nothing. It's the flow reshaping the ring, spreading and bending it away from its starting shape. Travel is free.</p>
+  <p><span class="n">6.</span><b>A line taken back.</b> Last issue we said, carefully marked uncertain, that the push halves the drift. Travel costs nothing, so it was never drift that the push was cutting. It was the reshaping.</p>
+ </div>
+ <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn · data</span><canvas id="arrows" width="1500" height="640"></canvas></div>
+ <p class="cap" style="margin-top:8px">The leak, fixed push against riding push. Teal friction, red flow: the stacks are identical.</p>
+ <div class="lower">
+  <div class="spec"><h3>The record</h3><table>
+   <tr><td>Calls written first</td><td>committed</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Flow leak below 0.12</td><td>0.241, unchanged</td><td><span class="st DEAD">DEAD</span></td></tr>
+   <tr><td>Spin above 81.8%</td><td>81.81%, noise</td><td><span class="st AMBER">AMBER</span></td></tr>
+   <tr><td>Ring travels under riding push</td><td>0.41</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>The leak is reshaping, not travel</td><td>from the two runs</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>"Push halves the drift" (last issue)</td><td>retracted</td><td><span class="st DEAD">DEAD</span></td></tr>
+  </table></div>
+  <div class="lemon"><h3>Lemon</h3><div class="big">0.241</div>
+   <p>The number didn't budge, so our idea of what it meant was wrong. We'd named it drift, and it was never drift.</p>
+   <p>Our riding push shifts its aim one whole grid row at a time, so it follows the ring in small jumps, not smoothly.</p></div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>Our water merry-go-round leaks a bit of its spin. We thought part of the leak was the merry-go-round wandering away from where we push it.</p>
+  <p>So we followed it wherever it went and kept pushing. It happily wandered up the tube, but it leaked exactly as much as before. Wandering wasn't the leak at all.</p>
+  <p>The real leak is that the merry-go-round slowly gets squished out of shape as it turns. Moving about is free; getting squished is what costs.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Find what part of the ring's shape the flow eats: which radius, which height</label>
+  <label>☐ A push aimed at the shape the flow wants, not the one we started with</label>
+  <label>☐ The same split on the wide-tube ring</label>
+  <div class="ledger">LEDGER · this issue: ~5 calls · ~430 programs, ~85M VM steps · <b>waste:</b> none</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>Moving costs nothing. Losing your shape does.</small></div>
+  <div class="fine">On terms: translating a flow pattern is a <b>symmetry</b> of the tube (the equations don't change under a shift along z), so pure travel carries no energy cost and a target that follows it changes nothing; the remaining <b>advective</b> loss is <b>deformation</b>: the flow straining the ring into a shape that overlaps less with the start. The retraction is recorded as DEAD, not deleted. Curves and bars are data; colour and glow are ornament. CUBIT CHECKPOINT: 3 rows of shift, 0.241 unchanged.</div>
+ </div>
+</article>
+<script>
+const D={"push": [[0.312, 0.241], [0.3116, 0.2411]], "zr": [1.0, 1.0197452646867187, 1.0362272880207233, 1.0499774708186351, 1.0614383912777379, 1.0709798308380147, 1.0789115365460338, 1.1039317971444127, 1.1251419248838554, 1.1431197711647245, 1.1583490819180948, 1.1712370634366234, 1.1821281668802524, 1.1913150107576296, 1.1990471050117755, 1.2239748219741229, 1.2451215509345126, 1.2630175820698473, 1.27811220267743, 1.2907903055402756, 1.3013847926122517, 1.3101857783153925, 1.317447401997761, 1.3233929043117096, 1.3464047489434832, 1.3652864684445623, 1.3805991605394234, 1.392845566762007, 1.4024781796193024, 1.40990364455297, 1.4154852186277642, 1.419544520357526, 1.4223633117380814, 1.4241856570501037, 1.4252205298761866, 1.425644784028974, 1.4256063397863983, 1.4252274318174176, 1.4246077908352754, 1.4238276668278254, 1.422950635750441, 1.4220261586485854, 1.4210918814066176, 1.4201756759140816, 1.4192974312533801, 1.418470608232763, 1.4177035734398418, 1.41700073072244, 1.416363469005473, 1.4157909457970235, 1.4152807256932465, 1.4148292927015216, 1.4144324543145648, 1.4140856540552174, 1.4137842077590141, 1.4135234772617278, 1.4132989935005273, 1.4131065393961135, 1.412942201319144, 1.412802396499054, 1.41268388243262], "zf": [1.0, 1.0197452646867187, 1.0362272880207233, 1.0499774708186351, 1.0614383912777379, 1.0709798308380147, 1.0789115365460338, 1.0854934885289198, 1.090944230762993, 1.0954476789921275, 1.0991587183150233, 1.102207830265303, 1.1047049359505983, 1.106742601990999, 1.1083987256507233, 1.1097387920681805, 1.110817778099559, 1.1116817627888953, 1.1123692930002136, 1.1129125436525007, 1.1133383047886687, 1.1136688219908168, 1.1139225121080285, 1.114114572634564, 1.1142575001616362, 1.1143615309647148, 1.1144350148557158, 1.114484731830016, 1.1145161596995785, 1.1145336997712594, 1.1145408666628702, 1.1145404475183014, 1.1145346351642154, 1.1145251391266993, 1.114513277883233, 1.1145000552524897, 1.1144862234128157, 1.114472334681939, 1.1144587838795244, 1.1144458428243653, 1.1144336882847163, 1.1144224244988603, 1.1144121012095787, 1.1144027280073114, 1.1143942856491844, 1.1143867349121443, 1.1143800234456582, 1.1143740910105846, 1.1143688734241368, 1.1143643054745456, 1.1143603230216674, 1.1143568644600754, 1.1143538716880566, 1.1143512906983188, 1.1143490718833395, 1.1143471701295067, 1.1143455447585902, 1.1143441593625065, 1.1143429815670138, 1.1143419827516248, 1.1143411377463528], "er": [1.0, 0.9756040185175323, 0.9552624826564209, 0.9378753496316725, 0.9227458114432033, 0.9094274213247451, 0.8976270256367976, 0.8891658440053474, 0.8836345247830351, 0.8794922168195748, 0.8758869195137574, 0.872386576783058, 0.8688077522184234, 0.8651074528049926, 0.8613158585205348, 0.8585309859155313, 0.8578719451049155, 0.8579112553542169, 0.8578876148858245, 0.8574452581301634, 0.8564670456015786, 0.854968653814192, 0.8530326028985804, 0.8507681781605325, 0.8499665938079005, 0.8507905006244525, 0.851970456809508, 0.8528495655966647, 0.85314087601399, 0.8527726229823204, 0.8517905439566008, 0.8502973011078779, 0.8484159524909135, 0.8462688969601917, 0.8439666500282929, 0.8416027414084704, 0.8392523068831566, 0.8369727996842012, 0.8348058139066464, 0.8327793891740053, 0.8309104145104576, 0.8292069120618232, 0.8276700861546049, 0.8262960892771228, 0.8250774968588465, 0.8240045060065527, 0.8230658855907369, 0.8222497102893711, 0.82154391209026, 0.8209366811224248, 0.820416744706555, 0.8199735499383223, 0.819597371415617, 0.8192793621699129, 0.8190115626159548, 0.8187868794635095, 0.8185990440599556, 0.8184425575410536, 0.8183126284305718, 0.818205106909366, 0.8181164188305103], "ef": [1.0, 0.9756040185175323, 0.9552624826564209, 0.9378753496316725, 0.9227458114432033, 0.9094274213247451, 0.8976270256367976, 0.8871437557020763, 0.8778312504338289, 0.8695747482503692, 0.862277597581359, 0.8558536426654205, 0.8502231948321087, 0.8453111233344881, 0.8410461399370004, 0.8373607037770626, 0.8341912010273488, 0.8314781998311288, 0.8291666729904693, 0.8272061376623985, 0.8255506952664841, 0.824158974123726, 0.8229939874189002, 0.8220229234303799, 0.8212168858933108, 0.8205506013310149, 0.8200021081476083, 0.8195524398130097, 0.8191853119498659, 0.8188868207600478, 0.8186451581175909, 0.8184503468534696, 0.8182939982738562, 0.8181690927719186, 0.8180697834847396, 0.8179912222760382, 0.8179294068548448, 0.8178810475338426, 0.817843451955617, 0.8178144260408796, 0.8177921894147084, 0.8177753036236122, 0.8177626115505607, 0.8177531865532336, 0.8177462899817551, 0.8177413358681805, 0.8177378617148081, 0.8177355044379461, 0.8177339806452169, 0.8177330705362494, 0.8177326048176394, 0.817732454113429, 0.8177325204320239, 0.8177327303201135, 0.817733029394473, 0.8177333779943388, 0.8177337477411954, 0.8177341188302811, 0.8177344779095469, 0.8177348164282777, 0.8177351293594303]};
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.4,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+function proj(st,cx,cy0,k0){const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ return (x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=k0/(k0+Z2);return [cx+X*k,cy0-Y*k,Z2]}}
+function box(g2,P,x,z,w,hgt,col,al){const c=[[x-w,0,z-w],[x+w,0,z-w],[x+w,0,z+w],[x-w,0,z+w]].map(q=>P(...q)),t=[[x-w,hgt,z-w],[x+w,hgt,z-w],[x+w,hgt,z+w],[x-w,hgt,z+w]].map(q=>P(...q));
+ g2.fillStyle=`rgba(${col},${al||.6})`;g2.strokeStyle=`rgba(${col},1)`;g2.lineWidth=1;for(let i=0;i<4;i++){const j=(i+1)%4;g2.beginPath();g2.moveTo(c[i][0],c[i][1]);g2.lineTo(c[j][0],c[j][1]);g2.lineTo(t[j][0],t[j][1]);g2.lineTo(t[i][0],t[i][1]);g2.closePath();g2.fill();g2.stroke()}
+ g2.beginPath();t.forEach((p,i)=>i?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1]));g2.closePath();g2.fill();g2.stroke()}
+orbit("ring",[.25,.2],(g2,W,H,st,t)=>{if(st.auto)st.yaw=.25+Math.sin(t*.00025)*.3;g2.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+170,1800);const X=i=>i*14.5-435,Y=z=>(z-1)*700;
+ [[D.zf,"70,80,170",-60,"fixed push"],[D.zr,"212,160,23",60,"riding push"]].forEach(([z,col,z0,nm])=>{g2.strokeStyle=`rgba(${col},1)`;g2.lineWidth=5;g2.beginPath();z.forEach((v,i)=>{const p=P(X(i),Y(v),z0);i?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1])});g2.stroke();const lb=P(X(z.length-1)+12,Y(z[z.length-1]),z0);g2.fillStyle="#1d1a16";g2.font="bold 15px Georgia,serif";g2.fillText(nm+"  "+z[z.length-1].toFixed(2),lb[0],lb[1])});
+ const pulse=.5+.5*Math.sin(t*.004);g2.shadowColor="#ffcc55";g2.shadowBlur=10+8*pulse;g2.fillStyle="#fff1c4";const c0=P(X(60),Y(D.zr[60]),60);g2.beginPath();g2.arc(c0[0],c0[1],6,0,7);g2.fill();g2.shadowBlur=0;
+ g2.fillStyle="#1d1a16";g2.font="bold 20px Georgia,serif";g2.textAlign="center";g2.fillText("ring centre height, t = 0 to 2.4",W/2,36);g2.textAlign="left"});
+orbit("arrows",[.35,.3],(g2,W,H,st,t)=>{if(st.auto)st.yaw=.35+Math.sin(t*.0003)*.35;g2.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+170,1800);const sc=450;
+ [["fixed push",D.push[0],-170],["riding push",D.push[1],170]].forEach(([nm,[f,d],x])=>{box(g2,P,x,0,70,f*sc,"42,140,122",.75);
+  const c=[[x-70,f*sc,-70],[x+70,f*sc,-70],[x+70,f*sc,70],[x-70,f*sc,70]];const b=c.map(q=>P(...q)),tp=c.map(q=>P(q[0],q[1]+d*sc,q[2]));g2.fillStyle="rgba(184,40,30,.72)";g2.strokeStyle="rgba(184,40,30,1)";for(let k=0;k<4;k++){const j=(k+1)%4;g2.beginPath();g2.moveTo(b[k][0],b[k][1]);g2.lineTo(b[j][0],b[j][1]);g2.lineTo(tp[j][0],tp[j][1]);g2.lineTo(tp[k][0],tp[k][1]);g2.closePath();g2.fill();g2.stroke()}g2.beginPath();tp.forEach((p,k)=>k?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1]));g2.closePath();g2.fill();g2.stroke();
+  const q=P(x,(f+d)*sc+40,0);g2.fillStyle="#1d1a16";g2.font="bold 16px Georgia,serif";g2.textAlign="center";g2.fillText(nm,q[0],q[1]);g2.fillText("friction "+f.toFixed(3)+" + flow "+d.toFixed(3),q[0],q[1]+20);g2.textAlign="left"});
+ g2.fillStyle="#1d1a16";g2.font="bold 20px Georgia,serif";g2.textAlign="center";g2.fillText("the leak, fixed vs riding push",W/2,36);g2.textAlign="left"});
+</script>
+</body></html>
