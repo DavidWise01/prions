@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Push And Pull</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 215</span><span>Push and pull</span></div>
+ <h1>gravity /\ void <i>Everything pulls. Empty space pushes. We weighed the two on all three bodies.</i></h1>
+ <p class="dek">Gravity pulls everything toward everything. The void, the energy of empty space itself, pushes everything apart, and its push grows with distance. Our house language set both forces on the three bodies and let them run. The Sun circled Sgr A* for two galactic years with its energy held to 7 parts in 10 million. Earth circled the Sun for a century and never noticed either the galaxy or the void. Then we took away the halo. At today's speed the Sun nearly came loose: it was flung out to 53 kpc and was still climbing.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · data: the Sun's two paths, every point computed (gold: with the halo; red: halo removed); the halo shell, centre glow and arrows are ornament</span><canvas id="ring" width="1500" height="780"></canvas></div>
+ <p class="cap" style="margin-top:8px">Two galactic years, 438 million years. With the halo, the Sun traces a rosette between 8.1 and 9.2 kpc. Without it, the same start throws the Sun out of the disk on a long arc.</p>
+ <div class="cols">
+  <p><span class="n">1.</span><b>Pull.</b> Sgr A*, the disk, the bulge and the halo, all pulling inward. It's the same halo that held the curve flat two issues ago.</p>
+  <p><span class="n">2.</span><b>Push.</b> The void pushes outward with a strength that grows in step with distance. At the Sun's orbit it's 4 millionths of the pull; at Earth's, 8 × 10<sup>−23</sup> of the Sun's.</p>
+  <p><span class="n">3.</span><b>The crossover.</b> Push equals pull 1.1 megaparsecs out for a galaxy of a trillion suns, or 4.1 if the halo never ended. Inside that, things fall together; outside it, they drift apart.</p>
+  <p><span class="n">4.</span><b>The Sun's orbit.</b> Kick-drift-kick steps hold the energy to 6.7 × 10<sup>−7</sup> over 876 steps. Plain forward steps (the known-bad) leak 2.2% and spiral the Sun out to 10.5 kpc, which is the alarm.</p>
+  <p><span class="n">5.</span><b>No halo.</b> The same start with only the visible mass gives an energy of just −0.0007, barely bound. The Sun is flung to 53 kpc. The halo is what keeps us home.</p>
+  <p><span class="n">6.</span><b>Earth's year.</b> A hundred years around the Sun with the galaxy's tide and the void's push switched on, then off: the final positions agree to every digit. The galaxy's tide is 2 × 10<sup>−17</sup> of the Sun's pull.</p>
+ </div>
+ <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn · data</span><canvas id="arrows" width="1500" height="640"></canvas></div>
+ <p class="cap" style="margin-top:8px">How small the push and the tide are, in powers of ten. Each bar is a ratio; zero is where the two sides are equal.</p>
+ <div class="lower">
+  <div class="spec"><h3>The record</h3><table>
+   <tr><td>Push = pull</td><td>1.11 Mpc (4.11 flat)</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Sun, energy over 2 galactic years</td><td>6.7e-7</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Forward Euler (known-bad)</td><td>2.2% leak</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>No halo: Sun barely bound</td><td>out to 53 kpc</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Earth, 100 years</td><td>1.6e-10</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Tide and push felt by Earth</td><td>below the last digit</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Spherical pull for a disk</td><td>approximation</td><td><span class="st AMBER">AMBER</span></td></tr>
+  </table></div>
+  <div class="lemon"><h3>Lemon</h3><div class="big">melt</div>
+   <p>We took the cheaper road this issue: the orbits, not the melt of the toroid with its halo. The melt costs about a billion steps and is still on the list.</p>
+   <p>The galaxy's pull here treats the disk like a ball, so the orbit's shape is close but not exact.</p></div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>Everything in space pulls on everything else a little, like invisible rubber bands. That's gravity. But empty space itself pushes things apart a tiny bit, and the push gets bigger the farther apart things are. Close up the rubber bands win; very, very far away the push wins.</p>
+  <p>Our Sun goes round the middle of the galaxy, held by the rubber bands of all the stars and of the invisible stuff we can't see. When we pretended the invisible stuff wasn't there, the Sun almost flew right out of the galaxy.</p>
+  <p>Earth goes round the Sun so tightly that neither the faraway galaxy nor the push of empty space makes any difference to it at all. Earth only listens to the Sun.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ The melt: the toroid with its halo, through the energy-conserving solver</label>
+  <label>☐ A real thin disk instead of a ball for the galaxy's pull</label>
+  <label>☐ Two galaxies: where push and pull decide whether they meet</label>
+  <div class="ledger">LEDGER · this issue: ~8 calls · ~30 programs, ~41M VM steps · <b>waste:</b> an exponent literal, and one Earth run over the step ceiling (split into ten)</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>Pull keeps us home. Push wins only far away.</small></div>
+  <div class="fine">On terms: the void's push is the <b>cosmological constant</b> Λ, the simplest form of <b>dark energy</b>. Its acceleration +Λc²r/3 opposes gravity's; where the two balance is the <b>zero-gravity (turnaround) radius</b>. Kick-drift-kick is the <b>leapfrog</b> (Störmer–Verlet) integrator, which is <b>symplectic</b> and keeps energy bounded; <b>forward Euler</b> does not. The difference in pull across Earth's orbit is the <b>galactic tide</b>. The rosette is a <b>non-closed (precessing) orbit</b> in an extended mass. Paths and bars are data; shell, glow and arrows are ornament. CUBIT CHECKPOINT: 876 steps of half a million years.</div>
+ </div>
+</article>
+<script>
+const D={"ph": [[8.2, 0], [8.146726885392795, 1.4777735547580557], [7.857375405767277, 2.9128803154291836], [7.345667820868536, 4.265742330178846], [6.631573820515974, 5.501286851653984], [5.73983447341027, 6.589696040506391], [4.698566011268468, 7.506688045744381], [3.538062573226615, 8.233458227255037], [2.2898445812358053, 8.756415439276397], [0.9859466810766431, 9.06682823164775], [-0.34159172801186727, 9.16046584760873], [-1.6610842356393383, 9.037289530198064], [-2.9414576833086064, 8.701225525588887], [-4.152467571875959, 8.16003288343442], [-5.264918135956846, 7.425265180946571], [-6.250933662628731, 6.512313317652873], [-7.084324834846539, 5.440504160879371], [-7.741089749117001, 4.233215107133362], [-8.200080882624565, 2.9179465780248623], [-8.4438525029155, 1.5262739834329695], [-8.459673207860654, 0.09358181040711448], [-8.240642497210837, -1.3415263521066043], [-7.786791011138661, -2.738234276829414], [-7.105983832479904, -4.054978988692659], [-6.214409393128396, -5.25132871052845], [-5.136453052328177, -6.2901082093539955], [-3.903843202183362, -7.139500324052413], [-2.5541066283317213, -7.7748064688018825], [-1.1285299934015223, -8.17959715067221], [0.3300683484053782, -8.34611689172196], [1.7794390764128785, -8.274974423551319], [3.179634448943782, -7.9742842431288645], [4.494254372768036, -7.458489438657269], [5.691205118792283, -6.747087075586602], [6.7430497554761075, -5.863422767104089], [7.627064850126565, -4.8336523343647855], [8.32511909787286, -3.6859081552492663], [8.82347157513638, -2.449665229387623], [9.112562958315015, -1.1552769316928408], [9.186849805556399, 0.16636172164130625], [9.044712821280461, 1.4840700097201536], [8.688454903703619, 2.766604499212481], [8.124392150962176, 3.9828972913527774], [7.36302864854381, 5.102358298689122], [6.419291446379527, 6.095290626887148], [5.312783720857739, 6.933466054338351], [4.067990957241021, 7.590899314405901], [2.7143488364238473, 8.044840091697862], [1.2860583459900912, 8.2769648667612], [-0.17847509860073474, 8.274694493007294], [-1.637680384900896, 8.032493254345688], [-3.0483740560750663, 7.5529396528570825], [-4.367756053326991, 6.847329153103748], [-5.55564708882888, 5.935605984502639], [-6.576666752768175, 4.845535297043999], [-7.402029900312848, 3.6111905315160038], [-8.010715989819696, 2.2709834303176804], [-8.389914064092414, 0.8655452859480743], [-8.534804303213335, -0.5642467553514707], [-8.447848733404767, -1.9788936593754338], [-8.137804380995401, -3.341460222566708], [-7.618652182259466, -4.6183341844690196], [-6.90858205493146, -5.779633190899823], [-6.029115292398653, -6.79935932014637], [-5.004395919102964, -7.655399620164516], [-3.8606481870666873, -8.32945613586073], [-2.6257765931246584, -8.80696981165163], [-1.329073554014599, -9.077084700381473], [-0.0009939471777724584, -9.13268389670677], [1.3270481477344338, -8.97051612750694], [2.622908921818122, -8.591420315041521], [3.8540230865080467, -8.000642386798084], [4.987846944865339, -7.2082216677799105], [5.992492198851113, -6.229401338586216]], "pn": [[8.2, 0], [8.207811184689168, 1.4814312849504456], [8.100642213789003, 2.9423311756521175], [7.889034301024428, 4.365622236047596], [7.586839800669823, 5.739165938206645], [7.2088978522629255, 7.055805994396283], [6.769347273842767, 8.312530961464994], [6.280705056719592, 9.509333189016603], [5.753543342343436, 10.648145269651545], [5.196529236425243, 11.732010929627318], [4.616638609290713, 12.764505901695063], [4.019425942201178, 13.749364479048147], [3.409288638746942, 14.690255209962855], [2.7896994841299714, 15.590656799447867], [2.163399935295749, 16.45379782362997], [1.532555860283935, 17.282635284239056], [0.898880797873041, 18.079855701149896], [0.2637325669566359, 18.847888469778493], [-0.3718113593191356, 19.588925197051402], [-1.006895121797652, 20.304941283168677], [-1.6408386697485096, 20.99771761465204], [-2.273101952848509, 21.66886121543895], [-2.903256836937117, 22.31982429356883], [-3.5309649924896402, 22.9519214683128], [-4.155960412406147, 23.5663451599852], [-4.778035529453096, 24.16417923093449], [-5.397030143419403, 24.74641101793843], [-6.01282255060831, 25.31394191601891], [-6.625322407204152, 25.86759667538101], [-7.234464963863113, 26.408131565151884], [-7.84020638964353, 26.9362415448563], [-8.442519965225133, 27.4525665700464], [-9.04139297287394, 27.957697143860894], [-9.636824147252431, 28.4521792124112], [-10.228821579555856, 28.93651848920548], [-10.81740098953203, 29.41118428248431], [-11.402584297190113, 29.876612889359492], [-11.984398439538182, 30.333210611945212], [-12.5628743883568, 30.78135644313414], [-13.138046333458988, 31.221404463172853], [-13.709951002599002, 31.65368598260305], [-14.27862709454948, 32.07851146233813], [-14.844114806159938, 32.496172237528995], [-15.406455437664256, 32.90694206834294], [-15.965691063294598, 33.31107853774901], [-16.521864256520917, 33.70882431380168], [-17.075017861075146, 34.100408291676594], [-17.62519480042107, 34.48604662878576], [-18.172437919561148, 34.865943684638644], [-18.716789854082176, 35.240292875681156], [-19.258292922175016, 35.609277454103356], [-19.796989036051993, 35.97307121853166], [-20.332919629756642, 36.331839163587624], [-20.866125600834923, 36.685738074483666], [-21.396647263732635, 37.03491707211828], [-21.924524313113917, 37.37951811351636], [-22.449795795572886, 37.71967645191981], [-22.97250008844242, 38.05552106036065], [-23.49267488459966, 38.387175022133626], [-24.01035718233257, 38.71475589122021], [-24.52558327947114, 39.038376025394214], [-25.038388771104348, 39.358142894455646], [-25.548808550304205, 39.674159365788306], [-26.056876811362777, 39.98652396921519], [-26.562627055120235, 40.29533114292813], [-27.066092096023578, 40.60067146209374], [-27.567304070608007, 40.90263185158187], [-28.066294447137736, 41.20129578412431], [-28.56309403618135, 41.49674346508743], [-29.057733001929662, 41.78905200493227], [-29.550240874092054, 42.07829558033639], [-30.040646560231526, 42.36454558486292], [-30.528978358419316, 42.64787076998309], [-31.015263970107853, 42.92833737718638]], "bars": [["Earth: push / Sun's pull", -22.080235694407133], ["Earth: galaxy tide / Sun", -16.681021653878066], ["Sun: push / galaxy pull", -5.399214040529067], ["1.11 Mpc: push = pull", 0.0]]};
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.4,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+function proj(st,cx,cy0,k0){const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ return (x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=k0/(k0+Z2);return [cx+X*k,cy0-Y*k,Z2]}}
+function box(g2,P,x,z,w,hgt,col,al){const c=[[x-w,0,z-w],[x+w,0,z-w],[x+w,0,z+w],[x-w,0,z+w]].map(q=>P(...q)),t=[[x-w,hgt,z-w],[x+w,hgt,z-w],[x+w,hgt,z+w],[x-w,hgt,z+w]].map(q=>P(...q));
+ g2.fillStyle=`rgba(${col},${al||.6})`;g2.strokeStyle=`rgba(${col},1)`;g2.lineWidth=1;for(let i=0;i<4;i++){const j=(i+1)%4;g2.beginPath();g2.moveTo(c[i][0],c[i][1]);g2.lineTo(c[j][0],c[j][1]);g2.lineTo(t[j][0],t[j][1]);g2.lineTo(t[i][0],t[i][1]);g2.closePath();g2.fill();g2.stroke()}
+ g2.beginPath();t.forEach((p,i)=>i?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1]));g2.closePath();g2.fill();g2.stroke()}
+orbit("ring",[.3,.75],(g2,W,H,st,t)=>{if(st.auto)st.yaw=.3+t*.00006;g2.clearRect(0,0,W,H);g2.fillStyle="#0d1020";g2.fillRect(0,0,W,H);const P=proj(st,W/2,H/2+20,2000);const S=12;
+ const pulse=.5+.5*Math.sin(t*.003);const c=P(0,0,0);const gr=g2.createRadialGradient(c[0],c[1],2,c[0],c[1],60);gr.addColorStop(0,`rgba(255,210,140,${.9})`);gr.addColorStop(1,"rgba(255,210,140,0)");g2.fillStyle=gr;g2.beginPath();g2.arc(c[0],c[1],50+10*pulse,0,7);g2.fill();
+ g2.strokeStyle="rgba(140,160,255,.12)";for(let k=0;k<12;k++){g2.beginPath();for(let a=0;a<=64;a++){const th=a/64*6.283,ph=k/12*3.1416;const R=30*S;const p=P(R*Math.cos(th)*Math.sin(ph),R*Math.cos(ph),R*Math.sin(th)*Math.sin(ph));a?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1])}g2.stroke()}
+ [[D.ph,"212,160,23"],[D.pn,"220,70,60"]].forEach(([pts,col])=>{g2.strokeStyle=`rgba(${col},.95)`;g2.lineWidth=3;g2.beginPath();pts.forEach(([x,y],i)=>{const p=P(x*S,0,y*S);i?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1])});g2.stroke();
+  const k=Math.floor((t*.01)%pts.length);const q=P(pts[k][0]*S,0,pts[k][1]*S);g2.shadowColor="#ffcc55";g2.shadowBlur=12;g2.fillStyle="#fff1c4";g2.beginPath();g2.arc(q[0],q[1],6,0,7);g2.fill();g2.shadowBlur=0});
+ g2.fillStyle="#f4ead2";g2.font="bold 20px Georgia,serif";g2.textAlign="center";g2.fillText("the Sun around Sgr A*: gold with the halo, red without",W/2,36);g2.textAlign="left"});
+orbit("arrows",[.35,.3],(g2,W,H,st,t)=>{if(st.auto)st.yaw=.35+Math.sin(t*.0003)*.35;g2.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+150,1800);const cols=["70,80,170","42,140,122","212,160,23","184,40,30"];
+ D.bars.forEach(([nm,v],i)=>{const x=(i-1.5)*210;const hgt=(v+24)*12;box(g2,P,x,0,50,hgt,cols[i],.7);const q=P(x,hgt+30,0);g2.fillStyle="#1d1a16";g2.font="bold 15px Georgia,serif";g2.textAlign="center";g2.fillText(nm,q[0],q[1]);g2.fillText("10^"+v.toFixed(1),q[0],q[1]+18);g2.textAlign="left"});
+ const pulse=.5+.5*Math.sin(t*.004);g2.shadowColor="#ffcc55";g2.shadowBlur=10+8*pulse;g2.fillStyle="#fff1c4";const c0=P(1.5*210,24*12+10,0);g2.beginPath();g2.arc(c0[0],c0[1],6,0,7);g2.fill();g2.shadowBlur=0;
+ g2.fillStyle="#1d1a16";g2.font="bold 20px Georgia,serif";g2.textAlign="center";g2.fillText("push and tide against pull, in powers of ten (bar floor = 10^-24)",W/2,36);g2.textAlign="left"});
+</script>
+</body></html>
