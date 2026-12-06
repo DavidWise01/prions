@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Governor Droops</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 233</span><span>The governor droops</span></div>
+ <h1>We put a hand on the tap. <i>It turned the tap, but only once the bath was already half empty.</i></h1>
+ <p class="dek">The layer around the core is a tap, so we gave it a governor: push harder the further the spin falls below 82%, ease off as it gets close. We wrote down that it would hold the ring at 79–85%. It held it lower, at 55–58%, still creeping up. Our wrong-way governor, the saboteur, ran away as it had to: it dived to 17%, then the shell flipped into an amplifier and the energy shot back up.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · data: energy kept, t = 0 to 4.8; dashed plane = the 82% target; the glow is ornament</span><canvas id="ring" width="1500" height="780"></canvas></div>
+ <p class="cap" style="margin-top:8px">Teal: the governor settles near 55–58%, far under its 82% target. Grey: the fixed strength-1 push from last issue, for scale. Red: the wrong-way governor, running away.</p>
+ <div class="cols">
+  <p><span class="n">1.</span><b>The call.</b> Hold within 2% of friction, end at 79–85%. It drifted at 5.5% and ended at 57.6%. Both DEAD.</p>
+  <p><span class="n">2.</span><b>Why it sags.</b> A hand that pushes only in proportion to the shortfall needs a big shortfall to push hard. To push at strength 1, the ring had to be down to 55%.</p>
+  <p><span class="n">3.</span><b>Late to the job.</b> The push only woke up once the ring had already lost 18%, and by then it was falling fast.</p>
+  <p><span class="n">4.</span><b>Closer, not there.</b> It drifts 5.5%, against 7.9% for a fixed strength 1. Better, but not a hold.</p>
+  <p><span class="n">5.</span><b>Our saboteur.</b> The flipped governor drained to 17%, then pushed so hard the wrong way that it amplified the ring instead of steering it. Noise, as required.</p>
+  <p><span class="n">6.</span><b>The cure.</b> A hand that remembers. Add an integral term, which keeps turning the tap up for as long as the bath is short.</p>
+ </div>
+ <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn · data: the governor's strength K every step</span><canvas id="arrows" width="1500" height="640"></canvas></div>
+ <p class="cap" style="margin-top:8px">The hand on the tap. Teal: it climbs to about 1 and stops there. Red: the saboteur's hand goes the wrong way, down to −2.3.</p>
+ <div class="lower">
+  <div class="spec"><h3>The record</h3><table>
+   <tr><td>Governor holds</td><td>drifts at 5.5%</td><td><span class="st DEAD">DEAD</span></td></tr>
+   <tr><td>Ends at 79–85%</td><td>57.6%</td><td><span class="st DEAD">DEAD</span></td></tr>
+   <tr><td>Uses less than 0.252</td><td>0.118, but it doesn't hold</td><td><span class="st AMBER">AMBER</span></td></tr>
+   <tr><td>Flipped governor runs away</td><td>17%, then amplifies</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>It sags below target (droop)</td><td>K ≈ 1 at E ≈ 55%</td><td><span class="st LIT">LIT</span></td></tr>
+  </table></div>
+  <div class="lemon"><h3>Lemon</h3><div class="big">57.6%</div>
+   <p>A governor that only looks at how far off it is will always settle short.</p>
+   <p>Ours settled 24 points short of the line we gave it.</p></div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>Last time we learned the layer around the middle is a tap. So this time we put a hand on the tap: the emptier the bath, the more the hand opens it.</p>
+  <p>But the hand only opens the tap a lot when the bath is very empty. When the bath is nearly full, the hand barely opens it at all. So the water settles where the hand's push just matches the drain, and that's well under the line we drew.</p>
+  <p>The fix is a hand with a memory. If the bath has been short for a while, it keeps opening the tap a bit more, and a bit more, until the water really reaches the line.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ A governor with a memory (an integral term) on the same shell</label>
+  <label>☐ The same governor switched on from the first step, not only below 82%</label>
+  <label>☐ A huge proportional gain, to watch it start to shake</label>
+  <div class="ledger">LEDGER · this issue: 2 runs · ~260M VM steps, as ordered · <b>waste:</b> none</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>A hand on the tap needs a memory.</small></div>
+  <div class="fine">On terms: a <b>proportional controller</b> settles with a <b>steady-state error</b> (also called <b>droop</b>, or <b>offset</b>) whenever the plant needs a nonzero input at the setpoint; here E/E* = 1 − K/g. An <b>integral term</b> removes the offset. A <b>sign-inverted</b> loop is <b>positive feedback</b>, which runs away. The shell is a slow <b>actuator</b> with <b>lag</b>, so the switch-on at 82% comes late. Curves are data; colour and glow are ornament. CUBIT CHECKPOINT: one hand × one tap.</div>
+ </div>
+</article>
+<script>
+const D={"egov": [1.0, 0.9738614192022184, 0.9489491853735716, 0.9251391303968557, 0.9023282627547041, 0.880430187536119, 0.8593716506502672, 0.8390899135924166, 0.8195307420115004, 0.8006468476535997, 0.7824052154575106, 0.7651459361164602, 0.7488264501712865, 0.7334435343985364, 0.7189847580063663, 0.7054379410386806, 0.692788611379078, 0.6810178019816121, 0.670100631679092, 0.6600057624961562, 0.6503437700219464, 0.6413563210764671, 0.6330278414838219, 0.6253328631211401, 0.6182429517561594, 0.6117270143013263, 0.6057517856876604, 0.6002825588332841, 0.5952840175917518, 0.5907210505510331, 0.5865594569279217, 0.582766495254221, 0.5793112573161944, 0.5761648767121448, 0.5733005985274241, 0.5706937440740901, 0.5683216062552393, 0.5661633080148212, 0.564199649446527, 0.562412960975616, 0.560786973172008, 0.559306706969628, 0.55795838397224, 0.5575276136486583, 0.5571169217223272, 0.5566773997082484, 0.5562015959734437, 0.555688277596437, 0.5551394069849906, 0.5545588986702724, 0.5539517905280151, 0.5533236770850899, 0.5523041749067762, 0.5513831327595817, 0.550542718121555, 0.5497591213442363, 0.5490165838700186, 0.5483054836699551, 0.5476205129049996, 0.5469593365115392, 0.5463216204019339, 0.545708333254513, 0.5451212487205418, 0.5443383802417241, 0.5437958961242584, 0.5434399668989024, 0.5432206146067652, 0.5431022888261703, 0.5430603901743882, 0.5430782788912311, 0.5431450218758055, 0.5432537167391928, 0.5434002531721195, 0.5435824048802057, 0.5437991688568424, 0.5440502888054272, 0.5443359157557042, 0.5446563693806942, 0.545011974605491, 0.5454029516766653, 0.5458293465081492, 0.5462909896901119, 0.5467874756693331, 0.5473181569387062, 0.5478821484950153, 0.5484783392714272, 0.5491054088016519, 0.5497618467110105, 0.5504459747655273, 0.5511559699079912, 0.5518898878315017, 0.5526456870439616, 0.553421252338595, 0.5542144183227847, 0.5550229914285845, 0.5558447718619053, 0.5566775738258127, 0.5575192443615902, 0.5583676807698469, 0.5592208464867732, 0.560076784641522, 0.560933630077505, 0.5617896190098727, 0.5626430965927872, 0.563492522510651, 0.564336474171873, 0.5651736482912129, 0.5660028604224434, 0.5668230427333452, 0.5676332402530223, 0.5684326058531318, 0.5692203943465877, 0.5699959557142533, 0.5707587273900375, 0.5715082271020324, 0.5722440449030686, 0.57296583578597, 0.5736733124681146, 0.5743662386062912, 0.5750444229642154, 0.5757077139344299], "kgov": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0017167975189006368, 0.07080421590146446, 0.13754189466764422, 0.20068559957392595, 0.26039103595870805, 0.3166699961029159, 0.36956795851329405, 0.41912948400482675, 0.4654075193448368, 0.5084714561648338, 0.5484123231252734, 0.5853447713555261, 0.6206935243099521, 0.6535744350860958, 0.6840444823762617, 0.7121968422397316, 0.7381355423555144, 0.7619743379219774, 0.7838349304109983, 0.8038442969514, 0.822131642957006, 0.8388254248132936, 0.8540507673368719, 0.8679274563869966, 0.8805685707944109, 0.8920797193458117, 0.9025587858752778, 0.9120960582655236, 0.9207746112613194, 0.9286708243360202, 0.9358549410492912, 0.942391606186771, 0.9483403420536295, 0.9537559501111167, 0.9586888391259517, 0.960264828114665, 0.9617673595524615, 0.9633753669210425, 0.9651161122922793, 0.9669941063544988, 0.9690021695671075, 0.9711259804746133, 0.9733471078243351, 0.975645083835037, 0.9793749698532578, 0.9827446362454328, 0.9858193239455304, 0.9886861414235253, 0.9914027419389563, 0.9940043280367498, 0.9965103186402454, 0.9989292566651008, 1.0012623643831686, 1.0035060978493429, 1.005653968095579, 1.0085181210668632, 1.0105028190575913, 1.0118049991503568, 1.012607507536225, 1.0130404067335235, 1.0131936944839453, 1.0131282479589108, 1.012884066308029, 1.0124864021736848, 1.0119502932727336, 1.0112838845846133, 1.0104908456456982, 1.009572114126486, 1.0085271374791311, 1.007354746168192, 1.0060537514433259, 1.0046233475243955, 1.0030633664336004, 1.001374427963005, 0.9995580158439035, 0.9976164990047331, 0.9955531152621392, 0.9933719294947786, 0.9910777726768834, 0.9886761705694739, 0.9861732630529493, 0.9835757198488126, 0.9808906542749937, 0.9781255352050187, 0.9752881012002623, 0.9723862744288365, 0.9694280801393252, 0.9664215663588829, 0.9633747299055632, 0.9602954474575968, 0.9571914118176332, 0.9540700738288787, 0.9509385927749193, 0.9478037923993721, 0.9446721255736368, 0.9415496466117542, 0.9384419908146916, 0.9353543627858302, 0.9322915306419041, 0.9292578277227679, 0.9262571607316639, 0.9232930234645529, 0.9203685151714689, 0.9174863621466303, 0.9146489425088292, 0.911858314426692, 0.9091162423096374, 0.9064242259643833, 0.9037835276123048, 0.9011951982873855, 0.8986601026599103, 0.8961789403748215], "ebad": [1.0, 0.9738614192022184, 0.9495840617827294, 0.9266859700326999, 0.9049551963304072, 0.8839117239231374, 0.8636248939533673, 0.8439917085087837, 0.8249091424183068, 0.8062728222329278, 0.7879779596327816, 0.7699207823606357, 0.7520521076969809, 0.7342972987302607, 0.7165835300161251, 0.698834343660068, 0.6809721621189231, 0.6629206713155719, 0.644607073338958, 0.6259640673615909, 0.607770962532385, 0.5891882227372927, 0.5701676527253445, 0.550644170542991, 0.530560835755929, 0.5098699149972754, 0.48853476209827124, 0.4665319498282396, 0.4438539358380189, 0.4205125792626834, 0.396543879595549, 0.37201436379923336, 0.3470295994207262, 0.3217453668087541, 0.2963820497798127, 0.2712427748612397, 0.24673565625570995, 0.2234000570171477, 0.20193583579941335, 0.1832327895993303, 0.16763657542510502, 0.15532141810929395, 0.14728249629084147, 0.1447208454274875, 0.14900751123045305, 0.16157846039798315, 0.17065861556922993, 0.18808708124155948, 0.21497199781556034, 0.2517347118691086, 0.2711469933391957, 0.2983336964291849, 0.33411386553133343, 0.34995077050944723, 0.3541981610274911, 0.3510435398028095, 0.34679957306903797, 0.37718084390167056, 0.41000411509938806, 0.4556849878791385, 0.5023147845444114], "kbad": [0.0, 0.6585365853658536, 0.5629076312276278, 0.4740880309124247, 0.3903145245098778, 0.31081169389173335, 0.23382338020660032, 0.15960327056109969, 0.08777454332481849, 0.017960277140146585, -0.050221382074653986, -0.11715380622153071, -0.18321664990011377, -0.24858984988909416, -0.3135464680600216, -0.37835293896539635, -0.4432889866095072, -0.5086384312722328, -0.5746804707966882, -0.6416814390038122, -0.709887558433204, -0.77644769805225, -0.8444333314489295, -0.9140207827121541, -0.985448156550033, -1.05892377162465, -1.1346222622050899, -1.2126776996404711, -1.2931757933113186, -1.3761441371779797, -1.4615393441609146, -1.549229708796772, -1.6389718397589024, -1.730379514314416, -1.8228828043582166, -1.9156754276348316, -2.007648384654001, -2.0973085746742317, -2.1826827182299473, -2.2612103568314144, -2.3296361356122066, -2.386695455761811, -2.4317509093562415, -2.461161598935946, -2.4705334923384603, -2.454850568669074, -2.408859291226891, -2.3756392113320857, -2.311876532043075, -2.213517081162584, -2.0790193468203344, -2.007998804856601, -1.9085352569663967, -1.7776321992756094, -1.7196923030142177, -1.704153069411618, -1.715694366575087, -1.7312210741376661, -1.620070083286571, -1.4999849447583364, -1.3328598004421761], "e1": [1.0, 0.9741627676759115, 0.9501917368389091, 0.9279678304875392, 0.9073860331618143, 0.8876801180571725, 0.8691042814326573, 0.8516360089501757, 0.8352542580877551, 0.8199362462995945, 0.8056549707857853, 0.7923774570891815, 0.780026105044006, 0.7682629042480339, 0.7571112926430763, 0.7465864267915969, 0.7366939102655785, 0.7274294363760192, 0.7187792491923344, 0.7107212822402017, 0.7029321750184565, 0.6955002609372122, 0.6884434999894478, 0.6817719106765542, 0.6754878266081926, 0.6695867465273683, 0.6640585365412153, 0.6588887737991839, 0.6540600650584415, 0.649553224166382, 0.6453482419206928, 0.6414250243430284, 0.6377639079186109, 0.6343459818549724, 0.631153258605487, 0.6281687365474979, 0.6253763950965571, 0.622761155091359, 0.6203088282029207, 0.618006070168867, 0.6158403450251434, 0.6137999018209831, 0.6129192392987526, 0.6120086854998391, 0.6110561205107872, 0.6100558550669181, 0.6090066185766077, 0.6079101195807628, 0.6067700181454131, 0.605591194948725, 0.6043792341517693, 0.6027861586226634, 0.6012798108455426, 0.5998290235216064, 0.5984136766600343, 0.5970215049983572, 0.5956457830732751, 0.5942836482304343, 0.5929348881772218, 0.5916010671898226, 0.5902848992845562, 0.5887007035003443, 0.5873517088254651, 0.5861801369613594, 0.5851453895914451, 0.5842193433744856, 0.5833828945300977, 0.5826234192062003, 0.5819329066176877, 0.5813065874250376, 0.5807419272531879, 0.5802378897534098, 0.5797943988056294, 0.5794119479219468, 0.5790913184854402, 0.5788333784646646, 0.5786389406379308, 0.5785086648344547, 0.5784429927549062, 0.5784421069395689, 0.5785059076777733, 0.5798241152782966, 0.5813345964210599, 0.582962046779622, 0.5846520508247236, 0.5863655783923544, 0.588074950316154, 0.5897608785963961, 0.5914102929255314, 0.5930147425050359, 0.594569218268392, 0.5960712817479348, 0.5975204170605116, 0.5989175448050733, 0.6002646531810293, 0.6015645138682887, 0.6028204592585972, 0.604036204300427, 0.6052157011182804, 0.6063630181458994, 0.608744566893882, 0.6109635683195411, 0.6130108660247028, 0.6148878740044569, 0.6166029581276627, 0.61816883221192, 0.6196006901268939, 0.62091487190785, 0.6221279175882573, 0.623255903184092, 0.6243139830834363, 0.6253160848894532, 0.6262747185544751, 0.6272008728729372, 0.6281039801446997, 0.6289919349207602, 0.629871155898193, 0.6307466818353785, 0.6316222933162717, 0.6325006527124749, 0.6333834550813419]};
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.4,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+function proj(st,cx,cy0,k0){const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ return (x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=k0/(k0+Z2);return [cx+X*k,cy0-Y*k,Z2]}}
+orbit("ring",[.35,.25],(g2,W,H,st,t)=>{if(st.auto)st.yaw=.35+Math.sin(t*.00025)*.3;g2.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+60,1800);const X=i=>i*7.2-435,Y=v=>(v-0.6)*520;
+ [[D.e1,"150,150,150",-120,"fixed strength 1"],[D.egov,"42,140,122",0,"governor"],[D.ebad,"184,40,30",120,"flipped governor"]].forEach(([e,c,z0,nm])=>{g2.strokeStyle=`rgba(${c},1)`;g2.lineWidth=4;g2.beginPath();e.forEach((v,i)=>{const p=P(X(i),Y(v),z0);i?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1])});g2.stroke();const lb=P(X(e.length-1)+12,Y(e[e.length-1]),z0);g2.fillStyle="#1d1a16";g2.font="bold 14px Georgia,serif";g2.fillText(nm+"  "+(e[e.length-1]*100).toFixed(0)+"%",lb[0],lb[1])});
+ g2.strokeStyle="rgba(190,150,40,.8)";g2.setLineDash([6,6]);g2.beginPath();[[-450,-160],[450,-160],[450,160],[-450,160],[-450,-160]].forEach(([x,z],i)=>{const p=P(x,Y(0.82),z);i?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1])});g2.stroke();g2.setLineDash([]);
+ const pulse=.5+.5*Math.sin(t*.004);g2.shadowColor="#ffcc55";g2.shadowBlur=10+8*pulse;g2.fillStyle="#fff1c4";const c0=P(X(120),Y(D.egov[120]),0);g2.beginPath();g2.arc(c0[0],c0[1],6,0,7);g2.fill();g2.shadowBlur=0;
+ g2.fillStyle="#1d1a16";g2.font="bold 20px Georgia,serif";g2.textAlign="center";g2.fillText("energy kept, governed inner-inner shell (dashed = 82% target)",W/2,36);g2.textAlign="left"});
+orbit("arrows",[.3,.3],(g2,W,H,st,t)=>{if(st.auto)st.yaw=.3+Math.sin(t*.0003)*.3;g2.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+20,1700);const X=i=>i*7.2-435,Y=k=>k*90;
+ [[D.kgov,"42,140,122",0,"governor K"],[D.kbad,"184,40,30",0,"flipped K"]].forEach(([e,c,z0,nm])=>{g2.strokeStyle=`rgba(${c},1)`;g2.lineWidth=4;g2.beginPath();e.forEach((v,i)=>{const p=P(X(i),Y(v),z0);i?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1])});g2.stroke();const lb=P(X(e.length-1)+12,Y(e[e.length-1]),z0);g2.fillStyle="#1d1a16";g2.font="bold 14px Georgia,serif";g2.fillText(nm+" "+e[e.length-1].toFixed(2),lb[0],lb[1])});
+ g2.strokeStyle="rgba(120,110,90,.6)";g2.beginPath();const a=P(-450,0,0),b=P(450,0,0);g2.moveTo(a[0],a[1]);g2.lineTo(b[0],b[1]);g2.stroke();
+ g2.fillStyle="#1d1a16";g2.font="bold 20px Georgia,serif";g2.textAlign="center";g2.fillText("the hand on the tap: strength K every step (line = 0)",W/2,36);g2.textAlign="left"});
+</script>
+</body></html>
