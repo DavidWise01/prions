@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Start From Nothing</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 236</span><span>Start from nothing</span></div>
+ <h1>We started from still water. <i>The ring built itself up to 81.8%, the same level, the same shape, to five decimal places.</i></h1>
+ <p class="dek">We'd been overcomplicating it. The simple version: start at zero, nothing moving anywhere, push the whole ring the plain way, and watch. We wrote the call first: it would climb to the same 81.8% that the full ring settles to under the same push. It did, to the fifth digit. The state it settles into matches the one reached from the full ring to one part in a hundred thousand. Whether you start full or start empty, the ring ends up in the same place.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · data: energy kept, as a share of the full ring's energy; one line starts empty, one starts full; the glow is ornament</span><canvas id="ring" width="1500" height="780"></canvas></div>
+ <p class="cap" style="margin-top:8px">Teal climbs from 0. Red falls from 100%. Both stop at 81.8%.</p>
+ <div class="cols">
+  <p><span class="n">1.</span><b>Same level.</b> From nothing, 81.77%. From the full ring, 81.77%. LIT.</p>
+  <p><span class="n">2.</span><b>Same shape.</b> The two final states differ by at most one part in a hundred thousand. It's the same ring.</p>
+  <p><span class="n">3.</span><b>No swing.</b> From nothing it rises smoothly: 58% at t = 0.4, 79% at t = 0.8, 81.5% at t = 1.2, then flat. No overshoot, no bobbing.</p>
+  <p><span class="n">4.</span><b>North, south, east, west.</b> We called most of the energy in the west, toward the axis. Wrong: 50% sits north, the way the ring travels. DEAD.</p>
+  <p><span class="n">5.</span><b>Our saboteur.</b> Still water with no push stays exactly still. Nothing comes from nothing; the solver doesn't make energy out of thin air.</p>
+  <p><span class="n">6.</span><b>The lesson.</b> The level belongs to the push, not to where you start. The simplest test was the cleanest one.</p>
+ </div>
+ <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn · data: share of energy in each of the four quarters around the core; grey = the starting ring, teal = held from rest</span><canvas id="arrows" width="1500" height="640"></canvas></div>
+ <p class="cap" style="margin-top:8px">The compass: the starting ring is balanced north and south, 34/34. The held ring leans north, 50/21.</p>
+ <div class="lower">
+  <div class="spec"><h3>The record</h3><table>
+   <tr><td>Same level from nothing</td><td>81.77% = 81.77%</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Comes from below, never above 85%</td><td>peak 81.78%</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Most energy west (inward)</td><td>north, 50%</td><td><span class="st DEAD">DEAD</span></td></tr>
+   <tr><td>Nothing from nothing</td><td>exactly 0</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Holds steady</td><td>drift of 0.0005% of friction</td><td><span class="st LIT">LIT</span></td></tr>
+  </table></div>
+  <div class="lemon"><h3>Lemon</h3><div class="big">north</div>
+   <p>We said the energy would pool inward. It leans forward instead, the way the ring wants to travel.</p>
+   <p>And it took us five issues to try the simplest thing.</p></div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>Think of a swing you push the same way every time. Start it from a big swing, or start it from standing still: either way it ends up swinging just as high, because how high it goes depends on how you push, not on how it started.</p>
+  <p>Our spinning ring is the same. We started it from completely still water and pushed. It grew up to 82% and stopped there, exactly where the big ring had settled down to. It's the same ring, the same shape.</p>
+  <p>And it leans forward, like a runner, toward the way it wants to move.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ From nothing, push only north, only south, only east or only west: which one builds the ring?</label>
+  <label>☐ From nothing, the push at strength 1, 2 and 8: the level for each</label>
+  <label>☐ From nothing, a smaller target ring: does it still land at 82% of the target?</label>
+  <div class="ledger">LEDGER · this issue: 2 runs · ~168M VM steps · one fix (the ring's centre is undefined when there's no ring) · <b>waste:</b> one crashed launch</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>Start from nothing. Where you end up belongs to the push.</small></div>
+  <div class="fine">On terms: the steady state of the forced system is a <b>stable fixed point</b> (an <b>attractor</b>), reached from both a full and an empty <b>initial condition</b>; the push is <b>linear relaxation forcing</b>. The {x, y : z}² of the brief is the <b>kinetic energy</b> (the squared <b>norm</b> of the in-cut flow and the swirl); n/s/e/w are the four <b>quadrants</b> around the core. Curves are data; colour and glow are ornament. CUBIT CHECKPOINT: x0 y0 z0.</div>
+ </div>
+</article>
+<script>
+const D={"up": [0.0, 0.021355203462919563, 0.07244942080319912, 0.13894636425186455, 0.21157633236060588, 0.284506916418812, 0.35422010836537005, 0.4187408551822404, 0.4771088229563169, 0.5290180703541412, 0.574572423224431, 0.6141204508325474, 0.6481451322117076, 0.6771910427503416, 0.7018172325118216, 0.722567645747649, 0.7399534611497305, 0.7544434730205886, 0.7664598324936781, 0.7763772956235321, 0.7845246983153072, 0.7911877764008289, 0.7966127270690982, 0.8010101024188135, 0.8045587624746106, 0.8074097109907823, 0.8096897047484864, 0.8115045741551346, 0.8129422255945028, 0.8140753182525126, 0.8149636229726112, 0.8156560801692476, 0.8161925794648005, 0.8166054866220981, 0.816920944336396, 0.8171599731292462, 0.8173393973970757, 0.8174726199375082, 0.8175702662461866, 0.8176407177185696, 0.8176905507265458, 0.8177248964509614, 0.8177477343919145, 0.8177621306796502, 0.8177704306856878, 0.8177744139896624, 0.8177754184881534, 0.8177744393278011, 0.8177722073936176, 0.8177692512700764, 0.8177659459025685, 0.8177625506052066, 0.8177592385739092, 0.8177561196581205, 0.8177532578086668, 0.81775068434254, 0.817748407938584, 0.8177464220930077, 0.817744710613338, 0.8177432516079558, 0.8177420203305674, 0.8177409911606087, 0.8177401389381238, 0.817739439821956, 0.8177388718009648, 0.8177384149570701, 0.8177380515547863, 0.8177377660131656, 0.8177375448015143, 0.8177373762890363, 0.8177372505701104, 0.8177371592803818, 0.8177370954140583, 0.8177370531491912, 0.8177370276850913, 0.8177370150941558, 0.8177370121890365, 0.8177370164051607, 0.8177370256980193, 0.8177370384542701, 0.817737053415468, 0.8177370696131557, 0.8177370863140578, 0.8177371029740989, 0.8177371192001238, 0.8177371347182167, 0.8177371493476723, 0.8177371629797562, 0.817737175560484, 0.8177371870767749, 0.8177371975454112, 0.8177372070042935, 0.8177372155056027, 0.8177372231105077, 0.8177372298851219, 0.8177372358974677, 0.8177372412152414, 0.8177372459042163, 0.8177372500271447, 0.8177372536430407, 0.8177372568067669, 0.8177372595688339, 0.8177372619753754, 0.8177372640682361, 0.8177372658851373, 0.8177372674599195, 0.8177372688227833, 0.8177372700005839, 0.8177372710171075, 0.817737271893353, 0.8177372726478034, 0.8177372732966783, 0.8177372738541819, 0.8177372743327188, 0.8177372747431052, 0.8177372750947437, 0.8177372753958054, 0.8177372756533668, 0.8177372758735616, 0.8177372760616793, 0.8177372762222952], "down": [1.0, 0.9756040185175323, 0.9552624826564209, 0.9378753496316725, 0.9227458114432033, 0.9094274213247451, 0.8976270256367976, 0.8871437557020763, 0.8778312504338289, 0.8695747482503692, 0.862277597581359, 0.8558536426654205, 0.8502231948321087, 0.8453111233344881, 0.8410461399370004, 0.8373607037770626, 0.8341912010273488, 0.8314781998311288, 0.8291666729904693, 0.8272061376623985, 0.8255506952664841, 0.824158974123726, 0.8229939874189002, 0.8220229234303799, 0.8212168858933108, 0.8205506013310149, 0.8200021081476083, 0.8195524398130097, 0.8191853119498659, 0.8188868207600478, 0.8186451581175909, 0.8184503468534696, 0.8182939982738562, 0.8181690927719186, 0.8180697834847396, 0.8179912222760382, 0.8179294068548448, 0.8178810475338426, 0.817843451955617, 0.8178144260408796, 0.8177921894147084, 0.8177753036236122, 0.8177626115505607, 0.8177531865532336, 0.8177462899817551, 0.8177413358681805, 0.8177378617148081, 0.8177355044379461, 0.8177339806452169, 0.8177330705362494, 0.8177326048176394, 0.817732454113429, 0.8177325204320239, 0.8177327303201135, 0.817733029394473, 0.8177333779943388, 0.8177337477411954, 0.8177341188302811, 0.8177344779095469, 0.8177348164282777, 0.8177351293594303], "q0": {"N": 34, "S": 34, "E": 8, "W": 24}, "q1": {"N": 50, "S": 21, "E": 8, "W": 21}};
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.4,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+function proj(st,cx,cy0,k0){const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ return (x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=k0/(k0+Z2);return [cx+X*k,cy0-Y*k,Z2]}}
+orbit("ring",[.35,.25],(g2,W,H,st,t)=>{if(st.auto)st.yaw=.35+Math.sin(t*.00025)*.3;g2.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+40,1800);const X=i=>i*7.2-435,Y=v=>(v-0.5)*560;
+ g2.strokeStyle="rgba(190,150,40,.8)";g2.setLineDash([6,6]);g2.lineWidth=2;g2.beginPath();[[-450,-120],[450,-120],[450,120],[-450,120],[-450,-120]].forEach(([x,z],i)=>{const p=P(x,Y(0.818),z);i?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1])});g2.stroke();g2.setLineDash([]);
+ [[D.up,"42,140,122",0,"from nothing"],[D.down,"184,40,30",0,"from the full ring"]].forEach(([e,c,z0,nm])=>{g2.strokeStyle=`rgba(${c},1)`;g2.lineWidth=4;g2.beginPath();e.forEach((v,i)=>{const p=P(X(i),Y(v),z0);i?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1])});g2.stroke();const lb=P(X(e.length-1)+12,Y(e[e.length-1]),z0);g2.fillStyle="#1d1a16";g2.font="bold 14px Georgia,serif";g2.fillText(nm+"  "+(e[e.length-1]*100).toFixed(2)+"%",lb[0],lb[1])});
+ const pulse=.5+.5*Math.sin(t*.004);g2.shadowColor="#ffcc55";g2.shadowBlur=10+8*pulse;g2.fillStyle="#fff1c4";const c0=P(X(120),Y(D.up[120]),0);g2.beginPath();g2.arc(c0[0],c0[1],6,0,7);g2.fill();g2.shadowBlur=0;
+ g2.fillStyle="#1d1a16";g2.font="bold 20px Georgia,serif";g2.textAlign="center";g2.fillText("energy kept, whole push at 4 (dashed = 81.8%)",W/2,36);g2.textAlign="left"});
+orbit("arrows",[.3,.5],(g2,W,H,st,t)=>{if(st.auto)st.yaw=.3+t*.0002;g2.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+130,1700);
+ const dirs={N:[0,-1],S:[0,1],E:[1,0],W:[-1,0]};
+ Object.entries(dirs).forEach(([d,[dx,dz]])=>{[[D.q0,"120,120,120",-26],[D.q1,"42,140,122",26]].forEach(([q,c,off])=>{const px=dx*220+(dz?off:0),pz=dz*220+(dx?off:0),b=P(px,0,pz),tp=P(px,q[d]*5,pz);g2.strokeStyle=`rgba(${c},1)`;g2.lineWidth=16;g2.beginPath();g2.moveTo(b[0],b[1]);g2.lineTo(tp[0],tp[1]);g2.stroke();g2.fillStyle="#1d1a16";g2.font="bold 13px Georgia,serif";g2.fillText(q[d]+"%",tp[0]+10,tp[1])});
+  const lp=P(dx*330,0,dz*330);g2.fillStyle="#7a5a10";g2.font="bold 22px Georgia,serif";g2.fillText(d,lp[0]-8,lp[1]+8)});
+ g2.fillStyle="#1d1a16";g2.font="bold 20px Georgia,serif";g2.textAlign="center";g2.fillText("north / south / east / west around the core (grey = starting ring, teal = held)",W/2,36);g2.textAlign="left"});
+</script>
+</body></html>
