@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Source And Brake</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 234</span><span>Source and brake</span></div>
+ <h1>Back to first principles: we pinned the heart and grew the grip, 1, 1, 2, 3, 5, 8, 13, 21, 34. <i>The ring balances at 3 to 5. Past that, it's surplus.</i></h1>
+ <p class="dek">We stopped chasing the ring. We pinned the push in place, and held only the cells nearest the core, more of them each time, in Fibonacci steps. Each step's call was written down first: his said the ring would come alive at 13 and pay a surplus at 21 and 34; ours said it would balance by 8 and be in surplus by 13. The balance came sooner than either of us said, between 3 and 5 cells. By 8 the ring was making more than it lost, and at 21 it more than doubled.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · data: energy kept at t = 2.4, one bar per footprint, laid out on a spiral (the spiral is ornament); gold ring = 100%, dashed = 80%</span><canvas id="ring" width="1500" height="780"></canvas></div>
+ <p class="cap" style="margin-top:8px">The ladder: 42, 60, 72, 98, 150, 170, 219, 168%. The grey bar is the saboteur: the 34 cells farthest from the core, at 13%.</p>
+ <div class="cols">
+  <p><span class="n">1.</span><b>One, one.</b> We ran the single core cell twice. The two runs matched to the last digit. Our ruler is honest.</p>
+  <p><span class="n">2.</span><b>The balance.</b> 3 cells still drain slowly (−5.5%); 5 cells gain slowly (+14%). The crossing is near 3.6 cells.</p>
+  <p><span class="n">3.</span><b>The surplus.</b> 8 cells: 150%. 13: 170%. 21: 219%, the peak. Hold the heart and the ring grows.</p>
+  <p><span class="n">4.</span><b>Why 34 gives less than 21.</b> The 34-cell grip reaches the ring's edge, where the target is nearly still, and holding still water there brakes the ring.</p>
+  <p><span class="n">5.</span><b>Our saboteur.</b> Holding only the far still water: 13%, worse than letting the ring run down untouched. A brake, as required.</p>
+  <p><span class="n">6.</span><b>The answer to an old puzzle.</b> Pushing everything held at 82% only because the source in the body and the brake in the still water cancel each other out.</p>
+ </div>
+ <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn · data: energy kept, t = 0 to 2.4, one line per footprint</span><canvas id="arrows" width="1500" height="640"></canvas></div>
+ <p class="cap" style="margin-top:8px">Under 5 the lines sink. At 5 one flattens. Above it they rise.</p>
+ <div class="lower">
+  <div class="spec"><h3>The record</h3><table>
+   <tr><td>His: comes alive at 13</td><td>balance at 3–5</td><td><span class="st DEAD">DEAD</span></td></tr>
+   <tr><td>His: surplus at 21, 34</td><td>219%, 168%</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Ours: over 80% by 8</td><td>by 5</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Ours: rises steadily with size</td><td>34 drops below 21</td><td><span class="st DEAD">DEAD</span></td></tr>
+   <tr><td>Same input, same answer</td><td>exact</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Body = source, still water = brake</td><td>ladder + saboteur</td><td><span class="st LIT">LIT</span></td></tr>
+  </table></div>
+  <div class="lemon"><h3>Lemon</h3><div class="big">3.6</div>
+   <p>The balance sits between two Fibonacci steps, at about 3.6 cells. Fibonacci's ladder doesn't have a rung there.</p>
+   <p>And everything here is read at a single moment, t = 2.4, mid-swing.</p></div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>Imagine the spinning ring is a crowd dancing in a circle. Holding the hands of a few dancers in the middle keeps them dancing, and they pull the others along with them.</p>
+  <p>Hold 1 or 2 dancers and the circle still slows down. Hold 3 and it nearly keeps going. Hold 5 and it keeps going and grows a bit. Hold 8 or more and the circle gets bigger and bigger, more dancers than we started with.</p>
+  <p>But if we hold the people standing still around the edge, they drag the circle to a stop. Holding everybody, the middle pushes and the edge drags, and the two cancel. That's why holding everybody kept it steady before.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Hold 4 cells, pinned, and run past the swing (t = 4.8): the balance point, tested</label>
+  <label>☐ Pair a heart grip with an edge brake on purpose, and tune it to 100%</label>
+  <label>☐ The 21-cell surplus over a long run: does it level off, or keep growing?</label>
+  <div class="ledger">LEDGER · this issue: 10 runs · ~742M VM steps · <b>waste:</b> none</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>Hold the heart to feed it; hold the edge to brake it.</small></div>
+  <div class="fine">On terms: holding a region of the flow toward a fixed state is a <b>relaxation forcing</b>, or <b>nudging</b>. Inside the vortex body it does net positive work (a <b>source</b>); in the irrotational surround, where the target is zero, it removes energy (a <b>sink</b>). Steady state needs the work done by the forcing to equal the <b>viscous dissipation</b>. The crossing near N ≈ 3.6 is a linear interpolation between two points. Curves are data; the spiral layout, colour and glow are ornament. CUBIT CHECKPOINT: 1 / 1 matched exactly.</div>
+ </div>
+</article>
+<script>
+const D={"1": [1.0, 0.9740228571289014, 0.9496151375770204, 0.9266678260514803, 0.905091123491279, 0.8848060873125226, 0.8657373883679358, 0.8478082033873643, 0.8309377532177441, 0.8150413205971165, 0.8000320533318771, 0.7858236411452195, 0.7723330372305534, 0.7594826611545088, 0.7472018288501386, 0.735427407132019, 0.7241038415325453, 0.7131827614791292, 0.7026223546779674, 0.6923866564603509, 0.6824448462134264, 0.6727705975439221, 0.6633414976024168, 0.6541385336850628, 0.6451456383285685, 0.6363492834410909, 0.6277381161212764, 0.6193026314880494, 0.6110348799638815, 0.6029282076720552, 0.5949770289872013, 0.587176630062034, 0.5795230016285943, 0.5720126987915045, 0.5646427250693633, 0.5574104376835668, 0.5503134710508619, 0.5433496755677252, 0.5365170690245867, 0.5298137983021503, 0.523238109338663, 0.5167883236871783, 0.5104628202872866, 0.5042600213458273, 0.49817838145100735, 0.49221637923375916, 0.4863725110417816, 0.4806452862102897, 0.47503322360447336, 0.4695348491776546, 0.46414869434110756, 0.4588732949807223, 0.45370719098565265, 0.4486489261772275, 0.4436970485447144, 0.4388501107091265, 0.4341066705481766, 0.4294652919250816, 0.42492454547194075, 0.42048300938500843, 0.41613927019487035], "2": [1.0, 0.9744316894126694, 0.9511713842379438, 0.9300296120733496, 0.9108407101760422, 0.8934532483522178, 0.8777221282914073, 0.863503313061702, 0.850651609204727, 0.8390212183423018, 0.8284682262878111, 0.8188539759157347, 0.8100483694304108, 0.8019324463646437, 0.7943999384644053, 0.78735780024585, 0.7807259021600569, 0.7744361505931746, 0.7684312932305671, 0.762663615906131, 0.7570936692548129, 0.7516891010796268, 0.7464236234716687, 0.7412761144332788, 0.7362298393263176, 0.7312717733114824, 0.7263920075832885, 0.7215832262281003, 0.7168402447800151, 0.7121596048997976, 0.7075392216629004, 0.702978080784156, 0.6984759830522617, 0.6940333327033347, 0.6896509657910914, 0.6853300140581775, 0.6810717994995649, 0.6768777547598664, 0.6727493646917589, 0.6686881247696382, 0.6646955125426715, 0.6607729688686506, 0.6569218862443278, 0.6531436020986486, 0.6494393954130231, 0.6458104854603186, 0.6422580318051785, 0.6387831349844022, 0.6353868374945743, 0.6320701248648185, 0.628833926696113, 0.6256791176151624, 0.6226065181294878, 0.6196168953884943, 0.6167109638591749, 0.6138893859195821, 0.6111527723623353, 0.6085016827874107, 0.6059366258507092, 0.6034580593242924, 0.6010663899166736], "3": [1.0, 0.9743669523492771, 0.9510095157346224, 0.9298100614776929, 0.9106627394810494, 0.8934671617095417, 0.8781221449786764, 0.8645203314079764, 0.8525446230148666, 0.8420670250546731, 0.8329499480613205, 0.8250495061318782, 0.818220019636723, 0.8123188360930867, 0.8072106947144535, 0.8027711025513274, 0.7988884755696892, 0.7954650536277315, 0.7924167801188394, 0.7896724315404937, 0.7871722993499817, 0.7848666889271719, 0.7827144339738257, 0.780681551124515, 0.7787400939147324, 0.7768672154256814, 0.7750444170714301, 0.7732569454641172, 0.7714932963647407, 0.7697447899792252, 0.7680051911563722, 0.7662703581418145, 0.7645379123283573, 0.7628069278740383, 0.76107764391065, 0.7593512036310618, 0.7576294243747471, 0.7559146015498023, 0.7542093474122377, 0.7525164638320988, 0.75083884653216, 0.7491794170685231, 0.7475410780943053, 0.7459266871825047, 0.7443390446048417, 0.7427808908698174, 0.741254910412734, 0.7397637385109112, 0.7383099691932592, 0.7368961625685352, 0.7355248505732478, 0.7341985406168093, 0.7329197169703485, 0.7316908400087728, 0.7305143435830709, 0.7293926308857102, 0.7283280691932074, 0.7273229838436346, 0.7263796517491679, 0.7255002946687602, 0.7246870723851188], "5": [1.0, 0.9747928734257856, 0.9526579894020539, 0.9334081345082761, 0.9168727979553865, 0.9028860964545512, 0.8912774839939549, 0.8818662319834499, 0.8744600260492966, 0.8688572190473328, 0.8648516678131013, 0.8622388240594022, 0.8608218305363247, 0.8604166774479897, 0.8608558679903281, 0.8619904203056667, 0.8636903320175542, 0.8658438255152688, 0.8683557771987908, 0.871145729787165, 0.8741458210564149, 0.8772988648565653, 0.8805567171297422, 0.8838789696841661, 0.8872319480112874, 0.8905879494797168, 0.8939246426350044, 0.8972245519077796, 0.9004745683245717, 0.9036654493114514, 0.9067912937057906, 0.9098489974254644, 0.9128377084210272, 0.9157583058011599, 0.9186129280055162, 0.9214045701285519, 0.9241367628877029, 0.9268133371546139, 0.9294382699715239, 0.9320156016153011, 0.9345494090978623, 0.9370438196061514, 0.939503047555757, 0.9419314407191592, 0.9443335237574161, 0.946714030892447, 0.9490779229247513, 0.9514303869450563, 0.9537768196430645, 0.956122796937883, 0.9584740337088011, 0.9608363377487542, 0.9632155618175842, 0.9656175569982323, 0.9680481296285066, 0.9705130030584295, 0.9730177845075737, 0.9755679364742508, 0.9781687515463816, 0.98082532911399, 0.9835425523849649], "8": [1.0, 0.9754579120574304, 0.9552029453277832, 0.9388890363236206, 0.9262067189270133, 0.9168739681775243, 0.9106269804802106, 0.9072118063470405, 0.9063780036898138, 0.9078751723158256, 0.9114526323121561, 0.9168618707266268, 0.9238608920566664, 0.9322193703556821, 0.9417235260608923, 0.9521798821778659, 0.9634174009242785, 0.9752878702434836, 0.987664726671763, 1.0004407224222434, 1.0135249533075257, 1.0268397653308847, 1.0403179721281048, 1.053900673276358, 1.0675357990209438, 1.081177352598775, 1.0947852024614342, 1.1083252080918502, 1.121769447697851, 1.135096346390553, 1.1482905651037698, 1.1613425863282123, 1.1742480065804974, 1.1870066048738614, 1.1996212936937238, 1.2120970716355248, 1.224440087021277, 1.236656894967053, 1.2487539539218844, 1.2607373693482764, 1.2726128585959398, 1.2843858867284927, 1.296061910254912, 1.3076466642368128, 1.3191464361332188, 1.3305682839634256, 1.341920173514754, 1.3532110262486388, 1.3644506837978128, 1.3756498049357033, 1.3868197160221687, 1.397972236425157, 1.4091194971802392, 1.420273765477, 1.4314472808894798, 1.4426521029338943, 1.453899964598511, 1.4652021236240713, 1.4765692027858675, 1.4880110121353831, 1.4995363496999325], "13": [1.0, 0.9752566896528442, 0.9547124804871447, 0.9381410821896947, 0.9253159095898502, 0.9160050335338207, 0.909970467966231, 0.9069693116153683, 0.9067556545634873, 0.9090828646877868, 0.9137061584052468, 0.9203854159097645, 0.9288881513519671, 0.938992476747451, 0.9504898485873212, 0.9631873732427372, 0.9769094716565083, 0.99149876090765, 1.0068160931542223, 1.0227397903619486, 1.0391642101137464, 1.0559978548912439, 1.0731612783582556, 1.0905850393027696, 1.1082079097422926, 1.125975470500936, 1.143839142734516, 1.1617556247823488, 1.1796866436339257, 1.197598896490156, 1.215464051714082, 1.2332586964678791, 1.250964153748942, 1.2685661356653115, 1.2860542434354147, 1.303421359621812, 1.3206629989036645, 1.337776688157319, 1.354761436285555, 1.371617333498485, 1.3883452944238843, 1.4049469352231896, 1.4214245561958185, 1.437781190586726, 1.454020677873864, 1.4701477244733945, 1.4861679242945143, 1.5020877232292948, 1.517914322948843, 1.5336555283322078, 1.5493195483385078, 1.5649147619140913, 1.580449459197055, 1.5959315650291237, 1.6113683480722483, 1.6267661160583533, 1.642129896933538, 1.6574631074245225, 1.6727672147913113, 1.6880414036193485, 1.703282266400084], "21": [1.0, 0.9760941079693355, 0.9576697066040588, 0.944126859328682, 0.9349715176499981, 0.9297837106324237, 0.9281979860829601, 0.9298903809526246, 0.9345689615871233, 0.9419665716358203, 0.9518352521411791, 0.9639421652937928, 0.9780669652121005, 0.9940005350225677, 1.0115449183704972, 1.0305141621794733, 1.0507356938076304, 1.0720518089222388, 1.0943208625584715, 1.1174178350373933, 1.1412340721361782, 1.1656761510816376, 1.1906639736492675, 1.2161283108761383, 1.2420081032837227, 1.2682478470569456, 1.2947953699002432, 1.3216002277157692, 1.3486128487394566, 1.3757844336455607, 1.4030675082669262, 1.4304169380635388, 1.4577911633505058, 1.4851534072140613, 1.5124726414549046, 1.5397241600722413, 1.5668896903318705, 1.593957052548818, 1.6209194473911865, 1.6477744940805565, 1.6745231601561847, 1.701168714826064, 1.7277158091015639, 1.7541697452716334, 1.7805359547584503, 1.8068196647115156, 1.8330257050736865, 1.8591583915943886, 1.8852214160290715, 1.9112176803790442, 1.9371490245305902, 1.9630158132369717, 1.9888163670104821, 2.0145462410786665, 2.0401973768131545, 2.0657571709859956, 2.0912075296178814, 2.116523994029493, 2.1416750448054165, 2.1666217013283555, 2.1913175360680963], "34": [1.0, 0.9757706245986341, 0.95627309650339, 0.9406891283904931, 0.92845580436892, 0.9191697219412351, 0.9125270119857886, 0.9082861064844931, 0.9062448065070856, 0.9062262638219994, 0.9080704876039263, 0.9116292688792963, 0.9167632183723015, 0.9233401092808502, 0.931234022999034, 0.9403249877737788, 0.9504989213792865, 0.9616477633432621, 0.9736697243048894, 0.9864695998104545, 0.999959101766551, 1.0140571602973825, 1.0286901478305828, 1.0437919798515112, 1.059304054800065, 1.0751750090318555, 1.0913602802146138, 1.1078214917420137, 1.124525689206009, 1.141444475332929, 1.1585531002040739, 1.175829567879141, 1.1932538183253594, 1.210807035206736, 1.2284711166790037, 1.2462283294784995, 1.2640611482285475, 1.2819522640455006, 1.2998847310873447, 1.317842208164789, 1.335809245914028, 1.3537715686789011, 1.3717163039055074, 1.389632119698529, 1.4075092420085173, 1.4253393352986563, 1.443115243087842, 1.4608305963172958, 1.4784793072411127, 1.496054974128682, 1.5135502275327104, 1.5309560525751957, 1.5482611241442177, 1.5654511935501796, 1.5825085663146128, 1.5994117112486597, 1.6161350402898496, 1.6326488957992695, 1.6489197760777576, 1.6649108197380653, 1.6805825547297153], "34far": [1.0, 0.9738614192022184, 0.9489441809596387, 0.9251184986637647, 0.9022743487959579, 0.8803165376628954, 0.8591609720275298, 0.8387318271546793, 0.818959388406767, 0.7997783985179326, 0.7811267859818785, 0.7629446900637832, 0.7451737392035376, 0.7277565808719234, 0.710636696253598, 0.6937585537615008, 0.6770681531206901, 0.6605139821138495, 0.6440483529124605, 0.6276290138155568, 0.6112208619348831, 0.5947975334333608, 0.5783426384238327, 0.5618504459927808, 0.5453259051228545, 0.528783990236434, 0.512248459727413, 0.4957501890874163, 0.47932527433519795, 0.46301309647466393, 0.44685450365751017, 0.4308902189912926, 0.415159531868941, 0.39969928841403674, 0.38454316628979013, 0.36972120090633603, 0.3552595218708623, 0.34118025742596103, 0.3275015678290399, 0.31423777395554536, 0.3013995533686567, 0.2889941817928249, 0.27702580290527445, 0.2654957134588785, 0.25440265398799244, 0.2437430978335922, 0.2335115330987374, 0.2237007335544562, 0.21430201558610715, 0.2053054791015768, 0.19670023098850126, 0.18847459025729105, 0.1806162744703055, 0.17311256745200976, 0.16595046860881407, 0.15911682446457484, 0.15259844324073038, 0.14638219348101236, 0.14045508784270475, 0.13480435325365359, 0.12941748867175765]};
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.4,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+function proj(st,cx,cy0,k0){const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ return (x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=k0/(k0+Z2);return [cx+X*k,cy0-Y*k,Z2]}}
+const T=["1","2","3","5","8","13","21","34","34far"];
+orbit("ring",[.35,.45],(g2,W,H,st,t)=>{if(st.auto)st.yaw=.35+t*.00018;g2.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+170,1800);const phi=1.618;
+ [[1,"190,150,40",[]],[0.8,"120,110,90",[6,6]]].forEach(([lv,c,da])=>{g2.strokeStyle=`rgba(${c},.8)`;g2.setLineDash(da);g2.lineWidth=2;g2.beginPath();for(let a=0;a<=64;a++){const p=P(400*Math.cos(a/64*6.283),lv*150,400*Math.sin(a/64*6.283));a?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1])}g2.stroke();g2.setLineDash([])});
+ T.forEach((k,q)=>{const v=D[k][60],th=q*2.4,r=40+q*42,x=r*Math.cos(th),z=r*Math.sin(th),b=P(x,0,z),tp=P(x,v*150,z);const c=k=="34far"?"120,120,120":(v>=1?"184,40,30":v>=0.8?"200,140,40":"42,140,122");
+  g2.strokeStyle=`rgba(${c},1)`;g2.lineWidth=14;g2.beginPath();g2.moveTo(b[0],b[1]);g2.lineTo(tp[0],tp[1]);g2.stroke();g2.fillStyle="#1d1a16";g2.font="bold 14px Georgia,serif";g2.fillText((k=="34far"?"34 far":"N="+k)+"  "+(v*100).toFixed(0)+"%",tp[0]+10,tp[1])});
+ const pulse=.5+.5*Math.sin(t*.004);g2.shadowColor="#ffcc55";g2.shadowBlur=10+8*pulse;g2.fillStyle="#fff1c4";const c0=P(0,0,0);g2.beginPath();g2.arc(c0[0],c0[1],7,0,7);g2.fill();g2.shadowBlur=0;
+ g2.fillStyle="#1d1a16";g2.font="bold 20px Georgia,serif";g2.textAlign="center";g2.fillText("energy kept at t = 2.4, by how many core cells are held",W/2,36);g2.textAlign="left"});
+orbit("arrows",[.35,.25],(g2,W,H,st,t)=>{if(st.auto)st.yaw=.35+Math.sin(t*.0003)*.3;g2.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+20,1800);const X=i=>i*14.5-435,Y=v=>(v-1)*190;
+ T.forEach((k,q)=>{const e=D[k],z0=-200+q*50,v=e[60],c=k=="34far"?"120,120,120":(v>=1?"184,40,30":v>=0.8?"200,140,40":"42,140,122");g2.strokeStyle=`rgba(${c},1)`;g2.lineWidth=3;g2.beginPath();e.forEach((u,i)=>{const p=P(X(i),Y(u),z0);i?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1])});g2.stroke();const lb=P(X(60)+10,Y(v),z0);g2.fillStyle="#1d1a16";g2.font="bold 13px Georgia,serif";g2.fillText(k=="34far"?"34 far":"N="+k,lb[0],lb[1])});
+ g2.fillStyle="#1d1a16";g2.font="bold 20px Georgia,serif";g2.textAlign="center";g2.fillText("energy kept over time, one line per footprint",W/2,36);g2.textAlign="left"});
+</script>
+</body></html>
