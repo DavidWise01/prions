@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four Cells Climbing</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 235</span><span>Four cells, climbing</span></div>
+ <h1>Four cells held the ring inside the band for most of the run. <i>Then it kept climbing. A tap alone never stops.</i></h1>
+ <p class="dek">Last issue's ladder put the balance between 3 and 5 cells, so we held 4, pinned, and ran past the swing. We wrote down that it would sit steady between 80% and 100%. For most of the run it did sit inside that band, but it never sat still: past the swing it rose through 100% and was still rising at 106%. Our saboteur, the 4 farthest cells, drained as it had to.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · data: energy kept, t = 0 to 4.8; the band between the gold planes is 80–100%; the glow is ornament</span><canvas id="ring" width="1500" height="780"></canvas></div>
+ <p class="cap" style="margin-top:8px">Teal: 4 core cells, inside the band until about t = 4.2, then out the top. Grey: the 4 far cells, draining.</p>
+ <div class="cols">
+  <p><span class="n">1.</span><b>The call.</b> Steady, 80–100%, cheaper than pushing everything. It wasn't steady (+18% of friction), it ended at 106%, and the cost was a hair under 0.252. Two DEAD, one AMBER.</p>
+  <p><span class="n">2.</span><b>The swing.</b> The ring rose to 1.35, came back to 0.99, and settled near 1.0. The swing is over by t ≈ 3.</p>
+  <p><span class="n">3.</span><b>Past the swing it speeds up.</b> The climb was slow while the ring swung and quicker once it settled.</p>
+  <p><span class="n">4.</span><b>A correction.</b> Last issue's "balance between 3 and 5 cells" was a reading taken mid-swing. Downgraded to AMBER.</p>
+  <p><span class="n">5.</span><b>The pattern.</b> Every grip held only on the body (the shell, the governor, these 4 cells) is still adding energy at the end of a long run.</p>
+  <p><span class="n">6.</span><b>The open question.</b> Does a tap alone eventually level off, or does it climb forever? We haven't run long enough to say.</p>
+ </div>
+ <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn · data: the ring centre over time, 4 core cells</span><canvas id="arrows" width="1500" height="640"></canvas></div>
+ <p class="cap" style="margin-top:8px">The swing, then calm: 1.00 → 1.35 → 0.99 → 1.02.</p>
+ <div class="lower">
+  <div class="spec"><h3>The record</h3><table>
+   <tr><td>4 cells hold steady</td><td>+18% of friction</td><td><span class="st DEAD">DEAD</span></td></tr>
+   <tr><td>Keeps 80–100%</td><td>106%, rising</td><td><span class="st DEAD">DEAD</span></td></tr>
+   <tr><td>Cheaper than pushing everything</td><td>0.251, but it doesn't hold</td><td><span class="st AMBER">AMBER</span></td></tr>
+   <tr><td>4 far cells drain</td><td>27%</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Last issue's "balance at 3–5"</td><td>mid-swing reading</td><td><span class="st AMBER">AMBER</span></td></tr>
+  </table></div>
+  <div class="lemon"><h3>Lemon</h3><div class="big">106%</div>
+   <p>We aimed for a ring that stays put. We got one that keeps growing.</p>
+   <p>That's more than we asked for, and still the wrong answer.</p></div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>We held the hands of 4 dancers in the middle of the circle. For a long time the circle stayed about the same size, which was what we wanted.</p>
+  <p>But it kept growing, very slowly at first and then faster, until it was bigger than when we started. Holding just the middle dancers is like leaving a tap running: the bath never stops at the line, it just keeps filling.</p>
+  <p>Next we let the tap run much longer, to see whether the bath ever stops rising by itself, or whether we need a drain as well.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Keep the 4-cell run going to t = 9.6, from where it stopped: does it level off?</label>
+  <label>☐ 3 core cells plus a thin brake ring of still water at the edge, tuned to balance</label>
+  <label>☐ 2 core cells, run long: a smaller tap</label>
+  <div class="ledger">LEDGER · this issue: 2 runs · ~242M VM steps (255M estimated) · <b>waste:</b> none</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>A tap alone doesn't hold a level. It needs a drain, or it needs to fill.</small></div>
+  <div class="fine">On terms: holding the body cells is a <b>source</b>; the ring's only loss is slow <b>viscous dissipation</b>, which grows with the ring. A steady state exists only where the two meet, at an <b>equilibrium energy</b> that may sit far above the start. The rise-and-return of the centre is a <b>damped oscillation</b>; readings inside it are <b>phase-dependent</b>. Curves are data; colour and glow are ornament. CUBIT CHECKPOINT: 4 cells × one swing.</div>
+ </div>
+</article>
+<script>
+const D={"n4": [1.0, 0.9747126692218553, 0.9523383512569151, 0.9326915111584846, 0.9155983197625034, 0.9008867225439698, 0.8883806344363605, 0.8778974982009746, 0.8692485027890765, 0.8622407899741964, 0.8566809994011714, 0.8523795188600769, 0.8491548358500681, 0.8468374539819425, 0.8452729584991894, 0.8443239814372177, 0.8438710006326026, 0.8438120725551354, 0.8440617182960205, 0.8445492418435203, 0.8452167628474704, 0.8460172064591888, 0.846912429116494, 0.8478715888009931, 0.8488698044189477, 0.8498870992971435, 0.8509075912898509, 0.8519188759884656, 0.8529115469994177, 0.8538788040497711, 0.8548161115094134, 0.8557208831343966, 0.8565921808396554, 0.857430424624818, 0.8582371168797809, 0.8590145873379218, 0.8597657654774387, 0.8604939859288473, 0.8612028301805241, 0.8618960052433952, 0.8625772574455999, 0.8632503175086662, 0.8639188716761265, 0.8645865529596847, 0.8652569464789623, 0.8659336032828787, 0.8666200578108586, 0.8673198451335752, 0.8680365151719488, 0.8687736421194838, 0.8695348282050469, 0.870323701678698, 0.8711439094573671, 0.8719991052279192, 0.872892933988711, 0.8738290140453732, 0.8748109173977627, 0.8758421493006583, 0.8769261275867126, 0.87806616213843, 0.8792654347120146, 0.8805269791690735, 0.8818536620745796, 0.8832481635772674, 0.8847129585015949, 0.8862502976435263, 0.8878621893656373, 0.8895503817173196, 0.8913163454472671, 0.8931612584113988, 0.8950859919932612, 0.8970911002310993, 0.899176812374233, 0.9013430295629911, 0.9035893262379787, 0.9059149567373525, 0.9083188673422679, 0.9107997137920875, 0.9133558840283903, 0.9159855256588113, 0.9186865773781404, 0.921456803364342, 0.9242938294983856, 0.9271951801520288, 0.9301583142551695, 0.9331806593961821, 0.9362596428210797, 0.9393927183713487, 0.942577388622239, 0.9458112217371555, 0.9490918628215427, 0.9524170398245506, 0.9557845642829219, 0.9591923274168237, 0.9626382922624078, 0.9661204826556044, 0.9696369699640938, 0.9731858585006229, 0.9767652705439572, 0.9803733318484519, 0.9840081584445528, 0.9876678454259352, 0.9913504582896648, 0.9950540272489455, 0.9987765447787981, 1.002515966489306, 1.0062702152546938, 1.0100371883667867, 1.0138147673355533, 1.017600829835234, 1.02139326319927, 1.025189978806779, 1.0289889266818784, 1.0327881096461378, 1.0365855964222324, 1.0403795331790995, 1.0441681531278997, 1.0479497839147032, 1.0517228526990747, 1.0554858889470993, 1.0592375250924797], "far": [1.0, 0.9738614192022184, 0.9489491853735716, 0.9251391295886086, 0.902328257344254, 0.8804301670492491, 0.8593715920903912, 0.8390897725668988, 0.8195304396505161, 0.8006462518081334, 0.7823955646635371, 0.7647414487843309, 0.7476508941903406, 0.7310941582266851, 0.715044225867181, 0.6994763598523364, 0.6843677236395161, 0.6696970640269421, 0.6554444432355915, 0.6415910126393463, 0.6281188225119617, 0.6150106642806246, 0.6022499438309694, 0.5898205861571135, 0.5777069726972709, 0.5658939126830681, 0.5543666486306028, 0.5431108938944968, 0.5321128974352571, 0.521359528197389, 0.510838369350865, 0.5005378115931326, 0.4904471350193223, 0.4805565707505479, 0.4708573362874017, 0.46134164192932187, 0.4520026689739363, 0.44283452323749545, 0.43383216934471064, 0.4249913520826608, 0.41630851098041355, 0.4077806934032824, 0.3994054701510136, 0.3911808561290289, 0.3831052373659811, 0.37517730463622184, 0.36739599327987343, 0.35976042848857576, 0.35226987528228554, 0.34492369255439426, 0.3377212908153478, 0.3306620935355192, 0.3237455022136338, 0.3169708654400408, 0.31033745227145504, 0.30384443019251756, 0.2974908478300478, 0.2912756224353915, 0.28519753198629855, 0.2792552116059551, 0.2734471538700899], "z4": [1.0, 1.0214570734514123, 1.0424077637293157, 1.0628370872067645, 1.0827309783456667, 1.102077042591408, 1.1208650486380516, 1.1390870666186008, 1.156737211663187, 1.1738110031580733, 1.190304391508534, 1.2062125323679573, 1.2215284023986832, 1.236241352453858, 1.250335687418184, 1.2637893521585777, 1.2765727960898332, 1.288648089817281, 1.2999683783167262, 1.3104777735949018, 1.3201118078495837, 1.3287985738050343, 1.3364606592129453, 1.3430179282049775, 1.348391112128842, 1.3525060563931361, 1.355298347671127, 1.3567179436832901, 1.3567333711437681, 1.35533506379792, 1.3525374859398804, 1.3483798166071668, 1.3429251328147984, 1.3362581974865797, 1.3284821009252323, 1.319714102735066, 1.3100810639719818, 1.299714848247421, 1.2887480160416391, 1.2773100544357936, 1.265524291916217, 1.253505559685832, 1.2413585875428628, 1.2291770693073583, 1.2170433008495258, 1.205028280458729, 1.193192162115885, 1.18158496215893, 1.1702474342904183, 1.159212043366914, 1.148503982700807, 1.1381421916362255, 1.1281403397616987, 1.1185077516721373, 1.1092502523031338, 1.100370918135629, 1.091870724460021, 1.083749083635587, 1.07600427392058, 1.0686337628632858, 1.0616344332306584, 1.0550027227832603, 1.0487346916906222, 1.0428260328959413, 1.0372720412455474, 1.0320675567466375, 1.0272068960312823, 1.0226837841663907, 1.0184912965704354, 1.0146218181986058, 1.0110670245457478, 1.0078178865685057, 1.0048646994818553, 1.002197133632802, 0.9998043043424347, 0.997674856743138, 0.9957970611931957, 0.9941589147743142, 0.9927482446008273, 0.9915528091174368, 0.99056039416052, 0.9897589012366076, 0.9891364261712309, 0.9886813269535184, 0.9883822802113906, 0.9882283262752245, 0.9882089032120129, 0.9883138705337635, 0.9885335235072168, 0.9888585991260402, 0.9892802748644258, 0.9897901613271846, 0.9903802898614107, 0.9910430961136155, 0.9917714004173938, 0.9925583857921231, 0.9933975742322009, 0.9942828018759949, 0.9952081935683313, 0.9961681372720943, 0.9971572587430669, 0.9981703968557084, 0.9992025799527603, 1.0002490035844227, 1.001305009998895, 1.0023660697412615, 1.0034277657083068, 1.00448577999017, 1.0055358838039596, 1.006573930788548, 1.0075958538836818, 1.0085976659604816, 1.0095754643050006, 1.01052543898223, 1.0114438850251708, 1.012327218302485, 1.0131719948191258, 1.0139749330974328, 1.014732939172968, 1.0154431336219036, 1.0161028799189882]};
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.4,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+function proj(st,cx,cy0,k0){const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ return (x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=k0/(k0+Z2);return [cx+X*k,cy0-Y*k,Z2]}}
+orbit("ring",[.35,.25],(g2,W,H,st,t)=>{if(st.auto)st.yaw=.35+Math.sin(t*.00025)*.3;g2.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+40,1800);const X=i=>i*7.2-435,Y=v=>(v-0.7)*600;
+ [[0.8,[6,6]],[1.0,[]]].forEach(([lv,da])=>{g2.strokeStyle="rgba(190,150,40,.8)";g2.setLineDash(da);g2.lineWidth=2;g2.beginPath();[[-450,-120],[450,-120],[450,120],[-450,120],[-450,-120]].forEach(([x,z],i)=>{const p=P(x,Y(lv),z);i?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1])});g2.stroke()});g2.setLineDash([]);
+ [[D.n4,"42,140,122",-40,"4 core cells"],[D.far,"120,120,120",40,"4 far cells"]].forEach(([e,c,z0,nm])=>{g2.strokeStyle=`rgba(${c},1)`;g2.lineWidth=4;g2.beginPath();e.forEach((v,i)=>{const p=P(X(i),Y(v),z0);i?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1])});g2.stroke();const lb=P(X(e.length-1)+12,Y(e[e.length-1]),z0);g2.fillStyle="#1d1a16";g2.font="bold 14px Georgia,serif";g2.fillText(nm+"  "+(e[e.length-1]*100).toFixed(0)+"%",lb[0],lb[1])});
+ const pulse=.5+.5*Math.sin(t*.004);g2.shadowColor="#ffcc55";g2.shadowBlur=10+8*pulse;g2.fillStyle="#fff1c4";const c0=P(X(120),Y(D.n4[120]),-40);g2.beginPath();g2.arc(c0[0],c0[1],6,0,7);g2.fill();g2.shadowBlur=0;
+ g2.fillStyle="#1d1a16";g2.font="bold 20px Georgia,serif";g2.textAlign="center";g2.fillText("energy kept, 4 core cells pinned (band = 80–100%)",W/2,36);g2.textAlign="left"});
+orbit("arrows",[.3,.3],(g2,W,H,st,t)=>{if(st.auto)st.yaw=.3+Math.sin(t*.0003)*.3;g2.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+90,1700);const X=i=>i*7.2-435,Y=z=>(z-1)*500;
+ g2.strokeStyle="rgba(42,140,122,1)";g2.lineWidth=4;g2.beginPath();D.z4.forEach((v,i)=>{const p=P(X(i),Y(v),0);i?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1])});g2.stroke();
+ g2.strokeStyle="rgba(120,110,90,.6)";g2.lineWidth=1.5;g2.beginPath();const a=P(-450,0,0),b=P(450,0,0);g2.moveTo(a[0],a[1]);g2.lineTo(b[0],b[1]);g2.stroke();
+ g2.fillStyle="#1d1a16";g2.font="bold 20px Georgia,serif";g2.textAlign="center";g2.fillText("ring centre height (line = 1.0)",W/2,36);g2.textAlign="left"});
+</script>
+</body></html>
