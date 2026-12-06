@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Above Three</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 221</span><span>Above three</span></div>
+ <h1>We looked for the gentlest push that keeps it spinning. <i>None of them did. A push on one side can't hold the ring in place.</i></h1>
+ <p class="dek">Last issue, pushing at the dark outlet beat pushing at the light mouth. So we went looking for the weakest outlet push that would hold the toroid steady, and wrote the test down before running it: steady means energy settled to within 2% of the friction, with at least 80% kept. Our house language tried four strengths. Every one gave the ring a boost, and every one let it slip. The ring rode up into the light half, out of the push's reach. The answer to "how weak can it be?" is: it can't be one-sided at all.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · data: energy over time for the four strengths, with the both-sides push for comparison; the glow is ornament</span><canvas id="ring" width="1500" height="780"></canvas></div>
+ <p class="cap" style="margin-top:8px">Energy against time. Each one-sided push rises or holds for a while, then slides. Only the both-sides push (teal) flattens out.</p>
+ <div class="cols">
+  <p><span class="n">1.</span><b>The test, in advance.</b> Held means energy settled within 2% of friction, with 80% or more kept. The weakest held push wins; if none holds, the answer is "above 3".</p>
+  <p><span class="n">2.</span><b>Strength 0.5:</b> 39% kept, still falling at 92% of the friction rate. <b>Strength 1:</b> 50%, falling at 65%.</p>
+  <p><span class="n">3.</span><b>Strength 2:</b> 71%, falling at 35%. <b>Strength 3:</b> 87% kept, which is high, but still falling at 22%. It doesn't count.</p>
+  <p><span class="n">4.</span><b>Why: the ring wanders.</b> Under every one-sided push the ring's centre rides up from 1.0 to about 1.3, into the light half. The push keeps rebuilding the ring where it started, and starts fighting the ring where it is.</p>
+  <p><span class="n">5.</span><b>The both-sides push pins it.</b> Its ring centre settles at 1.095 and stays, and the energy flattens at 85%.</p>
+  <p><span class="n">6.</span><b>The lesson.</b> A push on the outlet is a great booster. Holding the toroid both spinning and in place needs a push that reaches both halves.</p>
+ </div>
+ <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn · data</span><canvas id="arrows" width="1500" height="640"></canvas></div>
+ <p class="cap" style="margin-top:8px">Where the ring's centre goes. The one-sided pushes let it ride up to about 1.3, while the both-sides push (teal) holds it at 1.095.</p>
+ <div class="lower">
+  <div class="spec"><h3>The record</h3><table>
+   <tr><td>Test written before the runs</td><td>committed first</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Strengths 0.5, 1, 2, 3 hold</td><td>none</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Weakest one-sided hold</td><td>above 3</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>One-sided push lets ring drift</td><td>centre to ~1.3</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Both-sides push pins it</td><td>centre 1.095</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Later settling of strength 3</td><td>not run</td><td><span class="st AMBER">AMBER</span></td></tr>
+  </table></div>
+  <div class="lemon"><h3>Lemon</h3><div class="big">0 of 4</div>
+   <p>The plan was to find the cheapest push. All four candidates failed the test we set. That's a result too: the cheapest way to keep it spinning isn't a one-sided push.</p>
+   <p>We spent about 325 million steps learning it, more than the 250 million we'd planned, because each run needed longer to show it wasn't settling.</p></div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>Our water merry-go-round slows down, so we push it to keep it going. Last time pushing at the bottom worked better than at the top, so this time we tried soft, medium and firm pushes at the bottom only.</p>
+  <p>Every push helped for a while, but the merry-go-round slowly floated upward, away from where we were pushing. Once it had floated off, our push couldn't reach it properly, and it started slowing again.</p>
+  <p>When we pushed both top and bottom, it stayed right where it was and kept spinning. So to keep it going steadily, you have to hold it from both sides.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Find the weakest both-sides push that holds it, with the test written first</label>
+  <label>☐ A push that follows the ring as it moves, instead of a fixed target</label>
+  <label>☐ A 3D model, so one quad can be pushed on its own</label>
+  <div class="ledger">LEDGER · this issue: ~5 calls · ~1,600 programs, ~325M VM steps · <b>waste:</b> over plan by ~75M (longer runs to see the slide)</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>Hold it from both sides, or it drifts away.</small></div>
+  <div class="fine">On terms: holding the toroid against friction and against drifting are two goals, <b>energy regulation</b> and <b>position regulation</b>. A drive with a fixed target that the system drifts away from has a <b>moving operating point</b>, and its effective gain drops. A one-sided actuator here lacks the <b>controllability</b> of the ring's position. "Held" was a <b>pre-specified threshold</b>. Curves are data; colour and glow are ornament. CUBIT CHECKPOINT: 4 strengths × 60 steps.</div>
+ </div>
+</article>
+<script>
+const D={"E": {"0.5": [0.5196572085423928, 0.5063383215507773, 0.49412672168695854, 0.4828750526888145, 0.47245647385946016, 0.46276112245013046, 0.4536936190955108, 0.44517129763136976, 0.43712286812154255, 0.4294872883076702, 0.42221270364821883, 0.4152553949263093, 0.4085787286101452, 0.4021521344304393, 0.39595014185699484, 0.38995150098444037, 0.38413840192889964, 0.3784957957250935, 0.3730108115864539, 0.3676722608729802, 0.36247021673995367, 0.35739565938317247, 0.3524401791926855, 0.34759573317406556, 0.34285445295990513, 0.3382085049847318, 0.33365000446943716, 0.3291709845070981, 0.3247634197518316, 0.32041930122698203, 0.31613075506887117, 0.31189019427485987, 0.307690489469743, 0.3035251429934241, 0.29938845064597824, 0.2952756372529372, 0.29118295552912565, 0.2871077419565358, 0.2830484278715969, 0.2790045080455006, 0.2749764722677765, 0.27096570755958366, 0.2669743796195131, 0.2630053020821132, 0.25906180139117674, 0.25514758383342107, 0.2512666098020752, 0.24742297887122228, 0.24362082790395936, 0.23986424327227376, 0.2361571873654184, 0.232503438901774, 0.2289065461101976, 0.22536979157371717, 0.22189616739213505, 0.21848835928455335, 0.2151487382874308, 0.21187935878416997, 0.20868196170989067, 0.20555798189644048, 0.20250855864832829], "1": [0.5196572085423928, 0.5066027189335659, 0.4951081043838569, 0.4849341211711584, 0.47587775792044534, 0.46776573870407173, 0.46044985641216785, 0.4538035905933745, 0.44771951287663664, 0.44210710128294683, 0.436890731021858, 0.43200774073909587, 0.4274065637902897, 0.42304495915882323, 0.4188883857988149, 0.4149085524209027, 0.411082155486352, 0.40738980034557476, 0.40381508830842117, 0.400343846863677, 0.3969634803544696, 0.3936624225710196, 0.39042967925673305, 0.38725445584129653, 0.3841258723414396, 0.38103277201121255, 0.37796363197785793, 0.3749065822037641, 0.37184953368271323, 0.3687804084929239, 0.3656874545344134, 0.3625596183031571, 0.3593869418531949, 0.3561609467808109, 0.3528749694743611, 0.34952441785811705, 0.3461069293327667, 0.34262242087360356, 0.33907303341563916, 0.3354629821238865, 0.331798330866964, 0.32808671279326956, 0.3243370195479482, 0.3205590799647299, 0.3167633458041071, 0.3129605980700132, 0.3091616832735081, 0.305377285187531, 0.3016177344220233, 0.29789285565132295, 0.29421185053591575, 0.2905832132171133, 0.2870146746113463, 0.28351317146951416, 0.28008483618537267, 0.2767350035424434, 0.2734682309086642, 0.27028832876790276, 0.2671983988792458, 0.26420087775263607, 0.2612975835062934], "2": [0.5196572085423928, 0.5071320610244485, 0.4970202896634057, 0.488874764081859, 0.4823329015817316, 0.4770977726101952, 0.4729245631930707, 0.4696108450573832, 0.46698937603548907, 0.46492248418097926, 0.46329741867395197, 0.46202232327491644, 0.46102267601302993, 0.46023814350869297, 0.4596198394090418, 0.4591279786765264, 0.45872990450824785, 0.4583984473974028, 0.4581105644949664, 0.4578462050674063, 0.457587354292687, 0.45731722094898347, 0.4570195519225646, 0.45667807466423294, 0.4562760843711724, 0.45579620254770215, 0.4552203351278411, 0.454529850159929, 0.45370597755588427, 0.4527304090845081, 0.45158605008145053, 0.45025785087803716, 0.44873363118167336, 0.4470048083674237, 0.44506695185068657, 0.4429201082779313, 0.44056887161529196, 0.43802220265610264, 0.4352930287673763, 0.4323976732326971, 0.4293551728532893, 0.4261865430680948, 0.4229140436653997, 0.4195604877218577, 0.4161486242040853, 0.412700612694089, 0.40923759826743544, 0.4057793863215764, 0.40234421126276504, 0.39894858921498294, 0.3956072429380877, 0.39233308650702037, 0.38913725760699885, 0.3860291862035744, 0.38301668959047064, 0.3801060852134736, 0.37730231408650705, 0.37460906897341595, 0.3720289227561548, 0.36956345352022807, 0.36721336385008957], "3": [0.5196572085423928, 0.5076621328824054, 0.4988660678903425, 0.49258704188140234, 0.4882961422422829, 0.4855767562732553, 0.48409657975718384, 0.48358836362799723, 0.48383640230363006, 0.4846666541703086, 0.48593911577171695, 0.48754162603593115, 0.4893846558200705, 0.4913968659029278, 0.49352133151618016, 0.4957123732536749, 0.4979329363811605, 0.5001524479432459, 0.5023450695406427, 0.5044882616788835, 0.5065615859604767, 0.5085456929216077, 0.5104214721578194, 0.512169372015282, 0.5137689222043591, 0.515198508044629, 0.5164354448487658, 0.5174563830142047, 0.518238040289387, 0.5187582132024359, 0.5189969740972211, 0.5189379244320731, 0.5185693583280048, 0.5178851978337821, 0.5168855920275952, 0.515577119219921, 0.5139725849386556, 0.5120904574218627, 0.5099540188073322, 0.5075903299706969, 0.5050291101318435, 0.5023016222037332, 0.49943963625802684, 0.4964745213632252, 0.49343649440230625, 0.4903540358996478, 0.48725346862366037, 0.4841586849661962, 0.481091003346607, 0.47806913134223594, 0.4751092130386097, 0.47222493943834987, 0.4694277030370824, 0.46672678039945814, 0.46412952942365426, 0.46164159075554395, 0.45926708537294963, 0.4570088026313761, 0.4548683750091927, 0.45284643740190733, 0.4509427700993715]}, "Z": {"0.5": [1.0, 1.02137151563362, 1.0420904438604899, 1.0621703452063347, 1.081625634932821, 1.1004710703179557, 1.118721088698483, 1.1363890331436546, 1.1534863116640761, 1.1700215370051117, 1.1859996877374057, 1.201421320481899, 1.216281851626691, 1.230570918448754, 1.2442718268451447, 1.2573610975135172, 1.2698081348549417, 1.281575062119222, 1.292616789449222, 1.3028814032688352, 1.3123109785995857, 1.3208429122496472, 1.3284118476146534, 1.3349522082732508, 1.3404012810479564, 1.3447027000666392, 1.3478100975336411, 1.3496906225685459, 1.3503280024481614, 1.3497248400927842, 1.3479039074774606, 1.3449082969990993, 1.3408004145560213, 1.335659918858957, 1.3295808123714898, 1.3226679566129245, 1.3150333120971287, 1.3067921922628973, 1.2980597787964312, 1.2889480837700868, 1.2795634739321944, 1.2700048048207497, 1.2603621548648538, 1.2507161066459307, 1.241137495230396, 1.2316875307260635, 1.2224182011928604, 1.2133728693413983, 1.204586988718657, 1.196088879455772, 1.1879005180124278, 1.1800383083257082, 1.1725138126479524, 1.1653344289308278, 1.1585040080072142, 1.1520234083483674, 1.1458909892098548, 1.1401030448975817, 1.1346541840067281, 1.129537658066634, 1.124745644251777], "1": [1.0, 1.0212617979506553, 1.0416804502493588, 1.061284910369623, 1.0801069761510858, 1.09818015424925, 1.115538357545489, 1.132214526385256, 1.1482392681749474, 1.163639596728017, 1.17843782744077, 1.1926506549442832, 1.206288414166768, 1.2193545091905649, 1.2318449894248342, 1.2437482596175486, 1.2550449276875342, 1.2657078195767624, 1.2757022190973488, 1.2849864169860707, 1.2935126692313639, 1.3012286617118167, 1.3080795493411204, 1.3140105806462636, 1.31897023713074, 1.3229137225916112, 1.3258065485785315, 1.3276278985285617, 1.3283734320270213, 1.3280572215088644, 1.3267125949374505, 1.3243917769111597, 1.3211643564769264, 1.3171147388835962, 1.3123388394073887, 1.306940336160599, 1.301026810760511, 1.2947060752809025, 1.2880829221609005, 1.2812564551330987, 1.2743180780361005, 1.2673501461015073, 1.2604252282766286, 1.2536058923183035, 1.2469449060791562, 1.2404857454677674, 1.2342633076895844, 1.2283047431516414, 1.222630337037914, 1.2172543891959664, 1.2121860568086014, 1.207430137441906, 1.202987780222086, 1.1988571202918392, 1.1950338367567488, 1.191511637554672, 1.188282676547445, 1.1853379090546274, 1.182667392344668, 1.1802605375050375, 1.1781063187919856], "2": [1.0, 1.021042588393275, 1.0408886128406245, 1.0596209224221491, 1.0773266394642462, 1.0940936139895794, 1.110007166212836, 1.125147286831811, 1.1395864050942202, 1.153387763818922, 1.1666043726292483, 1.1792784584617075, 1.1914413032088698, 1.2031133531577818, 1.2143045002498218, 1.2250144656764133, 1.2352332563138355, 1.2449417087331591, 1.2541121785778175, 1.262709468506465, 1.2706921077631574, 1.2780140923324896, 1.28462715987975, 1.290483606477696, 1.2955395584269402, 1.2997585070172042, 1.3031148185583479, 1.3055968703403877, 1.3072094548927982, 1.3079751489005331, 1.3079344540070392, 1.3071446652977126, 1.3056775811805477, 1.3036163055781256, 1.301051485628682, 1.2980773626782451, 1.294787991706809, 1.2912739163073421, 1.2876194915943842, 1.2839009460551885, 1.2801851823021273, 1.2765292469663854, 1.2729803560539417, 1.2695763428707856, 1.2663463963654749, 1.2633119720830317, 1.2604877795987544, 1.2578827741565717, 1.255501102696418, 1.2533429734854622, 1.2514054333849292, 1.2496830474618634, 1.248168482754721, 1.2468530022826219, 1.2457268776158206, 1.2447797291650515, 1.2440008033234027, 1.243379195085902, 1.2429040240341096, 1.2425645707634534, 1.2423503800376254], "3": [1.0, 1.0208236793979424, 1.0401329427091595, 1.058088944427291, 1.0748517286331711, 1.0905736509572812, 1.10539453774389, 1.1194384945203086, 1.1328121621395886, 1.1456041509866752, 1.157885355513788, 1.1697098575684903, 1.1811161601592552, 1.1921285448608014, 1.2027584076442155, 1.2130054927403096, 1.2228590074039678, 1.2322986586719316, 1.241295702890925, 1.2498141350268912, 1.2578121607270898, 1.265244082073695, 1.2720626819857552, 1.2782221117655996, 1.283681179478735, 1.288406821578145, 1.2923774416749783, 1.295585745320303, 1.2980407083344503, 1.2997683951380488, 1.3008114818823473, 1.3012275104844666, 1.3010860687063817, 1.3004652238995618, 1.299447609875146, 1.2981165692239478, 1.2965526951546351, 1.2948310173141857, 1.2930189599260784, 1.2911750909340485, 1.2893485940330642, 1.2875793393204598, 1.2858984028244254, 1.284328884958868, 1.2828868950371106, 1.28158259523732, 1.2804212261651569, 1.2794040628170096, 1.2785292718003392, 1.277792657266339, 1.2771882944140411, 1.2767090564903587, 1.276347045001521, 1.276093934390138, 1.2759412425704484, 1.275880538089505, 1.2759035937259324, 1.2760024953111802, 1.2761697135938543, 1.2763981461127176, 1.2766811352941723]}, "Zb": [1.0, 1.0193112536860187, 1.0348123212626483, 1.047246808155425, 1.0572113206598337, 1.065185886262521, 1.071557526462188, 1.0766387137203524, 1.0806819453963752, 1.0838913311174951, 1.0864318574785279, 1.0884368296311646, 1.0900138708374998, 1.0912497740529903, 1.0922144346609564, 1.0929640443280175, 1.0935436883179537, 1.093989459519198, 1.094330179793108, 1.0945888014967127, 1.0947835480330106, 1.0949288411762002, 1.095036054057477, 1.0951141215830837, 1.0951700343108859, 1.0952092371447955, 1.0952359503952438, 1.0952534276277999, 1.0952641621485313, 1.0952700518510472, 1.0952725303951325, 1.0952726712360066, 1.0952712698244422, 1.0952689083086602, 1.095266006254008, 1.095262860226817, 1.0952596745398255, 1.0952565850079496, 1.095253677197481, 1.095251000354679, 1.0952485779590098], "Eb": [0.5196572085423928, 0.5072087936831957, 0.4971822553697137, 0.48887600351569294, 0.48186366039114426, 0.4758775435030945, 0.4707406635004202, 0.4663275960879734, 0.46254239857636015, 0.45930646022494037, 0.4565520351285186, 0.454218939926147, 0.4522529465629933, 0.4506050299616183, 0.4492310049788277, 0.4480913065137332, 0.44715079252128276, 0.4463785196254681, 0.4457474780025946, 0.445234290155443, 0.44481888549499904, 0.44448416424883874, 0.4442156630110046, 0.4440012318724102, 0.4438307304130121, 0.4436957473488742, 0.4435893465089483, 0.4435058401286194, 0.4434405891766283, 0.44338982953087896, 0.4433505222254835, 0.44332022564377666, 0.44329698737240797, 0.4432792534101731, 0.4432657925006693, 0.4432556334969738, 0.44324801384369483, 0.44324233745758557, 0.4432381404883522, 0.443235063636727, 0.44323282989072343]};
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.4,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+function proj(st,cx,cy0,k0){const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ return (x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=k0/(k0+Z2);return [cx+X*k,cy0-Y*k,Z2]}}
+const cols={"0.5":"150,150,150","1":"212,160,23","2":"70,80,170","3":"184,40,30"};
+orbit("ring",[.3,.25],(g2,W,H,st,t)=>{if(st.auto)st.yaw=.3+Math.sin(t*.00025)*.35;g2.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+170,1800);const X=i=>i*14.5-435,Y=v=>v*400;
+ const rows=[["0.5",-150],["1",-75],["2",0],["3",75]];rows.forEach(([k,z0])=>{const e=D.E[k];g2.strokeStyle=`rgba(${cols[k]},1)`;g2.fillStyle=`rgba(${cols[k]},.2)`;g2.lineWidth=4;g2.beginPath();e.forEach((v,i)=>{const p=P(X(i),Y(v),z0);i?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1])});for(let i=e.length-1;i>=0;i--){const p=P(X(i),0,z0);g2.lineTo(p[0],p[1])}g2.closePath();g2.fill();
+  g2.beginPath();e.forEach((v,i)=>{const p=P(X(i),Y(v),z0);i?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1])});g2.stroke();const lb=P(X(e.length-1)+12,Y(e[e.length-1]),z0);g2.fillStyle="#1d1a16";g2.font="bold 15px Georgia,serif";g2.fillText("push "+k,lb[0],lb[1])});
+ const e=D.Eb;g2.strokeStyle="rgba(42,140,122,1)";g2.lineWidth=4;g2.beginPath();e.forEach((v,i)=>{const p=P(X(i),Y(v),150);i?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1])});g2.stroke();const lb=P(X(e.length-1)+12,Y(e[e.length-1]),150);g2.fillStyle="#1d1a16";g2.fillText("both sides, 5",lb[0],lb[1]);
+ const pulse=.5+.5*Math.sin(t*.004);g2.shadowColor="#ffcc55";g2.shadowBlur=10+8*pulse;g2.fillStyle="#fff1c4";const c0=P(X(60),Y(D.E["3"][60]),75);g2.beginPath();g2.arc(c0[0],c0[1],6,0,7);g2.fill();g2.shadowBlur=0;
+ g2.fillStyle="#1d1a16";g2.font="bold 20px Georgia,serif";g2.textAlign="center";g2.fillText("toroid energy under a dark-side push of 0.5, 1, 2, 3 (t to 2.4)",W/2,36);g2.textAlign="left"});
+orbit("arrows",[.3,.2],(g2,W,H,st,t)=>{if(st.auto)st.yaw=.3+Math.sin(t*.0003)*.35;g2.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+160,1800);const X=i=>i*14.5-435,Y=z=>(z-1)*900;
+ Object.keys(cols).forEach((k,r)=>{const z=D.Z[k];g2.strokeStyle=`rgba(${cols[k]},1)`;g2.lineWidth=4;g2.beginPath();z.forEach((v,i)=>{const p=P(X(i),Y(v),(r-1.5)*60);i?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1])});g2.stroke()});
+ const zb=D.Zb;g2.strokeStyle="rgba(42,140,122,1)";g2.lineWidth=5;g2.beginPath();zb.forEach((v,i)=>{const p=P(X(i),Y(v),150);i?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1])});g2.stroke();
+ const a=P(X(0),0,0),b=P(X(60),0,0);g2.setLineDash([6,6]);g2.strokeStyle="rgba(29,26,22,.5)";g2.beginPath();g2.moveTo(a[0],a[1]);g2.lineTo(b[0],b[1]);g2.stroke();g2.setLineDash([]);g2.fillStyle="#1d1a16";g2.font="15px Georgia,serif";g2.fillText("start, z = 1",b[0]+6,b[1]);
+ g2.fillStyle="#1d1a16";g2.font="bold 20px Georgia,serif";g2.textAlign="center";g2.fillText("ring centre height over time · teal = both sides",W/2,36);g2.textAlign="left"});
+</script>
+</body></html>
