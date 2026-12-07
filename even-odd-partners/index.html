@@ -27,7 +27,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
 <article class="sheet">
  <div class="adv"><span>Advertisement</span><span>Issue No. 25</span><span>Now on the newsstand</span></div>
  <h1>Every issue. <i>One rack.</i> Free to read.</h1>
- <p class="dek">263 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
+ <p class="dek">264 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
  <div class="hero"><span class="orn">3D, live · ornament</span><canvas id="rack" width="1500" height="520"></canvas></div>
  <p class="cap">The rack: one card per issue, red for the latest. Ornament; the issues themselves are below.</p>
  <div class="list">
@@ -104,8 +104,9 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
    <a class="it" href="ad-29-the-permutation-cube.html"><span class="no">No. 29</span><span class="t">120 ways to shuffle a record. 108 get caught. The other 12 change nothing.</span><span class="d">Every member of the firm now carries a cube: five cells, five rows, five turns of the wheel. Turn it five times and it comes home.</span></a>
    <a class="it" href="ad-28-five-cells-each.html"><span class="no">No. 28</span><span class="t">Five cells each. Three ways to show no colour at all.</span><span class="d">Every member of the firm is now a little square of four with one in the middle: colour, anticolour, and white, black and gray.</span></a>
    <a class="it" href="ad-27-colour-neutral.html"><span class="no">No. 27</span><span class="t">Every worker has a shadow. Together, they come out colourless.</span><span class="d">We made each member of the firm a pair: a colour, and the anticolour of everything aimed at it. Nature only lets colourless things stand alone. Now, neither do we.</span></a>
+   <a class="it" href="ad-265-one-tie.html"><span class="no">No. 265</span><span class="t">Two blocks. One thread. Three links hold them together.</span><span class="d">Our reader said the overflow is about crossing: bonds and bits stepping across a gap to join two sides. So we asked how the two sticky blocks of our best folds are joined across their plain stripe. The answer, in all ten of them, is a single thread.</span></a>
+   <a class="it" href="ad-264-the-overflow.html"><span class="no">No. 264</span><span class="t">Sixteen to a slice. Seventeen and a half won&#x27;t fit.</span><span class="d">Our reader told us why seventeen and a half: it is an overflow. Each slice of our ring holds sixteen cells, the way a sixteen-bit word holds sixteen bits. Pour seventeen and a half into sixteen and something spills. We measured the spill.</span></a>
    <a class="it" href="ad-263-the-rulebook.html"><span class="no">No. 263</span><span class="t">Twelve issues of runners on rings, written down on one page. Then we let the page predict a race it had never seen. It got every bench right.</span><span class="d">Writing the laws down turned up a deeper one underneath them: when two runners swap speeds, it&#x27;s the same as if they ran straight through each other. Follow the speeds instead of the runners, and every speed just travels in a straight line round the ring. From that one law we predicted every meeting of four runners at speeds 1, 2, 3 and 4, before the race. Six pairs, every bench, every count: exact. Writing it also caught two of our own mistakes before any run.</span></a>
-   <a class="it" href="ad-263-the-overflow.html"><span class="no">No. 263</span><span class="t">Sixteen to a slice. Seventeen and a half won&#x27;t fit.</span><span class="d">Our reader told us why seventeen and a half: it is an overflow. Each slice of our ring holds sixteen cells, the way a sixteen-bit word holds sixteen bits. Pour seventeen and a half into sixteen and something spills. We measured the spill.</span></a>
    <a class="it" href="ad-262-seventeen-and-a-half.html"><span class="no">No. 262</span><span class="t">Seventeen and a half beads to a chunk. Laid down in order, like bricks.</span><span class="d">A reader asked us to cut our best fold&#x27;s chain into chunks of seventeen and a half beads. Half a bead won&#x27;t cut, so we did the honest thing: chunks of seventeen and eighteen, taking turns, which average seventeen and a half exactly. Then we looked at where each chunk lies.</span></a>
    <a class="it" href="ad-261-counting-the-rows.html"><span class="no">No. 261</span><span class="t">Eighteen rows hold sticky beads. Seven are rich. One is solid.</span><span class="d">A reader asked a plain question: how many rows of sticky beads? Our ring is thirty-two slices around, each slice a little square of sixteen cells. We counted every slice of our best fold, and then of all ten folds that tie it.</span></a>
    <a class="it" href="ad-260-the-stripe-examined.html"><span class="no">No. 260</span><span class="t">Is the stripe a shadow? We counted. It is not.</span><span class="d">A reader asked whether the plain stripe inside our best folds is really two things: a line of plain beads, and the sticky half of zig-zag stretches lying beside it like a shadow, all running one way. A fair idea, and a testable one. We tested it on all ten of our best folds, mapped how those ten are related, shoved them hard, and taught our search to like a stripe.</span></a>
@@ -303,7 +304,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
  <div class="coupon"><h3>Clip and mail</h3>
   <div>New issues are posted here as they're made.</div>
-  <div class="ledger">LEDGER · 263 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
+  <div class="ledger">LEDGER · 264 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
  </div>
  <div class="sig">
   <div class="mark">EVEN, ODD &amp; PARTNERS<small>Folding puzzles shaped like proteins, and proving our answers.</small></div>
@@ -311,7 +312,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
 </article>
 <script>
-const N=263,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
+const N=264,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
 function frame(ts){g.clearRect(0,0,W,H);const a=ts/6000,cards=[];
  for(let i=0;i<N;i++){const t=i/N*2*Math.PI+a,R=520,x=R*Math.cos(t),z=R*Math.sin(t),f=1100/(1100+z),cx=W/2+x*f,cy=H/2-20+z*.28*f,w=70*f,h=96*f;cards.push({z,cx,cy,w,h,i,f})}
  cards.sort((p,q)=>q.z-p.z);
