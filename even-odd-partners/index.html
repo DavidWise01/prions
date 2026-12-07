@@ -27,7 +27,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
 <article class="sheet">
  <div class="adv"><span>Advertisement</span><span>Issue No. 25</span><span>Now on the newsstand</span></div>
  <h1>Every issue. <i>One rack.</i> Free to read.</h1>
- <p class="dek">239 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
+ <p class="dek">240 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
  <div class="hero"><span class="orn">3D, live · ornament</span><canvas id="rack" width="1500" height="520"></canvas></div>
  <p class="cap">The rack: one card per issue, red for the latest. Ornament; the issues themselves are below.</p>
  <div class="list">
@@ -105,6 +105,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
    <a class="it" href="ad-28-five-cells-each.html"><span class="no">No. 28</span><span class="t">Five cells each. Three ways to show no colour at all.</span><span class="d">Every member of the firm is now a little square of four with one in the middle: colour, anticolour, and white, black and gray.</span></a>
    <a class="it" href="ad-27-colour-neutral.html"><span class="no">No. 27</span><span class="t">Every worker has a shadow. Together, they come out colourless.</span><span class="d">We made each member of the firm a pair: a colour, and the anticolour of everything aimed at it. Nature only lets colourless things stand alone. Now, neither do we.</span></a>
    <a class="it" href="ad-26-the-whole-firm-on-the-donut.html"><span class="no">No. 26</span><span class="t">She forged twelve ways. Then we taught her to aim.</span><span class="d">The Challenger has moved onto the donut. All eight of the firm now work where the edges wrap.</span></a>
+   <a class="it" href="ad-241-up-the-ladder.html"><span class="no">No. 241</span><span class="t">257. 263. 265. 267. Melt it a little. Let it settle. Again.</span><span class="d">Last issue, warming our best ring fold to just past melting gave us 263. This issue we did it again from the 263, and climbed twice more. We tried the same on the cube&#x27;s record, and it would not budge. And the strange wall of plain beads inside our best folds turned out to have a proper name.</span></a>
    <a class="it" href="ad-240-two-sixty-three.html"><span class="no">No. 240</span><span class="t">Two hundred sixty-three. And why the cube can&#x27;t keep up.</span><span class="d">We warmed our best ring fold, the 257, to just past melting and let it settle again. It came back better: 263, checked in our house language and sealed in the record book. Meanwhile we filmed the cube the way we filmed the ring, and tried two other ring shapes. We wrote our guesses down first. Two of them were wrong, and one of those was wrong in our favour.</span></a>
    <a class="it" href="ad-24-the-conductor-takes-the-donut.html"><span class="no">No. 24</span><span class="t">Five runs. Five different reasons to stop. He knew every one.</span><span class="d">The Conductor now runs the show on the donut. We didn&#x27;t change his mind, only his hands.</span></a>
    <a class="it" href="ad-239-nine-bodies-and-a-singlet.html"><span class="no">No. 239</span><span class="t">Nine bodies, three to a sector, each kicked a different way. And one field that pulls on all of them alike.</span><span class="d">The ring is cut into three sectors: 0 to 119.5°, 119.5 to 239.5°, 239.5 to 360°. In each sector we set a trio of bodies, gave each body a kick (up, down, in or out), and let all nine pull on each other. Then we added the singlet: one field every body feels the same way, the ring&#x27;s own pull toward its core. We wrote the calls first. The trios held, and the kicks washed out. The singlet halved the outward fling, but didn&#x27;t stop it.</span></a>
@@ -279,7 +280,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
  <div class="coupon"><h3>Clip and mail</h3>
   <div>New issues are posted here as they're made.</div>
-  <div class="ledger">LEDGER · 239 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
+  <div class="ledger">LEDGER · 240 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
  </div>
  <div class="sig">
   <div class="mark">EVEN, ODD &amp; PARTNERS<small>Folding puzzles shaped like proteins, and proving our answers.</small></div>
@@ -287,7 +288,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
 </article>
 <script>
-const N=239,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
+const N=240,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
 function frame(ts){g.clearRect(0,0,W,H);const a=ts/6000,cards=[];
  for(let i=0;i<N;i++){const t=i/N*2*Math.PI+a,R=520,x=R*Math.cos(t),z=R*Math.sin(t),f=1100/(1100+z),cx=W/2+x*f,cy=H/2-20+z*.28*f,w=70*f,h=96*f;cards.push({z,cx,cy,w,h,i,f})}
  cards.sort((p,q)=>q.z-p.z);
