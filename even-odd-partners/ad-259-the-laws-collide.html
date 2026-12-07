@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Laws Collide</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 259</span><span>The laws collide</span></div>
+ <h1>Three runners at 7, 4 and 1, every pair under a different law. <i>They shared one hexagon of benches between them, perfectly.</i></h1>
+ <p class="dek">The bench law says where two runners can meet: gcd of their speed difference and the ring. With three runners, the three pairs have different differences: 6, 3 and 3. And every swap shuffles who is paired with whom. We called that each pair would keep to its own law, the beat would stay 60, and the speed-4 runner would keep its lane while speed 7 couldn't. All of it held. Then the surprise: together they used exactly the six benches of last issue's hexagon, odd tens for one pair, even tens for the other two.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · data: the 60-cell ring; red benches = where 7 meets 1 (17, 37, 57), gold = where the speed-3-apart pairs meet (7, 27, 47); runners replay the rule; glow is ornament</span><canvas id="ring" width="1500" height="780"></canvas></div>
+ <p class="cap" style="margin-top:8px">Six benches, alternating red and gold round the ring: a hexagon shared between three runners.</p>
+ <div class="cols">
+  <p><span class="n">1.</span><b>7 meets 1</b> at 17, 37, 57, all ending in 7, ten-spaced as the law allows. LIT.</p>
+  <p><span class="n">2.</span><b>7 meets 4, and 4 meets 1</b> at 7, 27, 47, twenty apart as the law allows. LIT.</p>
+  <p><span class="n">3.</span><b>The beat</b> is 60, the ring's size, again. LIT.</p>
+  <p><span class="n">4.</span><b>Lanes.</b> The speed-4 holder never left its lane; the speed-7 holder changed lane on all 240 ticks. LIT.</p>
+  <p><span class="n">5.</span><b>Half a law.</b> 7 and 1 were allowed six benches. They used three. The third runner's trades thinned them out.</p>
+  <p><span class="n">6.</span><b>The hexagon returns.</b> All six benches together: 7, 17, 27, 37, 47, 57, the very hexagon of last issue, divided neatly between the pairs.</p>
+ </div>
+ <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn · data: meetings per pair (7–1: 12, 7–4: 24, 4–1: 12) are measured; the even split across each pair’s three benches is drawn, not measured (AMBER)</span><canvas id="arrows" width="1500" height="640"></canvas></div>
+ <p class="cap" style="margin-top:8px">7 with 4 meets twice as often as the others: 24 against 12 and 12.</p>
+ <div class="lower">
+  <div class="spec"><h3>The record</h3><table>
+   <tr><td>7–1 benches one class mod 10</td><td>17, 37, 57</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>3-apart benches one class mod 20</td><td>7, 27, 47</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Beat 60</td><td>60</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Speed-4 lane holds, speed 7 never</td><td>0 / 240</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>All at 4 never meet</td><td>0</td><td><span class="st LIT">LIT</span></td></tr>
+  </table></div>
+  <div class="lemon"><h3>Lemon</h3><div class="big">3 of 6</div>
+   <p>The law says where meetings may happen. It doesn't promise they will.</p>
+   <p>With three runners, the trades decide which allowed benches get used.</p></div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>Three kids now, taking 7, 4 and 1 steps a turn, and whenever two land together they swap. Each pair of kids has its own rule for where they're allowed to bump into each other.</p>
+  <p>The fast and the slow kid could have bumped in six places, but they only ever used three, because the middle kid kept getting in the way and swapping first.</p>
+  <p>Put all the bumping spots together and you get six spots evenly round the track, like the corners of a honeycomb. The fast–slow pair uses every other corner, and the other two pairs use the corners in between.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Start the three runners at other allowed gaps: is the split always half and half?</label>
+  <label>☐ The rulebook card: every law the machine has earned, on one page</label>
+  <label>☐ Back to the spinning water ring</label>
+  <div class="ledger">LEDGER · this issue: 1 program · 162,879 VM steps · <b>waste:</b> none</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>The law draws the benches. The trades seat the guests.</small></div>
+  <div class="fine">On terms: each pair's meetings solve (vᵢ − vⱼ)t ≡ gap (mod 60), so they fall in one residue class mod 60/gcd. Swaps permute the speeds among runners, so the pair types persist while their members change. The used benches are a subset of the allowed residues, chosen by the interaction. The lane holds for v | 60 (v = 4) and not for gcd(v, 60) = 1 (v = 7). Cells are data; runners replay the rule in the page; colour and glow are ornament. CUBIT CHECKPOINT: 7, 17, 27, 37, 47, 57.</div>
+ </div>
+</article>
+<script>
+const D={};
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.4,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+function proj(st,cx,cy0,k0){const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ return (x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=k0/(k0+Z2);return [cx+X*k,cy0-Y*k,Z2]}}
+function cp(N,k){const R=230,v=k/N*6.283,r=[40,70,100][k%3],u=(k%4)/4*6.283;return[(R+r*Math.cos(u))*Math.cos(v),r*Math.sin(u),(R+r*Math.cos(u))*Math.sin(v)]}
+const SIM=[];{let p=[0,3,6],v=[7,4,1];for(let t=0;t<=120;t++){SIM.push([p.slice(),v.slice()]);p=p.map((x,i)=>(x+v[i])%60);[[0,1],[0,2],[1,2]].forEach(([i,j])=>{if(p[i]==p[j]){const w=v[i];v[i]=v[j];v[j]=w}})}}
+const RED=[17,37,57],GOLD=[7,27,47],COL={7:"#b8281e",4:"#c88c28",1:"#2a8c7a"};
+orbit("ring",[.5,.55],(g2,W,H,st,t)=>{if(st.auto)st.yaw=.5+t*.00012;g2.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+40,1500);
+ for(let k=0;k<60;k++){const p=P(...cp(60,k)),r=RED.includes(k),g=GOLD.includes(k);if(r||g){g2.shadowColor="#ffcc55";g2.shadowBlur=14}g2.fillStyle=r?"#b8281e":g?"#c88c28":"rgba(120,110,90,.4)";g2.beginPath();g2.arc(p[0],p[1],r||g?8:3.5,0,7);g2.fill();g2.shadowBlur=0;if(r||g){g2.fillStyle="#1d1a16";g2.font="bold 12px Georgia,serif";g2.fillText(String(k),p[0]+10,p[1]+4)}}
+ const n=Math.floor(t/400)%121,s=SIM[n];for(let i=0;i<3;i++){const q=P(...cp(60,s[0][i]));g2.fillStyle=COL[s[1][i]];g2.strokeStyle="#1d1a16";g2.lineWidth=1.5;g2.beginPath();g2.arc(q[0],q[1],10,0,7);g2.fill();g2.stroke()}
+ g2.fillStyle="#1d1a16";g2.font="bold 20px Georgia,serif";g2.textAlign="center";g2.fillText("tick "+n+" — runners at 7, 4, 1 share one hexagon of benches",W/2,36);g2.textAlign="left"});
+orbit("arrows",[.4,.35],(g2,W,H,st,t)=>{if(st.auto)st.yaw=.4+Math.sin(t*.0003)*.3;g2.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+140,1800);
+ const rows=[["7 meets 1",RED,4,"#b8281e",-120],["7 meets 4",GOLD,8,"#c88c28",0],["4 meets 1",GOLD,4,"#2a8c7a",120]];
+ rows.forEach(([nm,B,n,c,z])=>{for(let k=0;k<60;k++){const a=P((k-30)*13,0,z);g2.fillStyle="rgba(120,110,90,.35)";g2.beginPath();g2.arc(a[0],a[1],2,0,7);g2.fill()}
+  B.forEach(k=>{const a=P((k-30)*13,0,z),tp=P((k-30)*13,n*22,z);g2.strokeStyle=c;g2.lineWidth=10;g2.beginPath();g2.moveTo(a[0],a[1]);g2.lineTo(tp[0],tp[1]);g2.stroke();g2.fillStyle="#1d1a16";g2.font="bold 12px Georgia,serif";g2.fillText(k+": "+n,tp[0]-10,tp[1]-8)});
+  const lp=P(-470,0,z);g2.fillStyle="#1d1a16";g2.font="bold 14px Georgia,serif";g2.fillText(nm,lp[0],lp[1])});
+ g2.fillStyle="#1d1a16";g2.font="bold 20px Georgia,serif";g2.textAlign="center";g2.fillText("meetings per bench, by pair, 240 ticks",W/2,36);g2.textAlign="left"});
+</script>
+</body></html>
