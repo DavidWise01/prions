@@ -27,7 +27,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
 <article class="sheet">
  <div class="adv"><span>Advertisement</span><span>Issue No. 25</span><span>Now on the newsstand</span></div>
  <h1>Every issue. <i>One rack.</i> Free to read.</h1>
- <p class="dek">259 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
+ <p class="dek">260 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
  <div class="hero"><span class="orn">3D, live · ornament</span><canvas id="rack" width="1500" height="520"></canvas></div>
  <p class="cap">The rack: one card per issue, red for the latest. Ornament; the issues themselves are below.</p>
  <div class="list">
@@ -104,6 +104,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
    <a class="it" href="ad-29-the-permutation-cube.html"><span class="no">No. 29</span><span class="t">120 ways to shuffle a record. 108 get caught. The other 12 change nothing.</span><span class="d">Every member of the firm now carries a cube: five cells, five rows, five turns of the wheel. Turn it five times and it comes home.</span></a>
    <a class="it" href="ad-28-five-cells-each.html"><span class="no">No. 28</span><span class="t">Five cells each. Three ways to show no colour at all.</span><span class="d">Every member of the firm is now a little square of four with one in the middle: colour, anticolour, and white, black and gray.</span></a>
    <a class="it" href="ad-27-colour-neutral.html"><span class="no">No. 27</span><span class="t">Every worker has a shadow. Together, they come out colourless.</span><span class="d">We made each member of the firm a pair: a colour, and the anticolour of everything aimed at it. Nature only lets colourless things stand alone. Now, neither do we.</span></a>
+   <a class="it" href="ad-261-counting-the-rows.html"><span class="no">No. 261</span><span class="t">Eighteen rows hold sticky beads. Seven are rich. One is solid.</span><span class="d">A reader asked a plain question: how many rows of sticky beads? Our ring is thirty-two slices around, each slice a little square of sixteen cells. We counted every slice of our best fold, and then of all ten folds that tie it.</span></a>
    <a class="it" href="ad-260-the-stripe-examined.html"><span class="no">No. 260</span><span class="t">Is the stripe a shadow? We counted. It is not.</span><span class="d">A reader asked whether the plain stripe inside our best folds is really two things: a line of plain beads, and the sticky half of zig-zag stretches lying beside it like a shadow, all running one way. A fair idea, and a testable one. We tested it on all ten of our best folds, mapped how those ten are related, shoved them hard, and taught our search to like a stripe.</span></a>
    <a class="it" href="ad-26-the-whole-firm-on-the-donut.html"><span class="no">No. 26</span><span class="t">She forged twelve ways. Then we taught her to aim.</span><span class="d">The Challenger has moved onto the donut. All eight of the firm now work where the edges wrap.</span></a>
    <a class="it" href="ad-259-the-laws-collide.html"><span class="no">No. 259</span><span class="t">Three runners at 7, 4 and 1, every pair under a different law. They shared one hexagon of benches between them, perfectly.</span><span class="d">The bench law says where two runners can meet: gcd of their speed difference and the ring. With three runners, the three pairs have different differences: 6, 3 and 3. And every swap shuffles who is paired with whom. We called that each pair would keep to its own law, the beat would stay 60, and the speed-4 runner would keep its lane while speed 7 couldn&#x27;t. All of it held. Then the surprise: together they used exactly the six benches of last issue&#x27;s hexagon, odd tens for one pair, even tens for the other two.</span></a>
@@ -299,7 +300,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
  <div class="coupon"><h3>Clip and mail</h3>
   <div>New issues are posted here as they're made.</div>
-  <div class="ledger">LEDGER · 259 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
+  <div class="ledger">LEDGER · 260 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
  </div>
  <div class="sig">
   <div class="mark">EVEN, ODD &amp; PARTNERS<small>Folding puzzles shaped like proteins, and proving our answers.</small></div>
@@ -307,7 +308,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
 </article>
 <script>
-const N=259,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
+const N=260,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
 function frame(ts){g.clearRect(0,0,W,H);const a=ts/6000,cards=[];
  for(let i=0;i<N;i++){const t=i/N*2*Math.PI+a,R=520,x=R*Math.cos(t),z=R*Math.sin(t),f=1100/(1100+z),cx=W/2+x*f,cy=H/2-20+z*.28*f,w=70*f,h=96*f;cards.push({z,cx,cy,w,h,i,f})}
  cards.sort((p,q)=>q.z-p.z);
