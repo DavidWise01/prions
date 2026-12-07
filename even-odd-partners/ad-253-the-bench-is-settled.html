@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Bench Is Settled</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 253</span><span>The bench is settled</span></div>
+ <h1>Four doughnuts, four sizes. <i>The wandering bench lands at half the size plus one and a half, every single time.</i></h1>
+ <p class="dek">Last issue's open question: the third trading bench moved from 54 to 84 when the toroid grew. Was that a rule, and a rule about what? We wrote down where it should land on two new toroids before running them: 99 on 195 cells, and 117 on 231 cells, a toroid with no 5 in it at all, which would tell us whether the rule cared about size alone. Both landed exactly. Four toroids, four hits.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · data: the four toroids (105, 165, 195, 231 cells) as rings of cells; gold = the three benches on each; glow is ornament</span><canvas id="ring" width="1500" height="780"></canvas></div>
+ <p class="cap" style="margin-top:8px">0 and 6 never move. The third bench walks out with the size: 54, 84, 99, 117.</p>
+ <div class="cols">
+  <p><span class="n">1.</span><b>195 cells.</b> Beat 195, benches 0, 6, 99. Called. LIT.</p>
+  <p><span class="n">2.</span><b>231 cells, no 5.</b> Benches 0, 6, 117. If the rule had cared about the 5-circle, this is where it would have broken. It didn't. LIT.</p>
+  <p><span class="n">3.</span><b>The rule.</b> The third bench sits at (size + 3) ÷ 2. Two cases last issue made it a hunch; four make it a finding.</p>
+  <p><span class="n">4.</span><b>Why.</b> That bench is where the slow runner and the speed-3 runner meet. Their gap closes by 2 a tick, so finding the spot means halving on the doughnut, and on an odd-sized doughnut halving means multiplying by (size + 1) ÷ 2.</p>
+  <p><span class="n">5.</span><b>Everything else held.</b> Beat equals the size, one speed-3 holder at every tick, never a leak out of its slice.</p>
+  <p><span class="n">6.</span><b>What would break it.</b> An even-sized doughnut, where halving has no answer. That's the next test.</p>
+ </div>
+ <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn · data: the moving bench against toroid size, with the line (N + 3)/2</span><canvas id="arrows" width="1500" height="640"></canvas></div>
+ <p class="cap" style="margin-top:8px">Four gold points, one straight line through all of them.</p>
+ <div class="lower">
+  <div class="spec"><h3>The record</h3><table>
+   <tr><td>195: beat 195, bench 99</td><td>exact</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>231: benches 0, 6, 117</td><td>exact</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Bench at (N + 3)/2</td><td>4 of 4</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>No leaks, one speed-3 holder</td><td>both sizes</td><td><span class="st LIT">LIT</span></td></tr>
+  </table></div>
+  <div class="lemon"><h3>Lemon</h3><div class="big">odd</div>
+   <p>Every doughnut we tried had an odd number of cells. The rule needs that.</p>
+   <p>We haven't yet seen it fail, and a rule that has never failed has not been fully tested.</p></div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>Our three kids keep running round doughnut tracks and swapping speeds when they bump. Two of their bumping spots are always the same. The third moves when the track gets bigger.</p>
+  <p>We guessed a recipe for where the third spot would be: take the track's size, add 3, cut it in half. Then we built two new tracks and checked. Both times the kids bumped exactly where the recipe said.</p>
+  <p>The recipe works because two of the kids close in on each other 2 steps at a time, so you have to "cut in half" to find where they meet, and on a track with an odd number of spots you always can. On an even track you can't, so that's what we'll try next.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ An even toroid, 2 × 3 × 5 = 30 cells: does halving fail and the bench vanish?</label>
+  <label>☐ Different speeds (1, 2, 4): does the recipe change to quarters?</label>
+  <label>☐ Back to the spinning water ring, with a runner for each speck</label>
+  <div class="ledger">LEDGER · this issue: 2 programs · ~1.76M VM steps · <b>waste:</b> none</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>Size plus three, cut in half. Four doughnuts can't be wrong.</small></div>
+  <div class="fine">On terms: the third meeting solves a <b>linear congruence</b> 2t ≡ c (mod N); its solution uses the <b>modular inverse</b> of 2, which exists exactly when N is odd and equals (N + 1)/2. The beat is the toroid's <b>order</b> N; the speed-3 lane holds because 3 | N in every case tried. Four confirmations make the pattern LIT on the tested range; an even N is the <b>falsification test</b>. Cells are data; colour and glow are ornament. CUBIT CHECKPOINT: (N + 3)/2.</div>
+ </div>
+</article>
+<script>
+const D={};
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.4,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+function proj(st,cx,cy0,k0){const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ return (x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=k0/(k0+Z2);return [cx+X*k,cy0-Y*k,Z2]}}
+const TOR=[[105,7,5,54],[165,11,5,84],[195,13,5,99],[231,11,7,117]];
+orbit("ring",[.55,.6],(g2,W,H,st,t)=>{if(st.auto)st.yaw=.55+Math.sin(t*.0003)*.4;g2.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+30,1900);
+ TOR.forEach(([N,m,b,c],i)=>{const off=(i-1.5)*300,R=110;for(let k=0;k<N;k++){const v=k/N*6.283,B=[0,6,c].includes(k),p=P(off+R*Math.cos(v),0,R*Math.sin(v));if(B){g2.shadowColor="#ffcc55";g2.shadowBlur=14}g2.fillStyle=B?"#c88c28":"rgba(120,110,90,.4)";g2.beginPath();g2.arc(p[0],p[1],B?7:2.2,0,7);g2.fill();g2.shadowBlur=0;if(B){g2.fillStyle="#1d1a16";g2.font="bold 12px Georgia,serif";g2.fillText(String(k),p[0]+8,p[1]+4)}}
+  const lp=P(off,0,-150);g2.fillStyle="#1d1a16";g2.font="bold 15px Georgia,serif";g2.textAlign="center";g2.fillText(N+" cells",lp[0],lp[1]);g2.textAlign="left"});
+ g2.fillStyle="#1d1a16";g2.font="bold 20px Georgia,serif";g2.textAlign="center";g2.fillText("four toroids, three benches each (cells laid round in order)",W/2,36);g2.textAlign="left"});
+orbit("arrows",[.35,.25],(g2,W,H,st,t)=>{if(st.auto)st.yaw=.35+Math.sin(t*.0003)*.3;g2.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+150,1800);const X=n=>(n-170)*5.5,Y=b=>(b-50)*4.5;
+ g2.strokeStyle="rgba(42,140,122,.9)";g2.lineWidth=3;g2.setLineDash([6,6]);g2.beginPath();[100,240].forEach((n,i)=>{const p=P(X(n),Y((n+3)/2),0);i?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1])});g2.stroke();g2.setLineDash([]);
+ TOR.forEach(([N,,,c])=>{const p=P(X(N),Y(c),0),b=P(X(N),0,0);g2.strokeStyle="rgba(120,110,90,.5)";g2.lineWidth=1;g2.beginPath();g2.moveTo(b[0],b[1]);g2.lineTo(p[0],p[1]);g2.stroke();g2.shadowColor="#ffcc55";g2.shadowBlur=12;g2.fillStyle="#c88c28";g2.beginPath();g2.arc(p[0],p[1],9,0,7);g2.fill();g2.shadowBlur=0;g2.fillStyle="#1d1a16";g2.font="bold 14px Georgia,serif";g2.fillText("N="+N+" → "+c,p[0]-30,p[1]-16)});
+ g2.fillStyle="#1d1a16";g2.font="bold 20px Georgia,serif";g2.textAlign="center";g2.fillText("the moving bench against toroid size (dashed = (N + 3)/2)",W/2,36);g2.textAlign="left"});
+</script>
+</body></html>
