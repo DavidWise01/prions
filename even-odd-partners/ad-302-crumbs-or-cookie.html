@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Issue No. 302 · Crumbs or cookie</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 302</span><span>Crumbs or cookie</span></div>
+ <h1>We weighed only the dense heart of each ring. <i>The dividing line stopped mattering at all, and the heart turned out too jittery to measure the drift.</i></h1>
+ <p class="dek">Last issue's guard went off: move the line between two smoke rings by one grid cell and the drift doubled. The suspect was the leftover swirl lying between them. So this time we counted only each ring's dense heart, every cell at least half as strong as the ring's strongest. The line stopped mattering entirely: not a little, not at all. But a heart only two or three cells wide gains and loses whole cells from step to step, and its reading jitters fifty to two hundred times more than before. One problem gone, another in its place. We're calling the thread closed.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · data: how much the drift changed when the dividing line moved one cell, in units of its own noise; whole ring (red) vs dense heart only (teal); from saved runs; glow is ornament</span><canvas id="ring" width="1500" height="780"></canvas></div>
+ <p class="cap" style="margin-top:8px">Whole ring: the line moves the answer by up to 13 times its noise. Heart only: by exactly nothing.</p>
+ <div class="spec" style="max-width:820px;margin:18px auto"><h3>The calls, written first</h3><table>
+  <tr><td>Guard: counting everything again repeats last issue</td><td>to the last digit</td><td><span class="st LIT">LIT</span></td></tr>
+  <tr><td>The dividing line no longer matters</td><td>exactly zero, both ways</td><td><span class="st LIT">LIT</span></td></tr>
+  <tr><td>Guard: the heart isn't much jumpier</td><td>48 to 210 times jumpier</td><td><span class="st DEAD">FAILED</span></td></tr>
+  <tr><td>The heart drifts apart too</td><td>too jumpy to tell</td><td><span class="st AMBER">AMBER</span></td></tr>
+  <tr><td>Size + spin + thickness explain the speeds</td><td>37% and 4%</td><td><span class="st DEAD">DEAD</span></td></tr>
+  <tr><td>Back ring weaker (from last issue)</td><td>in the lopsided pair its heart is stronger</td><td><span class="st DEAD">RETRACTED</span></td></tr>
+ </table></div>
+ <div class="cols">
+  <p><span class="n">1.</span><b>Same tool, same answer.</b> First we ran the new tool with its filter switched off. It had to repeat last issue's result exactly, guard alarm included. It did, to the last digit. So whatever changed next was the filter.</p>
+  <p><span class="n">2.</span><b>The line vanishes.</b> With the filter on, we moved the line toward the back ring, then toward the front. The drift didn't budge, not by a hair. No heart cell ever sits near the line. So last issue's alarm came entirely from the crumbs between the rings.</p>
+  <p><span class="n">3.</span><b>The heart jitters.</b> A heart two or three cells across gains a cell, loses a cell. Its balance point jumps each time. We'd written a guard for exactly this, and it went off at both spacings.</p>
+  <p><span class="n">4.</span><b>A correction.</b> Last issue said the back ring had lost spin. In the lopsided pair that spin was crumbs credited to the back ring. Its heart actually holds a little more spin than the front's. We take that back.</p>
+  <p><span class="n">5.</span><b>The thickness.</b> We also measured how thick each ring's tube of smoke is. Both rings are alike, thinning slowly. Added to size and spin, it explains a third of the speed gap at best. And the speeds being explained are jittery too.</p>
+  <p><span class="n">6.</span><b>Closed.</b> What stands: the rings drift toward even spacing, whichever way you cut. How fast, and why, this grid can't say. A grid twice as fine would cost about eight times as much per run. We don't recommend it.</p>
+ </div>
+ <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn · data: the noise on the drift (one standard error), whole ring (red) vs dense heart (teal), first and second half of each saved run, on a log scale; glow is ornament</span><canvas id="arrows" width="1500" height="640"></canvas></div>
+ <p class="cap" style="margin-top:8px">Each step up the scale is ten times more noise. The heart sits two steps higher.</p>
+ <div class="lower">
+  <div class="spec"><h3>The thread, closed</h3><table>
+   <tr><td>Rings drift toward even spacing</td><td>holds under every cut</td><td><span class="st AMBER">KEPT</span></td></tr>
+   <tr><td>How fast, does it grow, why</td><td>below this grid</td><td><span class="st AMBER">OPEN</span></td></tr>
+   <tr><td>Wider pipe</td><td>not the missing piece</td><td><span class="st DEAD">SHELVED</span></td></tr>
+  </table></div>
+  <div class="lemon"><h3>Lemon</h3><div class="big">16M</div>
+   <p>Steps burned on two runs that hit the machine's limit and printed nothing. Our new counter was twice as heavy as we'd guessed.</p>
+   <p>We should have priced one track before launching six. Now we do.</p></div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>Last time we found crumbs of swirl lying between the two smoke rings, and depending on which ring we gave the crumbs to, we got a different answer.</p>
+  <p>So this time we threw the crumbs away and only looked at the solid middle of each ring. Now it doesn't matter where we draw the line: same answer every time.</p>
+  <p>But the solid middle is tiny, only two or three squares big. Each time a square joins or leaves, the middle seems to hop, so the measuring gets wobbly, way too wobbly to see the slow drift.</p>
+  <p>So we know the rings spread apart, but not how fast or why. To see better we'd need smaller squares, and that costs a lot. We're stopping here.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ Bind the ring results into the checkable page, with a tamper test</label>
+  <label>☐ Price a finer grid properly before anyone buys it</label>
+  <label>☐ Price one track before launching many (new house rule)</label>
+  <div class="ledger">LEDGER · this issue: 3 re-readings of saved runs in our house language + 2 cost probes · ~17.4M VM steps useful · <b>waste: 16M</b> (two runs hit the step limit) · total ~33.4M</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>A filter trades a bias for noise. Check both.</small></div>
+  <div class="fine">On terms: the core set is {cells nearest the ring with ω = sη ≥ ½ ω_peak}. Shifting the nearest-centre partition ±1 cell changes the core gap rate by exactly 0, so the v0+29 partition sensitivity was carried entirely by sub-half-peak (wake) vorticity. The core-centroid gap-rate SE is 48–210× the full-centroid SE (the core is ~2.4 cells in σ, so cells enter and leave the set). Core Gaussian width from the half-max-truncated second moment: σ = √(⟨r²⟩/0.614) ≈ 0.30 → 0.29. Thin-ring speed with Γ, R and σ explains 37% and 4% of the core speed split. Core Γ_back/Γ_front = 0.991 (u = 0.5), 1.033 (u = 1.2). Lines are data; colour and glow are ornament. CUBIT CHECKPOINT: price one before you buy six.</div>
+ </div>
+</article>
+<script>
+const D={"moves": [["slightly uneven", [-2.68, 13.3], [0, 0]], ["very uneven", [-4.58, 9.43], [0, 0]]], "noise": [["slightly uneven", [5.56e-05, 6.07e-05], [0.0044, 0.0127]], ["very uneven", [0.000443, 0.000196], [0.0212, 0.0397]]]};
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.4,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+function proj(st,cx,cy0,k0){const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ return (x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=k0/(k0+Z2);return [cx+X*k,cy0-Y*k,Z2]}}
+function bar(g2,P,x,y0,y1,col,w,lab){const p0=P(x,y0,0),p1=P(x,y1,0);g2.strokeStyle=col;g2.lineWidth=w;g2.beginPath();g2.moveTo(p0[0],p0[1]);g2.lineTo(p1[0]+.01,p1[1]);g2.stroke();
+ g2.fillStyle="#1d1a16";g2.font="bold 13px Georgia,serif";g2.textAlign="center";g2.fillText(lab,p1[0],p1[1]+(y1<y0?18:-10));g2.textAlign="left"}
+orbit("ring",[0,0],(g2,W,H,st,t)=>{if(st.auto)st.yaw=0;g2.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+60,1800);
+ const z0=P(-620,0,0),z1=P(620,0,0);g2.strokeStyle="rgba(60,50,40,.6)";g2.lineWidth=1.5;g2.beginPath();g2.moveTo(z0[0],z0[1]);g2.lineTo(z1[0],z1[1]);g2.stroke();
+ [-1,1].forEach(sg=>{const a=P(-620,sg*20,0),b=P(620,sg*20,0);g2.setLineDash([6,6]);g2.strokeStyle="rgba(42,140,122,.7)";g2.beginPath();g2.moveTo(a[0],a[1]);g2.lineTo(b[0],b[1]);g2.stroke();g2.setLineDash([])});
+ const q=P(620,20,0);g2.fillStyle="#2a8c7a";g2.font="12px Georgia,serif";g2.fillText("±1 noise",q[0]+6,q[1]+4);
+ D.moves.forEach(([nm,full,core],i)=>{const x0=(i-.5)*600;[0,1].forEach(h=>{const xf=x0+(h-.5)*270-45,xc=xf+90;
+   bar(g2,P,xf,0,full[h]*20,"#b8281e",70,(full[h]>0?"+":"")+full[h].toFixed(1)+"σ");
+   const c0=P(xc,0,0);g2.fillStyle="#2a8c7a";g2.fillRect(c0[0]-35,c0[1]-3,70,6);g2.fillStyle="#1d1a16";g2.font="bold 13px Georgia,serif";g2.textAlign="center";g2.fillText("0.0σ",c0[0],c0[1]-12);
+   const l=P((xf+xc)/2,-300,0);g2.fillText(h?"second half":"first half",l[0],l[1]);g2.textAlign="left"});
+  const l=P(x0,300,0);g2.fillStyle="#1d1a16";g2.font="bold 15px Georgia,serif";g2.textAlign="center";g2.fillText(nm,l[0],l[1]);g2.textAlign="left"});
+ const lg=P(-620,330,0);g2.font="bold 14px Georgia,serif";g2.fillStyle="#b8281e";g2.fillText("whole ring",lg[0],lg[1]);g2.fillStyle="#2a8c7a";g2.fillText("dense heart only",lg[0]+110,lg[1]);
+ g2.fillStyle="#1d1a16";g2.font="bold 20px Georgia,serif";g2.textAlign="center";g2.fillText("drift change when the dividing line moves one cell",W/2,74);g2.textAlign="left"});
+orbit("arrows",[0,0],(g2,W,H,st,t)=>{if(st.auto)st.yaw=0;g2.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+200,1800);
+ const Y=v=>(Math.log10(v)+5)*95;
+ [1e-5,1e-4,1e-3,1e-2,1e-1].forEach(v=>{const a=P(-620,Y(v),0),b=P(620,Y(v),0);g2.strokeStyle="rgba(120,110,90,.35)";g2.lineWidth=1;g2.beginPath();g2.moveTo(a[0],a[1]);g2.lineTo(b[0],b[1]);g2.stroke();g2.fillStyle="#6a5a3a";g2.font="12px Georgia,serif";g2.fillText(v.toExponential(0).replace("e","×10^"),b[0]+6,b[1]+4)});
+ D.noise.forEach(([nm,full,core],i)=>{const x0=(i-.5)*600;[0,1].forEach(h=>{const xf=x0+(h-.5)*270-45,xc=xf+90;
+   bar(g2,P,xf,0,Y(full[h]),"#b8281e",70,full[h].toExponential(1));bar(g2,P,xc,0,Y(core[h]),"#2a8c7a",70,core[h].toExponential(1));
+   const l=P((xf+xc)/2,0,0);g2.fillStyle="#1d1a16";g2.font="bold 13px Georgia,serif";g2.textAlign="center";g2.fillText(h?"second half":"first half",l[0],l[1]+20);g2.textAlign="left"});
+  const l=P(x0,-40,0);g2.fillStyle="#1d1a16";g2.font="bold 15px Georgia,serif";g2.textAlign="center";g2.fillText(nm,l[0],l[1]+16);g2.textAlign="left"});
+ g2.fillStyle="#1d1a16";g2.font="bold 20px Georgia,serif";g2.textAlign="center";g2.fillText("noise on the drift: whole ring vs dense heart (log scale)",W/2,74);g2.textAlign="left"});
+</script>
+</body></html>
