@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Issue No. 294 · Two rings in a pipe</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 294</span><span>Two rings in a pipe</span></div>
+ <h1>We set two spinning rings of water chasing each other down one axis, hoping for the famous leapfrog. <i>They changed shape the right way, but both slowed down, because our "space" turned out to be a pipe.</i></h1>
+ <p class="dek">Two smoke rings fired one after the other do a dance: the back one shrinks, speeds up and slips through the front one, which swells and slows. We tried it on our spinning-water solver. First we checked the two rings would even fit: they didn't, so the track was doubled. Then twenty steps for the pair and twenty for a lone ring. The back ring did shrink and the front one did swell, just as the dance begins. But both rings went slower than the lone one, not one faster and one slower. The reason is the walls.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · data: the two rings' spin strength (vorticity × radius³) across the solver's half-plane, start (back sheet) and after 20 steps (front sheet), from the saved run; the grey wall at the edge is the solver's outer boundary; glow is ornament</span><canvas id="ring" width="1500" height="780"></canvas></div>
+ <p class="cap" style="margin-top:8px">Two humps, each about half the width of the pipe, with the wall right beside them.</p>
+ <div class="spec" style="max-width:820px;margin:18px auto"><h3>The calls, written first</h3><table>
+  <tr><td>Two rings don't fit the short track (flagged)</td><td>9 of 16 rows for one ring</td><td><span class="st LIT">LIT</span></td></tr>
+  <tr><td>Back ring fastest, front ring slowest</td><td>both slower than alone; back slowest</td><td><span class="st DEAD">DEAD</span></td></tr>
+  <tr><td>Back ring shrinks, front ring swells</td><td>−0.011 and +0.0065 against a lone ring</td><td><span class="st LIT">LIT</span></td></tr>
+  <tr><td>A lone ring keeps a steady speed (control)</td><td>slowed 19%</td><td><span class="st DEAD">DEAD</span></td></tr>
+  <tr><td>Cost estimate (90 million)</td><td>about 126 million</td><td><span class="st DEAD">DEAD</span></td></tr>
+ </table></div>
+ <div class="cols">
+  <p><span class="n">1.</span><b>Will they fit?</b> One ring fills 9 of the track's 16 rows. Two can't. So we doubled the track before running anything long, and wrote that down first.</p>
+  <p><span class="n">2.</span><b>An endless train.</b> The track wraps around, so two rings are really an endless train of them. Space them evenly and every ring is pushed the same from front and back, and nothing happens. We spaced them unevenly on purpose.</p>
+  <p><span class="n">3.</span><b>Shape: right.</b> Against the lone ring, the back ring got a little narrower and the front ring a little wider. That's how the dance starts.</p>
+  <p><span class="n">4.</span><b>Speed: wrong.</b> Both rings went slower than the lone ring. The back one slowest, and the front one slowly pulled ahead.</p>
+  <p><span class="n">5.</span><b>Why.</b> The solver's outer wall sits only twice the ring's width from the middle. In a closed pipe, every bit of water pushed forward in the middle must come back along the walls. A second ring means more water coming back, right where the other ring is.</p>
+  <p><span class="n">6.</span><b>Not steady either.</b> Even alone, the ring slowed by a fifth in twenty steps: friction and a fattening core. Our control wasn't the steady yardstick we'd assumed.</p>
+ </div>
+ <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn · data: from the saved runs, each ring's distance travelled minus the lone ring's (up) every step, and its width minus the lone ring's (into the page); gold = back ring, indigo = front ring; glow is ornament</span><canvas id="arrows" width="1500" height="640"></canvas></div>
+ <p class="cap" style="margin-top:8px">Both lines fall behind the lone ring. Across the page, the back ring narrows and the front one widens.</p>
+ <div class="lower">
+  <div class="spec"><h3>Speeds over the run</h3><table>
+   <tr><td>Lone ring</td><td>0.442</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Front ring</td><td>0.433</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Back ring</td><td>0.426</td><td><span class="st LIT">LIT</span></td></tr>
+  </table></div>
+  <div class="lemon"><h3>Lemon</h3><div class="big">a pipe</div>
+   <p>We've called it a spinning ring of water "in space" for weeks. The solver had a wall twice the ring's width away the whole time.</p>
+   <p>It took a second ring to make the wall show itself.</p></div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>Blow two smoke rings, one right after the other, and the back one squeezes through the front one, like a game of leapfrog. We tried it with our spinning water rings.</p>
+  <p>The rings started the game right: the back one got thinner and the front one got fatter. But instead of the back one speeding up, both of them slowed down.</p>
+  <p>That's because our rings weren't in open air. They were in a narrow pipe. When water rushes forward in the middle of a pipe, the same amount has to slide back along the sides, and two rings make twice the sliding back. To see real leapfrog, we need a much wider pipe, so it feels like open air.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ A wider pipe: move the wall out to four or five ring-widths</label>
+  <label>☐ A friction-free control, so the lone ring really is steady</label>
+  <label>☐ The pipe's backflow, measured at the wall</label>
+  <div class="ledger">LEDGER · this issue: fit check + trial + 2 × 20-step runs + tracking · ~126M VM steps · <b>waste:</b> none, but 40% over our 90M estimate</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>Check where the walls are.</small></div>
+  <div class="fine">On terms: coaxial vortex rings <b>leapfrog</b> in unbounded fluid through mutual induction, the rear ring contracting and accelerating. Here the radial wall at 2.1 ring radii and the periodic axis impose <b>zero net axial flux</b> through every section, so the induced flow includes a <b>confinement backflow</b> near the wall that slows both rings. The radius changes still show the leapfrog sign. Lines are data; colour and glow are ornament. CUBIT CHECKPOINT: check where the walls are.</div>
+ </div>
+</article>
+<script>
+const D={"e0": [0.0, 0.0, 0.0, 0.0, 0.02661007528191693, 0.036944359636517016, 0.04577224259428132, 0.05171571161870196, 0.05381198942352949, 0.05171571161870196, 0.04577224259428132, 0.036944359636517016, 0.02661007528191693, 0.0, 0.0, 0.024496497670143592, 0.03494964952205422, 0.04419766657167297, 0.05081192624952004, 0.05372700091651225, 0.052463576998903576, 0.04723007813553766, 0.038878382899270994, 0.02872437627118623, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1826052911223023, 0.25794744121986957, 0.32256745113669705, 0.3661779407542506, 0.3815767450637809, 0.3661779407542506, 0.32256745113669705, 0.25794744121986957, 0.1826052911223023, 0.0, 0.0, 0.16724827940708875, 0.24337628110050233, 0.31102706319416806, 0.35954159326130036, 0.38095227361709216, 0.3716706201363994, 0.33325732069345426, 0.27208663478765943, 0.19798720067847642, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.6833230628239213, 0.8705726141170596, 0.9974977101859595, 1.0424064544992628, 0.9974977101859595, 0.8705726141170596, 0.6833230628239213, 0.0, 0.0, 0.0, 0.0, 0.641260048488109, 0.8370548963593855, 0.9781577439534195, 1.0405843880327132, 1.013511253102143, 0.9016471688951383, 0.7241994686359747, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.4608423289784185, 1.7030448180426836, 1.7890245741387931, 1.7030448180426836, 1.4608423289784185, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.3970982106581809, 1.6660612489679791, 1.7855334576779611, 1.733687421268666, 1.520023818638481, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "e1": [-1.1983131514436149e-06, -1.5829930383366984e-05, -0.00014640903215099081, -0.0007887226994884411, 0.0013332980336302194, 0.005331537621551401, 0.011013783007965518, 0.01737151487589219, 0.025377491671996537, 0.03287533448914281, 0.03741582802363568, 0.040023405026697885, 0.04407659179199152, 0.045716423902880554, 0.033959181092059636, 0.016860694973701972, 0.007560517957822981, 0.00687399687497638, 0.010698576283135489, 0.018069493983193123, 0.025911026214846967, 0.03370113828270158, 0.03714627928833571, 0.04301385981757974, 0.04700806720112134, 0.03518319747650586, 0.015951861792220398, 0.004276964090646083, 0.0006952849725106832, 7.424732201336166e-05, 5.775916228915002e-06, 2.915003388394945e-07, -6.622798384265148e-06, -8.782526639334604e-05, -0.0008420920621756143, -0.005123699678992076, -0.0016622700616828138, 0.018513058445197964, 0.0587172597127023, 0.1074149230655678, 0.16041021908869713, 0.20925470987504594, 0.24869395078229756, 0.2808016691618014, 0.31289835076180844, 0.31321753881570324, 0.22069762329561468, 0.09870329404427021, 0.03873285705777083, 0.0440542208025951, 0.08115882618242004, 0.13300740527534688, 0.18369076593479788, 0.23341827310269792, 0.2687644148369665, 0.3190085288355029, 0.3407742893352527, 0.2463899932635338, 0.10654203249220492, 0.02713778658890742, 0.004243337746102994, 0.0004423438245649405, 3.384783042669367e-05, 1.6900153176245397e-06, -1.9826682817685473e-05, -0.0002284002697275359, -0.0020207305687419933, -0.012218113096406124, -0.024727936531339628, 0.027909438598528097, 0.1587157635082063, 0.2957107953205549, 0.4260800882230017, 0.5533290576905368, 0.6795610373925322, 0.7785796094191924, 0.7822360175691678, 0.6597424084035325, 0.39027081725646623, 0.12946169413694922, 0.05620772981535983, 0.14776320755228797, 0.2825662478861913, 0.4176601901853162, 0.5480865100957596, 0.6839028095926644, 0.8003009586602015, 0.8511056474589861, 0.7654543212631746, 0.47766024866780143, 0.18328617922201382, 0.04262273342768242, 0.006302441726528381, 0.0006395105749672188, 4.8234939815131174e-05, 1.50296695653837e-06, 1.1088934346442277e-05, 2.6485887895230644e-05, -0.00045000246721486556, -0.0060951581507511475, -0.02456848455489425, -0.006552760413484008, 0.1570766831990625, 0.3111830882107643, 0.5112989276006231, 0.7673668503605063, 0.9888772030362191, 1.0009551336040283, 0.8659136732067834, 0.5917280600940118, 0.27294881290910883, 0.05667327127374379, 0.026576801654868316, 0.19769267711466162, 0.3582162304962483, 0.5517347825703747, 0.8097006629170123, 1.0526526145786435, 1.104590735668117, 1.0239088545753814, 0.761684679631134, 0.39654763208828286, 0.1327481517457083, 0.028326952626793682, 0.004006088415701829, 0.00039902969227480266, 3.0060215388593158e-05, 3.3703185689617544e-06, 8.282185405204842e-06, 4.2513811297918214e-05, 2.3018699536978808e-05, -0.0017526642121289578, -0.012883333455769665, -0.03725306880206969, -0.04518451739836094, -0.007880228807606077, 0.15846051916656384, 0.40341676723374703, 0.5802589696194012, 0.5462794200662104, 0.4208361946177567, 0.23618522540513454, 0.08178891304865046, 0.001759242474460771, -0.016026879463194765, 0.0067043247139381215, 0.04866450632356707, 0.2111534376342258, 0.46673109580409616, 0.6686111124140077, 0.6642712957234205, 0.5594641397162017, 0.35594577221048707, 0.15860647356623878, 0.047174585519826874, 0.009366468167156543, 0.001279432053708567, 0.00012591936127822394, 9.505714743547008e-06, 1.6031096391350879e-06, 2.4679867247306884e-06, 1.3812826558908089e-05, 3.102984419404109e-05, -0.00023508966783489146, -0.002015554958115578, -0.00426362869424315, 0.004368333918299459, 0.03538759650709585, 0.09742385621409581, 0.16336941108425068, 0.18627147372721042, 0.14379470081718024, 0.0974749281449768, 0.04379521077494719, 0.009630685739930235, -0.0039762686269768244, -0.0035016476270422585, 0.011754857054634941, 0.04796392477691221, 0.12058492533519453, 0.19961325220163106, 0.23340782743207145, 0.19765611932902624, 0.1509640468876937, 0.08303231716812885, 0.032328643512573946, 0.008671906844802652, 0.0016141571342472613, 0.00021375992131977164, 2.0863142754577175e-05, 1.5911836752357565e-06, 4.0276264576070213e-07, 4.80784314339998e-07, 2.693117599068326e-06, 6.578516418659519e-06, -3.1001268672980995e-05, -0.00024184831809197102, -4.366793282110082e-05, 0.0034051281689198493, 0.012867378751460316, 0.027818182130514613, 0.03857492859645717, 0.034404829732480824, 0.019769431303602075, 0.011753706240282097, 0.0036331769307235903, -5.8859716203431536e-05, -0.0009480042826032383, 0.0005517580267791736, 0.00621098584187897, 0.018275499654066128, 0.03665890220156559, 0.049994069194932135, 0.04664626217423541, 0.031516451897543506, 0.021843558412703176, 0.00998172868105022, 0.0033447086384836705, 0.0008002882092806987, 0.00013876580051814345, 1.7826685063509303e-05, 1.740136795457024e-06, 1.38301084728533e-07, 6.866012372287469e-08], "tp": [[1.0, 0.40918230859795063, 2.3824553475574564, 0.40915872141757254], [1.0212819390785197, 0.41180800428004094, 2.403741894082139, 0.4127556057625596], [1.0419579873734743, 0.4144433428054021, 2.4244899185490816, 0.41630896335267015], [1.0620111676137927, 0.41708808078425613, 2.444661698352216, 0.41980807832967826], [1.0811936918781804, 0.4197913875028853, 2.4639752653677247, 0.42319341991694726], [1.100507110463746, 0.4223656087723497, 2.4834606287750147, 0.42664340931689865], [1.1193590154654174, 0.4249128566676419, 2.502532157223942, 0.4300472941028307], [1.1377285141334712, 0.42743475984615975, 2.5211656593618015, 0.4333962970442354], [1.1555981671287572, 0.42993299985891503, 2.5393371055941465, 0.43668298551757867], [1.1729526239187222, 0.4324094429855367, 2.5570218104977482, 0.43990116621991227], [1.1897777470100899, 0.4348662200405189, 2.5741939243150243, 0.4430457712515537], [1.2046515585026993, 0.4367461452091889, 2.5894366896060106, 0.44661155003706277], [1.2210328017285692, 0.4390911903188789, 2.606116835619468, 0.4496745990908721], [1.23700832596727, 0.4413965619867187, 2.6224238249082075, 0.45268265770917704], [1.2525626866363948, 0.4436665069568443, 2.6383424603615317, 0.455632748432098], [1.2676822716696434, 0.4459053956829791, 2.653857531629195, 0.45852243553578476], [1.2823544648758363, 0.44811773547997275, 2.668953330131112, 0.4613496622920801], [1.2965670626092067, 0.4503081809109907, 2.683613322630501, 0.4641126125798414], [1.3103079027431128, 0.45248153984061157, 2.697819991966663, 0.4668096018189085], [1.3275092101263293, 0.4536045748141723, 2.715192307203909, 0.4704247619091985], [1.340886636464391, 0.4557065147935365, 2.729133437463978, 0.47303893828870264]], "tl": [[1.0, 0.40918230859795063, 0, 0], [1.0214949789263486, 0.41233274051352725, 0, 0], [1.0425394303981321, 0.41547792848941406, 0, 0], [1.063140980646021, 0.4186115783327294, 0, 0], [1.0833073398770179, 0.42172767246392645, 0, 0], [1.103046321423446, 0.4248206554296684, 0, 0], [1.1223658455971055, 0.42788555979182546, 0, 0], [1.1412739335641036, 0.4309180834008302, 0, 0], [1.1597786949494158, 0.4339146262137729, 0, 0], [1.1778883117903738, 0.43687229316554765, 0, 0], [1.1956110207312445, 0.4397888690426484, 0, 0], [1.212955094826591, 0.442662771375713, 0, 0], [1.2299288258996834, 0.4454929875451646, 0, 0], [1.2465405080469967, 0.4482790022121589, 0, 0], [1.2627984225812816, 0.4510207206819526, 0, 0], [1.2787108244583023, 0.45371839291155447, 0, 0], [1.294285930036015, 0.45637254174564995, 0, 0], [1.309531905882998, 0.4589838977964905, 0, 0], [1.3244568582948895, 0.4615533423294245, 0, 0], [1.3390688232008956, 0.46408185866089524, 0, 0], [1.353375756225996, 0.4665704919417058, 0, 0]]};
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.4,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+function proj(st,cx,cy0,k0){const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ return (x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=k0/(k0+Z2);return [cx+X*k,cy0-Y*k,Z2]}}
+const M=7,NZ=32,H=.125;const mx=Math.max(...D.e0.map(Math.abs));
+orbit("ring",[.5,.55],(g2,W,H2,st,t)=>{if(st.auto)st.yaw=.5+Math.sin(t*.00025)*.35;g2.clearRect(0,0,W,H2);const P=proj(st,W/2,H2/2+120,1800);
+ const X=j=>(j-15.5)*20,Z=i=>(i-3)*42,Yv=v=>v/mx*140;
+ [[D.e0,-150,"rgba(70,80,138,.75)","start"],[D.e1,0,"rgba(208,154,32,.9)","after 20 steps"]].forEach(([E,dz,c,nm])=>{
+  for(let i=0;i<M;i++){g2.strokeStyle=c;g2.lineWidth=2;g2.beginPath();for(let j=0;j<NZ;j++){const p=P(X(j),Yv(E[i*NZ+j]),Z(i)+dz);j?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1])}g2.stroke()}
+  const l=P(X(33),0,Z(3)+dz);g2.fillStyle="#1d1a16";g2.font="bold 13px Georgia,serif";g2.fillText(nm,l[0],l[1])});
+ [-150,0].forEach(dz=>{const a=P(X(-.5),0,Z(7)+dz),b=P(X(31.5),0,Z(7)+dz),c=P(X(31.5),60,Z(7)+dz),d=P(X(-.5),60,Z(7)+dz);g2.fillStyle="rgba(120,110,90,.25)";g2.beginPath();g2.moveTo(a[0],a[1]);g2.lineTo(b[0],b[1]);g2.lineTo(c[0],c[1]);g2.lineTo(d[0],d[1]);g2.fill()});
+ const w=P(X(16),70,Z(7));g2.fillStyle="#6a5a3a";g2.font="bold 12px Georgia,serif";g2.fillText("the wall",w[0],w[1]);
+ g2.fillStyle="#1d1a16";g2.font="bold 20px Georgia,serif";g2.textAlign="center";g2.fillText("two rings along the axis, with the wall beside them",W/2,74);g2.textAlign="left"});
+orbit("arrows",[.3,.2],(g2,W,H2,st,t)=>{if(st.auto)st.yaw=.3+Math.sin(t*.0003)*.15;g2.clearRect(0,0,W,H2);const P=proj(st,W/2-80,H2/2-40,1800);
+ const n=D.tp.length,X=k=>(k-n/2)*26;
+ [[0,1,"#d09a20","back ring"],[2,3,"#46508a","front ring"]].forEach(([ci,ri,c,nm])=>{g2.strokeStyle=c;g2.lineWidth=3.5;g2.beginPath();D.tp.forEach((r,k)=>{const dz=(r[ci]-D.tp[0][ci])-(D.tl[k][0]-D.tl[0][0]),dr=(r[ri]-D.tp[0][ri])-(D.tl[k][1]-D.tl[0][1]);const p=P(X(k),dz*14000,dr*6000);k?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1])});g2.stroke();
+  const r=D.tp[n-1],dz=(r[ci]-D.tp[0][ci])-(D.tl[n-1][0]-D.tl[0][0]),dr=(r[ri]-D.tp[0][ri])-(D.tl[n-1][1]-D.tl[0][1]);const e=P(X(n-1),dz*14000,dr*6000);g2.fillStyle=c;g2.font="bold 13px Georgia,serif";g2.fillText(nm+": "+Math.abs(dz).toFixed(4)+" behind the lone ring, width "+(dr>0?"+":"")+dr.toFixed(4),e[0]+8,e[1]+(ci?-8:14))});
+ const a=P(X(0),0,0),b=P(X(n-1),0,0);g2.strokeStyle="rgba(120,110,90,.6)";g2.lineWidth=1;g2.setLineDash([6,5]);g2.beginPath();g2.moveTo(a[0],a[1]);g2.lineTo(b[0],b[1]);g2.stroke();g2.setLineDash([]);g2.fillStyle="#6a5a3a";g2.font="bold 12px Georgia,serif";g2.fillText("lone ring",b[0]+6,b[1]+14);
+ g2.fillStyle="#1d1a16";g2.font="bold 20px Georgia,serif";g2.textAlign="center";g2.fillText("each ring against the lone ring: distance (up), width (across)",W/2,74);g2.textAlign="left"});
+</script>
+</body></html>
