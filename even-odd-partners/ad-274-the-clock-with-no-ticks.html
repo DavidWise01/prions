@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Issue No. 274 · The clock with no ticks</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 274</span><span>The clock with no ticks</span></div>
+ <h1>Thirty races on a new ring, timed to the tick before a single one was run. <i>Thirty out of thirty.</i></h1>
+ <p class="dek">Last issue, sixteen races on the 31-cell ring all finished at exactly tick 23. Why 23? A speed-5 runner gains 4 cells a tick on a speed-1 runner. In 23 ticks it gains 4 × 23 = 92 cells, which is three laps of 31 less one cell, exactly what it takes to catch a slow runner one cell behind it. From that one idea we built a clock that never ticks: it works out when each pair will next meet, jumps straight there, makes the trade, and works it out again. We wrote down its answers for a 37-cell ring, committed them, and only then ran the races. Every finishing tick and every trade count: exact.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · data: computed in the page by two separate methods, a tick-by-tick simulation and the no-tick event clock; each dot = one race, across = clock's settle tick, up = simulation's settle tick; back row = 31 cells, front row = 37 cells; the diagonal is perfect agreement; glow is ornament</span><canvas id="ring" width="1500" height="780"></canvas></div>
+ <p class="cap" style="margin-top:8px">Sixty races, every dot on the diagonal. On 31 cells the dots pile up at 23. On 37 cells there's nothing at 23.</p>
+ <div class="spec" style="max-width:820px;margin:18px auto"><h3>The calls, written first</h3><table>
+  <tr><td>"17 races at 23": the count was 16</td><td>caught before the run</td><td><span class="st LIT">LIT</span></td></tr>
+  <tr><td>23 is when the one-cell slow–fast pairs first meet</td><td>7, 8, 23, 23</td><td><span class="st LIT">LIT</span></td></tr>
+  <tr><td>Four runners alone settle at 23</td><td>23</td><td><span class="st LIT">LIT</span></td></tr>
+  <tr><td>The no-tick clock matches the 31-cell races</td><td>30 of 30</td><td><span class="st LIT">LIT</span></td></tr>
+  <tr><td>The no-tick clock predicts the 37-cell races before they're run</td><td>30 of 30</td><td><span class="st LIT">LIT</span></td></tr>
+  <tr><td>The 23s must move on 37 cells</td><td>none at 23</td><td><span class="st LIT">LIT</span></td></tr>
+  <tr><td>"The others are the races the extra runner re-times"</td><td>true by definition</td><td><span class="st AMBER">AMBER</span></td></tr>
+ </table></div>
+ <div class="cols">
+  <p><span class="n">1.</span><b>Why 23.</b> On 31 cells, gaining 4 a tick, 8 ticks of gaining brings you round to 1 cell past where you started. Closing a 1-cell gap from behind takes 23 ticks: 8 × 30 is 240, minus 7 laps of 31 is 23.</p>
+  <p><span class="n">2.</span><b>The clock.</b> For every pair that can trade, divide their gap by their speed difference, the way you divide on a ring, and that's their next meeting. Jump to the soonest one, trade, and do it again.</p>
+  <p><span class="n">3.</span><b>The test.</b> The clock's answers for 37 cells went into the record first. Then the tick-by-tick races ran. Thirty finishing ticks, thirty trade counts: all exact.</p>
+  <p><span class="n">4.</span><b>The 23s move.</b> On 37 cells the one-cell pairs meet at tick 9, the four runners alone settle at 45, and not one race finishes at 23.</p>
+  <p><span class="n">5.</span><b>A claim that couldn't lose.</b> "The races not at 23 are the ones the extra runner re-times" is true, but only because that's what re-timed means. We stamped it amber: it tests nothing.</p>
+  <p><span class="n">6.</span><b>A surprise.</b> Of the sixteen 23-races, six didn't end on the same last trade as the four runners alone. Two pairs meet at 23, and either one can be last.</p>
+ </div>
+ <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn · data: a speed-1 runner from cell 0 and a speed-5 runner from cell 1, height = time, on 31 cells (left) and 37 cells (right), computed in the page; gold ring = their first meeting; glow is ornament</span><canvas id="arrows" width="1500" height="640"></canvas></div>
+ <p class="cap" style="margin-top:8px">The same two runners, the same one-cell gap. On 31 cells they meet at tick 23; on 37 cells, at tick 9.</p>
+ <div class="lower">
+  <div class="spec"><h3>Two ways to tell time</h3><table>
+   <tr><td>Tick by tick</td><td>up to 48 steps a race</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Meeting to meeting</td><td>about 10 jumps a race</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>Do they agree?</td><td>60 of 60</td><td><span class="st LIT">LIT</span></td></tr>
+  </table></div>
+  <div class="lemon"><h3>Lemon</h3><div class="big">1 division</div>
+   <p>The whole clock is one division done the ring's way. The rulebook had it since law L3.</p>
+   <p>Our version finds that division by trying every number in turn, so the clock ran slower than the races it predicted. It was right, though.</p></div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>Two kids on a round track: one walks 1 step a tick and one runs 5. The runner catches up 4 steps every tick. If the walker starts 1 step ahead, how long until they're on the same square? On a 31-square track it's 23 ticks, because the runner has to go all the way round several times before the numbers line up.</p>
+  <p>Once you know that trick, you don't have to watch the race. You can work out when every pair will meet, skip straight to that moment, let them share speed, and work it out again. It's like knowing exactly when the bus comes, so you don't have to stand at the stop.</p>
+  <p>We used the trick to guess how all thirty races on a 37-square track would end, wrote the guesses down, and then ran the races. Every guess was right.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ A faster clock: a table of ring divisions, so the clock beats the race</label>
+  <label>☐ The clock on a ring with walls (30 cells): division fails where the walls are</label>
+  <label>☐ Back to the spinning water ring, with a clock in hand</label>
+  <div class="ledger">LEDGER · this issue: clock + 37-cell race + 1 Python cross-check · ~1.65M VM steps · <b>waste:</b> none (the clock's slow division costs about 0.9M; flagged for next time)</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>Know when the bus comes.</small></div>
+  <div class="fine">On terms: the meeting time solves the <b>linear congruence</b> Δv·t ≡ gap (mod N); on a prime ring Δv has a <b>multiplicative inverse</b>, so t = gap·Δv⁻¹ mod N. Jumping between such events is <b>event-driven simulation</b>, the standard alternative to fixed time-stepping for systems that change only at discrete collisions. 23 = 8·(−1) mod 31 because 4⁻¹ ≡ 8 (mod 31). Lines are data; colour and glow are ornament. CUBIT CHECKPOINT: one division.</div>
+ </div>
+</article>
+<script>
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.4,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+function proj(st,cx,cy0,k0){const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ return (x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=k0/(k0+Z2);return [cx+X*k,cy0-Y*k,Z2]}}
+const md=(a,n)=>((a%n)+n)%n,inv=(d,n)=>{for(let k=1;k<n;k++)if(d*k%n==1)return k;return 0};
+function trades(P,V){for(let i=0;i<5;i++)for(let j=i+1;j<5;j++){if(P[i]!=P[j]||Math.abs(V[i]-V[j])<2)continue;const a=V[i],b=V[j];if(a>b){V[i]=a-1;V[j]=b+1}else{V[i]=a+1;V[j]=b-1}}}
+const done=V=>Math.max(...V)-Math.min(...V)<=1;
+function tickSim(N,v,c){const P=[0,2,1,3,c],V=[1,1,5,5,v];for(let t=1;t<500;t++){if(done(V))return t-1;for(let k=0;k<5;k++)P[k]=md(P[k]+V[k],N);trades(P,V)}return -1}
+function clock(N,v,c){const P=[0,2,1,3,c],V=[1,1,5,5,v];let now=0;for(let e=0;e<60;e++){if(done(V))return now;let dt=1e9;
+  for(let i=0;i<5;i++)for(let j=i+1;j<5;j++){if(Math.abs(V[i]-V[j])<2)continue;let t=md((P[j]-P[i])*inv(md(V[i]-V[j],N),N),N);if(t==0)t=N;dt=Math.min(dt,t)}
+  for(let k=0;k<5;k++)P[k]=md(P[k]+V[k]*dt,N);now+=dt;trades(P,V)}return -1}
+const D=[];[31,37].forEach(N=>{for(let v=1;v<=5;v++)for(let c=4;c<=9;c++)D.push({N,v,c,a:clock(N,v,c),b:tickSim(N,v,c)})});
+orbit("ring",[.5,.3],(g2,W,H,st,t)=>{if(st.auto)st.yaw=.5+Math.sin(t*.00025)*.4;g2.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+230,1800);
+ const s=7,X=a=>(a-25)*s,Y=b=>b*s;
+ [[31,-90],[37,90]].forEach(([N,z])=>{g2.strokeStyle="rgba(120,110,90,.5)";g2.lineWidth=1;let a=P(X(0),Y(0),z),b=P(X(50),Y(50),z);g2.setLineDash([6,5]);g2.beginPath();g2.moveTo(a[0],a[1]);g2.lineTo(b[0],b[1]);g2.stroke();g2.setLineDash([]);
+  a=P(X(0),0,z);b=P(X(50),0,z);g2.beginPath();g2.moveTo(a[0],a[1]);g2.lineTo(b[0],b[1]);g2.stroke();const l=P(X(52),0,z);g2.fillStyle="#1d1a16";g2.font="bold 14px Georgia,serif";g2.fillText(N+" cells",l[0],l[1]);
+  const m=P(X(23),0,z);g2.strokeStyle="rgba(184,40,30,.6)";g2.beginPath();g2.moveTo(m[0],m[1]-4);g2.lineTo(m[0],m[1]+4);g2.stroke();g2.fillStyle="#b8281e";g2.font="bold 11px Georgia,serif";g2.fillText("23",m[0]-6,m[1]+16)});
+ D.forEach((d,i)=>{const z=(d.N==31?-90:90)+((i%30)-15)*.8,p=P(X(d.a),Y(d.b),z);const ok=d.a==d.b;g2.shadowColor=ok?"#ffcc55":"#ff3333";g2.shadowBlur=8;g2.fillStyle=ok?(d.N==31?"#d09a20":"#2a8c7a"):"#b8281e";g2.beginPath();g2.arc(p[0],p[1],5,0,7);g2.fill();g2.shadowBlur=0});
+ g2.font="bold 13px Georgia,serif";[["31 cells","#d09a20"],["37 cells","#2a8c7a"],["disagreement (none)","#b8281e"]].forEach(([nm,c],i)=>{g2.fillStyle=c;g2.fillRect(40,100+i*22,16,10);g2.fillStyle="#1d1a16";g2.fillText(nm,62,110+i*22)});
+ const agree=D.filter(d=>d.a==d.b).length;g2.fillStyle="#1d1a16";g2.font="bold 20px Georgia,serif";g2.textAlign="center";g2.fillText("clock vs ticks: "+agree+" of "+D.length+" on the diagonal",W/2,74);g2.textAlign="left"});
+orbit("arrows",[.5,.35],(g2,W,H,st,t)=>{if(st.auto)st.yaw=.5+t*.00012;g2.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+200,1700);const R=130;
+ [[31,-220],[37,220]].forEach(([N,ox])=>{const meet=md((0-1)*inv(4,N),N);
+  g2.strokeStyle="rgba(120,110,90,.3)";g2.lineWidth=1;g2.beginPath();for(let k=0;k<=60;k++){const v=k/60*6.283,p=P(ox+R*Math.cos(v),0,R*Math.sin(v));k?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1])}g2.stroke();
+  [[0,1,"#2a8c7a"],[1,5,"#46508a"]].forEach(([p0,v,c])=>{g2.strokeStyle=c;g2.lineWidth=2.4;g2.beginPath();for(let k=0;k<=25*8;k++){const tt=k/8,a=(p0+v*tt)/N*6.283,p=P(ox+R*Math.cos(a),tt*11,R*Math.sin(a));k?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1])}g2.stroke()});
+  const a=md(meet,N)/N*6.283,p=P(ox+R*Math.cos(a),meet*11,R*Math.sin(a));g2.shadowColor="#ffcc55";g2.shadowBlur=18;g2.strokeStyle="#e0a020";g2.lineWidth=3;g2.beginPath();g2.arc(p[0],p[1],12,0,7);g2.stroke();g2.shadowBlur=0;
+  g2.fillStyle="#1d1a16";g2.font="bold 14px Georgia,serif";g2.fillText("tick "+meet,p[0]+16,p[1]);const l=P(ox,-30,0);g2.textAlign="center";g2.font="bold 16px Georgia,serif";g2.fillText(N+" cells",l[0],l[1]+14);g2.textAlign="left"});
+ g2.fillStyle="#1d1a16";g2.font="bold 20px Georgia,serif";g2.textAlign="center";g2.fillText("speed 1 from cell 0, speed 5 from cell 1: first meeting",W/2,74);g2.textAlign="left"});
+</script>
+</body></html>
