@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Issue No. 273 · The wall-finder</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 273</span><span>The wall-finder</span></div>
+ <h1>We built a machine that finds the walls before the race starts. <i>Then we moved to a ring where there are none, and every race went all the way down.</i></h1>
+ <p class="dek">Last issue's six misses came from a wall we hadn't looked for. So this issue we wrote a finder: for every pair of runners who could trade, it works out the wall between them from the ring size and their speeds, and checks whether their gap gets through. It called last issue's table 30 out of 30, including the four races we got wrong by hand. Then we went to a ring of 31 cells. 31 is prime, so no walls can exist. The finder found none, and all thirty races settled to the lowest possible spread of speeds, the slowest by tick 48.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · data: computed in the page from the rule; left grid = 30 cells, right grid = 31 cells; rows = extra runner's speed 1–5, columns = its starting cell 4–9; colour = how the race ended (gold = floor, indigo = frozen behind walls); bar height on the right = ticks to settle; glow is ornament</span><canvas id="ring" width="1500" height="780"></canvas></div>
+ <p class="cap" style="margin-top:8px">Thirty cells: nineteen races frozen behind walls. Thirty-one cells: thirty gold bars, all short.</p>
+ <div class="spec" style="max-width:820px;margin:18px auto"><h3>The calls, written first</h3><table>
+  <tr><td>The finder calls last issue's table: trade or no trade</td><td>30 of 30</td><td><span class="st LIT">LIT</span></td></tr>
+  <tr><td>It fixes the four races we missed by hand</td><td>all four</td><td><span class="st LIT">LIT</span></td></tr>
+  <tr><td>A start-only finder can't see walls that appear after a trade</td><td>2 races, as flagged</td><td><span class="st LIT">LIT</span></td></tr>
+  <tr><td>Re-checked after each trade, every stall is walled</td><td>19 of 19</td><td><span class="st LIT">LIT</span></td></tr>
+  <tr><td>Prime ring: no walls</td><td>0 in 30</td><td><span class="st LIT">LIT</span></td></tr>
+  <tr><td>Prime ring: every race settles to the floor</td><td>30 of 30</td><td><span class="st LIT">LIT</span></td></tr>
+  <tr><td>Prime ring: settled by tick 279</td><td>slowest: tick 48</td><td><span class="st LIT">LIT</span></td></tr>
+ </table></div>
+ <div class="cols">
+  <p><span class="n">1.</span><b>The finder.</b> Two speeds that differ by d, on a ring of N, can only meet when their gap divides by the largest number that divides both d and N. That's the wall. The finder checks every pair.</p>
+  <p><span class="n">2.</span><b>The theorem.</b> If any pair that could trade has a gap that gets through its wall, somebody trades. If none do, nobody ever will. Last issue's table: 30 of 30.</p>
+  <p><span class="n">3.</span><b>What a start-only finder can't see.</b> Two races traded once and then froze: the trade itself built the wall. Re-run the finder after each trade and it sees those too.</p>
+  <p><span class="n">4.</span><b>No race short of time.</b> On 30 cells, every race either reached the floor or was frozen solid by tick 60. Not one was still waiting for a meeting.</p>
+  <p><span class="n">5.</span><b>The prime ring.</b> 31 has no factors, so every wall is 1, and 1 divides everything. Every pair that could trade eventually meets.</p>
+  <p><span class="n">6.</span><b>All the way down.</b> Thirty races, 4 to 6 trades each, all at the floor. We promised by tick 279. The slowest took 48.</p>
+ </div>
+ <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn · data: the sum of squared speeds minus its floor, every tick for 60 ticks, all 30 races on each ring, computed in the page; back = 30 cells, front = 31 cells; zero = the floor; glow is ornament</span><canvas id="arrows" width="1500" height="640"></canvas></div>
+ <p class="cap" style="margin-top:8px">Front: thirty lines all reach zero. Back: eleven reach it, nineteen stop on a shelf.</p>
+ <div class="lower">
+  <div class="spec"><h3>Two rings, one rule</h3><table>
+   <tr><td>30 cells: at the floor</td><td>11</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>30 cells: frozen behind walls</td><td>19</td><td><span class="st LIT">LIT</span></td></tr>
+   <tr><td>31 cells: at the floor</td><td>30</td><td><span class="st LIT">LIT</span></td></tr>
+  </table></div>
+  <div class="lemon"><h3>Lemon</h3><div class="big">1 cell</div>
+   <p>Add one cell to the ring and nineteen frozen races go all the way down.</p>
+   <p>Thirty has factors 2, 3 and 5; thirty-one has none. The walls were never about the runners. They were about the ring.</p></div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>We built a little checker. Before a race, it looks at every pair of kids who could share speed and asks: "Can these two ever land on the same square?" On a track of 30 squares, sometimes the answer is no, because of the red-and-blue painting or the 1-2-3 painting. The checker got every race right.</p>
+  <p>Then we made the track 31 squares. You can't paint 31 squares in red-blue pairs, or in 1-2-3 groups, or in any groups at all except 1 and 31. So there's no paint to keep anybody apart.</p>
+  <p>On that track every kid eventually bumped into every kid they could share with, and all thirty races ended with everyone going almost the same speed. One extra square on the track took away every wall.</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ A doughnut, not a ring: the finder on a 2-D torus, walls in two directions</label>
+  <label>☐ Tighten the clock: why do so many prime races settle at exactly tick 23?</label>
+  <label>☐ Back to the spinning water ring, with every wall in hand</label>
+  <div class="ledger">LEDGER · this issue: 2 programs + 1 Python cross-check (60 of 60) · ~1.84M VM steps · <b>waste:</b> none</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>The walls are in the ring.</small></div>
+  <div class="fine">On terms: the finder evaluates, for each pair able to exchange, the <b>residue</b> of their gap modulo gcd(Δv, N). The system's <b>invariant sets</b> are exactly the combinations of these residues. On a ring of <b>prime</b> size every such gcd is 1, so the dynamics are <b>irreducible</b> on the speed configurations and the <b>Lyapunov function</b> Σv² reaches its global minimum. Lines are data; colour and glow are ornament. CUBIT CHECKPOINT: the walls are in the ring.</div>
+ </div>
+</article>
+<script>
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.4,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+function proj(st,cx,cy0,k0){const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ return (x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=k0/(k0+Z2);return [cx+X*k,cy0-Y*k,Z2]}}
+const fl=T=>{const r=T%5,q=(T-r)/5;return r*(q+1)*(q+1)+(5-r)*q*q};
+function race(N,v,c){let P=[0,2,1,3,c],V=[1,1,5,5,v];const sq=[],F=fl(12+v);let settle=-1;
+ for(let t=0;t<=60;t++){if(t>0){for(let k=0;k<5;k++)P[k]=(P[k]+V[k])%N;for(let i=0;i<5;i++)for(let j=i+1;j<5;j++){if(P[i]!=P[j]||Math.abs(V[i]-V[j])<2)continue;const a=V[i],b=V[j];if(a>b){V[i]=a-1;V[j]=b+1}else{V[i]=a+1;V[j]=b-1}}}
+  const s=V.reduce((x,u)=>x+u*u,0)-F;sq.push(s);if(s==0&&settle<0)settle=t}
+ return {sq,settle,floor:sq[60]==0}}
+const R30=[],R31=[];for(let v=1;v<=5;v++)for(let c=4;c<=9;c++){R30.push({v,c,...race(30,v,c)});R31.push({v,c,...race(31,v,c)})}
+orbit("ring",[.55,.5],(g2,W,H,st,t)=>{if(st.auto)st.yaw=.55+Math.sin(t*.00025)*.4;g2.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+150,1800);
+ [[R30,-260,"30 cells"],[R31,260,"31 cells (prime)"]].forEach(([R,ox,nm])=>{
+  g2.strokeStyle="rgba(120,110,90,.35)";g2.lineWidth=1;g2.beginPath();[[3.5,.5],[9.5,.5],[9.5,5.5],[3.5,5.5],[3.5,.5]].forEach(([c,v],k)=>{const p=P(ox+(c-6.5)*55,0,(v-3)*55);k?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1])});g2.stroke();
+  R.slice().sort((a,b)=>b.v-a.v).forEach(r=>{const x=ox+(r.c-6.5)*55,z=(r.v-3)*55,h=r.floor?Math.max(r.settle,1)*5:30;const a=P(x,0,z),b=P(x,h,z);g2.strokeStyle=r.floor?"#d09a20":"#46508a";g2.lineWidth=12;g2.beginPath();g2.moveTo(a[0],a[1]);g2.lineTo(b[0],b[1]);g2.stroke()});
+  const lp=P(ox,-20,170);g2.fillStyle="#1d1a16";g2.font="bold 16px Georgia,serif";g2.textAlign="center";g2.fillText(nm,lp[0],lp[1]+14);g2.textAlign="left"});
+ g2.font="bold 13px Georgia,serif";[["reached the floor (height = ticks)","#d09a20"],["frozen behind walls","#46508a"]].forEach(([nm,c],i)=>{g2.fillStyle=c;g2.fillRect(40,100+i*22,16,10);g2.fillStyle="#1d1a16";g2.fillText(nm,62,110+i*22)});
+ g2.fillStyle="#1d1a16";g2.font="bold 20px Georgia,serif";g2.textAlign="center";g2.fillText("same thirty races, one cell apart",W/2,74);g2.textAlign="left"});
+orbit("arrows",[.45,.32],(g2,W,H,st,t)=>{if(st.auto)st.yaw=.45+Math.sin(t*.0003)*.3;g2.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+170,1800);
+ const xs=k=>(k-30)*12,ys=s=>s*5;
+ [[R30,-70,"#46508a"],[R31,70,"#d09a20"]].forEach(([R,z0,c])=>{R.forEach((r,i)=>{const z=z0+(i-15)*2.5;g2.strokeStyle=c;g2.globalAlpha=.75;g2.lineWidth=1.8;g2.beginPath();r.sq.forEach((s,k)=>{const p=P(xs(k),ys(s),z);k?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1])});g2.stroke();g2.globalAlpha=1})});
+ const a=P(xs(0),0,70),b=P(xs(60),0,70);g2.setLineDash([6,5]);g2.strokeStyle="rgba(90,80,60,.7)";g2.lineWidth=1.5;g2.beginPath();g2.moveTo(a[0],a[1]);g2.lineTo(b[0],b[1]);g2.stroke();g2.setLineDash([]);
+ g2.fillStyle="#6a5a3a";g2.font="bold 12px Georgia,serif";g2.fillText("floor",a[0]-50,a[1]+4);
+ const e1=P(xs(60),ys(10),-70),e2=P(xs(60),0,70);g2.fillStyle="#46508a";g2.font="bold 14px Georgia,serif";g2.fillText("30 cells",e1[0]+10,e1[1]);g2.fillStyle="#b07a10";g2.fillText("31 cells",e2[0]+10,e2[1]+16);
+ g2.fillStyle="#1d1a16";g2.font="bold 20px Georgia,serif";g2.textAlign="center";g2.fillText("distance above the floor, every tick",W/2,74);g2.textAlign="left"});
+</script>
+</body></html>
