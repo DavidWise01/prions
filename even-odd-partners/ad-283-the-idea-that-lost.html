@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Issue No. 283 · The idea that lost</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 283</span><span>The idea that lost</span></div>
+ <h1>We built a wait that sets itself. <i>It lost on every ring we tried, and we're printing every number.</i></h1>
+ <p class="dek">The idea was sound on paper: a jump costs more when more pairs are still far apart, so wait longer when a jump is dear and jump sooner when it's cheap. We measured the real prices first and committed them: one pair costs about 600 steps to solve, one tick about 3,700. Then we raced it on three rings, including a brand-new one of 67 cells. It came in 48% over the best fixed wait on one ring, 18% over on another, and behind six of seven fixed waits on the new one. Even the broken copy we built to lose beat it.</p>
+ <div class="hero" style="max-width:820px"><span class="orn">3D · drag to turn · data: VM steps measured by our house language; each line = one ring's fixed-wait costs (W = −1 … 8); the red diamond = the self-setting wait on that ring; the gold ring = that ring's best fixed wait; glow is ornament</span><canvas id="ring" width="1500" height="780"></canvas></div>
+ <p class="cap" style="margin-top:8px">Three red diamonds, all well above the best point on their line.</p>
+ <div class="spec" style="max-width:820px;margin:18px auto"><h3>The calls, written first</h3><table>
+  <tr><td>Same trade record on all three rings</td><td>every run, every wait</td><td><span class="st LIT">LIT</span></td></tr>
+  <tr><td>Within 5% of the best fixed wait on 60 and 61</td><td>+48% and +18%</td><td><span class="st DEAD">DEAD</span></td></tr>
+  <tr><td>Beats every fixed wait on the new 67-cell ring</td><td>beat 1 of 7</td><td><span class="st DEAD">DEAD</span></td></tr>
+  <tr><td>Our first bet: passes on 60</td><td>+48%</td><td><span class="st DEAD">DEAD</span></td></tr>
+  <tr><td>Our second bet, after measuring prices: fails on both</td><td>fails on both</td><td><span class="st LIT">LIT</span></td></tr>
+  <tr><td>The broken copy (price frozen at the start) must lose</td><td>it won</td><td><span class="st DEAD">DEAD</span></td></tr>
+ </table></div>
+ <div class="cols">
+  <p><span class="n">1.</span><b>Measure first.</b> Before any race, a small program timed 50 jump-solves and 50 ticks. One pair is about a sixth of a tick, so with 55 pairs a jump costs about 9 ticks. That set the wait at 8. We committed it before running.</p>
+  <p><span class="n">2.</span><b>Our guess was off.</b> We'd guessed a wait of 3 or 4 from rough numbers. The measured numbers said 8, and our own recorded curves said 8 was a bad wait. We wrote down "this will fail" before the races. It did.</p>
+  <p><span class="n">3.</span><b>The copy that was meant to lose.</b> We froze the price at its starting value. It should have done worse. It did better, because recounting the pairs after every trade costs more than the count is worth.</p>
+  <p><span class="n">4.</span><b>What actually decides it.</b> On the 67-cell ring the trades come at 45, 47, 53, 55, 61, 63, then nothing until 116, then bursts. Once it's been quiet a tick or two, it's going to stay quiet a long time.</p>
+  <p><span class="n">5.</span><b>So jump early.</b> However dear a jump is, it's cheaper than ticking through fifty silent ticks. The best waits, 0, 5 and 1, follow the rhythm of the race, not the price of the jump.</p>
+  <p><span class="n">6.</span><b>The wrong question.</b> We asked "how much does a jump cost?" The right question is "how long is this silence going to last?"</p>
+ </div>
+ <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn · data: the 67-cell race, computed in the page; gold dots = trades at their tick, stacked when several land together; grey bars = silences, height = length; glow is ornament</span><canvas id="arrows" width="1500" height="640"></canvas></div>
+ <p class="cap" style="margin-top:8px">Short gaps inside bursts, long silences between them. That rhythm, not the price, sets the best wait.</p>
+ <div class="lower">
+  <div class="spec"><h3>The scoreboard</h3><table>
+   <tr><td>60 cells: self-set vs best</td><td>320K vs 216K</td><td><span class="st DEAD">DEAD</span></td></tr>
+   <tr><td>61 cells: self-set vs best</td><td>375K vs 318K</td><td><span class="st DEAD">DEAD</span></td></tr>
+   <tr><td>67 cells: self-set vs best</td><td>444K vs 328K</td><td><span class="st DEAD">DEAD</span></td></tr>
+  </table></div>
+  <div class="lemon"><h3>Lemon</h3><div class="big">0 for 3</div>
+   <p>A clean idea, priced carefully, beaten on every ring, and beaten by its own deliberately broken copy.</p>
+   <p>We wrote down that it would fail before it ran. That's the only part we got right, and it's the part that matters.</p></div>
+ </div>
+ <div class="eli"><h3>Explained for the youngest member of the household</h3>
+  <p>When the playground goes quiet, should you nap now or wait a bit? We thought: if working out the next bump is hard, wait longer; if it's easy, nap sooner. Sounds sensible.</p>
+  <p>It was wrong. The playground has a rhythm: a few quick bumps, then a long, long quiet, then a bunch of bumps all at once. When it's been quiet for a second or two, it's almost always going to stay quiet for ages. So you should nap right away, even when working it out is hard.</p>
+  <p>We'd been asking "how hard is the sum?" when we should have asked "how long will it stay quiet?"</p>
+ </div>
+ <div class="coupon"><h3>Clip and mail for the next issue</h3>
+  <label>☐ A cost model from the gaps: predict all 21 measured costs before using it to choose</label>
+  <label>☐ Measure with 5 repeats, not 50: same answer, a tenth of the price</label>
+  <label>☐ Back to the spinning water ring, with the clock settled</label>
+  <div class="ledger">LEDGER · this issue: 3 calibration + 11 race programs + 1 Python cross-check · ~5.75M VM steps · <b>waste:</b> ~1.5M (calibration repeated 50× where 5 would do)</div>
+ </div>
+ <div class="sig">
+  <div class="mark">EVEN, ODD &amp; PARTNERS<small>Ask how long the silence will last.</small></div>
+  <div class="fine">On terms: we treated the wait as fixed-price <b>ski rental</b>, where the threshold is the ratio of buy cost to rent cost. The races are instead governed by the <b>inter-event time distribution</b>: <b>bursty</b>, with a heavy tail, so the <b>conditional expected remaining gap</b> grows once a silence has begun. Under such a distribution an early purchase is optimal regardless of price. The frozen-price control beat the adaptive one because the adaptive signal's <b>measurement overhead</b> exceeded its information value. Lines are data; colour and glow are ornament. CUBIT CHECKPOINT: how long will the silence last.</div>
+ </div>
+</article>
+<script>
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.4,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+function proj(st,cx,cy0,k0){const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ return (x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=k0/(k0+Z2);return [cx+X*k,cy0-Y*k,Z2]}}
+const WS=[-1,0,1,2,3,5,8];
+const R=[["60 cells","#46508a",[342277,216454,218467,226354,249472,270161,300046],319530],["61 cells","#2a8c7a",[371907,401118,344728,351786,350804,317743,358714],375159],["67 cells","#8a4a8a",[390452,422823,328131,360693,393255,384857,455489],444312]];
+orbit("ring",[.45,.35],(g2,W,H,st,t)=>{if(st.auto)st.yaw=.45+Math.sin(t*.00025)*.35;g2.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+240,1800);
+ const X=w=>(w-3.5)*55,Y=s=>(s-180000)/700;
+ R.forEach(([nm,c,C,a],ri)=>{const z=(ri-1)*130;g2.strokeStyle=c;g2.lineWidth=3;g2.beginPath();C.forEach((s,i)=>{const p=P(X(WS[i]),Y(s),z);i?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1])});g2.stroke();
+  const mi=C.indexOf(Math.min(...C));C.forEach((s,i)=>{const p=P(X(WS[i]),Y(s),z);g2.fillStyle=c;g2.beginPath();g2.arc(p[0],p[1],4,0,7);g2.fill();if(i==mi){g2.strokeStyle="#e0a020";g2.lineWidth=3;g2.beginPath();g2.arc(p[0],p[1],11,0,7);g2.stroke()}});
+  const d=P(X(9.5),Y(a),z);g2.shadowColor="#ff5544";g2.shadowBlur=14;g2.fillStyle="#b8281e";g2.beginPath();g2.moveTo(d[0],d[1]-10);g2.lineTo(d[0]+9,d[1]);g2.lineTo(d[0],d[1]+10);g2.lineTo(d[0]-9,d[1]);g2.fill();g2.shadowBlur=0;
+  g2.fillStyle="#1d1a16";g2.font="bold 13px Georgia,serif";g2.fillText(nm+": self-set "+(a/1000).toFixed(0)+"K",d[0]+14,d[1]+4)});
+ WS.forEach(w=>{const p=P(X(w),0,130);g2.fillStyle="#6a5a3a";g2.font="bold 12px Georgia,serif";g2.fillText(w==-1?"clock":"W="+w,p[0]-14,p[1]+18)});
+ g2.fillStyle="#1d1a16";g2.font="bold 20px Georgia,serif";g2.textAlign="center";g2.fillText("fixed waits (lines) against the self-setting wait (diamonds)",W/2,74);g2.textAlign="left"});
+const N=67;let Pp=[],V=[];for(let k=1;k<=12;k++){Pp.push(k*k%N);V.push(k)}const T=[];
+for(let t=1;t<400;t++){if(Math.max(...V)-Math.min(...V)<=1)break;for(let k=0;k<12;k++)Pp[k]=(Pp[k]+V[k])%N;for(let i=0;i<12;i++)for(let j=i+1;j<12;j++){if(Pp[i]!=Pp[j]||Math.abs(V[i]-V[j])<2)continue;T.push(t);const a=V[i],b=V[j];if(a>b){V[i]=a-1;V[j]=b+1}else{V[i]=a+1;V[j]=b-1}}}
+const U=[...new Set(T)],G=[];let prev=0;U.forEach(u=>{G.push([prev,u]);prev=u});
+orbit("arrows",[.4,.3],(g2,W,H,st,t)=>{if(st.auto)st.yaw=.4+Math.sin(t*.0003)*.3;g2.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+190,1800);
+ const X=k=>(k-85)*5.2;const a=P(X(0),0,0),b=P(X(170),0,0);g2.strokeStyle="rgba(120,110,90,.5)";g2.lineWidth=1;g2.beginPath();g2.moveTo(a[0],a[1]);g2.lineTo(b[0],b[1]);g2.stroke();
+ G.forEach(([s,e])=>{const g=e-s,mid=(s+e)/2,p0=P(X(mid),0,0),p1=P(X(mid),g*3,0);g2.strokeStyle="rgba(120,110,90,.55)";g2.lineWidth=Math.max(3,(e-s)*5.2*.7);g2.beginPath();g2.moveTo(p0[0],p0[1]);g2.lineTo(p1[0],p1[1]);g2.stroke();if(g>=10){g2.fillStyle="#1d1a16";g2.font="bold 12px Georgia,serif";g2.fillText(g+" quiet",p1[0]-18,p1[1]-6)}});
+ const cnt={};T.forEach(tk=>{cnt[tk]=(cnt[tk]||0)+1;const p=P(X(tk),0,-cnt[tk]*10);g2.shadowColor="#ffcc55";g2.shadowBlur=10;g2.fillStyle="#e0a020";g2.beginPath();g2.arc(p[0],p[1],4.5,0,7);g2.fill();g2.shadowBlur=0});
+ [0,45,63,116,163].forEach(tk=>{const p=P(X(tk),0,0);g2.fillStyle="#6a5a3a";g2.font="bold 11px Georgia,serif";g2.fillText(tk,p[0]-6,p[1]+16)});
+ g2.fillStyle="#1d1a16";g2.font="bold 20px Georgia,serif";g2.textAlign="center";g2.fillText("67 cells: "+T.length+" trades, and the silences between them",W/2,74);g2.textAlign="left"});
+</script>
+</body></html>
