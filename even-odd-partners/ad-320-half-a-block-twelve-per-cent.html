@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Issue No. 320 · Half a block, twelve per cent</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 320</span><span>Half a block, twelve per cent</span></div>
+ <h1>We slid our ball half a block along the pipe. <i>It went 12.7% faster, and the count had said it would.</i></h1>
+ <p class="dek">Last issue we counted the push packed into our blocky ball and found 13% missing, then predicted that sliding the ball half a block would bring most of it back. This issue we ran the flow and checked. Speed rose from 0.845 to 0.953; the count had said 0.965. The miss was 1.5 points. Then we counted the blocks row by row and found that our own explanation from last week had been half wrong.</p>
+ <div class="hero" style="max-width:860px"><span class="orn">3D · drag to turn · data: the grid cells of each ball, cut through its axis; left centred on a row (9 rows), right moved half a block (10 rows); red arc: the true ball's edge · colour is ornament</span><canvas id="twin" width="1500" height="820"></canvas></div>
+ <div class="cols">
+  <p>A round ball drawn on square cells becomes a staircase. Last issue's count showed our plain ball's staircase carries 13.17% too little push, and it travelled 13.5% slow. But a count isn't a run. The honest test was to move the ball, run the flow, and see whether the speed followed the count.</p>
+  <p><span class="n">I.</span> We built the moved ball with the solver's own house-language recipe, centred half a cell off its old row. We solved its flow and read its speed off its shape, as before. It came out at <b>0.953</b>, inside the 0.94 to 0.99 we had written down beforehand. The push went up 14.2%, the speed 12.7%. The count sets the speed.</p>
+  <p><span class="n">II.</span> Then the part we got wrong. Counting row by row, every row's edge stops at four cells, short of the true rim, <i>in both positions</i>. So the thin rim we blamed last week doesn't change when you slide the ball. What changes is the length: centred on a row the ball gets nine rows and comes out 6% short; moved half a block it gets ten and comes out 4% long. The extra row brings the push back.</p>
+  <p><span class="n">III.</span> So the moved ball isn't the right ball either. It's long and thin, and its outline fits a sphere worse: 5.0% off, against our call of under 3%. That call is dead, and so is last week's explanation as written. The rule that survives: <b>on this grid, a ball's speed follows the push its blocks carry</b>, whatever shape they make.</p>
+ </div>
+ <div class="hero" style="max-width:820px;margin-top:8px"><span class="orn">3D · drag to turn · data: speed read off the shape (frame fit, pipe wall at 2) for the ball centred on a row, the count's prediction, the moved ball, and the true speed · colour is ornament</span><canvas id="speeds" width="1500" height="640"></canvas></div>
+ <div class="lower">
+  <div class="spec"><h3>The calls, written before running</h3>
+  <table>
+   <tr><td>Moved ball's speed 0.94–0.99</td><td>0.953 <span class="st LIT">LIT</span></td></tr>
+   <tr><td>Speed gain within 2 points of the push gain</td><td>−1.49 points <span class="st LIT">LIT</span></td></tr>
+   <tr><td>Outline still a clean streamline (under 3% off)</td><td>4.99% <span class="st DEAD">DEAD</span></td></tr>
+   <tr><td>Free-constant speed within 0.03 (ours)</td><td>0.046 apart <span class="st DEAD">DEAD</span></td></tr>
+   <tr><td>Known-bad: a full block repeats −13.17%</td><td>9 digits <span class="st LIT">LIT</span></td></tr>
+   <tr><td>Known-bad: speed near 0.845 would blame the solver</td><td>stayed silent <span class="st LIT">LIT</span></td></tr>
+   <tr><td>Last week: "the thin rim is what the shift fixes"</td><td>it fixes the length <span class="st DEAD">DEAD</span></td></tr>
+   <tr><td>The count sets the speed</td><td>was AMBER <span class="st LIT">LIT</span></td></tr>
+  </table></div>
+  <div class="lemon"><h3>Lemon of the issue</h3><div class="big">0.03 → 0.18</div>
+   <p>We priced building the ball in our own house language at 0.03 million steps. It cost 0.18. The recipe takes a square root in every cell of a pipe twice as wide as the one we had priced.</p>
+   <p>The whole issue ran 1.58 million against 1.2 priced. We bought what we came for, and we're saying so plainly.</p></div>
+ </div>
+ <div class="eli"><h3>Explain it like I'm five</h3>
+  <p>Last time we built a ball out of square Lego bricks on a board, and it came out a bit too small, so it rolled slower than a real ball. We guessed that if we slid the ball half a brick along the board, the bricks would land differently and the ball would come out closer to the right size.</p>
+  <p>So we tried it for real. The slid ball went a lot faster, almost exactly as much faster as we had guessed. That shows the size of the Lego ball really is what sets its speed.</p>
+  <p>But when we looked closely, row by row, our reason was a bit wrong. Sliding the ball didn't make it fatter. It made it one row longer. So now it's a slightly sausage-shaped ball, a bit too long instead of a bit too short. It goes the right speed for a different reason than we thought.</p>
+  <p>Our new lesson: being right about the answer isn't the same as being right about the reason. We had to count every row to find out.</p></div>
+ <div class="coupon"><h3>Send for the next issue</h3>
+  <label><input type="checkbox" checked> Make the blocky ball the right size on purpose (choose its radius so the blocks carry exactly the true push) and see if it reads 1.</label>
+  <label><input type="checkbox"> Count the travelling ball's push step by step, to see if its speed wobbles as it crosses rows.</label>
+  <label><input type="checkbox"> Send me the ledger.</label>
+  <div class="ledger">LEDGER · build 180,547 · solve 1,026,655 · fit 346,520 · known-bad 23,628 · row count 3,087 · total 1.58M (priced 1.2M) · binding 0.76M · waste 0</div></div>
+ <div class="sig"><div class="mark">Even &amp; Odd Partners<small>Counted, then run, in our house language.</small></div>
+  <div class="fine">On terms: plain Hill (η = 7.5/a², a = 0.6) built by the solver's own init at z0 = 1.0625 on H = 0.125; ψ by the solver's Poisson routine, wall s = 2 (M = 15); frame speed V = 2Σψs²/Σs⁴ on 60 bilinear points of the sphere about z0. Regression re-fit of the z0 = 1.0 field: 0.8452. Impulse gain from the counts (1 − 0.0081)/(1 − 0.1317) = 1.1424. Rows of the staircase: 2,3,4,4,4,4,4,3,2 (aligned) and 1,3,4,4,4,4,4,4,3,1 (shifted). Blocks and bars are data; colour is ornament. CUBIT CHECKPOINT: right answer, wrong reason. Count every row.</div></div>
+</article>
+<script>
+const A=0.6;
+function cells(z0){const h=0.125,out=[];for(let i=0;i<7;i++)for(let j=0;j<=16;j++){const s=(i+1)*h,z=j*h-z0;if(s*s+z*z<A*A)out.push([s,z])}return out}
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.45,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+function proj(st,cx,cy0,k0){const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ return (x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=k0/(k0+Z2);return [cx+X*k,cy0-Y*k,Z2]}}
+orbit("twin",[0,0.95],(g,W,H,st,t)=>{if(st.auto)st.yaw=0.18*Math.sin(t/4500);g.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+40,2400),S=560,hh=0.125*S;
+ [[1.0,-420,"centred on a row: 9 rows, 30 cells, 6% short"],[1.0625,200,"moved half a block: 10 rows, 32 cells, 4% long"]].forEach(([z0,ox,lab])=>{
+  const quads=[];cells(z0).forEach(([s,z])=>{const x0=(s-0.0625)*S+ox,x1=x0+hh,y0=(z-0.0625)*S,y1=y0+hh,ht=30;
+   [[[[x0,ht,y0],[x1,ht,y0],[x1,ht,y1],[x0,ht,y1]],"#c9a24a"],[[[x0,0,y1],[x1,0,y1],[x1,ht,y1],[x0,ht,y1]],"#8a6a2a"],[[[x1,0,y0],[x1,0,y1],[x1,ht,y1],[x1,ht,y0]],"#6e5422"]].forEach(([q,c])=>{const p=q.map(v=>P(...v));quads.push([p.reduce((a,b)=>a+b[2],0)/4,p,c])})});
+  quads.sort((a,b)=>b[0]-a[0]).forEach(([d,p,c])=>{g.fillStyle=c;g.strokeStyle="rgba(29,26,22,.6)";g.lineWidth=1;g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fill();g.stroke()});
+  g.strokeStyle="#b8281e";g.lineWidth=3;g.beginPath();for(let a=0;a<=Math.PI+1e-9;a+=Math.PI/90){const q=P(A*Math.sin(a)*S+ox,31,A*Math.cos(a)*S);a?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])}g.stroke();
+  const ax0=P(ox,0,-0.72*S),ax1=P(ox,0,0.72*S);g.strokeStyle="#1d1a16";g.lineWidth=2;g.setLineDash([7,6]);g.beginPath();g.moveTo(ax0[0],ax0[1]);g.lineTo(ax1[0],ax1[1]);g.stroke();g.setLineDash([]);
+  const lp=P(ox+170,0,0.78*S);g.fillStyle="#1d1a16";g.font="bold 17px Georgia,serif";g.textAlign="center";g.fillText(lab,lp[0],lp[1]+26);g.textAlign="left"});
+ g.fillStyle="#1d1a16";g.font="bold 22px Georgia,serif";g.textAlign="center";g.fillText("the same ball, two places on the grid (dashed line: the axis)",W/2,90);g.textAlign="left"});
+const SP=[["centred on a row (measured)",0.845,"#46508a"],["count's prediction",0.965,"#a8a090"],["moved half a block (measured)",0.953,"#2f6b3f"],["true speed",1.0,"#8a7d68"]];
+orbit("speeds",[0,0.1],(g,W,H,st,t)=>{if(st.auto)st.yaw=0.12*Math.sin(t/5000);g.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+230,1800);
+ SP.forEach(([nm,v,c],i)=>{const x=(i-1.5)*300;const p0=P(x,0,0),p1=P(x,v*400,0);g.strokeStyle=c;g.lineWidth=110;g.beginPath();g.moveTo(p0[0],p0[1]);g.lineTo(p1[0],p1[1]);g.stroke();
+  g.fillStyle="#1d1a16";g.textAlign="center";g.font="bold 18px Georgia,serif";g.fillText(v.toFixed(3),p1[0],p1[1]-14);g.font="bold 13px Georgia,serif";g.fillText(nm,p0[0],p0[1]+24);g.textAlign="left"});
+ g.fillStyle="#1d1a16";g.font="bold 20px Georgia,serif";g.textAlign="center";g.fillText("speed read off the shape, pipe wall at 2",W/2,80);g.textAlign="left"});
+</script>
+</body></html>
