@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Issue No. 341 · The friction at the pole is real friction</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 341</span><span>The friction at the pole is real friction</span></div>
+ <h1>Three investigations said a spinning ring loses its spin to friction at the centre pole. <i>We finally checked the piece of the machine that says so.</i></h1>
+ <p class="dek">Our books on a spinning ring close to two parts in a hundred thousand, and 99.5% of the loss is booked to friction at the pole. That figure comes from one short formula in our solver. If the formula were a quirk of the grid, those books would be telling a story about the grid, not the fluid. So we gave the formula made-up flows with known answers, on grids twice and four times as fine, and watched whether it settled on the true friction.</p>
+ <div class="hero" style="max-width:860px"><span class="orn">3D · drag to turn · data: how fast each part converges (solid) against what we called before running (outline) · colour is ornament</span><canvas id="ord" width="1500" height="620"></canvas></div>
+ <div class="cols">
+  <p>We did the arithmetic on paper first, and it corrected our own work order. Add up the friction over the whole grid and it collapses to just two terms, one at the pole and one at the wall. The pole term differs from true pole friction only by how much the flow changes in the first half-step off the pole. For a real flow that change is second order, not first. So we called it second order.</p>
+  <p><span class="n">I.</span> It is: the pole term's error falls exactly fourfold each time the grid halves, on both pairs. The friction stencil inside the flow is second order too, at 1.99. And the real code adds up to exactly those two terms, to the fourteenth decimal place. So the 99.5% is friction at the pole, measured correctly.</p>
+  <p><span class="n">II.</span> The wall term is only first order, because it sits half a cell inside the wall. With a flow that reaches the wall, it's 6% off on our finer grid. Our ring barely touches the wall, so in those books it moves the total by two hundredths of a percent. We're recording it anyway.</p>
+  <p><span class="n">III.</span> A test that always passes proves nothing, so we planted a flow with a kink at the pole. Its pole term converged exactly one order slower. Our work order had suggested a different plant, one that would have converged to the right answer and taught us nothing. We caught that before running.</p>
+ </div>
+ <div class="hero" style="max-width:760px;margin-top:8px"><span class="orn">3D · drag to turn · data: the pole term's error on grids of 16, 32 and 64 cells, exactly 4.8h² · colour is ornament</span><canvas id="ax" width="1500" height="560"></canvas></div>
+ <div class="lower">
+  <div class="spec"><h3>The calls, written before running</h3>
+  <table>
+   <tr><td>Friction stencil inside the flow: 2nd order</td><td>1.99 <span class="st LIT">LIT</span></td></tr>
+   <tr><td>Pole term: 2nd order (our work order said 1st)</td><td>2.000 <span class="st LIT">LIT</span></td></tr>
+   <tr><td>Wall term: 1st order</td><td>0.98 <span class="st LIT">LIT</span></td></tr>
+   <tr><td>The real code collapses to the two terms</td><td>1e-14 <span class="st LIT">LIT</span></td></tr>
+   <tr><td>Kinked flow: pole term one order slower</td><td>1.000 <span class="st LIT">LIT</span></td></tr>
+   <tr><td>Finest grid (64 × 128)</td><td>dropped <span class="st AMB">AMBER</span></td></tr>
+  </table></div>
+  <div class="lemon"><h3>Lemon of the issue</h3><div class="big">3.2×</div>
+   <p>Our first grid cost three times our guess. The re-pricing rule stopped us before the expensive grid: we swapped it for a cheap one, wrote down why, and finished inside the ceiling.</p></div>
+ </div>
+ <div class="eli"><h3>Explain it like I'm five</h3>
+  <p>A spinning ring of water slows down, and we said "it's rubbing against the middle pole." But that answer came from a little formula in our computer. What if the formula was wrong?</p>
+  <p>So we tested the formula with pretend water where we already knew the right answer. Each time we made the grid squares half as big, the formula's mistake at the pole got four times smaller. That's the best kind of formula, so the rubbing at the pole is real.</p>
+  <p>The formula at the outer wall is a bit lazy: it measures half a step inside the wall, so its mistake only halves each time. Our ring hardly touches the wall, so that barely matters for us.</p>
+  <p>We also gave it a pretend flow with a kink in the middle on purpose, and the formula got better more slowly there, exactly like we predicted. Our test can tell good from bad.</p></div>
+ <div class="coupon"><h3>Send for the next issue</h3>
+  <label><input type="checkbox" checked> Every piece of the solver now checked on its own. Time for something new.</label>
+  <label><input type="checkbox"> Send me the ledger.</label>
+  <div class="ledger">LEDGER · five grid runs 2.01M · orders 18k · guard 0.75M, passed first try · total ≈ 2.79M (ceiling 3M) · waste: none, but the first grid cost 3.2× its guess</div></div>
+ <div class="sig"><div class="mark">Even &amp; Odd Partners<small>We check the formula behind the headline, in our house language.</small></div>
+  <div class="fine">On terms: η_t viscous = ν E²(s²η)/s², solver stencil e2w on q = s²η, ghost q = 0. Manufactured η = (1 − s²)(1.2 + 0.6 cos(2πz + 0.7)); kinked η = (1 − s)(same). The summed stencil telescopes to −2h·Σ η(row 0) at the pole and −Σ q(row M−1)/((M+½)h) at the wall; continuum pole flux −2∫η(0,z)dz. Orders from I-13. Bound VS1–VS7, 7/7 rows, 5/5 links. Bars are data; colour is ornament. CUBIT CHECKPOINT: a budget is only as physical as its face terms.</div></div>
+</article>
+<script>
+const D={"ord": [["inside the flow", 1.99, 2, "#2f6b3f"], ["at the pole", 2.0, 2, "#c9a24a"], ["at the wall", 0.98, 1, "#46508a"], ["pole, planted slope", 1.0, 1, "#b8281e"]], "ax": [[16, 0.075], [32, 0.01875], [64, 0.0046875]]};
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.45,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+function proj(st,cx,cy0,k0){const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ return (x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=k0/(k0+Z2);return [cx+X*k,cy0-Y*k,Z2]}}
+function line(g,P,pts,col,w){g.strokeStyle=col;g.lineWidth=w;g.beginPath();pts.forEach((p,i)=>{const q=P(...p);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});g.stroke()}
+
+
+
+
+
+function box(g,P,x,z,w,h,col,alpha){const q=[[x-w,0,z-w],[x+w,0,z-w],[x+w,0,z+w],[x-w,0,z+w]],T=q.map(p=>[p[0],h,p[2]]);
+ [[[q[3],q[2],T[2],T[3]],col[0]],[[q[1],q[2],T[2],T[1]],col[1]],[[T[0],T[1],T[2],T[3]],col[2]]].forEach(([f,c])=>{const p=f.map(a=>P(...a));g.globalAlpha=alpha;g.fillStyle=c;g.strokeStyle="rgba(29,26,22,.5)";g.beginPath();p.forEach((a,i)=>i?g.lineTo(a[0],a[1]):g.moveTo(a[0],a[1]));g.closePath();g.fill();g.stroke();g.globalAlpha=1})}
+
+function box(g,P,x,z,w,h,col){const q=[[x-w,0,z-w],[x+w,0,z-w],[x+w,0,z+w],[x-w,0,z+w]],T=q.map(p=>[p[0],h,p[2]]);
+ [[[q[3],q[2],T[2],T[3]],col],[[q[1],q[2],T[2],T[1]],col],[[T[0],T[1],T[2],T[3]],col]].forEach(([f,c],k)=>{const p=f.map(a=>P(...a));g.fillStyle=c;g.globalAlpha=[0.95,0.75,1][k];g.strokeStyle="rgba(29,26,22,.5)";g.beginPath();p.forEach((a,i)=>i?g.lineTo(a[0],a[1]):g.moveTo(a[0],a[1]));g.closePath();g.fill();g.stroke();g.globalAlpha=1})}
+
+
+
+
+
+
+
+orbit("ord",[0.4,0.38],(g,W,H,st,t)=>{if(st.auto)st.yaw=0.4+0.25*Math.sin(t/6000);g.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+170,2000);
+ D.ord.forEach(([nm,m,c,col],i)=>{const x=(i-1.5)*260;box(g,P,x-24,0,30,m*110,col);const q0=P(x+30,0,0),q1=P(x+30,c*110,0);g.strokeStyle="#1d1a16";g.lineWidth=2;g.setLineDash([6,4]);g.strokeRect(q1[0]-14,q1[1],28,q0[1]-q1[1]);g.setLineDash([]);
+  g.fillStyle="#1d1a16";g.textAlign="center";g.font="bold 16px Georgia,serif";const q=P(x-24,m*110,0);g.fillText(m.toFixed(2),q[0],q[1]-12);g.font="italic 13px Georgia,serif";g.fillText("called "+c,q1[0]+10,q1[1]-10);
+  const b=P(x,0,80);g.font="bold 14px Georgia,serif";g.fillText(nm,b[0],b[1]+22);g.textAlign="left"});
+ g.fillStyle="#1d1a16";g.font="bold 20px Georgia,serif";g.textAlign="center";g.fillText("how fast each part settles on the truth",W/2,48);g.textAlign="left"});
+orbit("ax",[0.35,0.35],(g,W,H,st,t)=>{if(st.auto)st.yaw=0.35+0.2*Math.sin(t/5000);g.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+170,2000);
+ D.ax.forEach(([n,v],i)=>{const x=(i-1)*300;const h=v*3600;box(g,P,x,0,60,h,"#c9a24a");g.fillStyle="#1d1a16";g.textAlign="center";g.font="bold 17px Georgia,serif";const q=P(x,h,0);g.fillText(v,q[0],q[1]-12);
+  const b=P(x,0,90);g.font="bold 14px Georgia,serif";g.fillText(n+" cells",b[0],b[1]+22);g.textAlign="left"});
+ g.fillStyle="#1d1a16";g.font="bold 20px Georgia,serif";g.textAlign="center";g.fillText("the pole term's error: exactly ÷4 per halving",W/2,48);g.textAlign="left"});
+</script>
+</body></html>
