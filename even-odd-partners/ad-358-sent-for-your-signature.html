@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Issue No. 358 · Fixed, and sent for your signature</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 358</span><span>Sent for your signature</span></div>
+ <h1>Two faults found. Two fixes made, tested and sent to your desk. <i>Nothing goes live until you sign.</i></h1>
+ <p class="dek">The water review turned up two pages that needed work: an alarm that went off when nothing was wrong, and an oil drop missing a correction. This issue we fixed both, proved the fixes, and filed them as requests for you to approve.</p>
+ <div class="hero" style="max-width:900px"><span class="orn">3D · drag to turn · data: the pipe page's false alarms across all 20,280 slider settings, before (red) and after (green) the fix · Node sweep of the page's own code · colour is ornament</span><canvas id="before" width="1500" height="600"></canvas></div>
+ <div class="cols">
+  <p><span class="n">I.</span> The pipe page checks that push and friction cancel. Its alarm was a fixed one-billionth, but the computer's own rounding grows with the push and the pipe width, so at six settings a perfect answer set it off. The new alarm scales with that rounding. We tried every one of the 20,280 settings: zero false alarms.</p>
+  <p><span class="n">II.</span> The alarm still bites. Pull the friction out on purpose and the page goes red at once: the error is 2.0, and the loosest the alarm ever gets is 0.000000016. And we didn't use the formula on the work order. It left out the size of the computer's rounding, and would have loosened the alarm four million times over.</p>
+  <p><span class="n">III.</span> The oil-drop page now says the drop slips through air and falls 8.5% faster, and checks that number every time it loads. A copy with the wrong number fails. Neither fix touches the page's name, label or summary, which are all its seal covers, so every seal still holds.</p>
+ </div>
+ <div class="hero" style="max-width:760px;margin-top:8px"><span class="orn">3D · drag to turn · data: the alarm's threshold (green) against the smallest deliberately broken answer (red), on a log scale · colour is ornament</span><canvas id="gap" width="1500" height="520"></canvas></div>
+ <div class="lower">
+  <div class="spec"><h3>The calls, written before running</h3>
+  <table>
+   <tr><td>No false alarms, any setting</td><td>0 of 20,280 <span class="st LIT">LIT</span></td></tr>
+   <tr><td>A broken pipe still goes red</td><td>red <span class="st LIT">LIT</span></td></tr>
+   <tr><td>Old page alarmed at the bad setting</td><td>yes <span class="st LIT">LIT</span></td></tr>
+   <tr><td>Oil drop shows and checks the slip</td><td>1.0855 <span class="st LIT">LIT</span></td></tr>
+   <tr><td>A wrong slip number fails</td><td>failed <span class="st LIT">LIT</span></td></tr>
+   <tr><td>Seals untouched</td><td>all hold <span class="st LIT">LIT</span></td></tr>
+  </table></div>
+  <div class="lemon"><h3>Lemon of the issue</h3><div class="big">×4,500,000</div>
+   <p>That's how much looser the work order's formula would have made the alarm. It scaled by the size of the problem and forgot to multiply by how small the computer's rounding is. We flagged it before we wrote a line.</p></div>
+ </div>
+ <div class="eli"><h3>Explain it like I'm five</h3>
+  <p>Imagine a smoke alarm that beeps if there's even one speck of smoke. When you make toast, a speck floats by and it beeps, even though nothing is on fire. That's what our pipe page did: its alarm was so picky that the computer's tiny counting fuzz set it off.</p>
+  <p>We made the alarm smarter. It now knows how much fuzz to expect and only beeps when there's more than that. We tested all 20,280 ways the page can be set, and it never beeps by mistake. When we set a pretend fire on purpose, it beeped right away.</p>
+  <p>The oil-drop page now tells you about the slipping we found last time, and it checks its own math every time you open it.</p>
+  <p>Last part: these are your pages, so we didn't just change them. We wrote the changes on a separate sheet and put it on your desk. They only go live when you sign off.</p>
+  <p>Why not just change them? Because it's like fixing a typo in someone else's notebook. Even if you're sure you're right, you show them first and let them decide, and you write down exactly what you changed and why.</p></div>
+ <div class="coupon"><h3>Send for the next issue</h3>
+  <label><input type="checkbox" checked> The last loose end from the review: the site's big index is missing the 14 newest water pictures. Find out how the index is built, and fix it the same way: on a separate sheet, for your signature.</label>
+  <label><input type="checkbox"> Send me the ledger.</label>
+  <div class="ledger">LEDGER · no machine steps · 1 sweep, 2 browser reruns · 2 change requests filed (ud0 #1, mayhem #36) · records check passed: 63 rows, 31 links · CUBIT CHECKPOINT · 0 of 20,280 · 1.6e-8 vs 2.0 · C = 1.0855 · lock held outside the repo</div></div>
+ <div class="sig"><div class="mark">Even &amp; Odd Partners<small>Fixed, proved, and left for you to sign. In our house language.</small></div>
+  <div class="fine">On terms: pipe page tolerance max(1e-9, 8ε·G·H²/h²); worst observed residual ÷ (ε·G·H²/h²) = 1.26 over all slider settings. Millikan: C = 1 + Kn(1.257 + 0.4e<sup>−1.1/Kn</sup>), Kn = 0.068. Both worlds' seals cover sha256(name|slug|blurb) only. Bound NR56–NR63, links N30–N31, seals S166–S169. Colour, paper grain and drop cap are ornament.</div></div>
+</article>
+<script>
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.45,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+function proj(st,cx,cy0,k0){const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ return (x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=k0/(k0+Z2);return [cx+X*k,cy0-Y*k,Z2]}}
+function line(g,P,pts,col,w){g.strokeStyle=col;g.lineWidth=w;g.beginPath();pts.forEach((p,i)=>{const q=P(...p);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});g.stroke()}
+function box(g,P,x,z,w,h,col){const q=[[x-w,0,z-w],[x+w,0,z-w],[x+w,0,z+w],[x-w,0,z+w]],T=q.map(p=>[p[0],h,p[2]]);
+ [[[q[3],q[2],T[2],T[3]],col],[[q[1],q[2],T[2],T[1]],col],[[T[0],T[1],T[2],T[3]],col]].forEach(([f,c],k)=>{const p=f.map(a=>P(...a));g.fillStyle=c;g.globalAlpha=[0.95,0.75,1][k];g.strokeStyle="rgba(29,26,22,.5)";g.beginPath();p.forEach((a,i)=>i?g.lineTo(a[0],a[1]):g.moveTo(a[0],a[1]));g.closePath();g.fill();g.stroke();g.globalAlpha=1})}
+
+const vx=(y,G,mu,H)=>(G/(2*mu))*(H*H-y*y),d2=(y,G,mu,H,h)=>(vx(y+h,G,mu,H)-2*vx(y,G,mu,H)+vx(y-h,G,mu,H))/(h*h),tol=(G,H,h)=>Math.max(1e-9,8*Number.EPSILON*G*H*H/(h*h));
+const pts=[];let oldBad=0,newBad=0;for(let a=1;a<=40;a++)for(let b=2;b<=40;b++)for(let c=3;c<=15;c++){const mu=+(a*.05).toFixed(2),G=+(b*.1).toFixed(1),H=+(c*.1).toFixed(1),r=Math.abs(G+mu*d2(.5*H,G,mu,H,1e-3));const o=!(r<1e-9),n=!(r<tol(G,H,1e-3));if(o)oldBad++;if(n)newBad++;if(o||n)pts.push([a,b,c,o,n])}
+orbit("before",[0.5,0.45],(g,W,H0,st,t)=>{if(st.auto)st.yaw=0.5+0.3*Math.sin(t/7000);g.clearRect(0,0,W,H0);const P=proj(st,W/2,H0/2+60,2000);
+ const S=11;const edges=[[[-20,0,-20],[20,0,-20],[20,0,20],[-20,0,20],[-20,0,-20]]];edges.forEach(e=>line(g,P,e.map(p=>[p[0]*S,p[1],p[2]*S]),"rgba(29,26,22,.4)",1.5));
+ pts.forEach(([a,b,c,o])=>{const x=(a-20.5)*S,z=(b-21)*S,h=c*22;line(g,P,[[x,0,z],[x,h,z]],o?"#b8281e":"#2f6b3f",5);const q=P(x,h,z);g.fillStyle=o?"#b8281e":"#2f6b3f";g.beginPath();g.arc(q[0],q[1],6,0,7);g.fill()});
+ g.fillStyle="#1d1a16";g.textAlign="center";g.font="bold 20px Georgia,serif";g.fillText("false alarms: "+oldBad+" before (red pins), "+newBad+" after the fix (computed on load)",W/2,74);
+ const A=P(0,0,23*S);g.font="13px Georgia,serif";g.fillText("viscosity × push grid; pin height = pipe width",A[0],A[1]+18);g.textAlign="left"});
+orbit("gap",[0.35,0.3],(g,W,H,st,t)=>{if(st.auto)st.yaw=0.35+0.2*Math.sin(t/5000);g.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+170,2000);
+ const lg=v=>(Math.log10(v)+10)*36;const bars=[["old alarm 1e-9",1e-9,"#9a948a"],["new alarm, loosest 1.6e-8",1.6e-8,"#2f6b3f"],["smallest broken answer 0.2",0.2,"#b8281e"],["typical broken answer 2.0",2.0,"#b8281e"]];
+ bars.forEach(([nm,v,col],i)=>{const x=(i-1.5)*220;box(g,P,x,0,46,lg(v),col);const q=P(x,lg(v),0);g.fillStyle="#1d1a16";g.textAlign="center";g.font="bold 13px Georgia,serif";g.fillText(nm,q[0],q[1]-10);g.textAlign="left"});
+ g.fillStyle="#1d1a16";g.textAlign="center";g.font="bold 20px Georgia,serif";g.fillText("seven orders of magnitude between the alarm and a real fault",W/2,70);g.textAlign="left"});
+</script>
+</body></html>
