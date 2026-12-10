@@ -66,7 +66,7 @@ td:last-child{text-align:right;white-space:nowrap}
  <div class="adv"><span>Advertisement</span><span>Issue No. 409</span><span>Four envelopes, same postage</span></div>
  <h1>The fingerprinting machine had a weight limit. <i>Now it splits the pile itself, and every fingerprint comes out the same.</i></h1>
  <p class="dek">Last issue, sealing twelve heavy result files in one go overloaded the machine, and we split the pile by hand. This issue the closing tool splits it by weight, at most two hundred kilobytes per run. To prove the split changes nothing, we re-fingerprinted all eighteen files sealed last time. All eighteen came out identical, in four runs. The one-run way still fails, on purpose. Then the five-step run closed its books, with no wrong guesses at all.</p>
- <div class="hero" style="max-width:900px"><span class="orn">3D · drag to turn · data: the 18 files sealed at S337–S354 (564 KB) split into 4 checksum programs by seal_batch; every recomputed checksum equals its recorded seal (18 of 18) · colour is ornament</span><canvas id="bt" width="1500" height="600"></canvas></div>
+ <div class="hero" style="max-width:900px"><span class="orn">3D · drag to turn · data: the 18 files sealed at S337–S354 (564 KB) split by seal_batch into 4 checksum programs of 3, 4, 4 and 7 files (175, 142, 157, 90 KB); every recomputed checksum equals its recorded seal (18 of 18) · colour is ornament</span><canvas id="bt" width="1500" height="600"></canvas></div>
  <div class="cols">
   <p><span class="n">I.</span> The machine counts every byte, and it stops at eight million steps per run. Five hundred and sixty-four kilobytes in one run is over the line. Two hundred kilobytes per run is comfortably under it. That figure is measured, not derived, so it stays a setting you can change.</p>
   <p><span class="n">II.</span> The test that mattered: we didn't just check the batched tool runs, we checked it agrees with history. Every one of the eighteen fingerprints it made matches the one recorded by hand last issue. And the old one-run path, given the same pile, still overloads, so the batching is what fixed it.</p>
@@ -111,7 +111,7 @@ function box(g,P,x,z,w,h,col){const q=[[x-w,0,z-w],[x+w,0,z-w],[x+w,0,z+w],[x-w,
 function box2(g,P,x,y0,w,h,col){const q=[[x-w,y0,-w],[x+w,y0,-w],[x+w,y0,w],[x-w,y0,w]],T=q.map(p=>[p[0],y0+h,p[2]]);
  [[[q[3],q[2],T[2],T[3]],0.95],[[q[1],q[2],T[2],T[1]],0.75],[[T[0],T[1],T[2],T[3]],1]].forEach(([f,a])=>{const p=f.map(v=>P(...v));g.fillStyle=col;g.globalAlpha=a;g.strokeStyle="rgba(29,26,22,.5)";g.beginPath();p.forEach((v,i)=>i?g.lineTo(v[0],v[1]):g.moveTo(v[0],v[1]));g.closePath();g.fill();g.stroke();g.globalAlpha=1})}
 orbit("bt",[0.45,0.35],(g,W,H,st,t)=>{if(st.auto)st.yaw=0.45+0.25*Math.sin(t/6500);g.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+150,2100);
- const G=[[54,54,54,54,1,1],[54,54,1,1],[54,54,1,1],[0.2,0.8,1,1]];const cols=["#2f6b3f","#2f5e8a","#6b3f8a","#9a6a1a"];
+ const G=[[54.4,58.2,62.6],[67.5,1.5,1.5,71.5],[75.2,1.5,1.5,79.1],[82.9,1.5,1.5,0.2,0.8,1.5,1.5]];const cols=["#2f6b3f","#2f5e8a","#6b3f8a","#9a6a1a"];
  G.forEach((grp,i)=>{const x=(i-1.5)*270;let y=0;grp.forEach(kb=>{const h=Math.max(kb*1.4,4);box2(g,P,x,y,70,h,cols[i]);y+=h+2});
   const q=P(x,y,0);g.fillStyle="#1d1a16";g.textAlign="center";g.font="bold 15px Georgia,serif";g.fillText(grp.length+" files · "+Math.round(grp.reduce((a,b)=>a+b,0))+" KB",q[0],q[1]-12);
   const b=P(x,0,100);g.font="bold 14px Georgia,serif";g.fillText("program "+(i+1)+" ✓",b[0],b[1]+22);g.textAlign="left"});
