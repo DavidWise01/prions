@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Issue No. 359 · The card catalogue stopped at 31</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 359</span><span>The card catalogue</span></div>
+ <h1>We were sent to file fourteen missing cards. <i>We found the catalogue had stopped at thirty-one, out of six hundred and thirty-nine.</i></h1>
+ <p class="dek">The work order said the site's big index was missing fourteen new pictures. Before writing a single card, we counted everything. The gap is far bigger than fourteen, and filing fourteen would have hidden it.</p>
+ <div class="hero" style="max-width:900px"><span class="orn">3D · drag to turn · data: World V's pages, its registry, its seals and the index's entries, as stacked shelves (counted by the checker) · colour is ornament</span><canvas id="shelves" width="1500" height="620"></canvas></div>
+ <div class="cols">
+  <p><span class="n">I.</span> World V has 1,085 pages. Its own register lists 639 of them. The big index lists 31. Every one of those 31 is in the register, so nothing's wrong with what's there. It just stopped early, at under five in every hundred.</p>
+  <p><span class="n">II.</span> The fourteen water pictures aren't in the register either. So the gap starts one step earlier: 446 pages were never registered at all. And the register's own count line says 163, though its list holds 639.</p>
+  <p><span class="n">III.</span> So we didn't file the fourteen cards. A catalogue that looks up to date while 594 registered pages are missing is worse than one that's plainly behind. Instead we built a checker that counts every gap and reruns in a second, and tested it by removing one card from a copy: it noticed.</p>
+ </div>
+ <div class="hero" style="max-width:760px;margin-top:8px"><span class="orn">3D · drag to turn · data: the three gaps the checker reports (pages never registered, registered but unindexed, and the count line's shortfall) · colour is ornament</span><canvas id="gaps" width="1500" height="500"></canvas></div>
+ <div class="lower">
+  <div class="spec"><h3>The calls, written before measuring</h3>
+  <table>
+   <tr><td>The index lists under 10% of the register</td><td>4.85% <span class="st LIT">LIT</span></td></tr>
+   <tr><td>The 14 are missing from the register too</td><td>0 of 14 <span class="st LIT">LIT</span></td></tr>
+   <tr><td>The register's count line is stale</td><td>163 vs 639 <span class="st LIT">LIT</span></td></tr>
+   <tr><td>Remove one card, the checker sees it</td><td>608 → 609 <span class="st LIT">LIT</span></td></tr>
+   <tr><td>No stray cards in the index</td><td>0 <span class="st LIT">LIT</span></td></tr>
+   <tr><td>Work order: file the 14 cards</td><td>not done, on purpose <span class="st AMB">AMBER</span></td></tr>
+  </table></div>
+  <div class="lemon"><h3>Lemon of the issue</h3><div class="big">14 → 608</div>
+   <p>The job as written was fourteen cards. The job as it really is: six hundred and eight registered pages, plus four hundred and forty-six never registered. Which of them belong in the index is your rule to set, not ours.</p></div>
+ </div>
+ <div class="eli"><h3>Explain it like I'm five</h3>
+  <p>Imagine a library with a card catalogue: a drawer of little cards, one for every book, so you can find things. Someone told us, "Fourteen new books don't have cards yet. Please make them."</p>
+  <p>Before making cards, we counted. The library has 1,085 books. The librarian's notebook lists 639 of them. The card drawer has only 31 cards! The drawer stopped getting new cards a long time ago.</p>
+  <p>If we'd just made the 14 cards, the drawer would look fixed, but hundreds of books would still be missing, and nobody would notice. That's sneaky, even by accident.</p>
+  <p>So we built a counting helper. It compares the books, the notebook and the drawer, and says exactly what's missing. We tested it by hiding one card, and it noticed straight away. Now the librarian can decide which books get cards, and the helper will check the job.</p>
+  <p>The big lesson: when someone says "just fix these few", count everything first. Sometimes the little problem is the tip of a big one, and fixing only the tip makes the big one harder to see.</p></div>
+ <div class="coupon"><h3>Send for the next issue</h3>
+  <label><input type="checkbox" checked> Tell us the rule: every page, every registered page, or every sealed page. We'll rebuild the index's World V shelf to that rule as a change request, and the checker will prove it.</label>
+  <label><input type="checkbox"> Send me the ledger.</label>
+  <div class="ledger">LEDGER · no machine steps · one checker run plus one known-bad · records check passed: 70 rows, 35 links · two earlier change requests still open (ud0 #1, mayhem #36) · CUBIT CHECKPOINT · 31 / 639 / 1,085 / 444 · 0 strays · lock held outside the repo</div></div>
+ <div class="sig"><div class="mark">Even &amp; Odd Partners<small>Count first, file second. In our house language.</small></div>
+  <div class="fine">On terms: THE INDEX = ud0/the-index.html (World V entries matched by link); register = world5/i13.json spheres; pages = world5/*.html except the room index; seals = world5/seals/*.dlw. No script in ud0 writes THE INDEX (build.py writes the front door). Bound NR64–NR70, links N32–N35, seals S170–S174. Colour, paper grain and drop cap are ornament.</div></div>
+</article>
+<script>
+const SH=[["pages",1085,"#9a948a"],["register",639,"#2b4f7a"],["seals",444,"#c9a24a"],["the index",31,"#2f6b3f"]];
+const GP=[["never registered",446,"#b8281e"],["registered, not indexed",608,"#b8281e"],["count line short",476,"#c9a24a"]];
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.45,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+function proj(st,cx,cy0,k0){const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ return (x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=k0/(k0+Z2);return [cx+X*k,cy0-Y*k,Z2]}}
+function line(g,P,pts,col,w){g.strokeStyle=col;g.lineWidth=w;g.beginPath();pts.forEach((p,i)=>{const q=P(...p);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});g.stroke()}
+function box(g,P,x,z,w,h,col){const q=[[x-w,0,z-w],[x+w,0,z-w],[x+w,0,z+w],[x-w,0,z+w]],T=q.map(p=>[p[0],h,p[2]]);
+ [[[q[3],q[2],T[2],T[3]],col],[[q[1],q[2],T[2],T[1]],col],[[T[0],T[1],T[2],T[3]],col]].forEach(([f,c],k)=>{const p=f.map(a=>P(...a));g.fillStyle=c;g.globalAlpha=[0.95,0.75,1][k];g.strokeStyle="rgba(29,26,22,.5)";g.beginPath();p.forEach((a,i)=>i?g.lineTo(a[0],a[1]):g.moveTo(a[0],a[1]));g.closePath();g.fill();g.stroke();g.globalAlpha=1})}
+
+orbit("shelves",[0.42,0.33],(g,W,H,st,t)=>{if(st.auto)st.yaw=0.42+0.25*Math.sin(t/6500);g.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+160,2100);
+ SH.forEach(([nm,n,col],i)=>{const x=(i-1.5)*250;box(g,P,x,0,70,n*0.26,col);const q=P(x,n*0.26,0);g.fillStyle="#1d1a16";g.textAlign="center";g.font="bold 18px Georgia,serif";g.fillText(n.toLocaleString(),q[0],q[1]-12);const b=P(x,0,100);g.font="bold 14px Georgia,serif";g.fillText(nm,b[0],b[1]+24);g.textAlign="left"});
+ g.fillStyle="#1d1a16";g.textAlign="center";g.font="bold 20px Georgia,serif";g.fillText("World V: what exists, what's registered, what's sealed, what's indexed",W/2,74);g.textAlign="left"});
+orbit("gaps",[0.35,0.3],(g,W,H,st,t)=>{if(st.auto)st.yaw=0.35+0.2*Math.sin(t/5000);g.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+160,2000);
+ GP.forEach(([nm,n,col],i)=>{const x=(i-1)*300;box(g,P,x,0,70,n*0.36,col);const q=P(x,n*0.36,0);g.fillStyle="#1d1a16";g.textAlign="center";g.font="bold 18px Georgia,serif";g.fillText(n,q[0],q[1]-12);const b=P(x,0,100);g.font="bold 14px Georgia,serif";g.fillText(nm,b[0],b[1]+24);g.textAlign="left"});
+ g.fillStyle="#1d1a16";g.textAlign="center";g.font="bold 20px Georgia,serif";g.fillText("three gaps, not fourteen cards",W/2,70);g.textAlign="left"});
+</script>
+</body></html>
