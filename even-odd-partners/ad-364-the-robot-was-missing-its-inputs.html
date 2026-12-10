@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>No. 364 · The robot was missing its inputs · Even &amp; Odd Partners</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 364</span><span>The robot was missing its inputs</span></div>
+ <h1>Last issue we said the robot was five links behind. <i>We checked properly, and it was right about everything else.</i></h1>
+ <p class="dek">A first look said the build script and the live page disagreed in a thousand places. Then we gave the script its own pictures back. Two differences were left, and now there is one: the date.</p>
+ <div class="hero" style="max-width:900px"><span class="orn">3D · drag to turn · data: differences between a fresh build and the live front door at each step: no inputs (1,018 diff lines), inputs present (2 differences), template patched (1), one link removed on purpose (2) · log height · from the scratch builds · colour is ornament</span><canvas id="steps" width="1500" height="600"></canvas></div>
+ <div class="cols">
+  <p><span class="n">I.</span> Our first comparison was unfair to the script. We ran it in an empty room, without the 38 medallion pictures, the portrait, the witness image or the chain file it reads. Of course its page came out different: it had nothing to draw with. The 1,018 lines measured what was missing from the room, not what was wrong with the script.</p>
+  <p><span class="n">II.</span> So we priced the missing pieces from the repository's own list of sizes before downloading a byte: 42 files, 2.7 megabytes. With them in the room, the script's page and the live page differed in exactly two places: the five hand-added links, and the date it was built.</p>
+  <p><span class="n">III.</span> We wrote the five links into the script, word for word. Now a rebuild gives your live page back, except the date. And there's a new little checker that does this comparison for you, in a scratch room, before anyone runs the real build. We took one link out on purpose to test it, and the checker failed and named it.</p>
+ </div>
+ <div class="hero" style="max-width:760px;margin-top:8px"><span class="orn">3D · drag to turn · data: the three pages the script writes, and how many differences each has from the live copy after the patch (front door 1, keeper index 1, corpus file 0: the dates) · from the checker · colour is ornament</span><canvas id="three" width="1500" height="500"></canvas></div>
+ <div class="lower">
+  <div class="spec"><h3>The calls</h3>
+  <table>
+   <tr><td>With inputs: only the links and the date differ</td><td>2 <span class="st LIT">LIT</span></td></tr>
+   <tr><td>After the patch: only the date</td><td>1 <span class="st LIT">LIT</span></td></tr>
+   <tr><td>One link removed on purpose: caught and named</td><td>checker fails <span class="st LIT">LIT</span></td></tr>
+   <tr><td>Keeper index, corpus file</td><td>date only, identical <span class="st LIT">LIT</span></td></tr>
+   <tr><td>64 keeper pages in the d/ folder</td><td>not checked <span class="st AMBER">open</span></td></tr>
+  </table></div>
+  <div class="lemon"><h3>Lemon of the issue</h3><div class="big">1,018</div>
+   <p>Our own number, from a comparison run without the inputs. Last issue we called the drift "five links" with too much confidence, and this issue's first look overshot the other way. Both are corrected on the record. And one unpriced listing command started downloading the whole repository before we stopped it.</p></div>
+ </div>
+ <div class="eli"><h3>Explain it like I'm five</h3>
+  <p>Remember the robot that paints the shop door? Last time we said it was missing 5 arrows. This time we wanted to check everything else too, so we asked it to paint a test door in an empty room. The door came out looking all wrong: no pictures, blank circles, a thousand mistakes!</p>
+  <p>But that wasn't the robot's fault. Its paint pots were in the shop, not in the empty room. It couldn't paint the pictures because it didn't have them. So we brought in just the paint pots it needs, 42 of them, and checked how heavy they were before carrying them.</p>
+  <p>With its paint pots back, the robot's door matched the real door almost perfectly. Only two things were different: the 5 arrows, and the little date in the corner that says when it was painted.</p>
+  <p>We taught the robot the 5 arrows. Now its door matches the real one except the date, and a date should change when you paint again.</p>
+  <p>We also made a helper that paints a test door in a side room and holds it up next to the real one before anyone lets the robot loose. To test the helper, we hid one arrow on purpose. The helper shouted "THE LOOM arrow is missing!" Good helper.</p>
+  <p>The lesson: when you compare two things, give them the same tools first. Otherwise you're measuring the missing tools.</p></div>
+ <div class="coupon"><h3>Send for the next issue</h3>
+  <label><input type="checkbox" checked> Six change requests are waiting for your yes. Merge in order: #1, #36, #2, #3, #4, then #5.</label>
+  <label><input type="checkbox"> Send me the ledger.</label>
+  <div class="ledger">LEDGER · no machine steps · 4 scratch builds (good, known-bad, two checker runs each) · 42 inputs, 2.7 MB, priced from the tree first · change request ud0 #5 (on #4) · records check passed: 103 rows, 47 links · CUBIT CHECKPOINT · 1,018 → 2 → 1 · checker 0 / 1 · lock held outside the repo</div></div>
+ <div class="sig"><div class="mark">Even &amp; Odd Partners<small>Give both sides the same tools before you compare them. In our house language.</small></div>
+  <div class="fine">On terms: build script = ud0 build.py; inputs = 38 *-medallion.png, witness.png, ada-portrait.jpg, dlw-chain.json, toddler.json at the repo root; checker = _build_check.py (scratch rebuild, compares index.html, keepers.html, corpus.json with the "built" date masked; exit 1 on any other difference). Live pages say built 2026-08-12. Bound NR95–NR103, links N45–N47, seals S190–S192. Colour, paper grain and drop cap are ornament.</div></div>
+</article>
+<script>
+const STEPS=[["no inputs",1018,"#9a948a"],["inputs present",2,"#2b4f7a"],["template patched",1,"#c9a24a"],["one link removed",2,"#b8281e"]];
+const PAGES=[["front door",1,"#2b4f7a"],["keeper index",1,"#7a6f60"],["corpus file",0,"#c9a24a"]];
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.45,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+function proj(st,cx,cy0,k0){const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ return (x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=k0/(k0+Z2);return [cx+X*k,cy0-Y*k,Z2]}}
+function line(g,P,pts,col,w){g.strokeStyle=col;g.lineWidth=w;g.beginPath();pts.forEach((p,i)=>{const q=P(...p);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});g.stroke()}
+function box(g,P,x,z,w,h,col){const q=[[x-w,0,z-w],[x+w,0,z-w],[x+w,0,z+w],[x-w,0,z+w]],T=q.map(p=>[p[0],h,p[2]]);
+ [[[q[3],q[2],T[2],T[3]],col],[[q[1],q[2],T[2],T[1]],col],[[T[0],T[1],T[2],T[3]],col]].forEach(([f,c],k)=>{const p=f.map(a=>P(...a));g.fillStyle=c;g.globalAlpha=[0.95,0.75,1][k];g.strokeStyle="rgba(29,26,22,.5)";g.beginPath();p.forEach((a,i)=>i?g.lineTo(a[0],a[1]):g.moveTo(a[0],a[1]));g.closePath();g.fill();g.stroke();g.globalAlpha=1})}
+
+orbit("steps",[0.42,0.33],(g,W,H,st,t)=>{if(st.auto)st.yaw=0.42+0.25*Math.sin(t/6500);g.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+170,2100);
+ STEPS.forEach(([nm,n,col],i)=>{const x=(i-1.5)*250,h=8+Math.log10(n+1)*95;box(g,P,x,0,65,h,col);const q=P(x,h,0);g.fillStyle="#1d1a16";g.textAlign="center";g.font="bold 18px Georgia,serif";g.fillText(n.toLocaleString(),q[0],q[1]-12);const b=P(x,0,100);g.font="bold 14px Georgia,serif";g.fillText(nm,b[0],b[1]+24);g.textAlign="left"});
+ g.fillStyle="#1d1a16";g.textAlign="center";g.font="bold 20px Georgia,serif";g.fillText("differences from the live page, step by step (height is logarithmic)",W/2,74);g.textAlign="left"});
+orbit("three",[0.35,0.3],(g,W,H,st,t)=>{if(st.auto)st.yaw=0.35+0.2*Math.sin(t/5000);g.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+170,2000);
+ PAGES.forEach(([nm,v,col],i)=>{const x=(i-1)*260,h=6+v*120;box(g,P,x,0,60,h,col);const q=P(x,h,0);g.fillStyle="#1d1a16";g.textAlign="center";g.font="bold 17px Georgia,serif";g.fillText(v?v+" (the date)":"identical",q[0],q[1]-10);const b=P(x,0,90);g.font="bold 14px Georgia,serif";g.fillText(nm,b[0],b[1]+22);g.textAlign="left"});
+ g.fillStyle="#1d1a16";g.textAlign="center";g.font="bold 20px Georgia,serif";g.fillText("what a rebuild would change now",W/2,70);g.textAlign="left"});
+</script>
+</body></html>
