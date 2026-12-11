@@ -27,7 +27,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
 <article class="sheet">
  <div class="adv"><span>Advertisement</span><span>Issue No. 25</span><span>Now on the newsstand</span></div>
  <h1>Every issue. <i>One rack.</i> Free to read.</h1>
- <p class="dek">431 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
+ <p class="dek">432 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
  <div class="hero"><span class="orn">3D, live · ornament</span><canvas id="rack" width="1500" height="520"></canvas></div>
  <p class="cap">The rack: one card per issue, red for the latest. Ornament; the issues themselves are below.</p>
  <div class="list">
@@ -87,6 +87,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
    <a class="it" href="ad-46-a-narrow-place-hard-won.html"><span class="no">No. 46</span><span class="t">We knocked our best work out of its hole eight times. Not once did it find the way back.</span><span class="d">If a record is a fluke, shake it and something as good turns up nearby. So we shook ours. Three random loops of twelve beads, cut and re-threaded, knocked the fold about thirty points down. Then we let it settle for two minutes. Eight tries. The best of them climbed back to −245. The record sits at −252.</span></a>
    <a class="it" href="ad-45-the-door-that-stays-shut.html"><span class="no">No. 45</span><span class="t">Our record book now has a door. It stays shut until every partner agrees.</span><span class="d">Until now our check shouted after the ink was dry. Now the seal is written in a waiting room first. The eight partners must balance on it there, or the waiting room is swept clean and the real book never knows it happened. We also went exploring with longer moves and new starting points. We found two valleys, both shallower than the one we already know.</span></a>
    <a class="it" href="ad-44-every-corner-of-the-room.html"><span class="no">No. 44</span><span class="t">Nine, then fifteen, then all twenty-seven. No corner of any chair left unreached.</span><span class="d">A flat turn can only spin on the floor. So we gave the centre two real turns in space: one about the upright, one about the left-right axis. Spin on the floor, nine. Add the upright turn, fifteen. Add the second, every cell of every chair. And we proved our in-filing guard by hiring a crooked publisher. It caught him.</span></a>
+   <a class="it" href="ad-433-one-sheet-two-walls.html"><span class="no">No. 433</span><span class="t">It wasn&#x27;t two stripes. It was one ditch.</span><span class="d">We thought the thin cliff inside spinning water had a twin. Up close, it&#x27;s one narrow groove, and the two stripes are its two walls. We&#x27;d been measuring one wall, and that number never settled. Measured wall to wall, three rulers agree to one part in a hundred up to the middle of the run.</span></a>
    <a class="it" href="ad-432-every-finer-ruler.html"><span class="no">No. 432</span><span class="t">We looked closer. It got thicker. Again.</span><span class="d">A fourth, finer grid measured the thin cliff inside spinning water. Like the last one, it read the cliff thicker than the grid before it. We ruled out the clock, retired a ruler that had been counting two stripes as one, and now say plainly what we don&#x27;t know: the cliff&#x27;s true late thickness.</span></a>
    <a class="it" href="ad-431-too-close-to-the-wall.html"><span class="no">No. 431</span><span class="t">We asked which slowed the ring, the wall or the grid. The rings answered &quot;the wall&quot;, and told us our test was badly built.</span><span class="d">Last issue&#x27;s smoke ring ran at 72% of Lord Kelvin&#x27;s speed. Two suspects: the pipe wall nearby, or a core too thin for the grid to see. We built two more rings, one moved away from the wall and one with a fatter core. We bet on the grid. The fat ring came out slowest of all. Line the three rings up by how close their outer edge comes to the wall, and their speeds fall in step: 78%, then 72%, then 64%.</span></a>
    <a class="it" href="ad-430-the-ring-that-ran-slow.html"><span class="no">No. 430</span><span class="t">We blew a smoke ring in a pipe and timed it. It ran at seventy-two percent of Lord Kelvin&#x27;s speed.</span><span class="d">Every chapter so far had swirled a ball: Hill&#x27;s vortex, which the owner had described as &quot;a toroidal flow, not a doughnut&quot;. We&#x27;d briefly forgotten that and called his word a ring with a hole. We read his own brief again and corrected the record. Then we built the doughnut anyway, because it&#x27;s the other end of the same family. A thin ring of spinning fluid with a clear hole through it, timed over one step and set against the 1867 formula for how fast a smoke ring travels.</span></a>
@@ -471,7 +472,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
  <div class="coupon"><h3>Clip and mail</h3>
   <div>New issues are posted here as they're made.</div>
-  <div class="ledger">LEDGER · 431 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
+  <div class="ledger">LEDGER · 432 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
  </div>
  <div class="sig">
   <div class="mark">EVEN, ODD &amp; PARTNERS<small>Folding puzzles shaped like proteins, and proving our answers.</small></div>
@@ -479,7 +480,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
 </article>
 <script>
-const N=431,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
+const N=432,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
 function frame(ts){g.clearRect(0,0,W,H);const a=ts/6000,cards=[];
  for(let i=0;i<N;i++){const t=i/N*2*Math.PI+a,R=520,x=R*Math.cos(t),z=R*Math.sin(t),f=1100/(1100+z),cx=W/2+x*f,cy=H/2-20+z*.28*f,w=70*f,h=96*f;cards.push({z,cx,cy,w,h,i,f})}
  cards.sort((p,q)=>q.z-p.z);
