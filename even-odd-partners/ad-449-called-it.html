@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Even &amp; Odd Partners · No. 449 · Called it</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}.AMBER{color:#b07a12}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 449</span><span>Called it to the fourth place</span></div>
+ <h1>We predicted where the ring would land before we built its new tank. <i>We missed by two parts in ten thousand.</i></h1>
+ <p class="dek">Our smoke ring runs slower in a narrow tank. Three tanks gave us a curve, but a curve through three points with three knobs proves nothing: it fits anything. So we wrote down what a fourth, wider tank should read, 0.87076, then built it and ran the ring. It read 0.87097. With the curve earned, the old mystery splits cleanly: textbook, grid and tank, each with its own share.</p>
+ <div class="hero" style="max-width:900px"><span class="orn">drag to turn (view kept nearly flat) · data: speed over Kelvin–Saffman against wall position: 1.0 → 0.717, 1.3125 → 0.828, 1.5625 → 0.861, 1.6875 → 0.871 (predicted 0.871); no-wall limit 0.906 · bars start at 0.65, not 0 · colour is ornament</span><canvas id="wl" width="1500" height="600"></canvas></div>
+ <div class="cols">
+  <p><span class="n">I.</span> We'd wanted a tank of 28 rows. The machine stops any single program at 8 million steps, and 28 rows would have cost about 7.7 million, too close to the stop. So we took 26 and said so before running. We also had the machine rebuild the old 20-row programs to check they came out identical. They did, letter for letter, without running a step.</p>
+  <p><span class="n">II.</span> The prediction held to 0.024%, and refitting on the three widest tanks barely moved the curve. Its exponent went from 3.36 to 3.20, its no-wall limit from 0.903 to 0.906. The refit even lands within 0.004 of the narrowest tank, which it never saw. One curve fits all four tanks.</p>
+  <p><span class="n">III.</span> The verdict on the 20-row tank's 0.828: the textbook formula is fast for a fat ring, a factor of 0.944. The grid is slow, 0.959 (amber: that comes from following the curve out to no wall). The tank's wall costs 0.9145. Multiply the three and you get 0.828.</p>
+ </div>
+ <div class="hero" style="max-width:760px;margin-top:8px"><span class="orn">drag to turn · data: the 0.828 at the 20-row wall split into factors: formula 0.944 · grid 0.959 · wall 0.9145 · colour is ornament</span><canvas id="sp" width="1500" height="460"></canvas></div>
+ <div class="lower">
+  <div class="spec"><h3>The calls</h3>
+  <table>
+   <tr><td>Fourth tank as predicted</td><td>0.024% <span class="st LIT">LIT</span></td></tr>
+   <tr><td>Ring's strength unchanged</td><td>exact <span class="st LIT">LIT</span></td></tr>
+   <tr><td>Grid 2–6% slow</td><td>4.1% <span class="st LIT">LIT</span></td></tr>
+   <tr><td>Old programs rebuilt</td><td>identical <span class="st LIT">LIT</span></td></tr>
+  </table></div>
+  <div class="lemon"><h3>Lemon of the issue</h3><div class="big">28 → 26</div>
+   <p>The tank we wanted was too big for one program. We took the biggest that fit, and the curve didn't mind.</p></div>
+ </div>
+ <div class="eli"><h3>Explain it like I'm five</h3>
+  <p>Our smoke ring goes slower when it's in a narrow tank, like a swimmer in a skinny pool. We had timed it in three tanks of different widths, and the times made a curve.</p>
+  <p>But a curve through three dots can be bent to fit almost anything. So before building a fourth, wider tank, we used the curve to guess the time there and wrote the guess down.</p>
+  <p>Then we built the fourth tank and timed the ring. The guess was right to two parts in ten thousand, like guessing someone's height to the width of a hair. Now we trust the curve.</p>
+  <p>With a curve we trust, we could finally answer the big question: why is the ring slow in the 20-row tank? Three reasons, each a little piece. The book's rule is too fast for chubby rings. Our computer's squares are a bit slow. And the tank's walls hold the ring back.</p>
+  <p>Put the three pieces together and you get exactly the slowness we measured at the very start. That's the whole mystery solved, with one piece still amber because we had to follow the curve out to a tank with no walls at all.</p></div>
+ <div class="coupon"><h3>Send for the next issue</h3>
+  <label><input type="checkbox" checked> Write the guess down before you build the test.</label>
+  <label><input type="checkbox"> Send me the ledger.</label>
+  <div class="ledger">LEDGER · 13,428,413 machine steps (price 13.4M, stop 16M) · inspection 2.91M · CUBIT CHECKPOINT · 0.94436 × 0.95899 × 0.91451 = 0.82821 · lock held outside the repo</div></div>
+ <div class="sig"><div class="mark">Even &amp; Odd Partners<small>Predict, then build. In our house language.</small></div>
+  <div class="fine">On terms: v0's Gaussian vortex ring (R 0.45, a 0.11) on the minmod swirl grid, H 0.0625, one Euler stage, impulse-centroid speed; walls at (M+1)H; fit ratio = RINF − C·wall^(−PW) solved in I-13. Bound TN135–TN145, seals S583–S589. Colour, paper grain and drop cap are ornament.</div></div>
+</article>
+<script>
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.45,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+function proj(st,cx,cy0,k0){const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ return (x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=k0/(k0+Z2);return [cx+X*k,cy0-Y*k,Z2]}}
+function line(g,P,pts,col,w){g.strokeStyle=col;g.lineWidth=w;g.beginPath();pts.forEach((p,i)=>{const q=P(...p);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});g.stroke()}
+function box(g,P,x,z,w,h,col){const q=[[x-w,0,z-w],[x+w,0,z-w],[x+w,0,z+w],[x-w,0,z+w]],T=q.map(p=>[p[0],h,p[2]]);
+ [[[q[3],q[2],T[2],T[3]],col],[[q[1],q[2],T[2],T[1]],col],[[T[0],T[1],T[2],T[3]],col]].forEach(([f,c],k)=>{const p=f.map(a=>P(...a));g.fillStyle=c;g.globalAlpha=[0.95,0.75,1][k];g.strokeStyle="rgba(29,26,22,.5)";g.beginPath();p.forEach((a,i)=>i?g.lineTo(a[0],a[1]):g.moveTo(a[0],a[1]));g.closePath();g.fill();g.stroke();g.globalAlpha=1})}
+
+function box2(g,P,x,y0,w,h,col){const q=[[x-w,y0,-w],[x+w,y0,-w],[x+w,y0,w],[x-w,y0,w]],T=q.map(p=>[p[0],y0+h,p[2]]);
+ [[[q[3],q[2],T[2],T[3]],0.95],[[q[1],q[2],T[2],T[1]],0.75],[[T[0],T[1],T[2],T[3]],1]].forEach(([f,a])=>{const p=f.map(v=>P(...v));g.fillStyle=col;g.globalAlpha=a;g.strokeStyle="rgba(29,26,22,.5)";g.beginPath();p.forEach((v,i)=>i?g.lineTo(v[0],v[1]):g.moveTo(v[0],v[1]));g.closePath();g.fill();g.stroke();g.globalAlpha=1})}
+orbit("wl",[0.06,0.12],(g,W,H,st,t)=>{if(st.auto)st.yaw=0.06+0.05*Math.sin(t/6500);g.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+170,2200);
+ const B=[["wall 1.0",0.717,"#8fa6c4"],["wall 1.3125",0.828,"#8fa6c4"],["wall 1.5625",0.861,"#8fa6c4"],["wall 1.6875 (new)",0.871,"#2f5e8a"],["no wall (fit)",0.906,"#c08a2e"]];
+ B.forEach(([n,v,c],i)=>{const x=(i-2)*140;box2(g,P,x,0,38,(v-0.65)*1400,c);const q=P(x,-30,0);g.fillStyle="#1d1a16";g.textAlign="center";g.font="bold 13px Georgia,serif";g.fillText(n+": "+v,q[0],q[1]);g.textAlign="left"});
+ const pr=P(140,(0.8708-0.65)*1400,30);g.strokeStyle="#b8281e";g.lineWidth=3;g.beginPath();g.moveTo(pr[0]-34,pr[1]);g.lineTo(pr[0]+34,pr[1]);g.stroke();g.fillStyle="#b8281e";g.font="12px Georgia,serif";g.fillText("predicted 0.8708",pr[0]+38,pr[1]+4);
+ g.fillStyle="#1d1a16";g.textAlign="center";g.font="bold 20px Georgia,serif";g.fillText("speed over the textbook as the wall moves out; red: the guess written before the new tank ran",W/2,48);g.textAlign="left"});
+orbit("sp",[0.06,0.12],(g,W,H,st,t)=>{if(st.auto)st.yaw=0.06+0.05*Math.sin(t/5000);g.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+110,2200);
+ [["formula 0.944",(1-0.944)*2000,"#b8281e"],["grid 0.959",(1-0.959)*2000,"#c08a2e"],["wall 0.9145",(1-0.9145)*2000,"#2f5e8a"]].forEach(([n,h,c],i)=>{const x=(i-1)*200;box2(g,P,x,0,60,h,c);const q=P(x,-26,0);g.fillStyle="#1d1a16";g.textAlign="center";g.font="bold 15px Georgia,serif";g.fillText(n,q[0],q[1]);g.textAlign="left"});
+ g.fillStyle="#1d1a16";g.textAlign="center";g.font="bold 20px Georgia,serif";g.fillText("the 0.828, split: height = what each factor costs (1 − factor)",W/2,84);g.textAlign="left"});
+
+</script>
+</body></html>
