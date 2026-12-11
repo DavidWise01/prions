@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Even &amp; Odd Partners · No. 460 · The perfect forgery</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}.AMBER{color:#b07a12}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 460</span><span>The perfect forgery</span></div>
+ <h1>We forged our own record, and our own seal said "same". <i>Then we built a seal that wasn't fooled.</i></h1>
+ <p class="dek">Our seal adds up every character of a file, each one multiplied by its position. Change one character and the total moves. Change two in just the right way and the moves cancel. We searched a real record for that right way, found it on the ninth try, and watched our own checker wave the forgery through. A second kind of fingerprint caught it.</p>
+ <div class="hero" style="max-width:900px"><span class="orn">drag to turn (view kept nearly flat) · data: change to each fingerprint from the two edits; old seal +80 and −80, total 0; new hash total 242,880,922 (993,145,612 − 750,264,690) · colour is ornament</span><canvas id="fg" width="1500" height="560"></canvas></div>
+ <div class="cols">
+  <p><span class="n">I.</span> The record holds 46 digits, which make 1,035 possible pairs. Our house language tried them in order. Pair nine works: a 0 becomes a 4 in the record's name tag, where the position weight is 20, and a 7 becomes a 6 in its date, where the weight is 80. Twenty times four is eighty. Eighty times minus one is minus eighty. Nothing moves.</p>
+  <p><span class="n">II.</span> It's the only such pair in the whole record. One is enough. The forged copy changes the record's name and its date, and the old seal reported the copy as <b>same</b>.</p>
+  <p><span class="n">III.</span> The new fingerprint multiplies by 131 at every step, wrapped around a large prime. Under it, the same two edits move the total by a huge amount. We checked all 9,315 small digit-pair forgeries, and not one cancels. The proof checker confirmed why the old seal is blind, for every possible text, and confirmed that the new one sees this forgery.</p>
+ </div>
+ <div class="hero" style="max-width:760px;margin-top:8px"><span class="orn">drag to turn · the record's 46 digits placed around a torus in reading order, evenly spaced; a red chord marks the one pair that fools the old seal · colour and rotation are ornament</span><canvas id="tz" width="1500" height="460"></canvas></div>
+ <div class="lower">
+  <div class="spec"><h3>The calls</h3>
+  <table>
+   <tr><td>Cancelling pair found early</td><td>9th of 1,035 <span class="st LIT">LIT</span></td></tr>
+   <tr><td>Old seal on the forgery</td><td>same <span class="st LIT">LIT</span></td></tr>
+   <tr><td>New hash on the forgery</td><td>changed <span class="st LIT">LIT</span></td></tr>
+   <tr><td>New hash, every digit pair</td><td>0 of 9,315 <span class="st LIT">LIT</span></td></tr>
+   <tr><td>Why the old seal is blind (proof)</td><td>checked <span class="st LIT">LIT</span></td></tr>
+   <tr><td>Front-page baseline, new hash</td><td>set today <span class="st AMBER">AMBER</span></td></tr>
+   <tr><td>Price we promised</td><td>4× over <span class="st AMBER">AMBER</span></td></tr>
+  </table></div>
+  <div class="lemon"><h3>Lemon of the issue</h3><div class="big">1</div>
+   <p>The number of pairs in the record that fool the old seal. One was enough. Every seal in the workshop uses that same sum.</p></div>
+ </div>
+ <div class="eli"><h3>Explain it like I'm five</h3>
+  <p>Our seal is like a game of counting. Every letter in a note gets a number, and each letter's number is multiplied by its seat: seat 1, seat 2, seat 3. Then we add everything up. If the total is the same as last time, we say "same".</p>
+  <p>We tried to trick our own game. We changed one letter in seat 20 up by 4, which adds 80 to the total. Then we changed one letter in seat 80 down by 1, which takes 80 away. The total didn't move at all, so our game said "same", even though two things in the note were different.</p>
+  <p>That was the only trick like that in the whole note, but one trick is all a sneaky person needs. So we made a new game.</p>
+  <p>In the new game, every step multiplies everything so far by 131 before adding the next letter, and big numbers wrap around like a clock. Now the two changes don't line up anymore. The new game shouted "changed!" We tried every small trick of that kind, 9,315 of them, and none fooled it.</p>
+  <p>But the new game is still a game anyone can play, so a very clever sneak with a big computer could still find a trick. The really strong seal is the one the toy box itself keeps, which no one can fake. We keep using that one first.</p></div>
+ <div class="coupon"><h3>Send for the next issue</h3>
+  <label><input type="checkbox" checked> Try to forge your own seal before someone else does.</label>
+  <label><input type="checkbox"> Send me the ledger.</label>
+  <div class="ledger">LEDGER · 1.21M machine steps against 0.3M promised, two ledgers went red (arrays copied on every call) · 3 proof-checker runs · CUBIT CHECKPOINT · 20 × 4 − 80 × 1 = 0; 1,035 × 9 = 9,315; ab = 97 × 131 + 98 = 12,805 · lock held outside the repo</div></div>
+ <div class="sig"><div class="mark">Even &amp; Odd Partners<small>Forged by us, first. In our house language.</small></div>
+  <div class="fine">On terms: reobserve v0+2; forge.py searches all digit pairs in the house language; poly_batch.py computes Σ b·131^(n−1−i) mod 1,000,000,007 by divide and conquer; reobserve.py runs both fingerprints; Collide.lean checked by Lean 4.36.0, known-bad refused. Seals S665–S675. Colour, paper grain and drop cap are ornament.</div></div>
+</article>
+<script>
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.45,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+function proj(st,cx,cy0,k0){const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ return (x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=k0/(k0+Z2);return [cx+X*k,cy0-Y*k,Z2]}}
+function line(g,P,pts,col,w){g.strokeStyle=col;g.lineWidth=w;g.beginPath();pts.forEach((p,i)=>{const q=P(...p);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});g.stroke()}
+function box(g,P,x,z,w,h,col){const q=[[x-w,0,z-w],[x+w,0,z-w],[x+w,0,z+w],[x-w,0,z+w]],T=q.map(p=>[p[0],h,p[2]]);
+ [[[q[3],q[2],T[2],T[3]],col],[[q[1],q[2],T[2],T[1]],col],[[T[0],T[1],T[2],T[3]],col]].forEach(([f,c],k)=>{const p=f.map(a=>P(...a));g.fillStyle=c;g.globalAlpha=[0.95,0.75,1][k];g.strokeStyle="rgba(29,26,22,.5)";g.beginPath();p.forEach((a,i)=>i?g.lineTo(a[0],a[1]):g.moveTo(a[0],a[1]));g.closePath();g.fill();g.stroke();g.globalAlpha=1})}
+
+function box2(g,P,x,y0,w,h,col){const q=[[x-w,y0,-w],[x+w,y0,-w],[x+w,y0,w],[x-w,y0,w]],T=q.map(p=>[p[0],y0+h,p[2]]);
+ [[[q[3],q[2],T[2],T[3]],0.95],[[q[1],q[2],T[2],T[1]],0.75],[[T[0],T[1],T[2],T[3]],1]].forEach(([f,a])=>{const p=f.map(v=>P(...v));g.fillStyle=col;g.globalAlpha=a;g.strokeStyle="rgba(29,26,22,.5)";g.beginPath();p.forEach((v,i)=>i?g.lineTo(v[0],v[1]):g.moveTo(v[0],v[1]));g.closePath();g.fill();g.stroke();g.globalAlpha=1})}
+orbit("fg",[0.06,0.12],(g,W,H,st,t)=>{if(st.auto)st.yaw=0.06+0.05*Math.sin(t/6500);g.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+150,2200);
+ const M=[["old seal: seat 20, +4",80,"#2f6b3f"],["old seal: seat 80, −1",-80,"#c08a2e"],["old seal: total",0,"#7a4a8a"],["new hash: total",242880922,"#c0392b"]];
+ M.forEach(([n,v,c],i)=>{const x=(i-1.5)*190,h=6+Math.log10(Math.abs(v)+1)*36;box2(g,P,x,0,46,h,c);const q=P(x,-30,0);g.fillStyle="#1d1a16";g.textAlign="center";g.font="bold 13px Georgia,serif";g.fillText(n,q[0],q[1]);g.fillText((v>0?"+":"")+v.toLocaleString("en-US"),q[0],q[1]+15);g.textAlign="left"});
+ g.fillStyle="#1d1a16";g.textAlign="center";g.font="bold 20px Georgia,serif";g.fillText("what the two edits do to each fingerprint (bar heights on a log scale)",W/2,48);g.textAlign="left"});
+orbit("tz",[0.35,0.5],(g,W,H,st,t)=>{if(st.auto)st.yaw=0.35+t/9000;g.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+20,1600);const Rr=280,rr=70,N=46;
+ const D=[19,42,70,71,72,73,75,76,78,79,696,697,698,699,700,701,702,703,704,797,798,799,800,802,803,805,806,1022,1023,1024,1025,1027,1028,1030,1031,1266,1267,1268,1269,1271,1272,1274,1275,2286,2287,2288];
+ g.strokeStyle="#8a7d66";g.globalAlpha=.35;g.lineWidth=1;for(let a=0;a<36;a++){const u=a/36*6.283;g.beginPath();for(let j=0;j<=24;j++){const v=j/24*6.283,p=P((Rr+rr*Math.cos(v))*Math.cos(u),rr*Math.sin(v),(Rr+rr*Math.cos(v))*Math.sin(u));j?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])}g.stroke()}g.globalAlpha=1;
+ const pt=i=>{const u=D.indexOf(i)/N*6.283;return P((Rr+rr)*Math.cos(u),0,(Rr+rr)*Math.sin(u))};
+ D.forEach(i=>{const p=pt(i);g.fillStyle=(i==19||i==79)?"#c0392b":"#2f5e8a";g.beginPath();g.arc(p[0],p[1],(i==19||i==79)?7:4,0,6.283);g.fill()});
+ const a=pt(19),b=pt(79);g.strokeStyle="#c0392b";g.lineWidth=3;g.beginPath();g.moveTo(a[0],a[1]);g.quadraticCurveTo((a[0]+b[0])/2,(a[1]+b[1])/2-160,b[0],b[1]);g.stroke();
+ g.fillStyle="#c0392b";g.font="bold 14px Georgia,serif";g.fillText("seat 20: 0→4 · seat 80: 7→6",(a[0]+b[0])/2-90,(a[1]+b[1])/2-150);
+ g.fillStyle="#1d1a16";g.textAlign="center";g.font="bold 20px Georgia,serif";g.fillText("46 digits, 1,035 pairs, one that cancels",W/2,70);g.textAlign="left"});
+
+</script>
+</body></html>
