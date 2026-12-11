@@ -112,7 +112,7 @@ function box(g,P,x,z,w,h,col){const q=[[x-w,0,z-w],[x+w,0,z-w],[x+w,0,z+w],[x-w,
 
 function box2(g,P,x,y0,w,h,col){const q=[[x-w,y0,-w],[x+w,y0,-w],[x+w,y0,w],[x-w,y0,w]],T=q.map(p=>[p[0],y0+h,p[2]]);
  [[[q[3],q[2],T[2],T[3]],0.95],[[q[1],q[2],T[2],T[1]],0.75],[[T[0],T[1],T[2],T[3]],1]].forEach(([f,a])=>{const p=f.map(v=>P(...v));g.fillStyle=col;g.globalAlpha=a;g.strokeStyle="rgba(29,26,22,.5)";g.beginPath();p.forEach((v,i)=>i?g.lineTo(v[0],v[1]):g.moveTo(v[0],v[1]));g.closePath();g.fill();g.stroke();g.globalAlpha=1})}
-orbit("pq",[0.45,0.35],(g,W,H,st,t)=>{if(st.auto)st.yaw=0.45+0.25*Math.sin(t/6500);g.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+150,2200);
+orbit("pq",[0.06,0.12],(g,W,H,st,t)=>{if(st.auto)st.yaw=0.06+0.05*Math.sin(t/6500);g.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+150,2200);
  const B=[["core, wall 1.0",0.955,"#2f5e8a"],["core, wall 1.31",0.995,"#2f5e8a"],["core, wall 1.56",1.007,"#2f5e8a"],["core, no wall (fit)",1.023,"#c08a2e"],["hole, no wall (fit)",1.003,"#c08a2e"]];
  B.forEach(([n,v,c],i)=>{const x=(i-2)*130;box2(g,P,x,0,36,(v-0.9)*1600,c);const q=P(x,-30,0);g.fillStyle="#1d1a16";g.textAlign="center";g.font="bold 13px Georgia,serif";g.fillText(n+": "+v,q[0],q[1]);g.textAlign="left"});
  const a=P(-330,(1-0.9)*1600,0),b=P(330,(1-0.9)*1600,0);g.strokeStyle="#1d1a16";g.setLineDash([6,5]);g.lineWidth=2;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();g.setLineDash([]);
