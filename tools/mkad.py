@@ -7,6 +7,8 @@ head=s[:s.find('<body>')].replace('No. 390 · The books, balanced',f'No. {N} · 
 scr=s[s.find('function orbit'):s.find('orbit("st"')]
 box2=s[s.find('function box2'):s.find('orbit("wf"')]
 fn=f'ad-{N}-{slug}.html'
+taken=[f for f in glob.glob(f'ad-{N}-*.html') if f!=fn]
+if taken: sys.exit(f'REFUSED: No. {N} is taken by {taken[0]}; pull and use the next free number')
 open(fn,'w').write(head+open(bodyf).read()+scr+box2+open(drawf).read()+'\n</script>\n</body></html>')
 x=open('index.html').read()
 ent=(f'<a class="it" href="{fn}"><span class="no">No. {N}</span><span class="t">{t}</span><span class="d">{d}</span></a>\n   ')
