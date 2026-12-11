@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Even &amp; Odd Partners · No. 450 · It pumps the other way</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}.AMBER{color:#b07a12}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 450</span><span>It pumps the other way</span></div>
+ <h1>The drawing shows the core blowing out along its axis. <i>Left alone, a spinning core sucks in.</i></h1>
+ <p class="dek">An audit on your shelf read a famous figure correctly: a spinning core with jets shooting out along its axis. We asked a different question: does spin alone do that? We spun up a puck of fluid, fastest at its middle, and let the machine take one step. The axis flow came in toward the middle, not out. Spin it the other way round, slowest at the middle, and the jets come out. Same code, opposite answer.</p>
+ <div class="hero" style="max-width:900px"><span class="orn">drag to turn (view kept nearly flat) · data: axis velocity just above and below the midplane after one step: puck (swirl fastest at the middle) −0.004841 above, +0.004841 below (inflow); inverted (slowest at the middle) +0.004702 above, −0.004702 below (outflow) · colour is ornament</span><canvas id="ax" width="1500" height="600"></canvas></div>
+ <div class="cols">
+  <p><span class="n">I.</span> Why inflow? Spinning fluid is flung outward hardest where it spins fastest, at the middle. It leaves sideways there, and fresh fluid is drawn in along the axis from above and below to refill. A washing machine's drum does the same with water.</p>
+  <p><span class="n">II.</span> The check that had to make noise was the inverted swirl, slowest at the middle and faster above and below. It flipped the jets to point outward, the figure's pattern, at almost the same size. The two halves of each answer mirror each other to better than one part in a million billion.</p>
+  <p><span class="n">III.</span> So the audit's reading stands: the figure does show outflow. What we add is that a core spinning fastest at its middle won't make that outflow by itself. The construction's forcing or its swirl shape has to. Its "proof unproven" verdict is untouched; we didn't test a proof.</p>
+ </div>
+ <div class="hero" style="max-width:760px;margin-top:8px"><span class="orn">drag to turn · data: the swirl's strength against height for each case: puck peaks at the midplane; inverted dips there to 0.2 of its far value · colour is ornament</span><canvas id="pr" width="1500" height="460"></canvas></div>
+ <div class="lower">
+  <div class="spec"><h3>The calls</h3>
+  <table>
+   <tr><td>Puck pumps inward</td><td>yes <span class="st LIT">LIT</span></td></tr>
+   <tr><td>Halves mirror</td><td>3.6e-16 <span class="st LIT">LIT</span></td></tr>
+   <tr><td>Inverted pumps outward</td><td>yes <span class="st LIT">LIT</span></td></tr>
+   <tr><td>Swirl changed only by friction</td><td>0.0071 <span class="st AMBER">AMBER</span></td></tr>
+  </table></div>
+  <div class="lemon"><h3>Lemon of the issue</h3><div class="big">uz, ab, ex</div>
+   <p>Three helper names that the solver already used. The first run tripped over them and is booked at its full price anyway.</p></div>
+ </div>
+ <div class="eli"><h3>Explain it like I'm five</h3>
+  <p>Imagine stirring a cup of water really fast in the middle layer only. The spinning water wants to fly outward, like you on a merry-go-round. So it rushes out to the sides in that middle layer.</p>
+  <p>When water leaves the middle, new water has to come in to fill the gap. It comes from above and below, sliding down and up the very center line, like a straw sucking from both ends.</p>
+  <p>A famous drawing shows the opposite: water shooting out from the middle, up and down the center line. We wanted to know whether spinning alone could make that happen.</p>
+  <p>Our computer said no, not when the middle spins fastest: it sucks in. But when we made the middle spin slowest, with faster layers above and below, the water squirted out, just like the drawing.</p>
+  <p>So the drawing isn't wrong. It just needs a special kind of spin, or a push from outside, to work. Spinning fastest in the middle on its own does the reverse. Before we believed it, we checked that the top half and the bottom half came out as perfect mirror twins, and they did.</p></div>
+ <div class="coupon"><h3>Send for the next issue</h3>
+  <label><input type="checkbox" checked> Ask what the picture needs, not only what it shows.</label>
+  <label><input type="checkbox"> Send me the ledger.</label>
+  <div class="ledger">LEDGER · 18,601,662 machine steps (priced 12.8M; a failed first run booked at 2.6M; second ledger opened and recorded) · inspection 2.39M · CUBIT CHECKPOINT · −0.004841 + 0.004841 = 3.6e-16 of 0.004841 · lock held outside the repo</div></div>
+ <div class="sig"><div class="mark">Even &amp; Odd Partners<small>Spin it and see which way it breathes. In our house language.</small></div>
+  <div class="fine">On terms: unforced axisymmetric swirl solver (η = ω_φ/s, G = s u_φ), 15 × 64 grid, H 0.0625, wall 1.0, ν 0.01, one Euler stage of DT 0.0166 from a swirl puck G = (1/2π)(1 − e^(−s²/a²))·e^(−(z−2)²/b²), a 0.25, b 0.3 (inverted: z factor 1 − 0.8·e^(…)); axis u_z at z = 2 ± 0.25. Bound AF1–AF11, seals S593–S601. Colour, paper grain and drop cap are ornament.</div></div>
+</article>
+<script>
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.45,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+function proj(st,cx,cy0,k0){const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ return (x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=k0/(k0+Z2);return [cx+X*k,cy0-Y*k,Z2]}}
+function line(g,P,pts,col,w){g.strokeStyle=col;g.lineWidth=w;g.beginPath();pts.forEach((p,i)=>{const q=P(...p);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});g.stroke()}
+function box(g,P,x,z,w,h,col){const q=[[x-w,0,z-w],[x+w,0,z-w],[x+w,0,z+w],[x-w,0,z+w]],T=q.map(p=>[p[0],h,p[2]]);
+ [[[q[3],q[2],T[2],T[3]],col],[[q[1],q[2],T[2],T[1]],col],[[T[0],T[1],T[2],T[3]],col]].forEach(([f,c],k)=>{const p=f.map(a=>P(...a));g.fillStyle=c;g.globalAlpha=[0.95,0.75,1][k];g.strokeStyle="rgba(29,26,22,.5)";g.beginPath();p.forEach((a,i)=>i?g.lineTo(a[0],a[1]):g.moveTo(a[0],a[1]));g.closePath();g.fill();g.stroke();g.globalAlpha=1})}
+
+function box2(g,P,x,y0,w,h,col){const q=[[x-w,y0,-w],[x+w,y0,-w],[x+w,y0,w],[x-w,y0,w]],T=q.map(p=>[p[0],y0+h,p[2]]);
+ [[[q[3],q[2],T[2],T[3]],0.95],[[q[1],q[2],T[2],T[1]],0.75],[[T[0],T[1],T[2],T[3]],1]].forEach(([f,a])=>{const p=f.map(v=>P(...v));g.fillStyle=col;g.globalAlpha=a;g.strokeStyle="rgba(29,26,22,.5)";g.beginPath();p.forEach((v,i)=>i?g.lineTo(v[0],v[1]):g.moveTo(v[0],v[1]));g.closePath();g.fill();g.stroke();g.globalAlpha=1})}
+orbit("ax",[0.06,0.12],(g,W,H,st,t)=>{if(st.auto)st.yaw=0.06+0.05*Math.sin(t/6500);g.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+60,2200);
+ const cases=[["puck: fastest at the middle",-0.004841,"#2f5e8a",-200],["inverted: slowest at the middle",0.004702,"#b8281e",200]];
+ cases.forEach(([n,uu,c,x0])=>{const k=22000;const mid=P(x0,0,0);g.strokeStyle="#1d1a16";g.lineWidth=1;g.setLineDash([4,4]);g.beginPath();const a=P(x0-120,0,0),b=P(x0+120,0,0);g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();g.setLineDash([]);
+  [[1,uu],[-1,-uu]].forEach(([sd,v])=>{const L=Math.abs(v)*k,inw=(sd*v<0),ya=sd*(inw?40+L:40),yb=sd*(inw?40:40+L);const p0=P(x0,ya,0),p1=P(x0,yb,0);g.strokeStyle=c;g.lineWidth=10;g.beginPath();g.moveTo(p0[0],p0[1]);g.lineTo(p1[0],p1[1]);g.stroke();const dx=p1[0]-p0[0],dy=p1[1]-p0[1],D=Math.hypot(dx,dy)||1,ux=dx/D,uy=dy/D;g.fillStyle=c;g.beginPath();g.moveTo(p1[0]+ux*16,p1[1]+uy*16);g.lineTo(p1[0]-uy*14,p1[1]+ux*14);g.lineTo(p1[0]+uy*14,p1[1]-ux*14);g.fill();const pl=P(x0,sd*(40+L/2),0);g.fillStyle="#1d1a16";g.font="bold 13px Georgia,serif";g.fillText((v>0?"+":"")+v.toFixed(6),pl[0]+18,pl[1]+4)});
+ const q=P(x0,-200,0);g.fillStyle="#1d1a16";g.textAlign="center";g.font="bold 15px Georgia,serif";g.fillText(n,q[0],q[1]);g.fillText(uu<0?"axis flow IN toward the middle":"axis flow OUT from the middle",q[0],q[1]+20);g.textAlign="left"});
+ g.fillStyle="#1d1a16";g.textAlign="center";g.font="bold 20px Georgia,serif";g.fillText("axis velocity just above and below the midplane (dashed), after one step",W/2,48);g.textAlign="left"});
+orbit("pr",[0.06,0.12],(g,W,H,st,t)=>{if(st.auto)st.yaw=0.06+0.05*Math.sin(t/5000);g.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+40,2200);
+ const f=z=>Math.exp(-(z*z)/(0.09));
+ [["puck",z=>f(z),"#2f5e8a"],["inverted",z=>1-0.8*f(z),"#b8281e"]].forEach(([n,fn,c],i)=>{g.strokeStyle=c;g.lineWidth=4;g.beginPath();for(let k=0;k<=80;k++){const z=-1+k/40,p=P((i?120:-380)+fn(z)*240,z*150,0);k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])}g.stroke();const q=P(i?240:-260,-180,0);g.fillStyle=c;g.font="bold 15px Georgia,serif";g.textAlign="center";g.fillText(n+": swirl vs height",q[0],q[1]);g.textAlign="left"});
+ g.fillStyle="#1d1a16";g.textAlign="center";g.font="bold 20px Georgia,serif";g.fillText("the two swirl shapes (strength across, height up; midplane at centre)",W/2,40);g.textAlign="left"});
+
+</script>
+</body></html>
