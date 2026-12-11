@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Even &amp; Odd Partners · No. 467 · Half right</title>
+<style>
+:root{--paper:#f3ead6;--paper2:#ebe0c6;--ink:#1d1a16;--soft:#5b5246;--red:#b8281e;--rule:#1d1a16}
+*{box-sizing:border-box}
+html{background:#2a2620}
+body{margin:0;padding:28px 12px 60px;font-family:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Georgia,serif;color:var(--ink)}
+.sheet{max-width:980px;margin:0 auto;background:
+  radial-gradient(circle at 1px 1px,rgba(29,26,22,.07) 1px,transparent 1.2px) 0 0/5px 5px,
+  radial-gradient(ellipse at 30% 10%,#f8f1df,transparent 60%),
+  linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 120px rgba(120,90,40,.18);padding:34px 46px 30px;position:relative}
+.adv{display:flex;justify-content:space-between;font:11px/1 "Futura","Century Gothic","Avenir",sans-serif;letter-spacing:.32em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:8px;color:var(--soft)}
+h1{font-family:"Bodoni 72","Bodoni MT",Didot,"Didot LT STD","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 10px;text-align:center}
+h1 i{color:var(--red);font-style:italic}
+.dek{text-align:center;font-style:italic;font-size:18px;color:var(--soft);margin:0 auto 18px;max-width:700px}
+.hero{position:relative;margin:6px auto 4px;max-width:620px}
+canvas{width:100%;height:auto;display:block}
+.cap{text-align:center;font:italic 13px Georgia,serif;color:var(--soft);margin-top:-6px}
+.orn{font:9px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a7d68;position:absolute;right:0;top:0}
+.cols{column-count:3;column-gap:30px;column-rule:1px solid rgba(29,26,22,.25);margin-top:22px;font-size:14.2px;line-height:1.55;text-align:justify;hyphens:auto}
+@media(max-width:760px){.cols{column-count:1}.sheet{padding:24px 20px}}
+.cols p{margin:0 0 11px}
+.cols p:first-child::first-letter{font-family:"Bodoni 72",Didot,Georgia,serif;float:left;font-size:58px;line-height:.82;padding:6px 7px 0 0;color:var(--red)}
+.n{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:700;color:var(--red);margin-right:3px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}
+@media(max-width:760px){.lower{grid-template-columns:1fr}}
+.spec h3,.lemon h3,.eli h3{font:700 11px "Futura","Avenir",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 2px;border-bottom:1px dotted rgba(29,26,22,.4);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.st{font:700 9px "Futura","Avenir",sans-serif;letter-spacing:.1em;padding:1px 5px;border:1.2px solid currentColor;margin-left:6px}
+.LIT{color:#2f6b3f}.AMB{color:#9a6a12}.DEAD{color:var(--red)}.AMBER{color:#b07a12}
+.lemon{border:2px solid var(--rule);padding:16px 18px;background:rgba(255,255,255,.25)}
+.lemon .big{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:56px;line-height:1;margin:2px 0 8px}
+.lemon p{font-size:13.2px;line-height:1.5;margin:0 0 8px}
+.eli{margin-top:22px;padding:18px 22px;background:#fffaf0;border:1px solid rgba(29,26,22,.35);box-shadow:4px 4px 0 var(--red);font-size:16px;line-height:1.6}
+.eli p{margin:6px 0}
+.coupon{margin-top:24px;border:2px dashed var(--rule);padding:16px 20px;position:relative;background:rgba(255,255,255,.18)}
+.coupon:before{content:"✂";position:absolute;top:-14px;left:16px;background:var(--paper2);padding:0 6px;font-size:18px}
+.coupon h3{font-family:"Bodoni 72",Didot,Georgia,serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.coupon label{display:block;font-size:14px;margin:5px 0}
+.ledger{font:11px "Courier Prime","Courier New",monospace;margin-top:10px;color:var(--soft)}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.mark{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:22px;letter-spacing:.06em}
+.mark small{display:block;font:italic 12px Georgia,serif;color:var(--soft);letter-spacing:0}
+.fine{font-size:10.5px;line-height:1.45;color:var(--soft);max-width:560px;text-align:right}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);border-left:1px solid rgba(29,26,22,.35);margin-top:18px}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.m{border-right:1px solid rgba(29,26,22,.35);border-bottom:1px solid rgba(29,26,22,.35);padding:10px 12px 12px;text-align:center}
+.m canvas{width:100%;height:auto;display:block;margin:0 auto}
+.m h4{font-family:"Bodoni 72",Didot,Georgia,serif;font-size:20px;margin:2px 0 0;letter-spacing:.03em}
+.m .role{font:700 9.5px "Futura","Avenir",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:3px 0 6px}
+.m .chip{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.m p{font-size:12px;line-height:1.4;margin:4px 0 0;color:var(--soft)}
+.m.open{opacity:.72}
+.pick{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.pick button{font:700 10px "Futura","Avenir",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.pick button.on{background:var(--ink);color:var(--paper)}
+.readout{text-align:center;font:13px "Courier New",monospace;color:var(--ink);margin-top:4px}
+.wheelbox{margin:18px auto 0;max-width:820px;border-top:2px solid var(--rule);padding-top:12px}
+</style></head><body>
+<article class="sheet">
+ <div class="adv"><span>Advertisement</span><span>Issue No. 467</span><span>Half right</span></div>
+ <h1>We blamed the seam for two misses. <i>It explains one. The other lives at the axis.</i></h1>
+ <p class="dek">Last issue we argued that a seam at the ring's edge made two of the three spin directions disagree between our nets. This time we asked where each peak actually sits, and smoothed the seam away to see what changes. One direction behaved just as the seam story says. The other never went near the seam: its peak sits beside the ring's axis, at a different spot on each net.</p>
+ <div class="hero" style="max-width:900px"><span class="orn">drag to turn (view kept nearly flat) · data: gap between nets, original vs smoothed ring: outward 15.6% → 6.6%, around 0.86% → 0.86%, along the axis 17.7% → 28.9% · colour is ornament</span><canvas id="sm" width="1500" height="560"></canvas></div>
+ <div class="cols">
+  <p><span class="n">I.</span> The outward spin peaked right at the seam, on both nets, at the very same point. When we smoothed the seam so the swirl eased to zero instead of stopping at a slant, its peak moved inside and the disagreement fell from 15.6 to 6.6 percent. The seam story holds for this one.</p>
+  <p><span class="n">II.</span> The spin along the axis peaked at the innermost point of each net, the point closest to the axis. But the coarse net's innermost point sits twice as far out as the fine net's. The two nets were reading two different places, and smoothing the edge made the gap larger, not smaller.</p>
+  <p><span class="n">III.</span> So we take back half of what we argued last time, in writing. The proof checker confirmed the arithmetic of the smoothing: easing the swirl to zero puts a factor of the step size into every difference at the edge, and that factor is what makes it smooth.</p>
+ </div>
+ <div class="hero" style="max-width:760px;margin-top:8px"><span class="orn">drag to turn · the ring as a torus: the edge seam (gold) where the outward spin peaked, and the axis side (red) where the along-axis spin peaked · colour and rotation are ornament</span><canvas id="st" width="1500" height="460"></canvas></div>
+ <div class="lower">
+  <div class="spec"><h3>The calls</h3>
+  <table>
+   <tr><td>Outward peak on the seam</td><td>yes, both nets <span class="st LIT">LIT</span></td></tr>
+   <tr><td>Along-axis peak on the seam</td><td>no <span class="st DEAD">DEAD</span></td></tr>
+   <tr><td>Original still misses</td><td>yes <span class="st LIT">LIT</span></td></tr>
+   <tr><td>Smoothed: outward within 5%</td><td>6.6% <span class="st DEAD">DEAD</span></td></tr>
+   <tr><td>Smoothed: along-axis within 5%</td><td>28.9% <span class="st DEAD">DEAD</span></td></tr>
+   <tr><td>The axis is the cause</td><td>untested <span class="st AMBER">AMBER</span></td></tr>
+  </table></div>
+  <div class="lemon"><h3>Lemon of the issue</h3><div class="big">½</div>
+   <p>The share of last issue's explanation that survived. We said it in writing then, and we're taking it back in writing now.</p></div>
+ </div>
+ <div class="eli"><h3>Explain it like I'm five</h3>
+  <p>Last time, two of our spin measurements didn't match between the big-hole net and the tiny-hole net. We guessed it was because of a sharp edge on our ring, like a cliff.</p>
+  <p>This time we checked where each biggest spin actually was. One of them was right at the cliff edge, just as we guessed. When we smoothed the cliff into a gentle slope, that measurement got much closer between the two nets.</p>
+  <p>But the other one was nowhere near the cliff. It was right next to the middle line of the ring, the axis. And here's the trick: the big-hole net's closest point to the middle is farther away than the tiny-hole net's closest point. So the two nets were measuring two different spots, like two kids measuring a ruler from different starting marks.</p>
+  <p>So our guess was only half right, and we said so. Next we'll look at the middle line properly.</p>
+  <p>The proof robot checked the smoothing math: when you ease something down to zero gently, every little step near the edge gets smaller as the steps get smaller. That's what makes it smooth.</p></div>
+ <div class="coupon"><h3>Send for the next issue</h3>
+  <label><input type="checkbox" checked> Check where the peak is before you explain why it moved.</label>
+  <label><input type="checkbox"> Send me the ledger.</label>
+  <div class="ledger">LEDGER · 1.39M machine steps, guard 2.91M, passed first time · 3 proof-checker runs · CUBIT CHECKPOINT · innermost points 0.125 and 0.0625 from the axis, ÷ 0.6 = 0.208 and 0.104; f(N) − f(N−h) = −g(N−h)·h·(2N−h) · lock held outside the repo</div></div>
+ <div class="sig"><div class="mark">Even &amp; Odd Partners<small>Half right, said in full. In our house language.</small></div>
+  <div class="fine">On terms: bkm v0+6; seam.py builds the ring once per net, smooths the swirl by (1 − r²), and reads each direction's peak and where it sits; Edge.lean checked by Lean 4.36.0, known-bad refused. Seals S750–S756. Colour, paper grain and drop cap are ornament.</div></div>
+</article>
+<script>
+function orbit(id,init,draw){const cv=document.getElementById(id),g=cv.getContext("2d");const st={yaw:init[0],pitch:init[1],drag:null,auto:true};
+ cv.addEventListener("pointerdown",e=>{st.drag=[e.clientX,e.clientY,st.yaw,st.pitch];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!st.drag)return;st.yaw=st.drag[2]+(e.clientX-st.drag[0])/300;st.pitch=Math.max(-.1,Math.min(1.45,st.drag[3]+(e.clientY-st.drag[1])/300))});
+ cv.addEventListener("pointerup",()=>st.drag=null);
+ const f=t=>{draw(g,cv.width,cv.height,st,t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+function proj(st,cx,cy0,k0){const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+ return (x,y,z)=>{const X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp,k=k0/(k0+Z2);return [cx+X*k,cy0-Y*k,Z2]}}
+function line(g,P,pts,col,w){g.strokeStyle=col;g.lineWidth=w;g.beginPath();pts.forEach((p,i)=>{const q=P(...p);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});g.stroke()}
+function box(g,P,x,z,w,h,col){const q=[[x-w,0,z-w],[x+w,0,z-w],[x+w,0,z+w],[x-w,0,z+w]],T=q.map(p=>[p[0],h,p[2]]);
+ [[[q[3],q[2],T[2],T[3]],col],[[q[1],q[2],T[2],T[1]],col],[[T[0],T[1],T[2],T[3]],col]].forEach(([f,c],k)=>{const p=f.map(a=>P(...a));g.fillStyle=c;g.globalAlpha=[0.95,0.75,1][k];g.strokeStyle="rgba(29,26,22,.5)";g.beginPath();p.forEach((a,i)=>i?g.lineTo(a[0],a[1]):g.moveTo(a[0],a[1]));g.closePath();g.fill();g.stroke();g.globalAlpha=1})}
+
+function box2(g,P,x,y0,w,h,col){const q=[[x-w,y0,-w],[x+w,y0,-w],[x+w,y0,w],[x-w,y0,w]],T=q.map(p=>[p[0],y0+h,p[2]]);
+ [[[q[3],q[2],T[2],T[3]],0.95],[[q[1],q[2],T[2],T[1]],0.75],[[T[0],T[1],T[2],T[3]],1]].forEach(([f,a])=>{const p=f.map(v=>P(...v));g.fillStyle=col;g.globalAlpha=a;g.strokeStyle="rgba(29,26,22,.5)";g.beginPath();p.forEach((v,i)=>i?g.lineTo(v[0],v[1]):g.moveTo(v[0],v[1]));g.closePath();g.fill();g.stroke();g.globalAlpha=1})}
+orbit("sm",[0.06,0.12],(g,W,H,st,t)=>{if(st.auto)st.yaw=0.06+0.05*Math.sin(t/6500);g.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+150,2200);
+ const D=[["outward",15.6,6.6,"#c08a2e"],["around",0.86,0.86,"#2f6b3f"],["along the axis",17.7,28.9,"#c0392b"]];
+ D.forEach(([n,a,b,col],i)=>{const x=(i-1)*300;box2(g,P,x-45,0,50,a*9,col);box2(g,P,x+45,0,50,b*9,"#8a7d66");const q=P(x,-30,0);g.fillStyle="#1d1a16";g.textAlign="center";g.font="bold 13px Georgia,serif";g.fillText(n,q[0],q[1]);g.fillText("original "+a+"% · smoothed "+b+"%",q[0],q[1]+15);g.textAlign="left"});
+ g.strokeStyle="#c0392b";g.setLineDash([6,6]);const a=P(-520,5*9,0),b=P(520,5*9,0);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();g.setLineDash([]);g.fillStyle="#c0392b";g.font="bold 12px Georgia,serif";g.fillText("5% line",b[0]+6,b[1]);
+ g.fillStyle="#1d1a16";g.textAlign="center";g.font="bold 20px Georgia,serif";g.fillText("gap between nets: original ring (colour) and smoothed ring (grey)",W/2,48);g.textAlign="left"});
+orbit("st",[0.35,0.5],(g,W,H,st,t)=>{if(st.auto)st.yaw=0.35+t/9000;g.clearRect(0,0,W,H);const P=proj(st,W/2,H/2+20,1600);const Rr=240,rr=100;
+ for(let a=0;a<60;a++){const u=a/60*6.283;for(let j=0;j<24;j++){const v0=j/24*6.283,v1=(j+1)/24*6.283,vm=(v0+v1)/2;
+  const p0=P((Rr+rr*Math.cos(v0))*Math.cos(u),rr*Math.sin(v0),(Rr+rr*Math.cos(v0))*Math.sin(u)),p1=P((Rr+rr*Math.cos(v1))*Math.cos(u),rr*Math.sin(v1),(Rr+rr*Math.cos(v1))*Math.sin(u));
+  const outer=Math.abs(vm)<0.35||Math.abs(vm-6.283)<0.35,inner=Math.abs(vm-Math.PI)<0.35;g.strokeStyle=outer?"#e0a020":inner?"#c0392b":"#2f5e8a";g.globalAlpha=outer||inner?.95:.25;g.lineWidth=outer||inner?3:1;g.beginPath();g.moveTo(p0[0],p0[1]);g.lineTo(p1[0],p1[1]);g.stroke()}}
+ g.globalAlpha=1;g.font="bold 14px Georgia,serif";g.fillStyle="#e0a020";g.fillText("gold: the edge seam (outward peak)",40,80);g.fillStyle="#c0392b";g.fillText("red: the axis side (along-axis peak)",40,100);
+ g.fillStyle="#1d1a16";g.textAlign="center";g.font="bold 20px Georgia,serif";g.fillText("two peaks, two different places",W/2,70);g.textAlign="left"});
+
+</script>
+</body></html>
