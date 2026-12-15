@@ -27,7 +27,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
 <article class="sheet">
  <div class="adv"><span>Advertisement</span><span>Issue No. 25</span><span>Now on the newsstand</span></div>
  <h1>Every issue. <i>One rack.</i> Free to read.</h1>
- <p class="dek">494 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
+ <p class="dek">495 advertisements from a small firm that folds necklaces of beads, and proves what it can. Collected here, newest first.</p>
  <div class="hero"><span class="orn">3D, live · ornament</span><canvas id="rack" width="1500" height="520"></canvas></div>
  <p class="cap">The rack: one card per issue, red for the latest. Ornament; the issues themselves are below.</p>
  <div class="list">
@@ -81,6 +81,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
    <a class="it" href="ad-52-the-five-turns.html"><span class="no">No. 52</span><span class="t">A partner named five angles. They are the only five a crystal can turn by.</span><span class="d">Turn a tiled floor and ask: does every tile land on a tile? Only for five turns: a quarter, a third, a half, a sixth, a whole. A partner listed ninety, one-twenty, one-eighty, three hundred and three-sixty, which are exactly those five. We didn&#x27;t take the old theorem&#x27;s word for it. We searched every small whole-number turn and found nothing else.</span></a>
    <a class="it" href="ad-51-five-planets-each-its-own-sky.html"><span class="no">No. 51</span><span class="t">We took a partner&#x27;s sketch for a claim. It was a model. As a model, it&#x27;s exactly right.</span><span class="d">Five bodies in orbit, one uncounted at the top: not a map of the sky, a way to hold eleven in the mind. Give every body its own private plane to turn in, and five orbits need ten dimensions. The one left over is the axis no orbit ever moves. Ten and one: eleven. Mathematicians have a name for it, the largest set of turns a space allows at once, and for eleven it is exactly five circles.</span></a>
    <a class="it" href="ad-50-five-rings-counted-true.html"><span class="no">No. 50</span><span class="t">Earth, Sun, galaxy, neighbours, the great flow. Five rings. And not one of them needed a planet that isn&#x27;t there.</span><span class="d">A partner proposed the five as a galactic chain, with a mystery world and its mystery sun in the middle. We ran the physics. The mystery pair doesn&#x27;t hold: nothing has seen it, and the arithmetic of who-goes-round-whom forbids the order. But the count does. From Earth outward there are exactly five rings, with one more beyond that we leave uncounted.</span></a>
+   <a class="it" href="ad-496-the-loss-halves.html"><span class="no">No. 496</span><span class="t">Halve the box.Halve the loss.Now we know the target.</span><span class="d">With no friction, a real swirl keeps every bit of its energy. So the right answer is all of it. Every drop the toy loses is its own fault, and that fault gets cut in half each time the boxes do.</span></a>
    <a class="it" href="ad-495-two-ledgers-one-transfer.html"><span class="no">No. 495</span><span class="t">Two piggy banks.One coin in the air.Both books balance.</span><span class="d">Energy moves between the spin and the rolling all the time. We kept a book for each, plus a line for every transfer. They looked off by the same amount in opposite directions, like a payment posted a day late. It was our adding-up, and it&#x27;s fixed.</span></a>
    <a class="it" href="ad-494-the-seam-shut.html"><span class="no">No. 494</span><span class="t">A root that never lies.A flower that only blooms.Bound at the knee.</span><span class="d">The careful recipe carries the rolling and never makes energy. The sharp guess rides on top, adding only its difference from a plain average. Add up the energy now: the books balance to a millionth.</span></a>
    <a class="it" href="ad-493-the-meter-had-no-sensor-there.html"><span class="no">No. 493</span><span class="t">Every gauge read true.The energy came inthrough the floor.</span><span class="d">We watched the leak meters at the exact moments the energy jumped up. Every meter said leaking. So we did the sums, and found energy coming in where no meter was looking: the plain recipe for carrying the rolling, on stretched grids.</span></a>
@@ -534,7 +535,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
  <div class="coupon"><h3>Clip and mail</h3>
   <div>New issues are posted here as they're made.</div>
-  <div class="ledger">LEDGER · 494 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
+  <div class="ledger">LEDGER · 495 issues collected · names of the house language and the bench redacted in these copies · this rack is No. 25</div>
  </div>
  <div class="sig">
   <div class="mark">EVEN, ODD &amp; PARTNERS<small>Folding puzzles shaped like proteins, and proving our answers.</small></div>
@@ -542,7 +543,7 @@ h1{font-family:"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-
  </div>
 </article>
 <script>
-const N=494,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
+const N=495,cv=document.getElementById("rack"),g=cv.getContext("2d"),W=cv.width,H=cv.height;
 function frame(ts){g.clearRect(0,0,W,H);const a=ts/6000,cards=[];
  for(let i=0;i<N;i++){const t=i/N*2*Math.PI+a,R=520,x=R*Math.cos(t),z=R*Math.sin(t),f=1100/(1100+z),cx=W/2+x*f,cy=H/2-20+z*.28*f,w=70*f,h=96*f;cards.push({z,cx,cy,w,h,i,f})}
  cards.sort((p,q)=>q.z-p.z);
